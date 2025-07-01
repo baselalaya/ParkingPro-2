@@ -234,29 +234,42 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className={`px-6 py-3 rounded-lg font-medium transition-colors ${
+                className={`px-8 py-3 rounded-full font-medium text-sm transition-all duration-300 shadow-sm ${
                   isLoading 
                     ? 'bg-gray-200 dark:bg-gray-700 text-gray-500 cursor-not-allowed' 
-                    : 'bg-primary-400 text-white hover:bg-primary-dark'
+                    : 'bg-primary-400 text-white'
                 }`}
-                variants={buttonVariants}
-                whileHover={!isLoading ? "hover" : {}}
-                whileTap={!isLoading ? "tap" : {}}
+                whileHover={!isLoading ? { 
+                  scale: 1.05,
+                  boxShadow: "0 4px 12px rgba(5, 80, 96, 0.3)",
+                  backgroundColor: "#004A5C"
+                } : {}}
+                whileTap={!isLoading ? { 
+                  scale: 0.98,
+                  boxShadow: "0 2px 6px rgba(5, 80, 96, 0.2)"
+                } : {}}
                 onClick={handleLoadingDemo}
                 disabled={isLoading}
               >
-                <div className="flex items-center justify-center space-x-2">
+                <motion.div 
+                  className="flex items-center justify-center space-x-2"
+                  whileHover={!isLoading ? { x: 2 } : {}}
+                  transition={{ duration: 0.2 }}
+                >
                   {isLoading && (
                     <motion.div
                       animate={{ rotate: 360 }}
                       transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                     >
-                      <Loader2 size={18} />
+                      <Loader2 size={16} />
                     </motion.div>
                   )}
                   <span>{isLoading ? 'Loading...' : 'Start Loading'}</span>
-                </div>
+                </motion.div>
               </motion.button>
+              <p className="text-xs text-gray-500 mt-2">
+                Shows loading states with spinner animation
+              </p>
             </div>
           </motion.div>
 
