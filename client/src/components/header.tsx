@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useScroll } from '@/hooks/use-scroll';
-import parkinLogo from '@/assets/parkin-logo.svg';
+import parkinLogo from '@assets/parkin-logo.svg';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
