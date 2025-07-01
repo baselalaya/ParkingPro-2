@@ -104,9 +104,15 @@ export default function HeroSection() {
               transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
             >
               <motion.button 
-                className="bg-teal-primary text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-teal-dark transform transition-all duration-300 group relative overflow-hidden"
-                whileHover={{ scale: 1.05, boxShadow: "0 10px 25px rgba(0, 173, 181, 0.3)" }}
-                whileTap={{ scale: 0.95 }}
+                className="bg-primary-400 text-white px-8 py-4 rounded-full text-lg font-semibold transform transition-all duration-300 group relative overflow-hidden shadow-sm"
+                whileHover={{ 
+                  scale: 1.02, 
+                  boxShadow: "0 12px 35px rgba(0, 80, 96, 0.3)" 
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 6px 20px rgba(0, 80, 96, 0.2)"
+                }}
               >
                 <motion.i 
                   className="fas fa-mobile-alt mr-2"
@@ -117,9 +123,15 @@ export default function HeroSection() {
               </motion.button>
               
               <motion.button 
-                className="border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-teal-primary transform transition-all duration-300"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                className="border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-primary-400 transform transition-all duration-300"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(255, 255, 255, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(255, 255, 255, 0.15)"
+                }}
               >
                 <i className="fas fa-play mr-2"></i>
                 Watch Demo
