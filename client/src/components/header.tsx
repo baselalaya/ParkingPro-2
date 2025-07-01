@@ -83,19 +83,19 @@ export default function Header() {
           <motion.span 
             className={`w-6 h-0.5 transition-all duration-300 ${
               isScrolled ? 'bg-gray-800' : 'bg-white'
-            } group-hover:bg-teal-primary`}
+            } group-hover:bg-primary-400`}
             animate={mobileMenuOpen ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }}
           />
           <motion.span 
             className={`w-6 h-0.5 transition-all duration-300 ${
               isScrolled ? 'bg-gray-800' : 'bg-white'
-            } group-hover:bg-teal-primary`}
+            } group-hover:bg-primary-400`}
             animate={mobileMenuOpen ? { opacity: 0 } : { opacity: 1 }}
           />
           <motion.span 
             className={`w-6 h-0.5 transition-all duration-300 ${
               isScrolled ? 'bg-gray-800' : 'bg-white'
-            } group-hover:bg-teal-primary`}
+            } group-hover:bg-primary-400`}
             animate={mobileMenuOpen ? { rotate: -45, y: -4 } : { rotate: 0, y: 0 }}
           />
         </button>
@@ -116,7 +116,7 @@ export default function Header() {
                 <motion.a
                   key={item}
                   href="#"
-                  className="block text-gray-700 hover:text-teal-primary transition-colors duration-300 font-medium py-2"
+                  className="block text-gray-700 hover:text-primary-400 transition-colors duration-300 font-medium py-2"
                   initial={{ x: -20, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ duration: 0.3, delay: index * 0.1 }}
@@ -126,7 +126,7 @@ export default function Header() {
               ))}
               <div className="border-t pt-4 mt-4">
                 <motion.button 
-                  className="w-full bg-teal-primary text-white px-6 py-3 rounded-full hover:bg-teal-dark transition-colors duration-300 relative overflow-hidden"
+                  className="w-full bg-primary-400 text-white px-6 py-3 rounded-full hover:bg-primary-dark transition-colors duration-300 relative overflow-hidden"
                   initial={{ y: 20, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.3, delay: 0.4 }}
