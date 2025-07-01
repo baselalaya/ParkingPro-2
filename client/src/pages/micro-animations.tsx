@@ -50,8 +50,7 @@ export default function MicroAnimations() {
 
   const cardVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
-    hover: { y: -5, scale: 1.02 }
+    visible: { opacity: 1, y: 0 }
   };
 
   const buttonVariants = {
@@ -107,7 +106,6 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
@@ -143,7 +141,6 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 0.1 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
@@ -182,7 +179,6 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 0.2 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
@@ -226,7 +222,6 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 0.3 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
@@ -277,7 +272,6 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 0.4 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
@@ -310,7 +304,6 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 0.5 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
@@ -338,7 +331,6 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 0.6 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
@@ -377,7 +369,6 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 0.7 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
