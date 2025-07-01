@@ -1226,28 +1226,33 @@ export default function MicroAnimations() {
                   transition={{ duration: 0.1 }}
                 />
                 <motion.div
-                  className="absolute left-1 top-1 w-10 h-10 bg-white rounded-full shadow-lg cursor-grab active:cursor-grabbing flex items-center justify-center"
+                  className="absolute left-1 top-1 w-10 h-10 bg-white rounded-full shadow-lg cursor-grab active:cursor-grabbing flex items-center justify-center z-10"
                   drag="x"
-                  dragConstraints={{ left: 0, right: 216 }}
+                  dragConstraints={{ left: 0, right: 212 }}
                   dragElastic={0}
+                  animate={{ x: slideValue === 100 ? 212 : slideValue * 2.12 }}
                   onDrag={(_, info) => {
-                    const progress = Math.max(0, Math.min(100, (info.point.x / 216) * 100));
+                    const maxDistance = 212;
+                    const progress = Math.max(0, Math.min(100, (info.offset.x / maxDistance) * 100));
                     setSlideValue(progress);
                   }}
-                  onDragEnd={() => {
-                    if (slideValue < 90) {
+                  onDragEnd={(_, info) => {
+                    const maxDistance = 212;
+                    const progress = (info.offset.x / maxDistance) * 100;
+                    if (progress < 80) {
                       setSlideValue(0);
                     } else {
                       setSlideValue(100);
-                      setTimeout(() => setSlideValue(0), 1000);
+                      setTimeout(() => setSlideValue(0), 1500);
                     }
                   }}
                   whileDrag={{ scale: 1.1 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 >
                   <ArrowRight size={16} className="text-primary-400" />
                 </motion.div>
                 <div className="absolute inset-0 flex items-center justify-center text-gray-600 text-sm font-medium pointer-events-none">
-                  {slideValue > 90 ? "Unlocked!" : "Slide to unlock"}
+                  {slideValue > 80 ? "Unlocked!" : "Slide to unlock"}
                 </div>
               </div>
             </div>
@@ -1269,7 +1274,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="relative px-6 py-6 bg-gradient-to-br from-primary-400 to-secondary-400 text-white rounded-full font-medium text-sm shadow-sm"
+                className="relative px-6 py-6 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
