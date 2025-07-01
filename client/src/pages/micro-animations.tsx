@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle } from 'lucide-react';
 import Preloader from '@/components/preloader';
 
 export default function MicroAnimations() {
@@ -22,6 +22,12 @@ export default function MicroAnimations() {
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isConnecting, setIsConnecting] = useState(false);
   const [isPaymentProcessing, setIsPaymentProcessing] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragPosition, setDragPosition] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
+  const [slideValue, setSlideValue] = useState(0);
+  const [ripples, setRipples] = useState<Array<{id: number, x: number, y: number}>>([]);
+  const [magnetPosition, setMagnetPosition] = useState({ x: 0, y: 0 });
 
   const handleLoadingDemo = () => {
     setIsLoading(true);
@@ -101,6 +107,30 @@ export default function MicroAnimations() {
       setShowSuccess(true);
       setTimeout(() => setShowSuccess(false), 2000);
     }, 4000);
+  };
+
+  const handleRippleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const newRipple = { id: Date.now(), x, y };
+    setRipples(prev => [...prev, newRipple]);
+    setTimeout(() => {
+      setRipples(prev => prev.filter(ripple => ripple.id !== newRipple.id));
+    }, 1000);
+  };
+
+  const handleMagnetMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const deltaX = (e.clientX - centerX) * 0.3;
+    const deltaY = (e.clientY - centerY) * 0.3;
+    setMagnetPosition({ x: deltaX, y: deltaY });
+  };
+
+  const handleMagnetLeave = () => {
+    setMagnetPosition({ x: 0, y: 0 });
   };
 
   const cardVariants = {
@@ -1025,6 +1055,313 @@ export default function MicroAnimations() {
                     </motion.div>
                   )}
                 </AnimatePresence>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Ripple Effect Button */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.9 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Ripple Effect
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Click anywhere on the button to create ripple animations
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="relative px-8 py-4 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm overflow-hidden"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
+                onClick={handleRippleClick}
+              >
+                <span className="relative z-10 flex items-center space-x-2">
+                  <Mouse size={16} />
+                  <span>Click Me</span>
+                </span>
+                {ripples.map((ripple) => (
+                  <motion.div
+                    key={ripple.id}
+                    className="absolute bg-white/30 rounded-full pointer-events-none"
+                    style={{
+                      left: ripple.x - 25,
+                      top: ripple.y - 25,
+                      width: 50,
+                      height: 50,
+                    }}
+                    initial={{ scale: 0, opacity: 1 }}
+                    animate={{ scale: 4, opacity: 0 }}
+                    transition={{ duration: 1, ease: "easeOut" }}
+                  />
+                ))}
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Magnetic Button */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 2.0 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Magnetic Button
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Hover around the button to see magnetic attraction effect
+            </p>
+            <div className="text-center">
+              <motion.div
+                className="inline-block p-4"
+                onMouseMove={handleMagnetMove}
+                onMouseLeave={handleMagnetLeave}
+              >
+                <motion.button
+                  className="px-6 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2"
+                  animate={{ 
+                    x: magnetPosition.x, 
+                    y: magnetPosition.y 
+                  }}
+                  transition={{ 
+                    type: "spring", 
+                    stiffness: 300, 
+                    damping: 30 
+                  }}
+                  whileHover={{ 
+                    scale: 1.05,
+                    boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
+                  }}
+                >
+                  <Move3D size={16} />
+                  <span>Magnetic</span>
+                </motion.button>
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* Sound Wave Animation */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 2.1 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Sound Wave
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Animated sound wave bars with dynamic height changes
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
+                onHoverStart={() => setIsHovered(true)}
+                onHoverEnd={() => setIsHovered(false)}
+              >
+                <Volume2 size={16} />
+                <div className="flex items-end space-x-1">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="w-1 bg-white rounded-full"
+                      animate={{
+                        height: isHovered ? [8, 16, 12, 20, 8] : [8, 8, 8, 8, 8]
+                      }}
+                      transition={{
+                        duration: 0.5,
+                        repeat: isHovered ? Infinity : 0,
+                        delay: i * 0.1,
+                        ease: "easeInOut"
+                      }}
+                    />
+                  ))}
+                </div>
+                <span>Audio</span>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Slide to Unlock */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 2.2 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Slide to Unlock
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Drag the slider to unlock with smooth progress tracking
+            </p>
+            <div className="text-center">
+              <div className="relative bg-gray-200 rounded-full h-12 w-64 mx-auto overflow-hidden">
+                <motion.div
+                  className="absolute inset-0 bg-secondary-400 rounded-full"
+                  initial={{ width: "0%" }}
+                  animate={{ width: `${slideValue}%` }}
+                  transition={{ duration: 0.1 }}
+                />
+                <motion.div
+                  className="absolute left-1 top-1 w-10 h-10 bg-white rounded-full shadow-lg cursor-grab active:cursor-grabbing flex items-center justify-center"
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 216 }}
+                  dragElastic={0}
+                  onDrag={(_, info) => {
+                    const progress = Math.max(0, Math.min(100, (info.point.x / 216) * 100));
+                    setSlideValue(progress);
+                  }}
+                  onDragEnd={() => {
+                    if (slideValue < 90) {
+                      setSlideValue(0);
+                    } else {
+                      setSlideValue(100);
+                      setTimeout(() => setSlideValue(0), 1000);
+                    }
+                  }}
+                  whileDrag={{ scale: 1.1 }}
+                >
+                  <ArrowRight size={16} className="text-primary-400" />
+                </motion.div>
+                <div className="absolute inset-0 flex items-center justify-center text-gray-600 text-sm font-medium pointer-events-none">
+                  {slideValue > 90 ? "Unlocked!" : "Slide to unlock"}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Fingerprint Scanner */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 2.3 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Biometric Scanner
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Simulated fingerprint scanner with scanning animation
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="relative px-6 py-6 bg-gradient-to-br from-primary-400 to-secondary-400 text-white rounded-full font-medium text-sm shadow-sm"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
+                onClick={() => setIsToggled(!isToggled)}
+              >
+                <motion.div
+                  className="relative"
+                  animate={isToggled ? {
+                    scale: [1, 1.1, 1],
+                    rotate: [0, 5, -5, 0]
+                  } : {}}
+                  transition={{ 
+                    duration: 2, 
+                    repeat: isToggled ? Infinity : 0 
+                  }}
+                >
+                  <Fingerprint size={24} />
+                  {isToggled && (
+                    <motion.div
+                      className="absolute inset-0 border-2 border-white rounded-full"
+                      animate={{
+                        scale: [1, 1.5, 1],
+                        opacity: [1, 0, 1]
+                      }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    />
+                  )}
+                </motion.div>
+                <div className="mt-2 text-xs">
+                  {isToggled ? "Scanning..." : "Touch ID"}
+                </div>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* WiFi Signal Strength */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 2.4 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Signal Strength
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Animated WiFi signal bars with strength indicator
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="px-6 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 218, 178, 0.15)"
+                }}
+              >
+                <div className="relative">
+                  <Wifi size={16} />
+                  <div className="absolute -right-6 top-0 flex items-end space-x-1">
+                    {[1, 2, 3, 4].map((i) => (
+                      <motion.div
+                        key={i}
+                        className="w-1 bg-white rounded-full"
+                        animate={{
+                          height: [2, 4, 6, 8][i - 1],
+                          opacity: [0.3, 0.5, 0.8, 1]
+                        }}
+                        transition={{
+                          duration: 0.5,
+                          repeat: Infinity,
+                          repeatType: "reverse",
+                          delay: i * 0.2
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <span className="ml-4">Connected</span>
               </motion.button>
             </div>
           </motion.div>
