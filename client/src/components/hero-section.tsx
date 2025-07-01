@@ -26,14 +26,14 @@ export default function HeroSection() {
         ref={backgroundRef}
         className="absolute inset-0 bg-cover bg-center bg-no-repeat parallax-element"
         style={{
-          backgroundImage: `linear-gradient(rgba(0, 173, 181, 0.1), rgba(0, 173, 181, 0.3)), url('https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080')`
+          backgroundImage: `linear-gradient(rgba(0, 80, 96, 0.1), rgba(0, 80, 96, 0.3)), url('https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080')`
         }}
       />
 
       {/* Animated Floating Elements */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div
-          className="absolute top-1/4 left-1/4 w-2 h-2 bg-teal-light rounded-full opacity-60"
+          className="absolute top-1/4 left-1/4 w-2 h-2 bg-secondary-400 rounded-full opacity-60"
           animate={{ 
             y: [0, -20, 0],
             opacity: [0.6, 1, 0.6]
@@ -45,7 +45,7 @@ export default function HeroSection() {
           }}
         />
         <motion.div
-          className="absolute top-1/3 right-1/3 w-3 h-3 bg-teal-primary rounded-full opacity-40"
+          className="absolute top-1/3 right-1/3 w-3 h-3 bg-primary-400 rounded-full opacity-40"
           animate={{ 
             y: [0, -30, 0],
             x: [0, 10, 0]
@@ -82,7 +82,7 @@ export default function HeroSection() {
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
               Your Gateway to{' '}
-              <span className="bg-gradient-to-r from-teal-light to-white bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-secondary-400 to-white bg-clip-text text-transparent">
                 Easy Parking Solutions!
               </span>
             </motion.h1>

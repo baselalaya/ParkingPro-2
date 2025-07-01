@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 100%);
+  --background: #F7F8F9;
   --foreground: hsl(20, 14.3%, 4.1%);
   --muted: hsl(60, 4.8%, 95.9%);
   --muted-foreground: hsl(25, 5.3%, 44.7%);
@@ -24,10 +24,24 @@
   --ring: hsl(20, 14.3%, 4.1%);
   --radius: 0.5rem;
   
-  /* Parkin brand colors */
-  --teal-primary: hsl(182, 100%, 35%);
-  --teal-light: hsl(182, 84%, 48%);
-  --teal-dark: hsl(182, 100%, 28%);
+  /* Parkin brand colors - Updated to match brand guidelines */
+  --primary-400: #005060;
+  --primary-dark: #133F4D;
+  --primary-light: #E6F7F6;
+  --secondary-400: #00DAB2;
+  --success: #34BA71;
+  --warning: #F0B066;
+  --error: #F34D41;
+  --info: #33BAF0;
+  --dark: #111827;
+  --gray: #6B7280;
+  --light-gray: #E5E7EB;
+  --background: #F7F8F9;
+  
+  /* Legacy teal colors mapped to new brand */
+  --teal-primary: #005060;
+  --teal-light: #00DAB2;
+  --teal-dark: #133F4D;
 }
 
 .dark {
@@ -68,6 +82,66 @@
 }
 
 @layer utilities {
+  /* Brand color utilities */
+  .text-primary-400 {
+    color: var(--primary-400);
+  }
+  
+  .text-primary-dark {
+    color: var(--primary-dark);
+  }
+  
+  .text-primary-light {
+    color: var(--primary-light);
+  }
+  
+  .text-secondary-400 {
+    color: var(--secondary-400);
+  }
+  
+  .bg-primary-400 {
+    background-color: var(--primary-400);
+  }
+  
+  .bg-primary-dark {
+    background-color: var(--primary-dark);
+  }
+  
+  .bg-primary-light {
+    background-color: var(--primary-light);
+  }
+  
+  .bg-secondary-400 {
+    background-color: var(--secondary-400);
+  }
+  
+  .border-primary-400 {
+    border-color: var(--primary-400);
+  }
+  
+  .hover\:bg-primary-dark:hover {
+    background-color: var(--primary-dark);
+  }
+  
+  .hover\:text-primary-400:hover {
+    color: var(--primary-400);
+  }
+  
+  .focus\:ring-primary-400:focus {
+    --tw-ring-color: var(--primary-400);
+  }
+  
+  .from-primary-400 {
+    --tw-gradient-from: var(--primary-400) var(--tw-gradient-from-position);
+    --tw-gradient-to: rgb(0 80 96 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+  }
+  
+  .to-secondary-400 {
+    --tw-gradient-to: var(--secondary-400) var(--tw-gradient-to-position);
+  }
+  
+  /* Legacy teal utilities for backward compatibility */
   .text-teal-primary {
     color: var(--teal-primary);
   }
@@ -110,7 +184,7 @@
   
   .from-teal-primary {
     --tw-gradient-from: var(--teal-primary) var(--tw-gradient-from-position);
-    --tw-gradient-to: rgb(0 173 181 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-to: rgb(0 80 96 / 0) var(--tw-gradient-to-position);
     --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
   }
   

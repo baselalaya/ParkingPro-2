@@ -61,6 +61,20 @@ export default {
           border: "var(--sidebar-border)",
           ring: "var(--sidebar-ring)",
         },
+        // Parkin brand colors
+        'primary-400': 'var(--primary-400)',
+        'primary-dark': 'var(--primary-dark)',
+        'primary-light': 'var(--primary-light)',
+        'secondary-400': 'var(--secondary-400)',
+        'success': 'var(--success)',
+        'warning': 'var(--warning)',
+        'error': 'var(--error)',
+        'info': 'var(--info)',
+        'teal': {
+          primary: 'var(--teal-primary)',
+          light: 'var(--teal-light)',
+          dark: 'var(--teal-dark)',
+        },
       },
       keyframes: {
         "accordion-down": {
