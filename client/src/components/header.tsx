@@ -74,9 +74,15 @@ export default function Header() {
             <span className="text-sm">English</span>
           </div>
           <motion.button 
-            className="bg-primary-400 text-white px-6 py-2 rounded-full hover:bg-primary-dark transform transition-all duration-300 relative overflow-hidden"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            className="bg-primary-400 text-white px-6 py-2 rounded-full transform transition-all duration-300 relative overflow-hidden shadow-sm"
+            whileHover={{ 
+              scale: 1.02,
+              boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+            }}
+            whileTap={{ 
+              scale: 0.98,
+              boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+            }}
           >
             <i className="fas fa-user mr-2"></i>Login
           </motion.button>

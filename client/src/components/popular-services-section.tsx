@@ -78,12 +78,15 @@ export default function PopularServicesSection() {
                   <p className="text-gray-600 text-sm mb-4">{service.description}</p>
                   
                   <motion.button 
-                    className={`w-full bg-gradient-to-r ${service.color} text-white py-3 rounded-lg font-semibold hover:shadow-lg transform transition-all duration-300 group relative overflow-hidden`}
+                    className="w-full bg-primary-400 text-white py-3 rounded-full font-semibold transform transition-all duration-300 group relative overflow-hidden shadow-sm"
                     whileHover={{ 
-                      scale: 1.05,
-                      boxShadow: "0 8px 25px rgba(0, 0, 0, 0.15)"
+                      scale: 1.02,
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                     }}
-                    whileTap={{ scale: 0.95 }}
+                    whileTap={{ 
+                      scale: 0.98,
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                    }}
                   >
                     <motion.span
                       className="relative z-10"

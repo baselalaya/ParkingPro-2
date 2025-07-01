@@ -55,8 +55,8 @@ export default function MicroAnimations() {
   };
 
   const buttonVariants = {
-    hover: { scale: 1.05 },
-    tap: { scale: 0.95 }
+    hover: { scale: 1.02 },
+    tap: { scale: 0.98 }
   };
 
   return (
@@ -673,10 +673,13 @@ export default function MicroAnimations() {
               <motion.button
                 className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm overflow-hidden relative"
                 whileHover={{ 
-                  scale: 1.05,
-                  boxShadow: "0 5px 15px rgba(0, 218, 178, 0.4)"
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                 }}
-                whileTap={{ scale: 0.95 }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
                 onHoverStart={() => {}}
                 onHoverEnd={() => {}}
               >
