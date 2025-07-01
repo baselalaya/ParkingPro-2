@@ -1,0 +1,123 @@
+# Parkin.ae - Smart Parking Solution
+
+## Overview
+
+Parkin.ae is a modern, mobile-first interactive homepage for a smart parking service based in Dubai. The application features a React frontend with Express.js backend, showcasing premium parking solutions through an engaging, scroll-based user experience with sophisticated animations and micro-interactions.
+
+## System Architecture
+
+### Frontend Architecture
+- **React 18** with TypeScript for type-safe component development
+- **Vite** as the build tool and development server for fast compilation
+- **Tailwind CSS** for utility-first styling with custom theming
+- **Framer Motion** for advanced animations and scroll-triggered effects
+- **Radix UI** components for accessible, unstyled UI primitives
+- **Wouter** for lightweight client-side routing
+- **TanStack Query** for server state management and caching
+
+### Backend Architecture
+- **Express.js** server with TypeScript support
+- **ESM modules** for modern JavaScript import/export syntax
+- **Middleware-based request handling** with logging and error management
+- **In-memory storage** implementation with interface-based design for future database integration
+
+### Build System
+- **Vite** for frontend bundling with React plugin
+- **esbuild** for backend compilation targeting Node.js
+- **TypeScript** compilation with strict type checking
+- **PostCSS** with Tailwind CSS processing
+
+## Key Components
+
+### Frontend Components
+1. **Header** - Sticky navigation with scroll-based transparency effects
+2. **Hero Section** - Full-screen landing with parallax background and interactive parking form
+3. **How to Pay Section** - Three-card layout showcasing payment methods
+4. **Benefits Section** - Feature highlights with animated icons
+5. **New Feature Section** - Dark-themed promotional banner with 3D elements
+6. **Popular Services Section** - Four-card grid of main services
+7. **Personalized Features Section** - Three visual tiles with app mockups
+8. **Help Section** - Contact options with animated interactions
+9. **Footer** - Comprehensive site links and social media integration
+
+### Animation System
+- **Scroll-triggered animations** using Framer Motion with IntersectionObserver
+- **Parallax effects** on hero background elements
+- **Hover animations** with scale, rotation, and color transitions
+- **Staggered animations** for list items and card grids
+- **Loading animations** for icons and interactive elements
+
+### Styling System
+- **Custom CSS variables** for consistent theming
+- **Responsive design** with mobile-first approach
+- **Brand colors** - Primary teal (#00ADB5) with light and dark variants
+- **Typography** - Inter font family for modern readability
+- **Component variants** using class-variance-authority
+
+## Data Flow
+
+### Client-Side State Management
+- **React hooks** for local component state
+- **TanStack Query** for server state with automatic caching
+- **Custom hooks** for scroll position tracking and mobile detection
+- **Context providers** for global state (Toast notifications, Tooltips)
+
+### Server Communication
+- **RESTful API** structure with `/api` prefix
+- **JSON request/response** format
+- **Credential-based authentication** setup
+- **Error handling** with proper HTTP status codes
+
+## External Dependencies
+
+### Core Dependencies
+- **@neondatabase/serverless** - Database connection (PostgreSQL)
+- **drizzle-orm** - Type-safe database ORM
+- **drizzle-zod** - Schema validation integration
+- **wouter** - Lightweight routing
+- **date-fns** - Date manipulation utilities
+
+### UI/Animation Libraries
+- **@radix-ui/react-*** - Comprehensive UI component primitives
+- **framer-motion** - Animation library
+- **embla-carousel-react** - Carousel component
+- **cmdk** - Command menu component
+- **class-variance-authority** - Variant-based styling
+
+### Development Tools
+- **tsx** - TypeScript execution for development
+- **@replit/vite-plugin-runtime-error-modal** - Enhanced error reporting
+- **@replit/vite-plugin-cartographer** - Development tooling
+
+## Deployment Strategy
+
+### Development Environment
+- **Node.js** runtime with ESM support
+- **Vite dev server** with hot module replacement
+- **TypeScript compilation** in watch mode
+- **Replit integration** with custom plugins and error handling
+
+### Production Build
+- **Vite static build** for frontend assets
+- **esbuild bundling** for backend with external package handling
+- **Static file serving** from Express server
+- **Environment-based configuration** for database and external services
+
+### Database Integration
+- **Drizzle ORM** configured for PostgreSQL
+- **Migration system** with schema versioning
+- **Connection pooling** via Neon serverless database
+- **Type-safe queries** with automated TypeScript generation
+
+## Changelog
+
+```
+Changelog:
+- July 01, 2025. Initial setup
+```
+
+## User Preferences
+
+```
+Preferred communication style: Simple, everyday language.
+```
