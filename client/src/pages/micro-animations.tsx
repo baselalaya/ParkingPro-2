@@ -475,7 +475,7 @@ export default function MicroAnimations() {
             <div className="text-center">
               <motion.button
                 className={`relative w-16 h-8 rounded-full p-1 transition-colors duration-300 ${
-                  isToggled ? 'bg-green-500' : 'bg-gray-300'
+                  isToggled ? 'bg-secondary-400' : 'bg-gray-300'
                 }`}
                 onClick={() => setIsToggled(!isToggled)}
               >
@@ -505,7 +505,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-4 py-2 bg-indigo-500 text-white rounded-lg flex items-center space-x-2 mx-auto"
+                className="px-4 py-2 bg-primary-400 text-white rounded-lg flex items-center space-x-2 mx-auto"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsExpanded(!isExpanded)}
@@ -550,10 +550,10 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="w-14 h-14 bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-full shadow-lg relative"
+                className="w-14 h-14 bg-gradient-to-r from-primary-400 to-secondary-400 text-white rounded-full shadow-lg relative"
                 whileHover={{ 
                   scale: 1.1,
-                  boxShadow: "0 10px 20px rgba(236, 72, 153, 0.3)"
+                  boxShadow: "0 10px 20px rgba(0, 218, 178, 0.3)"
                 }}
                 whileTap={{ scale: 0.9 }}
                 animate={{ 
@@ -565,7 +565,7 @@ export default function MicroAnimations() {
               >
                 <Share2 size={24} className="mx-auto" />
                 <motion.div
-                  className="absolute inset-0 rounded-full border-2 border-pink-300"
+                  className="absolute inset-0 rounded-full border-2 border-secondary-300"
                   animate={{ 
                     scale: [1, 1.5, 1],
                     opacity: [1, 0, 1]
@@ -590,17 +590,17 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg overflow-hidden relative"
+                className="px-6 py-3 bg-gradient-to-r from-primary-400 to-secondary-400 text-white rounded-lg overflow-hidden relative"
                 whileHover={{ 
                   scale: 1.05,
-                  boxShadow: "0 5px 15px rgba(6, 182, 212, 0.4)"
+                  boxShadow: "0 5px 15px rgba(0, 218, 178, 0.4)"
                 }}
                 whileTap={{ scale: 0.95 }}
                 onHoverStart={() => {}}
                 onHoverEnd={() => {}}
               >
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500"
+                  className="absolute inset-0 bg-gradient-to-r from-secondary-400 to-primary-400"
                   initial={{ x: "-100%" }}
                   whileHover={{ x: "0%" }}
                   transition={{ duration: 0.3 }}
@@ -616,7 +616,7 @@ export default function MicroAnimations() {
         <AnimatePresence>
           {showSuccess && (
             <motion.div
-              className="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg"
+              className="fixed bottom-4 right-4 bg-secondary-400 text-white px-6 py-3 rounded-lg shadow-lg"
               initial={{ opacity: 0, y: 50, scale: 0.8 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 50, scale: 0.8 }}
@@ -639,7 +639,7 @@ export default function MicroAnimations() {
         <AnimatePresence>
           {showNotification && (
             <motion.div
-              className="fixed top-4 right-4 bg-orange-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-2"
+              className="fixed top-4 right-4 bg-secondary-400 text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-2"
               initial={{ opacity: 0, x: 300, scale: 0.8 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 300, scale: 0.8 }}
