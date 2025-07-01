@@ -82,7 +82,6 @@ export default function MicroAnimations() {
           </div>
         </div>
       </header>
-
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
         <motion.div
@@ -377,7 +376,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-8 py-3 bg-secondary-100 text-primary-400 rounded-full font-medium text-sm transition-all duration-300 shadow-sm"
+                className="px-8 py-3 text-primary-400 rounded-full font-medium text-sm transition-all duration-300 shadow-sm bg-[#E8F9F4]"
                 whileHover={{ 
                   scale: 1.05,
                   boxShadow: "0 4px 12px rgba(0, 218, 178, 0.2)",
