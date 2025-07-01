@@ -1,0 +1,323 @@
+import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import { Link } from 'wouter';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2 } from 'lucide-react';
+
+export default function MicroAnimations() {
+  const [isLiked, setIsLiked] = useState(false);
+  const [isStarred, setIsStarred] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [counter, setCounter] = useState(0);
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  const handleLoadingDemo = () => {
+    setIsLoading(true);
+    setTimeout(() => {
+      setIsLoading(false);
+      setShowSuccess(true);
+      setTimeout(() => setShowSuccess(false), 2000);
+    }, 3000);
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 },
+    hover: { y: -5, scale: 1.02 }
+  };
+
+  const buttonVariants = {
+    hover: { scale: 1.05 },
+    tap: { scale: 0.95 }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+      {/* Header */}
+      <header className="bg-white/80 backdrop-blur-lg border-b border-gray-200 dark:bg-gray-900/80 dark:border-gray-700 sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <Link href="/">
+              <motion.button
+                className="flex items-center space-x-2 text-gray-600 hover:text-primary-400 transition-colors"
+                whileHover={{ x: -2 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <ArrowLeft size={20} />
+                <span>Back to Home</span>
+              </motion.button>
+            </Link>
+            <h1 className="text-2xl font-bold text-gray-800 dark:text-white">
+              Micro-Animations Demo
+            </h1>
+            <div className="w-24"></div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="container mx-auto px-4 py-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-8"
+        >
+          <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-4">
+            Interactive Micro-Animations
+          </h2>
+          <p className="text-gray-600 dark:text-gray-300 max-w-2xl">
+            Explore various micro-animations that enhance user experience through delightful interactions.
+          </p>
+        </motion.div>
+
+        {/* Animation Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          {/* Heart Like Animation */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Heart Like Button
+            </h3>
+            <div className="flex justify-center">
+              <motion.button
+                className={`p-4 rounded-full transition-colors ${
+                  isLiked ? 'bg-red-100 dark:bg-red-900/30' : 'bg-gray-100 dark:bg-gray-700'
+                }`}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                onClick={() => setIsLiked(!isLiked)}
+              >
+                <motion.div
+                  animate={isLiked ? { scale: [1, 1.3, 1] } : { scale: 1 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <Heart
+                    size={32}
+                    className={`transition-colors ${
+                      isLiked ? 'text-red-500 fill-red-500' : 'text-gray-400'
+                    }`}
+                  />
+                </motion.div>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Star Rating Animation */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 0.1 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Star Rating
+            </h3>
+            <div className="flex justify-center">
+              <motion.button
+                className={`p-4 rounded-full transition-colors ${
+                  isStarred ? 'bg-yellow-100 dark:bg-yellow-900/30' : 'bg-gray-100 dark:bg-gray-700'
+                }`}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                onClick={() => setIsStarred(!isStarred)}
+              >
+                <motion.div
+                  animate={isStarred ? { 
+                    rotate: [0, 360], 
+                    scale: [1, 1.2, 1] 
+                  } : { rotate: 0, scale: 1 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <Star
+                    size={32}
+                    className={`transition-colors ${
+                      isStarred ? 'text-yellow-500 fill-yellow-500' : 'text-gray-400'
+                    }`}
+                  />
+                </motion.div>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Counter Animation */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 0.2 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Counter Animation
+            </h3>
+            <div className="text-center">
+              <motion.div
+                className="text-3xl font-bold text-primary-400 mb-4"
+                key={counter}
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 0.3 }}
+              >
+                {counter}
+              </motion.div>
+              <div className="flex justify-center space-x-2">
+                <motion.button
+                  className="px-4 py-2 bg-primary-400 text-white rounded-lg hover:bg-primary-dark transition-colors"
+                  variants={buttonVariants}
+                  whileHover="hover"
+                  whileTap="tap"
+                  onClick={() => setCounter(counter + 1)}
+                >
+                  +
+                </motion.button>
+                <motion.button
+                  className="px-4 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 transition-colors"
+                  variants={buttonVariants}
+                  whileHover="hover"
+                  whileTap="tap"
+                  onClick={() => setCounter(Math.max(0, counter - 1))}
+                >
+                  -
+                </motion.button>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Loading Animation */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 0.3 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Loading States
+            </h3>
+            <div className="text-center">
+              <motion.button
+                className={`px-6 py-3 rounded-lg font-medium transition-colors ${
+                  isLoading 
+                    ? 'bg-gray-200 dark:bg-gray-700 text-gray-500 cursor-not-allowed' 
+                    : 'bg-primary-400 text-white hover:bg-primary-dark'
+                }`}
+                variants={buttonVariants}
+                whileHover={!isLoading ? "hover" : {}}
+                whileTap={!isLoading ? "tap" : {}}
+                onClick={handleLoadingDemo}
+                disabled={isLoading}
+              >
+                <div className="flex items-center justify-center space-x-2">
+                  {isLoading && (
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                    >
+                      <Loader2 size={18} />
+                    </motion.div>
+                  )}
+                  <span>{isLoading ? 'Loading...' : 'Start Loading'}</span>
+                </div>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Sparkle Animation */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 0.4 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Sparkle Effect
+            </h3>
+            <div className="flex justify-center">
+              <motion.button
+                className="p-4 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full text-white relative overflow-hidden"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <motion.div
+                  animate={{ rotate: [0, 360] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                >
+                  <Sparkles size={32} />
+                </motion.div>
+                <motion.div
+                  className="absolute inset-0 bg-white/20 rounded-full"
+                  animate={{ scale: [0, 1.5], opacity: [0.5, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                />
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Pulse Animation */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 0.5 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Pulse Effect
+            </h3>
+            <div className="flex justify-center">
+              <motion.button
+                className="p-4 bg-secondary-400 rounded-full text-white relative"
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                <Zap size={32} />
+                <motion.div
+                  className="absolute inset-0 bg-secondary-400/30 rounded-full"
+                  animate={{ scale: [1, 1.5], opacity: [0.7, 0] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                />
+              </motion.button>
+            </div>
+          </motion.div>
+
+        </div>
+
+        {/* Success Notification */}
+        <AnimatePresence>
+          {showSuccess && (
+            <motion.div
+              className="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg"
+              initial={{ opacity: 0, y: 50, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 50, scale: 0.8 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="flex items-center space-x-2">
+                <motion.div
+                  animate={{ rotate: [0, 360] }}
+                  transition={{ duration: 0.5 }}
+                >
+                  ✓
+                </motion.div>
+                <span>Loading completed successfully!</span>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+    </div>
+  );
+}

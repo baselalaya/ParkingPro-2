@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useScroll } from '@/hooks/use-scroll';
+import { Link } from 'wouter';
 import parkinLogo from '@assets/parkin-logo.svg';
 
 export default function Header() {
@@ -41,20 +42,26 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-8">
-          {['Home', 'Individuals', 'Business', 'About'].map((item, index) => (
-            <motion.a
-              key={item}
-              href="#"
-              className={`font-medium transition-colors duration-300 ${
-                isScrolled ? 'text-gray-700' : 'text-white/90'
-              } hover:text-primary-400`}
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              whileHover={{ y: -2 }}
-            >
-              {item}
-            </motion.a>
+          {[
+            { name: 'Home', path: '/' },
+            { name: 'Individuals', path: '#' },
+            { name: 'Business', path: '#' },
+            { name: 'About', path: '#' },
+            { name: 'Animations', path: '/micro-animations' }
+          ].map((item, index) => (
+            <Link key={item.name} href={item.path}>
+              <motion.span
+                className={`font-medium transition-colors duration-300 cursor-pointer ${
+                  isScrolled ? 'text-gray-700' : 'text-white/90'
+                } hover:text-primary-400`}
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ y: -2 }}
+              >
+                {item.name}
+              </motion.span>
+            </Link>
           ))}
         </div>
 
@@ -112,17 +119,23 @@ export default function Header() {
             transition={{ duration: 0.3 }}
           >
             <div className="container mx-auto px-4 py-6 space-y-4">
-              {['Home', 'Individuals', 'Business', 'About'].map((item, index) => (
-                <motion.a
-                  key={item}
-                  href="#"
-                  className="block text-gray-700 hover:text-primary-400 transition-colors duration-300 font-medium py-2"
-                  initial={{ x: -20, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ duration: 0.3, delay: index * 0.1 }}
-                >
-                  {item}
-                </motion.a>
+              {[
+                { name: 'Home', path: '/' },
+                { name: 'Individuals', path: '#' },
+                { name: 'Business', path: '#' },
+                { name: 'About', path: '#' },
+                { name: 'Animations', path: '/micro-animations' }
+              ].map((item, index) => (
+                <Link key={item.name} href={item.path}>
+                  <motion.span
+                    className="block text-gray-700 hover:text-primary-400 transition-colors duration-300 font-medium py-2 cursor-pointer"
+                    initial={{ x: -20, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ duration: 0.3, delay: index * 0.1 }}
+                  >
+                    {item.name}
+                  </motion.span>
+                </Link>
               ))}
               <div className="border-t pt-4 mt-4">
                 <motion.button 
