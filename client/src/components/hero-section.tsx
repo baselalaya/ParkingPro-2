@@ -26,7 +26,7 @@ export default function HeroSection() {
         ref={backgroundRef}
         className="absolute inset-0 bg-cover bg-center bg-no-repeat parallax-element"
         style={{
-          backgroundImage: `linear-gradient(rgba(0, 173, 181, 0.1), rgba(0, 173, 181, 0.2)), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080')`
+          backgroundImage: `linear-gradient(rgba(0, 173, 181, 0.1), rgba(0, 173, 181, 0.3)), url('https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080')`
         }}
       />
 

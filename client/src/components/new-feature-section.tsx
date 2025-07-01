@@ -93,16 +93,17 @@ export default function NewFeatureSection() {
             <ScrollReveal delay={0.8}>
               <div className="relative">
                 <motion.div 
-                  className="w-64 h-64 bg-gradient-to-br from-teal-primary to-teal-light rounded-3xl flex items-center justify-center shadow-2xl group cursor-pointer"
+                  className="w-64 h-64 bg-gradient-to-br from-teal-primary to-teal-light rounded-3xl flex items-center justify-center shadow-2xl group cursor-pointer relative overflow-hidden"
                   initial={{ rotate: 12 }}
                   whileHover={{ 
                     rotate: 0,
-                    scale: 1.1,
-                    boxShadow: "0 25px 50px rgba(0, 173, 181, 0.3)"
+                    scale: 1.15,
+                    boxShadow: "0 30px 60px rgba(0, 173, 181, 0.4)"
                   }}
                   transition={{ duration: 0.7 }}
                   animate={{ 
-                    rotateY: [0, 10, -10, 0]
+                    rotateY: [0, 15, -15, 0],
+                    rotateX: [0, 5, -5, 0]
                   }}
                   style={{ 
                     transformStyle: 'preserve-3d',
@@ -110,12 +111,33 @@ export default function NewFeatureSection() {
                   }}
                 >
                   <motion.span 
-                    className="text-white text-8xl font-bold"
-                    whileHover={{ scale: 1.1 }}
+                    className="text-white text-8xl font-bold relative z-10"
+                    whileHover={{ scale: 1.2 }}
                     transition={{ duration: 0.3 }}
+                    animate={{ 
+                      textShadow: [
+                        "0 0 10px rgba(255,255,255,0.5)",
+                        "0 0 20px rgba(255,255,255,0.8)",
+                        "0 0 10px rgba(255,255,255,0.5)"
+                      ]
+                    }}
+                    style={{
+                      transition: "text-shadow 2s ease-in-out infinite"
+                    }}
                   >
                     P
                   </motion.span>
+                  
+                  {/* Shimmer effect */}
+                  <motion.div 
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                    animate={{ x: ['-100%', '200%'] }}
+                    transition={{ 
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "linear"
+                    }}
+                  />
                   
                   {/* Floating glow effect */}
                   <motion.div 

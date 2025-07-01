@@ -58,12 +58,14 @@ export default function BenefitsSection() {
                   <motion.i 
                     className={`${benefit.icon} text-white text-2xl`}
                     animate={{ 
-                      scale: [1, 1.1, 1],
-                      rotate: benefit.icon.includes('bolt') ? [0, 10, -10, 0] : 0
+                      scale: benefit.icon.includes('bolt') ? [1, 1.3, 1] : [1, 1.1, 1],
+                      rotate: benefit.icon.includes('bolt') ? [0, 15, -15, 0] : benefit.icon.includes('headset') ? [0, 5, -5, 0] : 0,
+                      y: benefit.icon.includes('hand-holding') ? [0, -3, 0] : 0
                     }}
                     transition={{ 
-                      duration: benefit.icon.includes('bolt') ? 2 : 3,
-                      repeat: Infinity 
+                      duration: benefit.icon.includes('bolt') ? 1.5 : benefit.icon.includes('headset') ? 2.5 : 2,
+                      repeat: Infinity,
+                      ease: "easeInOut"
                     }}
                   />
                 </motion.div>

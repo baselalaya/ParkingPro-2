@@ -17,18 +17,35 @@ export default function ParkingForm() {
   }, [duration]);
 
   return (
-    <div className="bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-gray-100">
-      <h3 className="text-2xl font-bold text-gray-800 mb-6 text-center">Find Your Parking Spot</h3>
+    <motion.div 
+      className="bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-gray-100"
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
+    >
+      <motion.h3 
+        className="text-2xl font-bold text-gray-800 mb-6 text-center"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.8 }}
+      >
+        Find Your Parking Spot
+      </motion.h3>
       
       <form className="space-y-6">
         {/* Location Input */}
         <div className="relative">
           <label className="block text-sm font-medium text-gray-700 mb-2">Location</label>
           <div className="relative">
-            <input 
+            <motion.input 
               type="text" 
               placeholder="Enter destination or area"
               className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-primary focus:border-transparent transition-all duration-300"
+              whileFocus={{ 
+                scale: 1.02,
+                boxShadow: "0 0 0 3px rgba(0, 173, 181, 0.1)"
+              }}
+              transition={{ duration: 0.2 }}
             />
             <motion.i 
               className="fas fa-map-marker-alt absolute left-4 top-1/2 transform -translate-y-1/2 text-teal-primary"
@@ -107,6 +124,6 @@ export default function ParkingForm() {
           Find Parking Spots
         </motion.button>
       </form>
-    </div>
+    </motion.div>
   );
 }

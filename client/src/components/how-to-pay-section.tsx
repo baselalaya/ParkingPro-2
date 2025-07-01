@@ -65,14 +65,25 @@ export default function HowToPaySection() {
                 {/* Content */}
                 <div className="p-8">
                   <motion.div 
-                    className={`w-12 h-12 bg-${method.color}-100 rounded-full flex items-center justify-center mb-4`}
+                    className={`w-12 h-12 ${method.color === 'blue' ? 'bg-blue-100' : method.color === 'teal' ? 'bg-teal-100' : 'bg-green-100'} rounded-full flex items-center justify-center mb-4`}
                     whileHover={{ 
-                      scale: 1.1,
-                      rotate: 360
+                      scale: 1.2,
+                      rotate: 360,
+                      boxShadow: "0 8px 25px rgba(0, 173, 181, 0.3)"
                     }}
                     transition={{ duration: 0.6 }}
                   >
-                    <i className={`${method.icon} text-${method.color}-600 text-xl`}></i>
+                    <motion.i 
+                      className={`${method.icon} ${method.color === 'blue' ? 'text-blue-600' : method.color === 'teal' ? 'text-teal-600' : 'text-green-600'} text-xl`}
+                      animate={{ 
+                        scale: method.icon.includes('map-marker') ? [1, 1.2, 1] : method.icon.includes('qrcode') ? [1, 1.1, 1] : 1,
+                        rotate: method.icon.includes('credit-card') ? [0, 5, -5, 0] : 0
+                      }}
+                      transition={{ 
+                        duration: method.icon.includes('map-marker') ? 2 : method.icon.includes('qrcode') ? 1.5 : 3,
+                        repeat: Infinity 
+                      }}
+                    />
                   </motion.div>
                   
                   <h3 className="text-xl font-bold text-gray-800 mb-3">{method.title}</h3>
