@@ -336,7 +336,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-gradient-to-r from-primary-400 to-secondary-400 text-white rounded-lg font-medium transition-all duration-300"
+                className="px-6 py-3 bg-primary-400 text-white rounded-lg font-medium transition-all duration-300"
                 variants={buttonVariants}
                 whileHover="hover"
                 whileTap="tap"
@@ -550,7 +550,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="w-14 h-14 bg-gradient-to-r from-primary-400 to-secondary-400 text-white rounded-full shadow-lg relative"
+                className="w-14 h-14 bg-secondary-400 text-white rounded-full shadow-lg relative"
                 whileHover={{ 
                   scale: 1.1,
                   boxShadow: "0 10px 20px rgba(0, 218, 178, 0.3)"
@@ -590,7 +590,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-gradient-to-r from-primary-400 to-secondary-400 text-white rounded-lg overflow-hidden relative"
+                className="px-6 py-3 bg-primary-400 text-white rounded-lg overflow-hidden relative"
                 whileHover={{ 
                   scale: 1.05,
                   boxShadow: "0 5px 15px rgba(0, 218, 178, 0.4)"
@@ -600,7 +600,7 @@ export default function MicroAnimations() {
                 onHoverEnd={() => {}}
               >
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-secondary-400 to-primary-400"
+                  className="absolute inset-0 bg-secondary-400"
                   initial={{ x: "-100%" }}
                   whileHover={{ x: "0%" }}
                   transition={{ duration: 0.3 }}
