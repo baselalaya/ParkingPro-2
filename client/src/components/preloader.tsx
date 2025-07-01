@@ -149,54 +149,94 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                   Loading Parkin Experience
                 </motion.h2>
                 
-                {/* Progress Bar */}
-                <div className="w-64 h-1 bg-gray-200 rounded-full overflow-hidden mb-3">
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-primary-400 to-secondary-400 rounded-full"
-                    initial={{ width: '0%' }}
-                    animate={{ width: `${loadingProgress}%` }}
-                    transition={{ duration: 0.1, ease: 'easeOut' }}
-                  />
+                {/* Progress Bar Container */}
+                <div className="relative w-80 mb-4">
+                  {/* Progress Bar Background */}
+                  <div className="h-3 bg-gray-200 rounded-full overflow-hidden shadow-inner border border-gray-300">
+                    <motion.div
+                      className="h-full bg-gradient-to-r from-primary-400 via-secondary-400 to-primary-400 rounded-full relative shadow-sm"
+                      initial={{ width: '0%' }}
+                      animate={{ width: `${loadingProgress}%` }}
+                      transition={{ 
+                        duration: 0.3, 
+                        ease: [0.4, 0, 0.2, 1]
+                      }}
+                    >
+                      {/* Shimmer effect */}
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent rounded-full"
+                        animate={{ x: ['-100%', '300%'] }}
+                        transition={{ 
+                          duration: 2, 
+                          repeat: Infinity, 
+                          ease: 'linear',
+                          repeatDelay: 0.5
+                        }}
+                      />
+                      
+                      {/* Progress glow effect */}
+                      <motion.div
+                        className="absolute right-0 top-1/2 w-1 h-4 bg-white rounded-full transform -translate-y-1/2 shadow-lg"
+                        animate={{
+                          opacity: loadingProgress > 0 ? [0.6, 1, 0.6] : 0,
+                          scale: loadingProgress > 0 ? [0.8, 1.2, 0.8] : 0
+                        }}
+                        transition={{
+                          duration: 1.5,
+                          repeat: Infinity,
+                          ease: 'easeInOut'
+                        }}
+                      />
+                    </motion.div>
+                  </div>
+                  
+                  {/* Progress Milestones */}
+                  <div className="absolute top-0 left-0 w-full h-3 pointer-events-none">
+                    {[25, 50, 75].map((milestone) => (
+                      <motion.div
+                        key={milestone}
+                        className="absolute top-0 w-0.5 h-3 bg-gray-400 rounded-full"
+                        style={{ left: `${milestone}%` }}
+                        animate={{
+                          opacity: loadingProgress > milestone ? 0 : 0.3
+                        }}
+                        transition={{ duration: 0.3 }}
+                      />
+                    ))}
+                  </div>
                 </div>
                 
-                {/* Progress Percentage */}
-                <motion.span
-                  className="text-sm text-gray-600 font-medium"
-                  key={loadingProgress}
-                  animate={{ scale: [1, 1.05, 1] }}
-                  transition={{ duration: 0.3 }}
-                >
-                  {loadingProgress}%
-                </motion.span>
+                {/* Progress Information */}
+                <div className="flex items-center justify-between w-80 mb-2">
+                  {/* Progress Percentage */}
+                  <motion.div
+                    className="text-2xl font-bold text-gray-800"
+                    key={Math.floor(loadingProgress)}
+                    animate={{ 
+                      scale: [1, 1.1, 1],
+                      opacity: [0.7, 1, 0.7]
+                    }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    {Math.floor(loadingProgress)}%
+                  </motion.div>
+                  
+                  {/* Loading Status */}
+                  <motion.div
+                    className="text-sm text-gray-600 font-medium"
+                    animate={{ opacity: [0.6, 1, 0.6] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    {loadingProgress < 30 ? 'Initializing...' :
+                     loadingProgress < 60 ? 'Loading Assets...' :
+                     loadingProgress < 90 ? 'Almost Ready...' :
+                     'Finalizing...'}
+                  </motion.div>
+                </div>
               </motion.div>
             )}
 
-            {/* Loading Dots Animation */}
-            {phase === 'loading' && (
-              <motion.div
-                className="flex space-x-2 mt-6"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8 }}
-              >
-                {[0, 1, 2].map((index) => (
-                  <motion.div
-                    key={index}
-                    className="w-2 h-2 bg-primary-400 rounded-full"
-                    animate={{
-                      y: [0, -8, 0],
-                      opacity: [0.5, 1, 0.5]
-                    }}
-                    transition={{
-                      duration: 1.2,
-                      repeat: Infinity,
-                      delay: index * 0.2,
-                      ease: 'easeInOut'
-                    }}
-                  />
-                ))}
-              </motion.div>
-            )}
+
           </div>
 
           {/* Subtle Background Animation */}
