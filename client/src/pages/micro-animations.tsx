@@ -336,7 +336,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-8 py-3 bg-primary-600 text-white rounded-full font-medium text-sm transition-all duration-300 shadow-sm"
+                className="px-8 py-3 bg-primary-400 text-white rounded-full font-medium text-sm transition-all duration-300 shadow-sm"
                 whileHover={{ 
                   scale: 1.05,
                   boxShadow: "0 4px 12px rgba(5, 80, 96, 0.3)",
@@ -377,7 +377,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-8 py-3 bg-secondary-100 text-primary-600 rounded-full font-medium text-sm transition-all duration-300 shadow-sm"
+                className="px-8 py-3 bg-secondary-100 text-primary-400 rounded-full font-medium text-sm transition-all duration-300 shadow-sm"
                 whileHover={{ 
                   scale: 1.05,
                   boxShadow: "0 4px 12px rgba(0, 218, 178, 0.2)",
@@ -416,7 +416,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="relative px-6 py-3 bg-primary-600 text-white rounded-full font-medium text-sm shadow-sm"
+                className="relative px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleAddToCart}
@@ -454,7 +454,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-primary-600 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleDownload}
@@ -494,7 +494,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-secondary-100 text-primary-600 rounded-full font-medium text-sm shadow-sm"
+                className="px-6 py-3 bg-secondary-100 text-primary-400 rounded-full font-medium text-sm shadow-sm"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleNotification}
@@ -554,7 +554,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-primary-600 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsExpanded(!isExpanded)}
@@ -639,7 +639,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-primary-600 text-white rounded-full font-medium text-sm shadow-sm overflow-hidden relative"
+                className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm overflow-hidden relative"
                 whileHover={{ 
                   scale: 1.05,
                   boxShadow: "0 5px 15px rgba(0, 218, 178, 0.4)"
