@@ -54,23 +54,24 @@ export default function Preloader({ onComplete }: PreloaderProps) {
           {/* Background Layer */}
           <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-100" />
           
-          {/* Green Circle Expansion - scales proportionally from center */}
+          {/* Green Circle Expansion - positioned from logo's green element */}
           {(phase === 'expanding' || phase === 'shrinking') && (
             <motion.div
-              className="fixed top-1/2 left-1/2 bg-secondary-400 rounded-full"
+              className="fixed bg-secondary-400 rounded-full"
               style={{
-                width: '20px',
-                height: '20px',
+                width: '12px',
+                height: '12px',
                 transformOrigin: 'center center',
-                zIndex: 9998
+                zIndex: 9998,
+                // Calculate position based on the logo's green element (around 20% from left, slightly above center)
+                top: 'calc(50% - 20px)', // Slightly above center where the P logo sits
+                left: 'calc(50% - 40px)', // Left side where the green P element is positioned
               }}
               initial={{ 
                 scale: 0,
-                x: '-50%',
-                y: '-50%'
               }}
               animate={{
-                scale: phase === 'expanding' ? 120 : 0,
+                scale: phase === 'expanding' ? 200 : 0,
               }}
               transition={{
                 duration: phase === 'expanding' ? 1.0 : 0.4,
