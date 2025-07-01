@@ -8,6 +8,7 @@ import Preloader from "@/components/preloader";
 import Home from "@/pages/home";
 import MicroAnimations from "@/pages/micro-animations";
 import NotFound from "@/pages/not-found";
+import { LoadingProvider } from "@/contexts/LoadingContext";
 
 function Router() {
   return (
@@ -28,11 +29,13 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        {isLoading && <Preloader onComplete={handlePreloaderComplete} />}
-        {!isLoading && <Router />}
-      </TooltipProvider>
+      <LoadingProvider>
+        <TooltipProvider>
+          <Toaster />
+          {isLoading && <Preloader onComplete={handlePreloaderComplete} />}
+          {!isLoading && <Router />}
+        </TooltipProvider>
+      </LoadingProvider>
     </QueryClientProvider>
   );
 }

@@ -17,6 +17,11 @@ export default function MicroAnimations() {
   const [isToggled, setIsToggled] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMorphed, setIsMorphed] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [isConnecting, setIsConnecting] = useState(false);
+  const [isPaymentProcessing, setIsPaymentProcessing] = useState(false);
 
   const handleLoadingDemo = () => {
     setIsLoading(true);
@@ -55,6 +60,47 @@ export default function MicroAnimations() {
     if (!isMorphed) {
       setTimeout(() => setIsMorphed(false), 2000);
     }
+  };
+
+  const handleSubmit = () => {
+    setIsSubmitting(true);
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setShowSuccess(true);
+      setTimeout(() => setShowSuccess(false), 2000);
+    }, 3000);
+  };
+
+  const handleUpload = () => {
+    setIsUploading(true);
+    setUploadProgress(0);
+    const interval = setInterval(() => {
+      setUploadProgress(prev => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            setIsUploading(false);
+            setUploadProgress(0);
+          }, 500);
+          return 100;
+        }
+        return prev + 10;
+      });
+    }, 200);
+  };
+
+  const handleConnect = () => {
+    setIsConnecting(true);
+    setTimeout(() => setIsConnecting(false), 2500);
+  };
+
+  const handlePayment = () => {
+    setIsPaymentProcessing(true);
+    setTimeout(() => {
+      setIsPaymentProcessing(false);
+      setShowSuccess(true);
+      setTimeout(() => setShowSuccess(false), 2000);
+    }, 4000);
   };
 
   const cardVariants = {
@@ -722,6 +768,224 @@ export default function MicroAnimations() {
                       transition={{ duration: 0.3, delay: 0.3 }}
                     >
                       ✓
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Form Submission Loading */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.5 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Form Submission
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Submit with loading animation and success feedback
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
+                onClick={handleSubmit}
+                disabled={isSubmitting}
+              >
+                <AnimatePresence mode="wait">
+                  {isSubmitting ? (
+                    <motion.div
+                      key="loading"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center space-x-2"
+                    >
+                      <motion.div
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                        className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
+                      />
+                      <span>Submitting...</span>
+                    </motion.div>
+                  ) : (
+                    <motion.span
+                      key="submit"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                    >
+                      Submit Form
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* File Upload Progress */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.6 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              File Upload
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Upload with animated progress bar
+            </p>
+            <div className="text-center space-y-4">
+              <motion.button
+                className="px-6 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 218, 178, 0.15)"
+                }}
+                onClick={handleUpload}
+                disabled={isUploading}
+              >
+                {isUploading ? `Uploading... ${uploadProgress}%` : 'Upload File'}
+              </motion.button>
+              
+              {isUploading && (
+                <motion.div
+                  className="w-full bg-gray-200 rounded-full h-2"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <motion.div
+                    className="bg-secondary-400 h-2 rounded-full"
+                    initial={{ width: "0%" }}
+                    animate={{ width: `${uploadProgress}%` }}
+                    transition={{ duration: 0.3 }}
+                  />
+                </motion.div>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Connection Status */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.7 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Connection Status
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Animated connection indicator with pulse effects
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
+                onClick={handleConnect}
+              >
+                <motion.div
+                  className={`w-3 h-3 rounded-full ${isConnecting ? 'bg-yellow-400' : 'bg-green-400'}`}
+                  animate={isConnecting ? { 
+                    scale: [1, 1.2, 1],
+                    opacity: [1, 0.7, 1]
+                  } : {}}
+                  transition={{ duration: 0.8, repeat: isConnecting ? Infinity : 0 }}
+                />
+                <span>{isConnecting ? 'Connecting...' : 'Connect'}</span>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Payment Processing */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.8 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Payment Processing
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Secure payment animation with multiple loading stages
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="px-6 py-3 bg-green-500 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(34, 197, 94, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(34, 197, 94, 0.15)"
+                }}
+                onClick={handlePayment}
+                disabled={isPaymentProcessing}
+              >
+                <AnimatePresence mode="wait">
+                  {isPaymentProcessing ? (
+                    <motion.div
+                      key="processing"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center space-x-2"
+                    >
+                      <motion.div
+                        animate={{ 
+                          scale: [1, 1.2, 1],
+                          rotate: [0, 180, 360]
+                        }}
+                        transition={{ 
+                          duration: 1.5, 
+                          repeat: Infinity, 
+                          ease: "easeInOut" 
+                        }}
+                        className="w-4 h-4"
+                      >
+                        💳
+                      </motion.div>
+                      <span>Processing...</span>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="pay"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center space-x-2"
+                    >
+                      <span>💳</span>
+                      <span>Pay Now</span>
                     </motion.div>
                   )}
                 </AnimatePresence>
