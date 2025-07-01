@@ -71,14 +71,30 @@ export default function Footer() {
                 <motion.a 
                   key={social.icon}
                   href={social.href}
-                  className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-primary transition-colors duration-300 group"
-                  whileHover={{ scale: 1.1, y: -2 }}
+                  className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-primary transition-colors duration-300 group relative overflow-hidden"
+                  whileHover={{ 
+                    scale: 1.2, 
+                    y: -4,
+                    boxShadow: "0 8px 25px rgba(0, 173, 181, 0.3)"
+                  }}
                   whileTap={{ scale: 0.9 }}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                 >
-                  <i className={`${social.icon} text-gray-400 group-hover:text-white transition-colors duration-300`}></i>
+                  <motion.i 
+                    className={`${social.icon} text-gray-400 group-hover:text-white transition-colors duration-300 relative z-10`}
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                  />
+                  
+                  {/* Glow effect on hover */}
+                  <motion.div 
+                    className="absolute inset-0 bg-gradient-to-r from-teal-primary to-teal-light rounded-full opacity-0 group-hover:opacity-100"
+                    initial={{ scale: 0 }}
+                    whileHover={{ scale: 1 }}
+                    transition={{ duration: 0.3 }}
+                  />
                 </motion.a>
               ))}
             </div>

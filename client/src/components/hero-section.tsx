@@ -144,11 +144,11 @@ export default function HeroSection() {
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
       >
-        <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center mb-2">
+        <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center mb-2 pulse-glow">
           <motion.div 
             className="w-1 h-3 bg-white/70 rounded-full mt-2"
-            animate={{ y: [0, 10, 0], opacity: [1, 0.3, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
+            animate={{ y: [0, 12, 0], opacity: [1, 0.2, 1] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
           />
         </div>
         <p className="text-sm text-white/70">Scroll down</p>

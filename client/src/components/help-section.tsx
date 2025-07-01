@@ -69,12 +69,14 @@ export default function HelpSection() {
                     <motion.i 
                       className={`${option.icon} text-white text-xl`}
                       animate={{ 
-                        scale: option.icon.includes('phone') ? [1, 1.1, 1] : 1,
-                        y: option.icon.includes('comments') ? [0, -2, 0] : 0
+                        scale: option.icon.includes('phone') ? [1, 1.2, 1] : option.icon.includes('envelope') ? [1, 1.1, 1] : 1,
+                        y: option.icon.includes('comments') ? [0, -3, 0] : 0,
+                        rotate: option.icon.includes('phone') ? [0, 10, -10, 0] : 0
                       }}
                       transition={{ 
-                        duration: option.icon.includes('phone') ? 2 : 1.5,
-                        repeat: Infinity 
+                        duration: option.icon.includes('phone') ? 2 : option.icon.includes('comments') ? 1.5 : 2.5,
+                        repeat: Infinity,
+                        ease: "easeInOut"
                       }}
                     />
                   </motion.div>

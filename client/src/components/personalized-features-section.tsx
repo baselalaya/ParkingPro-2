@@ -84,12 +84,28 @@ export default function PersonalizedFeaturesSection() {
                       {feature.mockup.success ? (
                         <motion.div 
                           className="flex items-center justify-center"
-                          animate={{ scale: [0.8, 1, 0.8] }}
+                          animate={{ scale: [0.8, 1.1, 0.8] }}
                           transition={{ duration: 2, repeat: Infinity }}
                         >
-                          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
-                            <i className="fas fa-check text-green-500 text-2xl"></i>
-                          </div>
+                          <motion.div 
+                            className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center relative"
+                            animate={{ 
+                              boxShadow: [
+                                "0 0 0 0px rgba(34, 197, 94, 0.4)",
+                                "0 0 0 10px rgba(34, 197, 94, 0)",
+                              ]
+                            }}
+                            transition={{ duration: 2, repeat: Infinity }}
+                          >
+                            <motion.i 
+                              className="fas fa-check text-green-500 text-2xl"
+                              animate={{ 
+                                scale: [1, 1.2, 1],
+                                rotate: [0, 5, -5, 0]
+                              }}
+                              transition={{ duration: 1.5, repeat: Infinity }}
+                            />
+                          </motion.div>
                         </motion.div>
                       ) : (
                         <div className="flex items-center space-x-3">

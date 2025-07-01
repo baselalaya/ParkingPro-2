@@ -79,24 +79,42 @@ export default function PopularServicesSection() {
                   
                   <motion.button 
                     className={`w-full bg-gradient-to-r ${service.color} text-white py-3 rounded-lg font-semibold hover:shadow-lg transform transition-all duration-300 group relative overflow-hidden`}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
+                    whileHover={{ 
+                      scale: 1.05,
+                      boxShadow: "0 8px 25px rgba(0, 0, 0, 0.15)"
+                    }}
+                    whileTap={{ scale: 0.95 }}
                   >
                     <motion.span
+                      className="relative z-10"
                       animate={{ 
-                        opacity: [1, 0.8, 1]
+                        opacity: [1, 0.9, 1]
                       }}
                       transition={{ duration: 2, repeat: Infinity }}
                     >
                       {service.buttonText}
                     </motion.span>
                     
-                    {/* Ripple effect background */}
+                    {/* Enhanced ripple effect */}
                     <motion.div 
-                      className="absolute inset-0 bg-white/20 rounded-lg opacity-0 group-hover:opacity-100"
-                      initial={{ scale: 0 }}
-                      whileHover={{ scale: 1 }}
-                      transition={{ duration: 0.3 }}
+                      className="absolute inset-0 bg-white/20 rounded-lg"
+                      initial={{ scale: 0, opacity: 0 }}
+                      whileHover={{ 
+                        scale: 1.5, 
+                        opacity: [0, 0.3, 0]
+                      }}
+                      transition={{ duration: 0.6 }}
+                    />
+                    
+                    {/* Glow effect */}
+                    <motion.div 
+                      className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 rounded-lg"
+                      animate={{ x: ['-100%', '200%'] }}
+                      transition={{ 
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "linear"
+                      }}
                     />
                   </motion.button>
                 </div>
