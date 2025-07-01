@@ -142,7 +142,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                   {/* Progress Bar Background */}
                   <div className="h-3 bg-gray-200 rounded-full overflow-hidden shadow-inner border border-gray-300">
                     <motion.div
-                      className="h-full bg-gradient-to-r from-primary-400 via-secondary-400 to-primary-400 rounded-full relative shadow-sm"
+                      className="h-full bg-gradient-to-r from-secondary-400 via-secondary-400 to-secondary-400 rounded-full relative shadow-sm"
                       initial={{ width: '0%' }}
                       animate={{ width: `${loadingProgress}%` }}
                       transition={{ 
