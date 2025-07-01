@@ -407,7 +407,6 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 0.8 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
@@ -451,7 +450,6 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 0.9 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
@@ -497,7 +495,6 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 1.0 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
