@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet } from 'lucide-react';
 import Preloader from '@/components/preloader';
 
 export default function MicroAnimations() {
@@ -961,31 +961,45 @@ export default function MicroAnimations() {
                       className="flex items-center space-x-2"
                     >
                       <motion.div className="relative">
+                        {/* Background wave effect */}
                         <motion.div
-                          animate={{ 
-                            rotate: [0, 360]
+                          className="absolute -inset-2 rounded-full bg-white/20"
+                          animate={{
+                            scale: [1, 1.5, 1],
+                            opacity: [0.3, 0.1, 0.3]
                           }}
-                          transition={{ 
-                            duration: 2, 
-                            repeat: Infinity, 
-                            ease: "linear" 
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            ease: "easeInOut"
                           }}
-                        >
-                          <CreditCard size={16} />
-                        </motion.div>
+                        />
                         <motion.div
-                          className="absolute inset-0 flex items-center justify-center"
+                          className="absolute -inset-1 rounded-full bg-white/30"
                           animate={{
                             scale: [1, 1.3, 1],
-                            opacity: [0.5, 1, 0.5]
+                            opacity: [0.5, 0.2, 0.5]
                           }}
                           transition={{
                             duration: 1.5,
                             repeat: Infinity,
+                            ease: "easeInOut",
+                            delay: 0.3
+                          }}
+                        />
+                        {/* Shield icon */}
+                        <motion.div
+                          animate={{
+                            y: [0, -2, 0],
+                            scale: [1, 1.05, 1]
+                          }}
+                          transition={{
+                            duration: 1.8,
+                            repeat: Infinity,
                             ease: "easeInOut"
                           }}
                         >
-                          <Lock size={8} />
+                          <Shield size={16} />
                         </motion.div>
                       </motion.div>
                       <span>Processing...</span>
@@ -1001,11 +1015,11 @@ export default function MicroAnimations() {
                       <motion.div
                         whileHover={{ 
                           scale: 1.1,
-                          rotate: [0, -5, 5, 0]
+                          y: [-1, 1, -1]
                         }}
-                        transition={{ duration: 0.3 }}
+                        transition={{ duration: 0.4 }}
                       >
-                        <CreditCard size={16} />
+                        <Wallet size={16} />
                       </motion.div>
                       <span>Pay Now</span>
                     </motion.div>
