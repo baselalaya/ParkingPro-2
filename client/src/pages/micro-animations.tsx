@@ -1,7 +1,8 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2 } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play } from 'lucide-react';
+import Preloader from '@/components/preloader';
 
 export default function MicroAnimations() {
   const [isLiked, setIsLiked] = useState(false);
@@ -9,6 +10,7 @@ export default function MicroAnimations() {
   const [isLoading, setIsLoading] = useState(false);
   const [counter, setCounter] = useState(0);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [showPreloader, setShowPreloader] = useState(false);
 
   const handleLoadingDemo = () => {
     setIsLoading(true);
@@ -17,6 +19,14 @@ export default function MicroAnimations() {
       setShowSuccess(true);
       setTimeout(() => setShowSuccess(false), 2000);
     }, 3000);
+  };
+
+  const handlePreloaderDemo = () => {
+    setShowPreloader(true);
+  };
+
+  const handlePreloaderComplete = () => {
+    setShowPreloader(false);
   };
 
   const cardVariants = {
@@ -293,6 +303,37 @@ export default function MicroAnimations() {
             </div>
           </motion.div>
 
+          {/* Preloader Demo */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 0.6 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Preloader Demo
+            </h3>
+            <div className="text-center">
+              <motion.button
+                className="px-6 py-3 bg-gradient-to-r from-primary-400 to-secondary-400 text-white rounded-lg font-medium transition-all duration-300"
+                variants={buttonVariants}
+                whileHover="hover"
+                whileTap="tap"
+                onClick={handlePreloaderDemo}
+              >
+                <div className="flex items-center justify-center space-x-2">
+                  <Play size={18} />
+                  <span>Show Preloader</span>
+                </div>
+              </motion.button>
+              <p className="text-xs text-gray-500 mt-2">
+                Full screen preloader with logo animation
+              </p>
+            </div>
+          </motion.div>
+
         </div>
 
         {/* Success Notification */}
@@ -317,6 +358,11 @@ export default function MicroAnimations() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Preloader Demo */}
+        {showPreloader && (
+          <Preloader onComplete={handlePreloaderComplete} />
+        )}
       </main>
     </div>
   );
