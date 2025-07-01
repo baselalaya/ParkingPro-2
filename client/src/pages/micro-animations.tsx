@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2 } from 'lucide-react';
 import Preloader from '@/components/preloader';
 
 export default function MicroAnimations() {
@@ -11,6 +11,11 @@ export default function MicroAnimations() {
   const [counter, setCounter] = useState(0);
   const [showSuccess, setShowSuccess] = useState(false);
   const [showPreloader, setShowPreloader] = useState(false);
+  const [cartItems, setCartItems] = useState(0);
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [showNotification, setShowNotification] = useState(false);
+  const [isToggled, setIsToggled] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const handleLoadingDemo = () => {
     setIsLoading(true);
@@ -27,6 +32,20 @@ export default function MicroAnimations() {
 
   const handlePreloaderComplete = () => {
     setShowPreloader(false);
+  };
+
+  const handleAddToCart = () => {
+    setCartItems(prev => prev + 1);
+  };
+
+  const handleDownload = () => {
+    setIsDownloading(true);
+    setTimeout(() => setIsDownloading(false), 2000);
+  };
+
+  const handleNotification = () => {
+    setShowNotification(true);
+    setTimeout(() => setShowNotification(false), 3000);
   };
 
   const cardVariants = {
@@ -334,6 +353,263 @@ export default function MicroAnimations() {
             </div>
           </motion.div>
 
+          {/* Shopping Cart Animation */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 0.7 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Shopping Cart
+            </h3>
+            <div className="text-center">
+              <motion.button
+                className="relative p-4 bg-purple-500 text-white rounded-lg"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={handleAddToCart}
+              >
+                <ShoppingCart size={24} />
+                <AnimatePresence>
+                  {cartItems > 0 && (
+                    <motion.span
+                      className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs"
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      exit={{ scale: 0 }}
+                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                    >
+                      {cartItems}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+              <p className="text-xs text-gray-500 mt-2">Items: {cartItems}</p>
+            </div>
+          </motion.div>
+
+          {/* Download Progress */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 0.8 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Download Progress
+            </h3>
+            <div className="text-center">
+              <motion.button
+                className="px-4 py-2 bg-blue-500 text-white rounded-lg flex items-center space-x-2 mx-auto"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={handleDownload}
+                disabled={isDownloading}
+              >
+                {isDownloading ? (
+                  <>
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                    >
+                      <Loader2 size={18} />
+                    </motion.div>
+                    <span>Downloading...</span>
+                  </>
+                ) : (
+                  <>
+                    <Download size={18} />
+                    <span>Download</span>
+                  </>
+                )}
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Notification Bell */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 0.9 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Notification Bell
+            </h3>
+            <div className="text-center">
+              <motion.button
+                className="p-4 bg-orange-500 text-white rounded-lg"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={handleNotification}
+              >
+                <motion.div
+                  animate={showNotification ? { rotate: [0, -20, 20, -20, 20, 0] } : {}}
+                  transition={{ duration: 0.5 }}
+                >
+                  <Bell size={24} />
+                </motion.div>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Toggle Switch */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 1.0 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Toggle Switch
+            </h3>
+            <div className="text-center">
+              <motion.button
+                className={`relative w-16 h-8 rounded-full p-1 transition-colors duration-300 ${
+                  isToggled ? 'bg-green-500' : 'bg-gray-300'
+                }`}
+                onClick={() => setIsToggled(!isToggled)}
+              >
+                <motion.div
+                  className="w-6 h-6 bg-white rounded-full shadow-lg"
+                  animate={{ x: isToggled ? 32 : 0 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                />
+              </motion.button>
+              <p className="text-xs text-gray-500 mt-2">
+                {isToggled ? 'On' : 'Off'}
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Expandable Card */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 1.1 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Expandable Card
+            </h3>
+            <div className="text-center">
+              <motion.button
+                className="px-4 py-2 bg-indigo-500 text-white rounded-lg flex items-center space-x-2 mx-auto"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setIsExpanded(!isExpanded)}
+              >
+                <span>{isExpanded ? 'Collapse' : 'Expand'}</span>
+                <motion.div
+                  animate={{ rotate: isExpanded ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <ArrowRight size={18} />
+                </motion.div>
+              </motion.button>
+              <AnimatePresence>
+                {isExpanded && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="mt-4 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg"
+                  >
+                    <p className="text-sm text-gray-600 dark:text-gray-300">
+                      This content is revealed with smooth expansion animation!
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+
+          {/* Floating Action Button */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 1.2 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Floating Action
+            </h3>
+            <div className="text-center">
+              <motion.button
+                className="w-14 h-14 bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-full shadow-lg relative"
+                whileHover={{ 
+                  scale: 1.1,
+                  boxShadow: "0 10px 20px rgba(236, 72, 153, 0.3)"
+                }}
+                whileTap={{ scale: 0.9 }}
+                animate={{ 
+                  y: [0, -10, 0],
+                }}
+                transition={{ 
+                  y: { duration: 2, repeat: Infinity, ease: "easeInOut" }
+                }}
+              >
+                <Share2 size={24} className="mx-auto" />
+                <motion.div
+                  className="absolute inset-0 rounded-full border-2 border-pink-300"
+                  animate={{ 
+                    scale: [1, 1.5, 1],
+                    opacity: [1, 0, 1]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                />
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Morphing Button */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 1.3 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Morphing Button
+            </h3>
+            <div className="text-center">
+              <motion.button
+                className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg overflow-hidden relative"
+                whileHover={{ 
+                  scale: 1.05,
+                  boxShadow: "0 5px 15px rgba(6, 182, 212, 0.4)"
+                }}
+                whileTap={{ scale: 0.95 }}
+                onHoverStart={() => {}}
+                onHoverEnd={() => {}}
+              >
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500"
+                  initial={{ x: "-100%" }}
+                  whileHover={{ x: "0%" }}
+                  transition={{ duration: 0.3 }}
+                />
+                <span className="relative z-10">Hover Me</span>
+              </motion.button>
+            </div>
+          </motion.div>
+
         </div>
 
         {/* Success Notification */}
@@ -355,6 +631,22 @@ export default function MicroAnimations() {
                 </motion.div>
                 <span>Loading completed successfully!</span>
               </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Notification */}
+        <AnimatePresence>
+          {showNotification && (
+            <motion.div
+              className="fixed top-4 right-4 bg-orange-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-2"
+              initial={{ opacity: 0, x: 300, scale: 0.8 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 300, scale: 0.8 }}
+              transition={{ duration: 0.3, type: "spring" }}
+            >
+              <Bell size={20} />
+              <span>New notification received!</span>
             </motion.div>
           )}
         </AnimatePresence>
