@@ -561,8 +561,8 @@ export default function MicroAnimations() {
             <div className="text-center">
               <motion.button
                 className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setIsExpanded(!isExpanded)}
               >
                 <span>{isExpanded ? 'Collapse' : 'Expand'}</span>
