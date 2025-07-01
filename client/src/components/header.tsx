@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useScroll } from '@/hooks/use-scroll';
+import parkinLogo from '@/assets/parkin-logo.svg';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -22,22 +23,20 @@ export default function Header() {
       <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
         {/* Logo */}
         <motion.div 
-          className="flex items-center space-x-2 cursor-pointer group"
+          className="flex items-center cursor-pointer group"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <motion.div 
-            className="w-8 h-8 bg-teal-primary rounded-lg flex items-center justify-center"
-            whileHover={{ rotate: 360 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="text-white font-bold text-lg">P</span>
-          </motion.div>
-          <span className={`text-xl font-bold transition-colors duration-300 ${
-            isScrolled ? 'text-gray-800' : 'text-white'
-          } group-hover:text-teal-primary`}>
-            parkin
-          </span>
+          <motion.img
+            src={parkinLogo}
+            alt="Parkin.ae"
+            className="h-8 w-auto transition-all duration-300"
+            style={{
+              filter: isScrolled ? 'none' : 'brightness(0) invert(1)'
+            }}
+            whileHover={{ scale: 1.1 }}
+            transition={{ duration: 0.3 }}
+          />
         </motion.div>
 
         {/* Desktop Navigation */}
@@ -48,7 +47,7 @@ export default function Header() {
               href="#"
               className={`font-medium transition-colors duration-300 ${
                 isScrolled ? 'text-gray-700' : 'text-white/90'
-              } hover:text-teal-primary`}
+              } hover:text-primary-400`}
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -68,7 +67,7 @@ export default function Header() {
             <span className="text-sm">English</span>
           </div>
           <motion.button 
-            className="bg-teal-primary text-white px-6 py-2 rounded-full hover:bg-teal-dark transform transition-all duration-300 relative overflow-hidden"
+            className="bg-primary-400 text-white px-6 py-2 rounded-full hover:bg-primary-dark transform transition-all duration-300 relative overflow-hidden"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
