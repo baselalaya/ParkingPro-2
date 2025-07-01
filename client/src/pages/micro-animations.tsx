@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2 } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock } from 'lucide-react';
 import Preloader from '@/components/preloader';
 
 export default function MicroAnimations() {
@@ -939,14 +939,14 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-green-500 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-6 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(34, 197, 94, 0.25)"
+                  boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
                 }}
                 whileTap={{ 
                   scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(34, 197, 94, 0.15)"
+                  boxShadow: "0 4px 15px rgba(0, 218, 178, 0.15)"
                 }}
                 onClick={handlePayment}
                 disabled={isPaymentProcessing}
@@ -960,19 +960,33 @@ export default function MicroAnimations() {
                       exit={{ opacity: 0 }}
                       className="flex items-center space-x-2"
                     >
-                      <motion.div
-                        animate={{ 
-                          scale: [1, 1.2, 1],
-                          rotate: [0, 180, 360]
-                        }}
-                        transition={{ 
-                          duration: 1.5, 
-                          repeat: Infinity, 
-                          ease: "easeInOut" 
-                        }}
-                        className="w-4 h-4"
-                      >
-                        💳
+                      <motion.div className="relative">
+                        <motion.div
+                          animate={{ 
+                            rotate: [0, 360]
+                          }}
+                          transition={{ 
+                            duration: 2, 
+                            repeat: Infinity, 
+                            ease: "linear" 
+                          }}
+                        >
+                          <CreditCard size={16} />
+                        </motion.div>
+                        <motion.div
+                          className="absolute inset-0 flex items-center justify-center"
+                          animate={{
+                            scale: [1, 1.3, 1],
+                            opacity: [0.5, 1, 0.5]
+                          }}
+                          transition={{
+                            duration: 1.5,
+                            repeat: Infinity,
+                            ease: "easeInOut"
+                          }}
+                        >
+                          <Lock size={8} />
+                        </motion.div>
                       </motion.div>
                       <span>Processing...</span>
                     </motion.div>
@@ -984,7 +998,15 @@ export default function MicroAnimations() {
                       exit={{ opacity: 0 }}
                       className="flex items-center space-x-2"
                     >
-                      <span>💳</span>
+                      <motion.div
+                        whileHover={{ 
+                          scale: 1.1,
+                          rotate: [0, -5, 5, 0]
+                        }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <CreditCard size={16} />
+                      </motion.div>
                       <span>Pay Now</span>
                     </motion.div>
                   )}
