@@ -377,11 +377,11 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-8 py-3 bg-secondary-100 text-primary-400 rounded-full font-medium text-sm transition-all duration-300 shadow-sm"
+                className="px-8 py-3 bg-secondary-200 text-primary-500 rounded-full font-medium text-sm transition-all duration-300 shadow-sm border border-secondary-300"
                 whileHover={{ 
                   scale: 1.05,
-                  boxShadow: "0 4px 12px rgba(0, 218, 178, 0.2)",
-                  backgroundColor: "#B3F5EC"
+                  boxShadow: "0 4px 12px rgba(0, 218, 178, 0.3)",
+                  backgroundColor: "#7DD3FC"
                 }}
                 whileTap={{ 
                   scale: 0.98,
@@ -494,7 +494,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-secondary-100 text-primary-400 rounded-full font-medium text-sm shadow-sm"
+                className="px-6 py-3 bg-secondary-200 text-primary-500 rounded-full font-medium text-sm shadow-sm border border-secondary-300"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleNotification}
