@@ -1,0 +1,67 @@
+You're tasked with creating a cutting-edge, mobile-first interactive homepage prototype for Parkin.ae, a smart parking service in Dubai. This prototype will be shown to high-level stakeholders and should demonstrate modern design trends, excellent micro-interactions, and impressive animations — all while respecting Parkin’s existing brand guidelines (teal color palette, clean sans-serif font, simple iconography, and bilingual support in mind for future).
+
+🏗️ Tech stack: React + Tailwind CSS. Avoid external libraries unless absolutely necessary. Prefer CSS/Lottie/Framer Motion for interactions.
+
+🔵 OVERALL GOALS:
+- Create a modern, scroll-based interactive homepage experience.
+- Add tasteful animations and micro-interactions across all sections.
+- Ensure the experience feels premium, seamless, and intuitive.
+- Focus on emotional engagement, motion design, and hierarchy.
+
+🧩 STRUCTURE TO BUILD:
+
+1. **Sticky Header & Navigation**
+   - Clean, semi-transparent header with subtle shadow on scroll.
+   - Animate logo on hover.
+   - Hamburger icon morphs to “X” on mobile toggle.
+
+2. **Hero Section**
+   - Full-width background image (daylight parking scene).
+   - Overlay smart parking form with live total calculator.
+   - Parallax animation on background elements (cars, light rays).
+   - Scroll-down arrow that pulses gently.
+
+3. **How to Pay for Parking (3 Cards)**
+   - Scroll-triggered fade-in with slide-up effect.
+   - On hover: each card lifts slightly + icon animates (e.g. map pin pulses).
+   - Responsive grid for mobile.
+
+4. **Stress-Free Parking Benefits (3 Columns)**
+   - Icons with looping micro Lottie animations (e.g. lightning bolt for "Effortless").
+   - Fade-in on scroll with staggered motion.
+
+5. **New Feature Highlight**
+   - Full-width banner with dark background and floating 3D “P” symbol.
+   - Hover animation: symbol rotates subtly with light effect.
+   - CTA button animates on hover (fill + bounce).
+
+6. **Explore Most Popular Services (4 Cards)**
+   - Animated on scroll.
+   - CTA buttons animate with ripple + scale on hover.
+
+7. **Personalised Features (3 visual tiles)**
+   - Cards with image zoom on hover.
+   - App screenshot embedded inside phone mockup with autoplaying swipe animation (carousel or GIF).
+
+8. **Need Help + Footer**
+   - Slide-up “Need Help?” with animated contact icon.
+   - Footer icons animate on hover.
+   - Social links with smooth hover transitions.
+
+🔁 GENERAL INTERACTIONS:
+- Use Framer Motion for scroll-based animations.
+- Smooth transitions between sections.
+- All buttons should have hover/tap animations.
+- Ensure mobile responsiveness and clean grid layout.
+
+📱 DESIGN SYSTEM NOTES:
+- Font: Clean modern sans-serif (use Inter or system font stack).
+- Color: Teal (#00ADB5), white, soft grays. Highlight CTA with brighter variant.
+- Buttons: Rounded, animated on hover.
+- Shadows and blur effects for layering.
+- Do not use red as a primary color.
+
+🎯 GOAL:
+Make this feel like an award-winning landing page from Awwwards or SiteInspire. Focus on engagement, clarity, and flow. A human stakeholder will judge this, so bring your best work. It must be functional and beautiful — not static or plain.
+
+Let's wow the client.
