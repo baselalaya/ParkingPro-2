@@ -322,7 +322,7 @@ export default function MicroAnimations() {
             </div>
           </motion.div>
 
-          {/* Preloader Demo */}
+          {/* Primary Button Demo */}
           <motion.div
             className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
             variants={cardVariants}
@@ -332,23 +332,72 @@ export default function MicroAnimations() {
             transition={{ duration: 0.3, delay: 0.6 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-              Preloader Demo
+              Primary Button
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-primary-400 text-white rounded-lg font-medium transition-all duration-300"
-                variants={buttonVariants}
-                whileHover="hover"
-                whileTap="tap"
+                className="px-8 py-3 bg-primary-600 text-white rounded-full font-medium text-sm transition-all duration-300 shadow-sm"
+                whileHover={{ 
+                  scale: 1.05,
+                  boxShadow: "0 4px 12px rgba(5, 80, 96, 0.3)",
+                  backgroundColor: "#004A5C"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 2px 6px rgba(5, 80, 96, 0.2)"
+                }}
                 onClick={handlePreloaderDemo}
               >
-                <div className="flex items-center justify-center space-x-2">
-                  <Play size={18} />
-                  <span>Show Preloader</span>
-                </div>
+                <motion.div 
+                  className="flex items-center justify-center space-x-2"
+                  whileHover={{ x: 2 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Play size={16} />
+                  <span>Primary button</span>
+                </motion.div>
               </motion.button>
               <p className="text-xs text-gray-500 mt-2">
-                Full screen preloader with logo animation
+                Brand primary button with hover effects
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Secondary Button Demo */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            transition={{ duration: 0.3, delay: 0.7 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Secondary Button
+            </h3>
+            <div className="text-center">
+              <motion.button
+                className="px-8 py-3 bg-secondary-100 text-primary-600 rounded-full font-medium text-sm transition-all duration-300 shadow-sm"
+                whileHover={{ 
+                  scale: 1.05,
+                  boxShadow: "0 4px 12px rgba(0, 218, 178, 0.2)",
+                  backgroundColor: "#B3F5EC"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 2px 6px rgba(0, 218, 178, 0.15)"
+                }}
+              >
+                <motion.div 
+                  className="flex items-center justify-center space-x-2"
+                  whileHover={{ x: 2 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <span>Secondary button</span>
+                </motion.div>
+              </motion.button>
+              <p className="text-xs text-gray-500 mt-2">
+                Brand secondary button with subtle effects
               </p>
             </div>
           </motion.div>
@@ -360,14 +409,14 @@ export default function MicroAnimations() {
             initial="hidden"
             animate="visible"
             whileHover="hover"
-            transition={{ duration: 0.3, delay: 0.7 }}
+            transition={{ duration: 0.3, delay: 0.8 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
               Shopping Cart
             </h3>
             <div className="text-center">
               <motion.button
-                className="relative p-4 bg-primary-400 text-white rounded-lg"
+                className="relative px-6 py-3 bg-primary-600 text-white rounded-full font-medium text-sm shadow-sm"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleAddToCart}
@@ -398,14 +447,14 @@ export default function MicroAnimations() {
             initial="hidden"
             animate="visible"
             whileHover="hover"
-            transition={{ duration: 0.3, delay: 0.8 }}
+            transition={{ duration: 0.3, delay: 0.9 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
               Download Progress
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-4 py-2 bg-primary-400 text-white rounded-lg flex items-center space-x-2 mx-auto"
+                className="px-6 py-3 bg-primary-600 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleDownload}
@@ -438,14 +487,14 @@ export default function MicroAnimations() {
             initial="hidden"
             animate="visible"
             whileHover="hover"
-            transition={{ duration: 0.3, delay: 0.9 }}
+            transition={{ duration: 0.3, delay: 1.0 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
               Notification Bell
             </h3>
             <div className="text-center">
               <motion.button
-                className="p-4 bg-secondary-400 text-white rounded-lg"
+                className="px-6 py-3 bg-secondary-100 text-primary-600 rounded-full font-medium text-sm shadow-sm"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleNotification}
@@ -467,7 +516,7 @@ export default function MicroAnimations() {
             initial="hidden"
             animate="visible"
             whileHover="hover"
-            transition={{ duration: 0.3, delay: 1.0 }}
+            transition={{ duration: 0.3, delay: 1.1 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
               Toggle Switch
@@ -498,14 +547,14 @@ export default function MicroAnimations() {
             initial="hidden"
             animate="visible"
             whileHover="hover"
-            transition={{ duration: 0.3, delay: 1.1 }}
+            transition={{ duration: 0.3, delay: 1.2 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
               Expandable Card
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-4 py-2 bg-primary-400 text-white rounded-lg flex items-center space-x-2 mx-auto"
+                className="px-6 py-3 bg-primary-600 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsExpanded(!isExpanded)}
@@ -543,7 +592,7 @@ export default function MicroAnimations() {
             initial="hidden"
             animate="visible"
             whileHover="hover"
-            transition={{ duration: 0.3, delay: 1.2 }}
+            transition={{ duration: 0.3, delay: 1.3 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
               Floating Action
@@ -583,14 +632,14 @@ export default function MicroAnimations() {
             initial="hidden"
             animate="visible"
             whileHover="hover"
-            transition={{ duration: 0.3, delay: 1.3 }}
+            transition={{ duration: 0.3, delay: 1.4 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
               Morphing Button
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-primary-400 text-white rounded-lg overflow-hidden relative"
+                className="px-6 py-3 bg-primary-600 text-white rounded-full font-medium text-sm shadow-sm overflow-hidden relative"
                 whileHover={{ 
                   scale: 1.05,
                   boxShadow: "0 5px 15px rgba(0, 218, 178, 0.4)"
