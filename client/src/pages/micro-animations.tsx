@@ -240,13 +240,11 @@ export default function MicroAnimations() {
                     : 'bg-primary-400 text-white'
                 }`}
                 whileHover={!isLoading ? { 
-                  scale: 1.05,
-                  boxShadow: "0 4px 12px rgba(5, 80, 96, 0.3)",
+                  scale: 1.02,
                   backgroundColor: "#004A5C"
                 } : {}}
                 whileTap={!isLoading ? { 
-                  scale: 0.98,
-                  boxShadow: "0 2px 6px rgba(5, 80, 96, 0.2)"
+                  scale: 0.98
                 } : {}}
                 onClick={handleLoadingDemo}
                 disabled={isLoading}
@@ -350,13 +348,11 @@ export default function MicroAnimations() {
               <motion.button
                 className="px-8 py-3 bg-primary-400 text-white rounded-full font-medium text-sm transition-all duration-300 shadow-sm"
                 whileHover={{ 
-                  scale: 1.05,
-                  boxShadow: "0 4px 12px rgba(5, 80, 96, 0.3)",
+                  scale: 1.02,
                   backgroundColor: "#004A5C"
                 }}
                 whileTap={{ 
-                  scale: 0.98,
-                  boxShadow: "0 2px 6px rgba(5, 80, 96, 0.2)"
+                  scale: 0.98
                 }}
                 onClick={handlePreloaderDemo}
               >
@@ -391,13 +387,11 @@ export default function MicroAnimations() {
               <motion.button
                 className="px-8 py-3 text-primary-400 rounded-full font-medium text-sm transition-all duration-300 shadow-sm bg-[#E8F9F4]"
                 whileHover={{ 
-                  scale: 1.05,
-                  boxShadow: "0 4px 12px rgba(0, 218, 178, 0.2)",
+                  scale: 1.02,
                   backgroundColor: "#E6FFFA"
                 }}
                 whileTap={{ 
-                  scale: 0.98,
-                  boxShadow: "0 2px 6px rgba(0, 218, 178, 0.15)"
+                  scale: 0.98
                 }}
               >
                 <motion.div 
@@ -429,8 +423,8 @@ export default function MicroAnimations() {
             <div className="text-center">
               <motion.button
                 className="relative px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={handleAddToCart}
               >
                 <ShoppingCart size={24} />
@@ -467,8 +461,8 @@ export default function MicroAnimations() {
             <div className="text-center">
               <motion.button
                 className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={handleDownload}
                 disabled={isDownloading}
               >
@@ -507,8 +501,8 @@ export default function MicroAnimations() {
             <div className="text-center">
               <motion.button
                 className="px-6 py-3 bg-secondary-100 text-primary-400 rounded-full font-medium text-sm shadow-sm"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={handleNotification}
               >
                 <motion.div
