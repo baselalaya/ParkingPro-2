@@ -11,18 +11,20 @@ export default function Preloader({ onComplete }: PreloaderProps) {
   const [phase, setPhase] = useState<'loading' | 'expanding' | 'shrinking' | 'complete'>('loading');
 
   useEffect(() => {
-    // Simulate loading progress
+    // Simulate loading progress with natural acceleration
     const progressInterval = setInterval(() => {
       setLoadingProgress(prev => {
         if (prev >= 100) {
           clearInterval(progressInterval);
           // Start the green dot expansion after loading completes
-          setTimeout(() => setPhase('expanding'), 300);
+          setTimeout(() => setPhase('expanding'), 500);
           return 100;
         }
-        return prev + 2; // Increase by 2% every interval
+        // Natural loading curve - slower at start, faster in middle, slower at end
+        const increment = prev < 20 ? 1 : prev < 80 ? 2.5 : 1.5;
+        return Math.min(prev + increment, 100);
       });
-    }, 50); // Update every 50ms for smooth progress
+    }, 60); // Update every 60ms for smooth progress
 
     return () => clearInterval(progressInterval);
   }, []);
@@ -30,13 +32,13 @@ export default function Preloader({ onComplete }: PreloaderProps) {
   useEffect(() => {
     if (phase === 'expanding') {
       // After expansion, start shrinking
-      setTimeout(() => setPhase('shrinking'), 800);
+      setTimeout(() => setPhase('shrinking'), 1000);
     } else if (phase === 'shrinking') {
       // After shrinking, complete the preloader
       setTimeout(() => {
         setPhase('complete');
         onComplete();
-      }, 600);
+      }, 400);
     }
   }, [phase, onComplete]);
 
@@ -47,39 +49,33 @@ export default function Preloader({ onComplete }: PreloaderProps) {
           className="fixed inset-0 z-[9999] flex items-center justify-center bg-white"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.5, ease: "easeInOut" }}
         >
           {/* Background Layer */}
           <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-100" />
           
-          {/* Green Element Expansion - positioned from logo's green part */}
+          {/* Green Circle Expansion - scales proportionally from center */}
           {(phase === 'expanding' || phase === 'shrinking') && (
             <motion.div
-              className="absolute bg-secondary-400"
-              initial={{ 
-                scale: 0, 
-                borderRadius: '50%',
+              className="fixed top-1/2 left-1/2 bg-secondary-400 rounded-full"
+              style={{
                 width: '20px',
                 height: '20px',
-                top: '50%',
-                left: '50%',
+                transformOrigin: 'center center',
+                zIndex: 9998
+              }}
+              initial={{ 
+                scale: 0,
                 x: '-50%',
                 y: '-50%'
               }}
               animate={{
-                scale: phase === 'expanding' ? 100 : 0,
-                borderRadius: phase === 'expanding' ? '0%' : '50%',
-                width: phase === 'expanding' ? '100vw' : '20px',
-                height: phase === 'expanding' ? '100vh' : '20px'
+                scale: phase === 'expanding' ? 120 : 0,
               }}
               transition={{
-                duration: phase === 'expanding' ? 0.8 : 0.6,
-                ease: phase === 'expanding' ? [0.4, 0, 0.2, 1] : [0.4, 0, 1, 1]
-              }}
-              style={{
-                transformOrigin: 'center center',
-                position: 'fixed',
-                zIndex: 9998
+                duration: phase === 'expanding' ? 1.0 : 0.4,
+                ease: phase === 'expanding' ? [0.25, 0.46, 0.45, 0.94] : [0.55, 0.06, 0.68, 0.19],
+                type: "tween"
               }}
             />
           )}
@@ -91,10 +87,13 @@ export default function Preloader({ onComplete }: PreloaderProps) {
               className="relative mb-8"
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ 
-                scale: phase === 'loading' ? 1 : phase === 'expanding' ? 1.1 : 0.9,
+                scale: phase === 'loading' ? 1 : phase === 'expanding' ? 1.05 : 0.95,
                 opacity: phase === 'shrinking' ? 0 : 1
               }}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
+              transition={{ 
+                duration: phase === 'expanding' ? 0.8 : 0.6, 
+                ease: phase === 'expanding' ? [0.25, 0.46, 0.45, 0.94] : 'easeOut'
+              }}
             >
               {/* Custom Logo SVG with animated green part */}
               <motion.div className="h-16 w-auto relative">
