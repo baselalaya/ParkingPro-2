@@ -136,19 +136,6 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
               >
-                <motion.h2
-                  className="text-xl font-semibold text-gray-800 mb-4"
-                  animate={{
-                    opacity: [0.7, 1, 0.7]
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: 'easeInOut'
-                  }}
-                >
-                  Loading Parkin Experience
-                </motion.h2>
                 
                 {/* Progress Bar Container */}
                 <div className="relative w-80 mb-4">
