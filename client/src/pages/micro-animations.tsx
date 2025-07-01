@@ -117,7 +117,7 @@ export default function MicroAnimations() {
             <div className="flex justify-center">
               <motion.button
                 className={`p-4 rounded-full transition-colors ${
-                  isLiked ? 'bg-secondary-100 dark:bg-secondary-900/30' : 'bg-gray-100 dark:bg-gray-700'
+                  isLiked ? 'bg-red-100 dark:bg-red-900/30' : 'bg-gray-100 dark:bg-gray-700'
                 }`}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -130,7 +130,7 @@ export default function MicroAnimations() {
                   <Heart
                     size={32}
                     className={`transition-colors ${
-                      isLiked ? 'text-secondary-400 fill-secondary-400' : 'text-gray-400'
+                      isLiked ? 'text-red-500 fill-red-500' : 'text-gray-400'
                     }`}
                   />
                 </motion.div>
@@ -153,7 +153,7 @@ export default function MicroAnimations() {
             <div className="flex justify-center">
               <motion.button
                 className={`p-4 rounded-full transition-colors ${
-                  isStarred ? 'bg-primary-100 dark:bg-primary-900/30' : 'bg-gray-100 dark:bg-gray-700'
+                  isStarred ? 'bg-yellow-100 dark:bg-yellow-900/30' : 'bg-gray-100 dark:bg-gray-700'
                 }`}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -169,7 +169,7 @@ export default function MicroAnimations() {
                   <Star
                     size={32}
                     className={`transition-colors ${
-                      isStarred ? 'text-primary-400 fill-primary-400' : 'text-gray-400'
+                      isStarred ? 'text-yellow-500 fill-yellow-500' : 'text-gray-400'
                     }`}
                   />
                 </motion.div>
