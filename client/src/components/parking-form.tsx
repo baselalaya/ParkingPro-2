@@ -112,9 +112,15 @@ export default function ParkingForm() {
         {/* Search Button */}
         <motion.button 
           type="submit" 
-          className="w-full bg-gradient-to-r from-teal-primary to-teal-light text-white py-4 rounded-lg text-lg font-semibold hover:shadow-lg transform transition-all duration-300 group relative overflow-hidden"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+          className="w-full bg-primary-400 text-white py-4 rounded-full text-lg font-semibold transform transition-all duration-300 group relative overflow-hidden shadow-sm"
+          whileHover={{ 
+            scale: 1.02,
+            boxShadow: "0 12px 35px rgba(0, 80, 96, 0.3)"
+          }}
+          whileTap={{ 
+            scale: 0.98,
+            boxShadow: "0 6px 20px rgba(0, 80, 96, 0.2)"
+          }}
         >
           <motion.i 
             className="fas fa-search mr-2"
