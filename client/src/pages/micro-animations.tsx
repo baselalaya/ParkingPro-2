@@ -16,6 +16,7 @@ export default function MicroAnimations() {
   const [showNotification, setShowNotification] = useState(false);
   const [isToggled, setIsToggled] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isMorphed, setIsMorphed] = useState(false);
 
   const handleLoadingDemo = () => {
     setIsLoading(true);
@@ -46,6 +47,14 @@ export default function MicroAnimations() {
   const handleNotification = () => {
     setShowNotification(true);
     setTimeout(() => setShowNotification(false), 3000);
+  };
+
+  const handleMorphButton = () => {
+    setIsMorphed(!isMorphed);
+    // Reset after 2 seconds
+    if (!isMorphed) {
+      setTimeout(() => setIsMorphed(false), 2000);
+    }
   };
 
   const cardVariants = {
@@ -560,7 +569,6 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 1.2 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
@@ -651,15 +659,27 @@ export default function MicroAnimations() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            whileHover="hover"
             transition={{ duration: 0.3, delay: 1.4 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
               Morphing Button
             </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Click to watch the button transform into a circle with smooth animations
+            </p>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm overflow-hidden relative"
+                className="bg-primary-400 text-white font-medium text-sm shadow-sm overflow-hidden relative border-none outline-none"
+                initial={{ 
+                  width: "120px",
+                  height: "48px",
+                  borderRadius: "24px"
+                }}
+                animate={{ 
+                  width: isMorphed ? "48px" : "120px",
+                  height: "48px",
+                  borderRadius: isMorphed ? "50%" : "24px"
+                }}
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -668,16 +688,43 @@ export default function MicroAnimations() {
                   scale: 0.98,
                   boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
                 }}
-                onHoverStart={() => {}}
-                onHoverEnd={() => {}}
+                transition={{ 
+                  duration: 0.6,
+                  ease: [0.4, 0, 0.2, 1]
+                }}
+                onClick={handleMorphButton}
               >
                 <motion.div
                   className="absolute inset-0 bg-secondary-400"
                   initial={{ x: "-100%" }}
-                  whileHover={{ x: "0%" }}
-                  transition={{ duration: 0.3 }}
+                  animate={{ 
+                    x: isMorphed ? "0%" : "-100%"
+                  }}
+                  transition={{ duration: 0.4, delay: isMorphed ? 0.2 : 0 }}
                 />
-                <span className="relative z-10">Hover Me</span>
+                <motion.span 
+                  className="relative z-10 flex items-center justify-center h-full"
+                  animate={{ 
+                    opacity: isMorphed ? 0 : 1,
+                    scale: isMorphed ? 0.5 : 1
+                  }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {isMorphed ? "✓" : "Click Me"}
+                </motion.span>
+                <AnimatePresence>
+                  {isMorphed && (
+                    <motion.div
+                      className="absolute inset-0 flex items-center justify-center text-white z-20"
+                      initial={{ opacity: 0, scale: 0 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0 }}
+                      transition={{ duration: 0.3, delay: 0.3 }}
+                    >
+                      ✓
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </motion.button>
             </div>
           </motion.div>
