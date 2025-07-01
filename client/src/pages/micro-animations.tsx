@@ -117,7 +117,7 @@ export default function MicroAnimations() {
             <div className="flex justify-center">
               <motion.button
                 className={`p-4 rounded-full transition-colors ${
-                  isLiked ? 'bg-red-100 dark:bg-red-900/30' : 'bg-gray-100 dark:bg-gray-700'
+                  isLiked ? 'bg-secondary-100 dark:bg-secondary-900/30' : 'bg-gray-100 dark:bg-gray-700'
                 }`}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -130,7 +130,7 @@ export default function MicroAnimations() {
                   <Heart
                     size={32}
                     className={`transition-colors ${
-                      isLiked ? 'text-red-500 fill-red-500' : 'text-gray-400'
+                      isLiked ? 'text-secondary-400 fill-secondary-400' : 'text-gray-400'
                     }`}
                   />
                 </motion.div>
@@ -153,7 +153,7 @@ export default function MicroAnimations() {
             <div className="flex justify-center">
               <motion.button
                 className={`p-4 rounded-full transition-colors ${
-                  isStarred ? 'bg-yellow-100 dark:bg-yellow-900/30' : 'bg-gray-100 dark:bg-gray-700'
+                  isStarred ? 'bg-primary-100 dark:bg-primary-900/30' : 'bg-gray-100 dark:bg-gray-700'
                 }`}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -169,7 +169,7 @@ export default function MicroAnimations() {
                   <Star
                     size={32}
                     className={`transition-colors ${
-                      isStarred ? 'text-yellow-500 fill-yellow-500' : 'text-gray-400'
+                      isStarred ? 'text-primary-400 fill-primary-400' : 'text-gray-400'
                     }`}
                   />
                 </motion.div>
@@ -367,7 +367,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="relative p-4 bg-purple-500 text-white rounded-lg"
+                className="relative p-4 bg-primary-400 text-white rounded-lg"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleAddToCart}
@@ -376,7 +376,7 @@ export default function MicroAnimations() {
                 <AnimatePresence>
                   {cartItems > 0 && (
                     <motion.span
-                      className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs"
+                      className="absolute -top-2 -right-2 bg-secondary-400 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs"
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       exit={{ scale: 0 }}
@@ -405,7 +405,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-4 py-2 bg-blue-500 text-white rounded-lg flex items-center space-x-2 mx-auto"
+                className="px-4 py-2 bg-primary-400 text-white rounded-lg flex items-center space-x-2 mx-auto"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleDownload}
@@ -445,7 +445,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="p-4 bg-orange-500 text-white rounded-lg"
+                className="p-4 bg-secondary-400 text-white rounded-lg"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleNotification}
