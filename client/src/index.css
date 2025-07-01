@@ -257,10 +257,10 @@
 /* Pulse animation for scroll indicator */
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 5px rgba(0, 173, 181, 0.5);
+    box-shadow: 0 0 5px rgba(0, 80, 96, 0.5);
   }
   50% {
-    box-shadow: 0 0 20px rgba(0, 173, 181, 0.8), 0 0 30px rgba(0, 173, 181, 0.4);
+    box-shadow: 0 0 20px rgba(0, 80, 96, 0.8), 0 0 30px rgba(0, 80, 96, 0.4);
   }
 }
 
