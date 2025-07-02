@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Check, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X } from 'lucide-react';
 
 export default function AutoAnimationDemo() {
   // Core animation states
@@ -16,13 +16,6 @@ export default function AutoAnimationDemo() {
   const [uploadProgress, setUploadProgress] = useState(0);
   const [ripples, setRipples] = useState<Array<{id: number, x: number, y: number}>>([]);
   const [showNotification, setShowNotification] = useState(false);
-  const [buttonStates, setButtonStates] = useState({
-    normal: 'normal',
-    loading: 'loading',
-    disabled: 'disabled',
-    success: 'success',
-    error: 'error'
-  });
 
   // Auto animation cycles
   useEffect(() => {
@@ -88,19 +81,7 @@ export default function AutoAnimationDemo() {
     //   setTimeout(() => setShowNotification(false), 3000);
     // }, 9000));
 
-    // Button states cycle - every 8 seconds
-    intervals.push(setInterval(() => {
-      const states = ['normal', 'loading', 'success', 'error', 'disabled'];
-      const randomState = states[Math.floor(Math.random() * states.length)];
-      setButtonStates(prev => ({
-        ...prev,
-        normal: randomState,
-        loading: randomState === 'loading' ? 'loading' : 'normal',
-        success: randomState === 'success' ? 'success' : 'normal',
-        error: randomState === 'error' ? 'error' : 'normal',
-        disabled: randomState === 'disabled' ? 'disabled' : 'normal'
-      }));
-    }, 8000));
+    // Button states cycle - removed (replaced with static primary/secondary buttons)
 
     return () => {
       intervals.forEach(clearInterval);
@@ -271,98 +252,77 @@ export default function AutoAnimationDemo() {
               </div>
             </motion.div>
 
-            {/* Button States Demo */}
+            {/* Primary Button Demo */}
             <motion.div
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-64 flex flex-col"
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
               variants={cardVariants}
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.3, delay: 0.3 }}
             >
               <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Button States
+                Primary Button
               </h3>
-              <div className="flex-1 space-y-3">
-                {/* Normal State */}
+              <div className="text-center flex-1 flex flex-col justify-center">
                 <motion.button
-                  className="w-full px-4 py-2 bg-primary-400 text-white rounded-lg font-bold text-sm transition-all duration-300"
-                  whileHover={{ scale: 1.02, backgroundColor: "#004A5C" }}
-                  whileTap={{ scale: 0.98 }}
-                  animate={{
-                    backgroundColor: buttonStates.normal === 'normal' ? "#005060" : 
-                                   buttonStates.normal === 'success' ? "#10B981" :
-                                   buttonStates.normal === 'error' ? "#EF4444" : "#005060",
-                    opacity: buttonStates.normal === 'disabled' ? 0.5 : 1
+                  className="px-8 py-3 bg-primary-400 text-white rounded-full font-bold text-sm transition-all duration-300 shadow-sm mx-auto"
+                  whileHover={{ 
+                    scale: 1.02,
+                    backgroundColor: "#004A5C"
+                  }}
+                  whileTap={{ 
+                    scale: 0.98
                   }}
                 >
-                  <motion.div className="flex items-center justify-center space-x-2">
-                    {buttonStates.normal === 'loading' && (
-                      <motion.div
-                        className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                      />
-                    )}
-                    {buttonStates.normal === 'success' && <Check size={16} />}
-                    {buttonStates.normal === 'error' && <X size={16} />}
-                    <span>
-                      {buttonStates.normal === 'loading' ? 'Loading...' :
-                       buttonStates.normal === 'success' ? 'Success!' :
-                       buttonStates.normal === 'error' ? 'Error!' :
-                       buttonStates.normal === 'disabled' ? 'Disabled' : 'Normal'}
-                    </span>
-                  </motion.div>
-                </motion.button>
-
-                {/* Loading State */}
-                <motion.button
-                  className="w-full px-4 py-2 bg-gray-500 text-white rounded-lg font-bold text-sm flex items-center justify-center space-x-2"
-                  disabled
-                >
-                  <motion.div
-                    className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                  />
-                  <span>Processing...</span>
-                </motion.button>
-
-                {/* Success State */}
-                <motion.button
-                  className="w-full px-4 py-2 bg-green-500 text-white rounded-lg font-bold text-sm flex items-center justify-center space-x-2"
-                  initial={{ backgroundColor: "#10B981" }}
-                  animate={{ backgroundColor: ["#10B981", "#059669", "#10B981"] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <motion.div
-                    animate={{ scale: [1, 1.2, 1] }}
-                    transition={{ duration: 1, repeat: Infinity }}
+                  <motion.div 
+                    className="flex items-center justify-center"
+                    whileHover={{ x: 2 }}
+                    transition={{ duration: 0.2 }}
                   >
-                    <Check size={16} />
+                    <span>Primary button</span>
                   </motion.div>
-                  <span>Completed</span>
                 </motion.button>
+                <p className="text-xs text-gray-500 mt-2">
+                  Brand primary button with hover effects
+                </p>
+              </div>
+            </motion.div>
 
-                {/* Error State */}
+            {/* Secondary Button Demo */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.4 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Secondary Button
+              </h3>
+              <div className="text-center flex-1 flex flex-col justify-center">
                 <motion.button
-                  className="w-full px-4 py-2 bg-red-500 text-white rounded-lg font-bold text-sm flex items-center justify-center space-x-2"
-                  animate={{ 
-                    backgroundColor: ["#EF4444", "#DC2626", "#EF4444"],
-                    scale: [1, 1.01, 1]
+                  className="px-8 py-3 text-primary-400 rounded-full font-bold text-sm transition-all duration-300 shadow-sm bg-[#E8F9F4] mx-auto"
+                  whileHover={{ 
+                    scale: 1.02,
+                    backgroundColor: "#E6FFFA",
+                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.15)"
                   }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
+                  whileTap={{ 
+                    scale: 0.98,
+                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.1)"
+                  }}
                 >
-                  <motion.div
-                    animate={{ 
-                      rotate: [0, -10, 10, -10, 0],
-                      scale: [1, 1.1, 1]
-                    }}
-                    transition={{ duration: 2, repeat: Infinity }}
+                  <motion.div 
+                    className="flex items-center justify-center space-x-2"
+                    whileHover={{ x: 2 }}
+                    transition={{ duration: 0.2 }}
                   >
-                    <AlertTriangle size={16} />
+                    <span>Secondary button</span>
                   </motion.div>
-                  <span>Failed</span>
                 </motion.button>
+                <p className="text-xs text-gray-500 mt-2">
+                  Brand secondary button with subtle effects
+                </p>
               </div>
             </motion.div>
 
