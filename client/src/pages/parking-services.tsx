@@ -512,15 +512,10 @@ export default function ParkingServices() {
                       <span>Processing...</span>
                     </>
                   ) : (
-                    <>
-                      {activeService === 'parking' && <Car size={20} />}
-                      {activeService === 'later' && <Search size={20} />}
-                      {activeService === 'fines' && <Receipt size={20} />}
-                      <span>
-                        {activeService === 'parking' ? 'Continue' : 
-                         activeService === 'later' ? 'Search' : 'Continue'}
-                      </span>
-                    </>
+                    <span>
+                      {activeService === 'parking' ? 'Continue' : 
+                       activeService === 'later' ? 'Search' : 'Continue'}
+                    </span>
                   )}
                 </motion.div>
               </motion.button>
