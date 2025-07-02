@@ -360,7 +360,7 @@ export default function MicroAnimations() {
             </div>
             <div className="text-center mt-4">
               <motion.p 
-                className="text-sm font-medium"
+                className="text-sm font-bold"
                 animate={{ 
                   color: isLiked ? "#EF4444" : "#6B7280"
                 }}
@@ -454,7 +454,7 @@ export default function MicroAnimations() {
             </div>
             <div className="text-center mt-4">
               <motion.p 
-                className="text-sm font-medium"
+                className="text-sm font-bold"
                 animate={{ 
                   color: isStarred ? "#EAB308" : "#6B7280"
                 }}
@@ -523,7 +523,7 @@ export default function MicroAnimations() {
                 </motion.button>
                 
                 <div className="px-6 py-3 bg-gray-50 dark:bg-gray-700 rounded-xl border border-gray-200 dark:border-gray-600">
-                  <div className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  <div className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Controls
                   </div>
                 </div>
@@ -565,7 +565,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className={`px-8 py-3 rounded-full font-medium text-sm transition-all duration-300 shadow-sm ${
+                className={`px-8 py-3 rounded-full font-bold text-sm transition-all duration-300 shadow-sm ${
                   isLoading 
                     ? 'bg-gray-200 dark:bg-gray-700 text-gray-500 cursor-not-allowed' 
                     : 'bg-primary-400 text-white'
@@ -681,7 +681,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-8 py-3 text-primary-400 rounded-full font-medium text-sm transition-all duration-300 shadow-sm bg-[#E8F9F4]"
+                className="px-8 py-3 text-primary-400 rounded-full font-bold text-sm transition-all duration-300 shadow-sm bg-[#E8F9F4]"
                 whileHover={{ 
                   scale: 1.02,
                   backgroundColor: "#E6FFFA",
@@ -719,7 +719,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="relative px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm"
+                className="relative px-6 py-3 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -762,7 +762,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-6 py-3 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -810,7 +810,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center space-y-4">
               <motion.button
-                className="px-8 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-8 py-3 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -1026,7 +1026,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center space-y-4">
               <motion.button
-                className="px-8 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-8 py-3 bg-secondary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
@@ -1129,7 +1129,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center space-y-4">
               <motion.button
-                className="px-8 py-3 bg-gray-600 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-8 py-3 bg-gray-600 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(75, 85, 99, 0.25)"
@@ -1246,7 +1246,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center space-y-4">
               <motion.button
-                className="px-8 py-3 bg-yellow-500 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-8 py-3 bg-yellow-500 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(234, 179, 8, 0.25)"
@@ -1379,7 +1379,7 @@ export default function MicroAnimations() {
                         </svg>
                       </motion.div>
                       <div className="text-center">
-                        <p className="text-xs font-medium text-yellow-800">Spot A-23 Reserved</p>
+                        <p className="text-xs font-bold text-yellow-800">Spot A-23 Reserved</p>
                         <p className="text-xs text-yellow-600">Hold expires in 15 seconds</p>
                       </div>
                     </div>
@@ -1454,7 +1454,7 @@ export default function MicroAnimations() {
                   {/* Action buttons */}
                   <div className="flex space-x-2">
                     <motion.button
-                      className="flex-1 px-3 py-2 bg-primary-400 text-white rounded-lg text-xs font-medium"
+                      className="flex-1 px-3 py-2 bg-primary-400 text-white rounded-lg text-xs font-bold"
                       whileHover={{ 
                         scale: 1.02,
                         boxShadow: "0 4px 15px rgba(0, 80, 96, 0.25)"
@@ -1464,7 +1464,7 @@ export default function MicroAnimations() {
                       Select Zone
                     </motion.button>
                     <motion.button
-                      className="flex-1 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-xs font-medium"
+                      className="flex-1 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-xs font-bold"
                       whileHover={{ 
                         scale: 1.02,
                         backgroundColor: "#F9FAFB"
@@ -1503,7 +1503,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="px-8 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-8 py-3 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -1575,7 +1575,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-6 py-3 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -1668,7 +1668,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="bg-primary-400 text-white font-medium text-sm shadow-sm overflow-hidden relative border-none outline-none"
+                className="bg-primary-400 text-white font-bold text-sm shadow-sm overflow-hidden relative border-none outline-none"
                 initial={{ 
                   width: "120px",
                   height: "48px",
@@ -1744,7 +1744,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-6 py-3 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -1803,7 +1803,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center space-y-4">
               <motion.button
-                className="px-6 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm"
+                className="px-6 py-3 bg-secondary-400 text-white rounded-full font-bold text-sm shadow-sm"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
@@ -1852,7 +1852,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-6 py-3 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -1892,7 +1892,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-6 py-3 bg-secondary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
@@ -1998,7 +1998,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="relative px-8 py-3 bg-red-500 text-white rounded-full font-medium text-sm shadow-sm overflow-hidden"
+                className="relative px-8 py-3 bg-red-500 text-white rounded-full font-bold text-sm shadow-sm overflow-hidden"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(239, 68, 68, 0.25)"
@@ -2093,7 +2093,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="relative px-8 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm overflow-hidden"
+                className="relative px-8 py-3 bg-secondary-400 text-white rounded-full font-bold text-sm shadow-sm overflow-hidden"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
@@ -2202,7 +2202,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="relative px-8 py-4 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm overflow-hidden"
+                className="relative px-8 py-4 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm overflow-hidden"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -2257,7 +2257,7 @@ export default function MicroAnimations() {
                 onMouseLeave={handleMagnetLeave}
               >
                 <motion.button
-                  className="px-6 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2"
+                  className="px-6 py-3 bg-secondary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2"
                   animate={{ 
                     x: magnetPosition.x, 
                     y: magnetPosition.y 
@@ -2295,7 +2295,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-6 py-3 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -2378,7 +2378,7 @@ export default function MicroAnimations() {
                 >
                   <ArrowRight size={16} className="text-primary-400" />
                 </motion.div>
-                <div className="absolute inset-0 flex items-center justify-center text-gray-600 text-sm font-medium pointer-events-none">
+                <div className="absolute inset-0 flex items-center justify-center text-gray-600 text-sm font-bold pointer-events-none">
                   {slideValue > 80 ? "Paid successfully!" : "Slide to pay"}
                 </div>
               </div>
@@ -2401,7 +2401,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="relative px-6 py-6 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm"
+                className="relative px-6 py-6 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -2462,7 +2462,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-6 py-3 bg-secondary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
@@ -2516,7 +2516,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="px-8 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-8 py-3 bg-secondary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
@@ -2653,7 +2653,7 @@ export default function MicroAnimations() {
 
               {/* Control Button */}
               <motion.button
-                className={`px-8 py-3 rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto transition-colors duration-300 ${
+                className={`px-8 py-3 rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto transition-colors duration-300 ${
                   isTimerActive 
                     ? (timerWarning ? 'bg-red-500 text-white' : 'bg-secondary-400 text-white')
                     : 'bg-primary-400 text-white'
@@ -2714,7 +2714,7 @@ export default function MicroAnimations() {
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className={timerWarning ? "text-red-500 font-medium" : ""}
+                    className={timerWarning ? "text-red-500 font-bold" : ""}
                   >
                     {timerWarning ? "⚠️ Session ending soon!" : "✓ Session active"}
                   </motion.div>
@@ -2739,7 +2739,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className={`px-8 py-3 rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto transition-colors duration-300 ${
+                className={`px-8 py-3 rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto transition-colors duration-300 ${
                   isSpotReserved ? 'bg-secondary-400 text-white' : 'bg-primary-400 text-white'
                 }`}
                 whileHover={{ 
@@ -2824,7 +2824,7 @@ export default function MicroAnimations() {
             </p>
             <div className="text-center">
               <motion.button
-                className="px-8 py-3 bg-gray-600 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className="px-8 py-3 bg-gray-600 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(75, 85, 99, 0.25)"
@@ -2940,7 +2940,7 @@ export default function MicroAnimations() {
                 {/* Action buttons */}
                 <div className="flex space-x-2">
                   <motion.button
-                    className="flex-1 px-3 py-2 bg-primary-400 text-white rounded-lg text-xs font-medium"
+                    className="flex-1 px-3 py-2 bg-primary-400 text-white rounded-lg text-xs font-bold"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 4px 15px rgba(0, 80, 96, 0.25)"
@@ -2950,7 +2950,7 @@ export default function MicroAnimations() {
                     Select Zone
                   </motion.button>
                   <motion.button
-                    className="flex-1 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-xs font-medium"
+                    className="flex-1 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-xs font-bold"
                     whileHover={{ 
                       scale: 1.02,
                       backgroundColor: "#F9FAFB"
