@@ -85,11 +85,7 @@ export default function MicroAnimations() {
       setTimeout(() => setIsDownloading(false), 4000);
     }, 8000));
 
-    // Notification animation - every 9 seconds
-    intervals.push(setInterval(() => {
-      setShowNotification(true);
-      setTimeout(() => setShowNotification(false), 3000);
-    }, 9000));
+
 
     // Toggle animation - every 4.5 seconds
     intervals.push(setInterval(() => {
