@@ -16,6 +16,8 @@ export default function AutoAnimationDemo() {
   const [uploadProgress, setUploadProgress] = useState(0);
   const [ripples, setRipples] = useState<Array<{id: number, x: number, y: number}>>([]);
   const [showNotification, setShowNotification] = useState(false);
+  const [primaryHovered, setPrimaryHovered] = useState(false);
+  const [secondaryHovered, setSecondaryHovered] = useState(false);
 
   // Auto animation cycles
   useEffect(() => {
@@ -81,7 +83,15 @@ export default function AutoAnimationDemo() {
     //   setTimeout(() => setShowNotification(false), 3000);
     // }, 9000));
 
-    // Button states cycle - removed (replaced with static primary/secondary buttons)
+    // Primary button hover cycle - every 4 seconds
+    intervals.push(setInterval(() => {
+      setPrimaryHovered(prev => !prev);
+    }, 4000));
+
+    // Secondary button hover cycle - every 5 seconds (offset)
+    intervals.push(setInterval(() => {
+      setSecondaryHovered(prev => !prev);
+    }, 5000));
 
     return () => {
       intervals.forEach(clearInterval);
@@ -260,30 +270,34 @@ export default function AutoAnimationDemo() {
               animate="visible"
               transition={{ duration: 0.3, delay: 0.3 }}
             >
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Primary Button
-              </h3>
-              <div className="text-center flex-1 flex flex-col justify-center">
-                <motion.button
-                  className="px-8 py-3 bg-primary-400 text-white rounded-full font-bold text-sm transition-all duration-300 shadow-sm mx-auto"
-                  whileHover={{ 
-                    scale: 1.02,
-                    backgroundColor: "#004A5C"
-                  }}
-                  whileTap={{ 
-                    scale: 0.98
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
+                  Primary Button
+                </h3>
+                <motion.span
+                  className="px-2 py-1 text-xs font-bold rounded-full transition-all duration-300"
+                  animate={{
+                    backgroundColor: primaryHovered ? "#10B981" : "#E5E7EB",
+                    color: primaryHovered ? "#FFFFFF" : "#6B7280"
                   }}
                 >
-                  <motion.div 
-                    className="flex items-center justify-center"
-                    whileHover={{ x: 2 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <span>Primary button</span>
-                  </motion.div>
+                  {primaryHovered ? "Hovered" : "Default"}
+                </motion.span>
+              </div>
+              <div className="text-center flex-1 flex flex-col justify-center">
+                <motion.button
+                  className="px-8 py-3 text-white rounded-full font-bold text-sm transition-all duration-300 shadow-sm mx-auto"
+                  animate={{
+                    scale: primaryHovered ? 1.02 : 1,
+                    backgroundColor: primaryHovered ? "#004A5C" : "#005060",
+                    x: primaryHovered ? 2 : 0
+                  }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <span>Primary button</span>
                 </motion.button>
                 <p className="text-xs text-gray-500 mt-2">
-                  Brand primary button with hover effects
+                  Auto hover effects every 4 seconds
                 </p>
               </div>
             </motion.div>
@@ -296,32 +310,35 @@ export default function AutoAnimationDemo() {
               animate="visible"
               transition={{ duration: 0.3, delay: 0.4 }}
             >
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Secondary Button
-              </h3>
-              <div className="text-center flex-1 flex flex-col justify-center">
-                <motion.button
-                  className="px-8 py-3 text-primary-400 rounded-full font-bold text-sm transition-all duration-300 shadow-sm bg-[#E8F9F4] mx-auto"
-                  whileHover={{ 
-                    scale: 1.02,
-                    backgroundColor: "#E6FFFA",
-                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.15)"
-                  }}
-                  whileTap={{ 
-                    scale: 0.98,
-                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.1)"
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
+                  Secondary Button
+                </h3>
+                <motion.span
+                  className="px-2 py-1 text-xs font-bold rounded-full transition-all duration-300"
+                  animate={{
+                    backgroundColor: secondaryHovered ? "#10B981" : "#E5E7EB",
+                    color: secondaryHovered ? "#FFFFFF" : "#6B7280"
                   }}
                 >
-                  <motion.div 
-                    className="flex items-center justify-center space-x-2"
-                    whileHover={{ x: 2 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <span>Secondary button</span>
-                  </motion.div>
+                  {secondaryHovered ? "Hovered" : "Default"}
+                </motion.span>
+              </div>
+              <div className="text-center flex-1 flex flex-col justify-center">
+                <motion.button
+                  className="px-8 py-3 text-primary-400 rounded-full font-bold text-sm transition-all duration-300 shadow-sm mx-auto"
+                  animate={{
+                    scale: secondaryHovered ? 1.02 : 1,
+                    backgroundColor: secondaryHovered ? "#E6FFFA" : "#E8F9F4",
+                    boxShadow: secondaryHovered ? "0 8px 25px rgba(0, 80, 96, 0.15)" : "0 1px 3px rgba(0, 0, 0, 0.1)",
+                    x: secondaryHovered ? 2 : 0
+                  }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <span>Secondary button</span>
                 </motion.button>
                 <p className="text-xs text-gray-500 mt-2">
-                  Brand secondary button with subtle effects
+                  Auto hover effects every 5 seconds
                 </p>
               </div>
             </motion.div>
