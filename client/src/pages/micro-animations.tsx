@@ -1484,7 +1484,7 @@ export default function MicroAnimations() {
         <AnimatePresence>
           {showNotification && (
             <motion.div
-              className="fixed top-4 right-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden max-w-sm"
+              className="fixed top-4 right-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden max-w-sm z-[9999]"
               initial={{ opacity: 0, y: -100, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -100, scale: 0.95 }}
