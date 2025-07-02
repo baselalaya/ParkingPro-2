@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Car, MapPin, Clock, ChevronDown, Search, Receipt, Shield, Timer } from 'lucide-react';
+import { Car, MapPin, Clock, ChevronDown, Search, Receipt, Shield, Timer, Check } from 'lucide-react';
 
 export default function ParkingServices() {
   const [activeService, setActiveService] = useState('parking');

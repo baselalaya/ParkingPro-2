@@ -178,24 +178,11 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                     </motion.div>
                   </div>
                   
-                  {/* Progress Milestones */}
-                  <div className="absolute top-0 left-0 w-full h-3 pointer-events-none">
-                    {[25, 50, 75].map((milestone) => (
-                      <motion.div
-                        key={milestone}
-                        className="absolute top-0 w-0.5 h-3 bg-gray-400 rounded-full"
-                        style={{ left: `${milestone}%` }}
-                        animate={{
-                          opacity: loadingProgress > milestone ? 0 : 0.3
-                        }}
-                        transition={{ duration: 0.3 }}
-                      />
-                    ))}
-                  </div>
+
                 </div>
                 
                 {/* Progress Information */}
-                <div className="flex items-center justify-between w-80 mb-2">
+                <div className="flex items-center justify-center w-80 mb-2">
                   {/* Progress Percentage */}
                   <motion.div
                     className="text-2xl font-bold text-gray-800"
@@ -207,18 +194,6 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                     transition={{ duration: 0.5 }}
                   >
                     {Math.floor(loadingProgress)}%
-                  </motion.div>
-                  
-                  {/* Loading Status */}
-                  <motion.div
-                    className="text-sm text-gray-600 font-medium"
-                    animate={{ opacity: [0.6, 1, 0.6] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
-                    {loadingProgress < 30 ? 'Initializing...' :
-                     loadingProgress < 60 ? 'Loading Assets...' :
-                     loadingProgress < 90 ? 'Almost Ready...' :
-                     'Finalizing...'}
                   </motion.div>
                 </div>
               </motion.div>
