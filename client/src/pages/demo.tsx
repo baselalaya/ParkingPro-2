@@ -730,13 +730,110 @@ export default function Demo() {
             </div>
           </motion.div>
 
-          {/* Payment Flow */}
+          {/* Notification Card */}
           <motion.div
             className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
             transition={{ duration: 0.3, delay: 1.3 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Notification Alert
+            </h3>
+            <div className="text-center">
+              <AnimatePresence mode="wait">
+                {showNotification ? (
+                  <motion.div
+                    key="notification-active"
+                    className="bg-secondary-400/10 border border-secondary-400/20 rounded-lg p-4"
+                    initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                    animate={{ 
+                      opacity: 1, 
+                      scale: 1, 
+                      y: 0,
+                      boxShadow: [
+                        "0 4px 6px rgba(0, 218, 178, 0.1)",
+                        "0 8px 20px rgba(0, 218, 178, 0.2)",
+                        "0 4px 6px rgba(0, 218, 178, 0.1)"
+                      ]
+                    }}
+                    exit={{ opacity: 0, scale: 0.8, y: -20 }}
+                    transition={{ 
+                      duration: 0.4,
+                      boxShadow: { duration: 2, repeat: Infinity }
+                    }}
+                  >
+                    <div className="flex items-center justify-center space-x-2 mb-2">
+                      <motion.div
+                        className="p-2 bg-secondary-400 rounded-full"
+                        animate={{ 
+                          scale: [1, 1.1, 1],
+                          rotate: [0, 5, -5, 0]
+                        }}
+                        transition={{ 
+                          duration: 0.6,
+                          repeat: Infinity,
+                          repeatDelay: 1
+                        }}
+                      >
+                        <Bell size={16} className="text-white" />
+                      </motion.div>
+                      <span className="text-sm font-bold text-secondary-400">New Alert!</span>
+                    </div>
+                    <p className="text-xs text-gray-600 dark:text-gray-400">
+                      Auto notification demo
+                    </p>
+                    
+                    {/* Progress indicator */}
+                    <motion.div
+                      className="mt-3 h-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"
+                    >
+                      <motion.div
+                        className="h-full bg-secondary-400 rounded-full"
+                        initial={{ width: "100%" }}
+                        animate={{ width: "0%" }}
+                        transition={{ duration: 3, ease: "linear" }}
+                      />
+                    </motion.div>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="notification-idle"
+                    className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 border-2 border-dashed border-gray-300 dark:border-gray-600"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <motion.div
+                      className="p-2 bg-gray-300 dark:bg-gray-600 rounded-full inline-block mb-2"
+                      animate={{ 
+                        opacity: [0.5, 1, 0.5]
+                      }}
+                      transition={{ 
+                        duration: 2,
+                        repeat: Infinity
+                      }}
+                    >
+                      <Bell size={16} className="text-gray-500 dark:text-gray-400" />
+                    </motion.div>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      Waiting for notification...
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+
+          {/* Payment Flow */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.4 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
               Payment Flow
@@ -774,79 +871,6 @@ export default function Demo() {
 
         </div>
       </main>
-
-      {/* Floating Notification */}
-      <AnimatePresence>
-        {showNotification && (
-          <motion.div
-            className="fixed top-20 right-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl p-4 z-50 max-w-sm"
-            initial={{ opacity: 0, x: 300, scale: 0.8 }}
-            animate={{ 
-              opacity: 1, 
-              x: 0, 
-              scale: 1,
-              y: [0, -5, 0]
-            }}
-            exit={{ 
-              opacity: 0, 
-              x: 300, 
-              scale: 0.8,
-              transition: { duration: 0.3 }
-            }}
-            transition={{ 
-              duration: 0.4, 
-              ease: "backOut",
-              y: { duration: 2, repeat: Infinity, ease: "easeInOut" }
-            }}
-            whileHover={{ scale: 1.02 }}
-          >
-            <div className="flex items-start space-x-3">
-              <motion.div
-                className="p-2 bg-secondary-400 rounded-full"
-                animate={{ 
-                  scale: [1, 1.1, 1],
-                  rotate: [0, 5, -5, 0]
-                }}
-                transition={{ 
-                  duration: 0.6,
-                  repeat: Infinity,
-                  repeatDelay: 2
-                }}
-              >
-                <Bell size={16} className="text-white" />
-              </motion.div>
-              <div className="flex-1">
-                <h4 className="text-sm font-bold text-gray-800 dark:text-white mb-1">
-                  Auto Notification
-                </h4>
-                <p className="text-xs text-gray-600 dark:text-gray-400">
-                  This notification appears automatically every 9 seconds as part of the demo showcase.
-                </p>
-              </div>
-              <motion.button
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                onClick={() => setShowNotification(false)}
-              >
-                <X size={14} />
-              </motion.button>
-            </div>
-            
-            {/* Progress bar showing time until next notification */}
-            <motion.div
-              className="mt-3 h-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"
-            >
-              <motion.div
-                className="h-full bg-secondary-400 rounded-full"
-                initial={{ width: "100%" }}
-                animate={{ width: "0%" }}
-                transition={{ duration: 3, ease: "linear" }}
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
