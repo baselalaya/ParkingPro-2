@@ -364,9 +364,15 @@ export default function MicroAnimations() {
             </h3>
             <div className="flex justify-center">
               <motion.button
-                className="p-4 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full text-white relative overflow-hidden"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
+                className="p-4 bg-primary-400 rounded-full text-white relative overflow-hidden shadow-sm"
+                whileHover={{ 
+                  scale: 1.1,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.9,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
               >
                 <motion.div
                   animate={{ rotate: [0, 360] }}
@@ -375,7 +381,7 @@ export default function MicroAnimations() {
                   <Sparkles size={32} />
                 </motion.div>
                 <motion.div
-                  className="absolute inset-0 bg-white/20 rounded-full"
+                  className="absolute inset-0 bg-secondary-400/30 rounded-full"
                   animate={{ scale: [0, 1.5], opacity: [0.5, 0] }}
                   transition={{ duration: 1.5, repeat: Infinity }}
                 />
