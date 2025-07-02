@@ -378,7 +378,7 @@ export default function MicroAnimations() {
           
           {/* Heart Like Animation */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
@@ -462,7 +462,7 @@ export default function MicroAnimations() {
 
           {/* Star Rating Animation */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
@@ -548,7 +548,7 @@ export default function MicroAnimations() {
 
           {/* Counter Animation */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 h-64 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
@@ -704,7 +704,7 @@ export default function MicroAnimations() {
 
           {/* Loading Animation */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
@@ -756,7 +756,7 @@ export default function MicroAnimations() {
 
           {/* Pulse Animation */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
@@ -783,7 +783,7 @@ export default function MicroAnimations() {
 
           {/* Primary Button Demo */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
@@ -820,7 +820,7 @@ export default function MicroAnimations() {
 
           {/* Secondary Button Demo */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
@@ -858,7 +858,7 @@ export default function MicroAnimations() {
 
           {/* Shopping Cart Animation */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
