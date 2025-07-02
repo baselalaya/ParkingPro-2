@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle, Clock, Navigation, Smartphone, QrCode, Timer, ParkingCircle, MapPinCheck } from 'lucide-react';
 import Preloader from '@/components/preloader';
 
 export default function MicroAnimations() {
@@ -31,6 +31,11 @@ export default function MicroAnimations() {
   const [isParking, setIsParking] = useState(false);
   const [isPaymentFailed, setIsPaymentFailed] = useState(false);
   const [isPaymentSuccess, setIsPaymentSuccess] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
+  const [isScanning, setIsScanning] = useState(false);
+  const [parkingTimer, setParkingTimer] = useState(0);
+  const [isTimerActive, setIsTimerActive] = useState(false);
+  const [isSpotReserved, setIsSpotReserved] = useState(false);
 
   const handleLoadingDemo = () => {
     setIsLoading(true);
@@ -1657,6 +1662,331 @@ export default function MicroAnimations() {
                   </div>
                 </div>
                 <span className="ml-4">Connected</span>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Navigation Animation */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 2.5 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Navigation to Spot
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              GPS navigation animation with route guidance
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="px-8 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
+                onClick={() => setIsNavigating(!isNavigating)}
+              >
+                <motion.div
+                  animate={isNavigating ? {
+                    rotate: [0, 360]
+                  } : {}}
+                  transition={{
+                    duration: 2,
+                    repeat: isNavigating ? Infinity : 0,
+                    ease: "linear"
+                  }}
+                >
+                  <Navigation size={16} />
+                </motion.div>
+                <span>{isNavigating ? "Navigating..." : "Start Navigation"}</span>
+                <motion.div
+                  className="flex space-x-1"
+                  animate={isNavigating ? {
+                    opacity: [1, 0.3, 1]
+                  } : { opacity: 1 }}
+                  transition={{
+                    duration: 1.5,
+                    repeat: isNavigating ? Infinity : 0
+                  }}
+                >
+                  {[1, 2, 3].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="w-1 h-1 bg-white rounded-full"
+                      animate={isNavigating ? {
+                        scale: [1, 1.5, 1],
+                        opacity: [0.5, 1, 0.5]
+                      } : {}}
+                      transition={{
+                        duration: 1,
+                        repeat: isNavigating ? Infinity : 0,
+                        delay: i * 0.2
+                      }}
+                    />
+                  ))}
+                </motion.div>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* QR Code Scanner */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 2.6 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              QR Code Scanner
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Scanning animation for parking spot verification
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="px-8 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 218, 178, 0.15)"
+                }}
+                onClick={() => setIsScanning(!isScanning)}
+              >
+                <motion.div
+                  className="relative"
+                  animate={isScanning ? {
+                    scale: [1, 1.1, 1]
+                  } : {}}
+                  transition={{
+                    duration: 0.8,
+                    repeat: isScanning ? Infinity : 0
+                  }}
+                >
+                  <QrCode size={16} />
+                  {isScanning && (
+                    <motion.div
+                      className="absolute inset-0 border-2 border-white rounded"
+                      animate={{
+                        scale: [1, 1.3],
+                        opacity: [1, 0]
+                      }}
+                      transition={{
+                        duration: 1.2,
+                        repeat: Infinity,
+                        ease: "easeOut"
+                      }}
+                    />
+                  )}
+                </motion.div>
+                <span>{isScanning ? "Scanning..." : "Scan QR Code"}</span>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Parking Timer */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 2.7 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Parking Timer
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Session timer with countdown animation
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="px-8 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
+                onClick={() => {
+                  setIsTimerActive(!isTimerActive);
+                  if (!isTimerActive) {
+                    setParkingTimer(120); // 2 minutes demo
+                  }
+                }}
+              >
+                <motion.div
+                  animate={isTimerActive ? {
+                    scale: [1, 1.1, 1]
+                  } : {}}
+                  transition={{
+                    duration: 1,
+                    repeat: isTimerActive ? Infinity : 0
+                  }}
+                >
+                  <Timer size={16} />
+                </motion.div>
+                <span>{isTimerActive ? `${Math.floor(parkingTimer / 60)}:${String(parkingTimer % 60).padStart(2, '0')}` : "Start Timer"}</span>
+                <motion.div
+                  className="w-3 h-3 bg-white/20 rounded-full"
+                  animate={isTimerActive ? {
+                    backgroundColor: ["rgba(255,255,255,0.2)", "rgba(255,255,255,0.8)", "rgba(255,255,255,0.2)"]
+                  } : {}}
+                  transition={{
+                    duration: 1,
+                    repeat: isTimerActive ? Infinity : 0
+                  }}
+                />
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Spot Reservation */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 2.8 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Spot Reservation
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Reserve parking spot with confirmation animation
+            </p>
+            <div className="text-center">
+              <motion.button
+                className={`px-8 py-3 rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto transition-colors duration-300 ${
+                  isSpotReserved ? 'bg-secondary-400 text-white' : 'bg-primary-400 text-white'
+                }`}
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: isSpotReserved ? "0 8px 25px rgba(0, 218, 178, 0.25)" : "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: isSpotReserved ? "0 4px 15px rgba(0, 218, 178, 0.15)" : "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
+                onClick={() => setIsSpotReserved(!isSpotReserved)}
+              >
+                <AnimatePresence mode="wait">
+                  {isSpotReserved ? (
+                    <motion.div
+                      key="reserved"
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.8 }}
+                      className="flex items-center space-x-2"
+                    >
+                      <motion.div
+                        animate={{
+                          scale: [1, 1.2, 1]
+                        }}
+                        transition={{
+                          duration: 0.5,
+                          ease: "easeInOut"
+                        }}
+                      >
+                        <MapPinCheck size={16} />
+                      </motion.div>
+                      <span>Spot Reserved</span>
+                      <motion.div
+                        className="w-2 h-2 bg-white rounded-full"
+                        animate={{
+                          opacity: [1, 0.3, 1]
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity
+                        }}
+                      />
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="reserve"
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.8 }}
+                      className="flex items-center space-x-2"
+                    >
+                      <motion.div
+                        whileHover={{
+                          y: [-1, 1, -1]
+                        }}
+                        transition={{ duration: 0.4 }}
+                      >
+                        <MapPin size={16} />
+                      </motion.div>
+                      <span>Reserve Spot</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Mobile App Integration */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 2.9 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Mobile Notification
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Push notification animation for mobile app
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="px-8 py-3 bg-gray-600 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(75, 85, 99, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(75, 85, 99, 0.15)"
+                }}
+                onClick={() => setShowNotification(true)}
+              >
+                <motion.div
+                  whileHover={{
+                    y: [-2, 0, -2]
+                  }}
+                  transition={{
+                    duration: 0.6,
+                    repeat: Infinity
+                  }}
+                >
+                  <Smartphone size={16} />
+                </motion.div>
+                <span>Send Notification</span>
+                <motion.div
+                  className="w-2 h-2 bg-red-400 rounded-full"
+                  animate={{
+                    scale: [1, 1.3, 1],
+                    opacity: [1, 0.7, 1]
+                  }}
+                  transition={{
+                    duration: 1.5,
+                    repeat: Infinity
+                  }}
+                />
               </motion.button>
             </div>
           </motion.div>
