@@ -740,26 +740,31 @@ export default function MicroAnimations() {
                   ].map((spot, index) => (
                     <motion.div
                       key={index}
-                      className={`absolute w-3 h-2 rounded-sm ${
-                        spot.available 
-                          ? 'bg-secondary-400' 
-                          : 'bg-red-400'
-                      }`}
+                      className="absolute"
                       style={{ 
                         left: `${spot.x}%`, 
                         top: `${spot.y}%`,
                         transform: 'translate(-50%, -50%)'
                       }}
                       animate={{
-                        scale: spot.available ? [1, 1.2, 1] : [1],
-                        opacity: spot.available ? [0.6, 1, 0.6] : [0.8]
+                        scale: spot.available ? [1, 1.15, 1] : [1],
+                        y: spot.available ? [0, -2, 0] : [0]
                       }}
                       transition={{
                         duration: 2,
                         repeat: spot.available ? Infinity : 0,
                         delay: index * 0.3
                       }}
-                    />
+                    >
+                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path 
+                          d="M5.37142 3.58668C6.59404 2.35921 8.25168 1.66872 9.98072 1.66666C11.7098 1.66872 13.3674 2.35921 14.59 3.58668C15.8126 4.81416 16.5004 6.47837 16.5025 8.21428C16.5025 13.6232 10.5736 18.0485 10.3212 18.2258C10.2213 18.2958 10.1025 18.3333 9.98072 18.3333C9.85895 18.3333 9.74011 18.2958 9.64028 18.2258C9.38784 18.0485 3.45898 13.8167 3.45898 8.21428C3.46104 6.47837 4.1488 4.81416 5.37142 3.58668Z" 
+                          fill={spot.available ? "#00DAB2" : "#EF4444"}
+                        />
+                        <rect x="4.16602" y="2.5" width="11.6667" height="11.6667" rx="5.83333" fill="white"/>
+                        <path d="M8.55921 12.5H7.08398V4.16669H10.0344C12.0164 4.16669 12.8948 5.42795 12.8948 6.93696C12.8948 8.44597 12.0164 9.71849 10.0344 9.71849H8.55921V12.5ZM8.55921 8.29957H10.0344C11.0142 8.29957 11.4308 7.69146 11.4308 6.94822C11.4308 6.20498 11.0142 5.58561 10.0344 5.58561H8.55921V8.29957Z" fill="black"/>
+                      </svg>
+                    </motion.div>
                   ))}
                   
                   {/* Magnifying Glass */}
