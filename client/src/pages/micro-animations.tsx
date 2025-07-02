@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle, Clock, Smartphone, QrCode, Timer, ParkingCircle, MapPinCheck, Search, Link2 } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle, Clock, Smartphone, QrCode, Timer, ParkingCircle, MapPinCheck, Search, Link2, BookmarkPlus } from 'lucide-react';
 import Preloader from '@/components/preloader';
 
 export default function MicroAnimations() {
@@ -40,6 +40,7 @@ export default function MicroAnimations() {
   const [isFindingParking, setIsFindingParking] = useState(false);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [isConnectingToSpot, setIsConnectingToSpot] = useState(false);
+  const [isReservingSpot, setIsReservingSpot] = useState(false);
 
   const handleLoadingDemo = () => {
     setIsLoading(true);
@@ -218,6 +219,11 @@ export default function MicroAnimations() {
   const handleConnectingToSpot = () => {
     setIsConnectingToSpot(true);
     setTimeout(() => setIsConnectingToSpot(false), 3000);
+  };
+
+  const handleReservingSpot = () => {
+    setIsReservingSpot(true);
+    setTimeout(() => setIsReservingSpot(false), 4000);
   };
 
   const cardVariants = {
@@ -1062,6 +1068,165 @@ export default function MicroAnimations() {
                       delay: 1
                     }}
                   />
+                </motion.div>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Reserving Spot Loading */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.3 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Reserving Spot
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Securing your parking spot with countdown timer
+            </p>
+            <div className="text-center space-y-4">
+              <motion.button
+                className="px-8 py-3 bg-yellow-500 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(234, 179, 8, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(234, 179, 8, 0.15)"
+                }}
+                onClick={handleReservingSpot}
+                disabled={isReservingSpot}
+              >
+                <motion.div
+                  animate={isReservingSpot ? {
+                    rotate: [0, 10, -10, 0]
+                  } : {}}
+                  transition={{
+                    duration: 0.5,
+                    repeat: isReservingSpot ? Infinity : 0
+                  }}
+                >
+                  <BookmarkPlus size={16} />
+                </motion.div>
+                <span>{isReservingSpot ? "Reserving..." : "Reserve Spot"}</span>
+                {isReservingSpot && (
+                  <motion.div
+                    className="flex items-center space-x-1"
+                  >
+                    <Clock size={14} className="text-white" />
+                    <motion.span
+                      className="text-xs"
+                      animate={{
+                        opacity: [1, 0.5, 1]
+                      }}
+                      transition={{
+                        duration: 1,
+                        repeat: Infinity
+                      }}
+                    >
+                      0:15
+                    </motion.span>
+                  </motion.div>
+                )}
+              </motion.button>
+              
+              {/* Reservation Progress */}
+              {isReservingSpot && (
+                <motion.div
+                  className="space-y-4"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                >
+                  {/* Circular Progress Ring */}
+                  <div className="relative w-20 h-20 mx-auto">
+                    <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 80 80">
+                      {/* Background circle */}
+                      <circle
+                        cx="40"
+                        cy="40"
+                        r="35"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                        fill="none"
+                        className="text-gray-200"
+                      />
+                      {/* Progress circle */}
+                      <motion.circle
+                        cx="40"
+                        cy="40"
+                        r="35"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                        fill="none"
+                        className="text-yellow-500"
+                        strokeLinecap="round"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{
+                          duration: 4,
+                          ease: "easeInOut"
+                        }}
+                        style={{
+                          strokeDasharray: "220",
+                          strokeDashoffset: "220"
+                        }}
+                      />
+                    </svg>
+                    {/* Center countdown */}
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <motion.div
+                        className="text-center"
+                        animate={{
+                          scale: [1, 1.05, 1]
+                        }}
+                        transition={{
+                          duration: 1,
+                          repeat: Infinity
+                        }}
+                      >
+                        <div className="text-lg font-bold text-yellow-600">15</div>
+                        <div className="text-xs text-gray-500">sec</div>
+                      </motion.div>
+                    </div>
+                  </div>
+                  
+                  {/* Reservation Status */}
+                  <motion.div
+                    className="bg-yellow-50 rounded-lg p-3 border border-yellow-200"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.5 }}
+                  >
+                    <div className="flex items-center justify-center space-x-2">
+                      <motion.div
+                        animate={{
+                          scale: [1, 1.2, 1]
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity
+                        }}
+                      >
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path 
+                            d="M5.37142 3.58668C6.59404 2.35921 8.25168 1.66872 9.98072 1.66666C11.7098 1.66872 13.3674 2.35921 14.59 3.58668C15.8126 4.81416 16.5004 6.47837 16.5025 8.21428C16.5025 13.6232 10.5736 18.0485 10.3212 18.2258C10.2213 18.2958 10.1025 18.3333 9.98072 18.3333C9.85895 18.3333 9.74011 18.2958 9.64028 18.2258C9.38784 18.0485 3.45898 13.8167 3.45898 8.21428C3.46104 6.47837 4.1488 4.81416 5.37142 3.58668Z" 
+                            fill="#EAB308"
+                          />
+                          <rect x="4.16602" y="2.5" width="11.6667" height="11.6667" rx="5.83333" fill="white"/>
+                          <path d="M8.55921 12.5H7.08398V4.16669H10.0344C12.0164 4.16669 12.8948 5.42795 12.8948 6.93696C12.8948 8.44597 12.0164 9.71849 10.0344 9.71849H8.55921V12.5ZM8.55921 8.29957H10.0344C11.0142 8.29957 11.4308 7.69146 11.4308 6.94822C11.4308 6.20498 11.0142 5.58561 10.0344 5.58561H8.55921V8.29957Z" fill="black"/>
+                        </svg>
+                      </motion.div>
+                      <div className="text-center">
+                        <p className="text-xs font-medium text-yellow-800">Spot A-23 Reserved</p>
+                        <p className="text-xs text-yellow-600">Hold expires in 15 seconds</p>
+                      </div>
+                    </div>
+                  </motion.div>
                 </motion.div>
               )}
             </div>
