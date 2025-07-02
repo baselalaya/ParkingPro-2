@@ -30,6 +30,7 @@ export default function MicroAnimations() {
   const [magnetPosition, setMagnetPosition] = useState({ x: 0, y: 0 });
   const [isParking, setIsParking] = useState(false);
   const [isPaymentFailed, setIsPaymentFailed] = useState(false);
+  const [isPaymentSuccess, setIsPaymentSuccess] = useState(false);
 
   const handleLoadingDemo = () => {
     setIsLoading(true);
@@ -1233,6 +1234,115 @@ export default function MicroAnimations() {
                         delay: 0.2
                       }}
                     />
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Payment Success Animation */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.9 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Payment Success
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Successful payment confirmation with celebration animation
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="relative px-8 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm overflow-hidden"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 218, 178, 0.15)"
+                }}
+                onClick={() => setIsPaymentSuccess(!isPaymentSuccess)}
+              >
+                <AnimatePresence mode="wait">
+                  {isPaymentSuccess ? (
+                    <motion.div
+                      key="success"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center space-x-2"
+                    >
+                      <motion.div
+                        animate={{
+                          scale: [1, 1.2, 1],
+                          rotate: [0, 360]
+                        }}
+                        transition={{
+                          duration: 0.6,
+                          ease: "easeInOut"
+                        }}
+                      >
+                        <Check size={16} />
+                      </motion.div>
+                      <span>Payment Successful</span>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="pay"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center space-x-2"
+                    >
+                      <motion.div
+                        whileHover={{ 
+                          scale: 1.1,
+                          y: [-1, 1, -1]
+                        }}
+                        transition={{ duration: 0.4 }}
+                      >
+                        <CreditCard size={16} />
+                      </motion.div>
+                      <span>Complete Payment</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Success celebration effect */}
+                <AnimatePresence>
+                  {isPaymentSuccess && (
+                    <>
+                      <motion.div
+                        className="absolute inset-0 bg-secondary-400/30 rounded-full"
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ 
+                          scale: [0, 1.5],
+                          opacity: [0, 0.6, 0]
+                        }}
+                        exit={{ opacity: 0 }}
+                        transition={{ 
+                          duration: 0.8,
+                          delay: 0.1
+                        }}
+                      />
+                      <motion.div
+                        className="absolute inset-0 bg-secondary-400/20 rounded-full"
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ 
+                          scale: [0, 2],
+                          opacity: [0, 0.4, 0]
+                        }}
+                        exit={{ opacity: 0 }}
+                        transition={{ 
+                          duration: 1,
+                          delay: 0.3
+                        }}
+                      />
+                    </>
                   )}
                 </AnimatePresence>
               </motion.button>
