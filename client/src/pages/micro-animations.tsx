@@ -1602,7 +1602,7 @@ export default function MicroAnimations() {
                   <ArrowRight size={16} className="text-primary-400" />
                 </motion.div>
                 <div className="absolute inset-0 flex items-center justify-center text-gray-600 text-sm font-medium pointer-events-none">
-                  {slideValue > 80 ? "Paid for unlocked!" : "Slide to pay"}
+                  {slideValue > 80 ? "Paid successfully!" : "Slide to pay"}
                 </div>
               </div>
             </div>
