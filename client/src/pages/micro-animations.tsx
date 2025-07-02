@@ -373,15 +373,6 @@ export default function MicroAnimations() {
               </motion.div>
               <div className="flex justify-center space-x-2">
                 <motion.button
-                  className="px-4 py-2 bg-primary-400 text-white rounded-lg hover:bg-primary-dark transition-colors"
-                  variants={buttonVariants}
-                  whileHover="hover"
-                  whileTap="tap"
-                  onClick={() => setCounter(counter + 1)}
-                >
-                  +
-                </motion.button>
-                <motion.button
                   className="px-4 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 transition-colors"
                   variants={buttonVariants}
                   whileHover="hover"
@@ -389,6 +380,15 @@ export default function MicroAnimations() {
                   onClick={() => setCounter(Math.max(0, counter - 1))}
                 >
                   -
+                </motion.button>
+                <motion.button
+                  className="px-4 py-2 bg-primary-400 text-white rounded-lg hover:bg-primary-dark transition-colors"
+                  variants={buttonVariants}
+                  whileHover="hover"
+                  whileTap="tap"
+                  onClick={() => setCounter(counter + 1)}
+                >
+                  +
                 </motion.button>
               </div>
             </div>
