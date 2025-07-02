@@ -303,7 +303,7 @@ export default function AutoAnimationDemo() {
                 <motion.span
                   className="px-2 py-1 text-xs font-bold rounded-full transition-all duration-300"
                   animate={{
-                    backgroundColor: primaryHovered ? "#10B981" : "#E5E7EB",
+                    backgroundColor: primaryHovered ? "#00DAB2" : "#E5E7EB",
                     color: primaryHovered ? "#FFFFFF" : "#6B7280"
                   }}
                 >
@@ -343,7 +343,7 @@ export default function AutoAnimationDemo() {
                 <motion.span
                   className="px-2 py-1 text-xs font-bold rounded-full transition-all duration-300"
                   animate={{
-                    backgroundColor: secondaryHovered ? "#10B981" : "#E5E7EB",
+                    backgroundColor: secondaryHovered ? "#00DAB2" : "#E5E7EB",
                     color: secondaryHovered ? "#FFFFFF" : "#6B7280"
                   }}
                 >
@@ -742,7 +742,7 @@ export default function AutoAnimationDemo() {
                   <motion.button
                     className="relative w-12 h-6 rounded-full focus:outline-none"
                     animate={{
-                      backgroundColor: toggleState ? "#10B981" : "#E5E7EB"
+                      backgroundColor: toggleState ? "#00DAB2" : "#E5E7EB"
                     }}
                     transition={{ duration: 0.3 }}
                     onClick={() => setToggleState(!toggleState)}
@@ -785,15 +785,15 @@ export default function AutoAnimationDemo() {
                   </div>
                   <div className="relative w-full h-2 bg-gray-200 rounded-full overflow-hidden">
                     <motion.div
-                      className="h-full bg-gradient-to-r from-primary-400 to-secondary-400 rounded-full"
+                      className="h-full bg-primary-400 rounded-full"
                       initial={{ width: "0%" }}
                       animate={{ width: `${sliderValue}%` }}
                       transition={{ duration: 0.3, ease: "easeOut" }}
                     />
                     <motion.div
-                      className="absolute top-0 w-8 h-2 bg-white/30 rounded-full"
+                      className="absolute top-0 w-6 h-2 bg-secondary-400/50 rounded-full"
                       animate={{
-                        x: `${(sliderValue / 100) * 100}%`,
+                        x: `${(sliderValue / 100) * 90}%`,
                         opacity: sliderValue > 0 ? [0.5, 1, 0.5] : 0
                       }}
                       transition={{
