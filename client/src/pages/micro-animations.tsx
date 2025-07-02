@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin } from 'lucide-react';
 import Preloader from '@/components/preloader';
 
 export default function MicroAnimations() {
@@ -28,6 +28,7 @@ export default function MicroAnimations() {
   const [slideValue, setSlideValue] = useState(0);
   const [ripples, setRipples] = useState<Array<{id: number, x: number, y: number}>>([]);
   const [magnetPosition, setMagnetPosition] = useState({ x: 0, y: 0 });
+  const [isParking, setIsParking] = useState(false);
 
   const handleLoadingDemo = () => {
     setIsLoading(true);
@@ -131,6 +132,11 @@ export default function MicroAnimations() {
 
   const handleMagnetLeave = () => {
     setMagnetPosition({ x: 0, y: 0 });
+  };
+
+  const handleParkingDemo = () => {
+    setIsParking(true);
+    setTimeout(() => setIsParking(false), 3500);
   };
 
   const cardVariants = {
@@ -351,7 +357,7 @@ export default function MicroAnimations() {
             </div>
           </motion.div>
 
-          {/* Sparkle Animation */}
+          {/* Smart Parking Animation */}
           <motion.div
             className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
             variants={cardVariants}
@@ -360,31 +366,93 @@ export default function MicroAnimations() {
             transition={{ duration: 0.3, delay: 0.4 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-              Sparkle Effect
+              Smart Parking
             </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Watch the car smoothly park into the designated spot
+            </p>
             <div className="flex justify-center">
               <motion.button
-                className="p-4 bg-primary-400 rounded-full text-white relative overflow-hidden shadow-sm"
+                className="relative px-8 py-4 bg-primary-400 rounded-full text-white shadow-sm overflow-hidden"
                 whileHover={{ 
-                  scale: 1.1,
+                  scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                 }}
                 whileTap={{ 
-                  scale: 0.9,
+                  scale: 0.98,
                   boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
                 }}
+                onClick={handleParkingDemo}
               >
+                {/* Parking Spot */}
                 <motion.div
-                  animate={{ rotate: [0, 360] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                >
-                  <Sparkles size={32} />
-                </motion.div>
-                <motion.div
-                  className="absolute inset-0 bg-secondary-400/30 rounded-full"
-                  animate={{ scale: [0, 1.5], opacity: [0.5, 0] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
+                  className="absolute left-4 top-1/2 transform -translate-y-1/2 w-8 h-6 border-2 border-white/40 rounded"
+                  animate={isParking ? {
+                    borderColor: ["rgba(255,255,255,0.4)", "rgba(0,218,178,0.8)", "rgba(0,218,178,0.4)"]
+                  } : {}}
+                  transition={{ duration: 0.5, delay: 2.5 }}
                 />
+                
+                {/* Parking Spot Icon */}
+                <motion.div
+                  className="absolute left-6 top-1/2 transform -translate-y-1/2 -translate-x-1/2"
+                  animate={isParking ? {
+                    scale: [0, 1],
+                    opacity: [0, 1]
+                  } : { scale: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, delay: 2.8 }}
+                >
+                  <MapPin size={12} className="text-secondary-400" />
+                </motion.div>
+
+                {/* Car Animation */}
+                <motion.div
+                  className="flex items-center space-x-2"
+                  animate={isParking ? {
+                    x: [0, -20, -20, 0]
+                  } : {}}
+                  transition={{ 
+                    duration: 3, 
+                    times: [0, 0.6, 0.8, 1],
+                    ease: "easeInOut"
+                  }}
+                >
+                  <motion.div
+                    animate={isParking ? {
+                      rotate: [0, -15, 0, 0],
+                      scale: [1, 0.9, 0.9, 1]
+                    } : {}}
+                    transition={{ 
+                      duration: 3,
+                      times: [0, 0.6, 0.8, 1]
+                    }}
+                  >
+                    <Car size={20} />
+                  </motion.div>
+                  <span className="font-medium">
+                    {isParking ? "Parking..." : "Find Parking"}
+                  </span>
+                </motion.div>
+
+                {/* Success Indicator */}
+                <AnimatePresence>
+                  {isParking && (
+                    <motion.div
+                      className="absolute inset-0 bg-secondary-400/20 rounded-full"
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ 
+                        scale: [0, 1.2, 1],
+                        opacity: [0, 0.6, 0]
+                      }}
+                      exit={{ opacity: 0 }}
+                      transition={{ 
+                        duration: 0.8,
+                        delay: 2.7,
+                        ease: "easeOut"
+                      }}
+                    />
+                  )}
+                </AnimatePresence>
               </motion.button>
             </div>
           </motion.div>
