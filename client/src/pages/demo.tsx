@@ -901,7 +901,7 @@ export default function MicroAnimations() {
 
           {/* Download Progress */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
@@ -946,7 +946,7 @@ export default function MicroAnimations() {
 
           {/* Finding Parking Loading */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-96 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
@@ -1162,7 +1162,7 @@ export default function MicroAnimations() {
 
           {/* Processing Payment Loading */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-80 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
@@ -1265,7 +1265,7 @@ export default function MicroAnimations() {
 
           {/* Connecting to Spot Loading */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-72 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
