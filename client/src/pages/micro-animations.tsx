@@ -644,7 +644,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="px-8 py-3 bg-primary-400 text-white rounded-full font-medium text-sm transition-all duration-300 shadow-sm"
+                className="px-8 py-3 bg-primary-400 text-white rounded-full font-bold text-sm transition-all duration-300 shadow-sm"
                 whileHover={{ 
                   scale: 1.02,
                   backgroundColor: "#004A5C"
@@ -655,11 +655,10 @@ export default function MicroAnimations() {
                 onClick={handlePreloaderDemo}
               >
                 <motion.div 
-                  className="flex items-center justify-center space-x-2"
+                  className="flex items-center justify-center"
                   whileHover={{ x: 2 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <Play size={16} />
                   <span>Primary button</span>
                 </motion.div>
               </motion.button>
