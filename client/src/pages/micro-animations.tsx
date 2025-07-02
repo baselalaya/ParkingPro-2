@@ -648,7 +648,7 @@ export default function MicroAnimations() {
             </div>
           </motion.div>
 
-          {/* Enhanced Notification Demo */}
+          {/* Static Notification Demo */}
           <motion.div
             className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
             variants={cardVariants}
@@ -657,10 +657,108 @@ export default function MicroAnimations() {
             transition={{ duration: 0.3, delay: 1.0 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-              Parking Notification
+              Notification Design
             </h3>
             <p className="text-xs text-gray-500 mb-4">
-              Professional notification with parking-specific content and branding
+              Static demo of the enhanced parking notification
+            </p>
+            
+            {/* Static Notification Demo */}
+            <div className="relative">
+              <motion.div
+                className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden max-w-sm mx-auto"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
+                {/* Header with icon and close button */}
+                <div className="flex items-center justify-between p-3 pb-1">
+                  <div className="flex items-center space-x-2">
+                    <motion.div
+                      animate={{
+                        scale: [1, 1.15, 1]
+                      }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      <svg width="32" height="32" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.37142 3.58668C6.59404 2.35921 8.25168 1.66872 9.98072 1.66666C11.7098 1.66872 13.3674 2.35921 14.59 3.58668C15.8126 4.81416 16.5004 6.47837 16.5025 8.21428C16.5025 13.6232 10.5736 18.0485 10.3212 18.2258C10.2213 18.2958 10.1025 18.3333 9.98072 18.3333C9.85895 18.3333 9.74011 18.2958 9.64028 18.2258C9.38784 18.0485 3.45898 13.8167 3.45898 8.21428C3.46104 6.47837 4.1488 4.81416 5.37142 3.58668Z" fill="#3ABA71"/>
+                        <rect x="4.16602" y="2.5" width="11.6667" height="11.6667" rx="5.83333" fill="white"/>
+                        <path d="M8.55921 12.5H7.08398V4.16669H10.0344C12.0164 4.16669 12.8948 5.42795 12.8948 6.93696C12.8948 8.44597 12.0164 9.71849 10.0344 9.71849H8.55921V12.5ZM8.55921 8.29957H10.0344C11.0142 8.29957 11.4308 7.69146 11.4308 6.94822C11.4308 6.20498 11.0142 5.58561 10.0344 5.58561H8.55921V8.29957Z" fill="black"/>
+                      </svg>
+                    </motion.div>
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
+                        Parking Alert
+                      </h3>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                        Zone A - Level 2
+                      </p>
+                    </div>
+                  </div>
+                  <motion.button
+                    className="w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400"
+                    whileHover={{ scale: 1.1, backgroundColor: "#F3F4F6" }}
+                    whileTap={{ scale: 0.9 }}
+                  >
+                    <X size={12} />
+                  </motion.button>
+                </div>
+
+                {/* Content */}
+                <div className="px-3 pb-3">
+                  <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">
+                    Please select a parking zone to schedule vehicle parking.
+                  </p>
+                  
+                  {/* Action buttons */}
+                  <div className="flex space-x-2">
+                    <motion.button
+                      className="flex-1 px-3 py-2 bg-primary-400 text-white rounded-lg text-xs font-medium"
+                      whileHover={{ 
+                        scale: 1.02,
+                        boxShadow: "0 4px 15px rgba(0, 80, 96, 0.25)"
+                      }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      Select Zone
+                    </motion.button>
+                    <motion.button
+                      className="flex-1 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-xs font-medium"
+                      whileHover={{ 
+                        scale: 1.02,
+                        backgroundColor: "#F9FAFB"
+                      }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      Dismiss
+                    </motion.button>
+                  </div>
+                </div>
+
+                {/* Progress indicator */}
+                <motion.div
+                  className="h-1 bg-secondary-400"
+                  initial={{ width: "100%" }}
+                  animate={{ width: "0%" }}
+                  transition={{ duration: 8, ease: "linear", repeat: Infinity }}
+                />
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* Interactive Notification Demo */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.1 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Interactive Notification
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Click to trigger the actual notification animation
             </p>
             <div className="text-center">
               <motion.button
@@ -687,7 +785,7 @@ export default function MicroAnimations() {
                 <span>Show Parking Alert</span>
               </motion.button>
               <p className="text-xs text-gray-500 mt-3">
-                Enhanced design with car icon, zone info, and action buttons
+                Triggers notification with slide-in animation
               </p>
             </div>
           </motion.div>
