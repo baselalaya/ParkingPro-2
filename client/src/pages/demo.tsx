@@ -20,15 +20,11 @@ export default function AutoAnimationDemo() {
   const [secondaryHovered, setSecondaryHovered] = useState(false);
   const [toggleState, setToggleState] = useState(false);
   const [sliderValue, setSliderValue] = useState(50);
-  const [cardSelected, setCardSelected] = useState(0);
   const [isMorphed, setIsMorphed] = useState(false);
-  const [magnetPosition, setMagnetPosition] = useState({ x: 0, y: 0 });
   const [isFloating, setIsFloating] = useState(false);
   const [circularProgress, setCircularProgress] = useState(0);
   const [pulseActive, setPulseActive] = useState(false);
-  const [selectedZone, setSelectedZone] = useState('A');
   const [parkingDuration, setParkingDuration] = useState(2);
-  const [vehicleType, setVehicleType] = useState('car');
   const [paymentMethod, setPaymentMethod] = useState('card');
   const [reservationStatus, setReservationStatus] = useState('available');
 
@@ -124,10 +120,7 @@ export default function AutoAnimationDemo() {
       }, 50);
     }, 7000));
 
-    // Card selection cycle - every 4.5 seconds
-    intervals.push(setInterval(() => {
-      setCardSelected(prev => (prev + 1) % 3);
-    }, 4500));
+
 
     // Morphing button animation - every 6 seconds
     intervals.push(setInterval(() => {
@@ -157,23 +150,7 @@ export default function AutoAnimationDemo() {
       setPulseActive(prev => !prev);
     }, 7000));
 
-    // Parking zone cycling - every 4 seconds
-    intervals.push(setInterval(() => {
-      const zones = ['A', 'B', 'C', 'D'];
-      setSelectedZone(prev => {
-        const currentIndex = zones.indexOf(prev);
-        return zones[(currentIndex + 1) % zones.length];
-      });
-    }, 4000));
 
-    // Vehicle type cycling - every 6 seconds  
-    intervals.push(setInterval(() => {
-      const types = ['car', 'suv', 'motorcycle'];
-      setVehicleType(prev => {
-        const currentIndex = types.indexOf(prev);
-        return types[(currentIndex + 1) % types.length];
-      });
-    }, 6000));
 
     // Reservation status cycling - every 8 seconds
     intervals.push(setInterval(() => {
@@ -1214,121 +1191,9 @@ export default function AutoAnimationDemo() {
               </div>
             </motion.div>
 
-            {/* Interactive Cards Demo */}
-            <motion.div
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
-              variants={cardVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.3, delay: 0.4 }}
-            >
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Selection Cards
-              </h3>
-              <div className="flex-1 flex justify-center items-center">
-                <div className="flex space-x-3">
-                  {[
-                    { icon: Wifi, label: "Zone A", color: "#3B82F6" },
-                    { icon: CreditCard, label: "Payment", color: "#8B5CF6" },
-                    { icon: Settings, label: "Settings", color: "#EF4444" }
-                  ].map((item, index) => {
-                    const Icon = item.icon;
-                    const isSelected = cardSelected === index;
-                    return (
-                      <motion.div
-                        key={index}
-                        className="relative w-16 h-16 rounded-lg border-2 cursor-pointer flex flex-col items-center justify-center"
-                        animate={{
-                          borderColor: isSelected ? item.color : "#E5E7EB",
-                          backgroundColor: isSelected ? `${item.color}10` : "#FFFFFF",
-                          scale: isSelected ? 1.05 : 1
-                        }}
-                        transition={{ duration: 0.3 }}
-                        onClick={() => setCardSelected(index)}
-                      >
-                        <motion.div
-                          animate={{
-                            color: isSelected ? item.color : "#6B7280",
-                            scale: isSelected ? 1.1 : 1
-                          }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          <Icon size={20} />
-                        </motion.div>
-                        <motion.span
-                          className="text-xs font-medium mt-1"
-                          animate={{
-                            color: isSelected ? item.color : "#6B7280"
-                          }}
-                        >
-                          {item.label}
-                        </motion.span>
-                        {isSelected && (
-                          <motion.div
-                            className="absolute -top-1 -right-1 w-3 h-3 rounded-full"
-                            style={{ backgroundColor: item.color }}
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                          />
-                        )}
-                      </motion.div>
-                    );
-                  })}
-                </div>
-              </div>
-            </motion.div>
 
-            {/* Magnetic Hover Demo */}
-            <motion.div
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
-              variants={cardVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.3, delay: 0.6 }}
-            >
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Magnetic Effect
-              </h3>
-              <div className="flex-1 flex justify-center items-center">
-                <motion.div
-                  className="relative w-24 h-24 rounded-full border-2 border-gray-200 flex items-center justify-center cursor-pointer"
-                  onHoverStart={() => {
-                    const randomX = (Math.random() - 0.5) * 20;
-                    const randomY = (Math.random() - 0.5) * 20;
-                    setMagnetPosition({ x: randomX, y: randomY });
-                  }}
-                  onHoverEnd={() => setMagnetPosition({ x: 0, y: 0 })}
-                  animate={{
-                    x: magnetPosition.x,
-                    y: magnetPosition.y
-                  }}
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                >
-                  <motion.div
-                    className="w-16 h-16 bg-primary-400 rounded-full flex items-center justify-center"
-                    whileHover={{ 
-                      scale: 1.1,
-                      backgroundColor: "#00DAB2"
-                    }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <motion.div
-                      animate={{
-                        rotate: [0, 360]
-                      }}
-                      transition={{
-                        duration: 3,
-                        repeat: Infinity,
-                        ease: "linear"
-                      }}
-                    >
-                      <Settings size={24} className="text-white" />
-                    </motion.div>
-                  </motion.div>
-                </motion.div>
-              </div>
-            </motion.div>
+
+
 
             {/* Floating Action Button Demo */}
             <motion.div
@@ -1382,89 +1247,9 @@ export default function AutoAnimationDemo() {
               </div>
             </motion.div>
 
-            {/* Parking Zone Selector */}
-            <motion.div
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
-              variants={cardVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.3, delay: 0.8 }}
-            >
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Zone Selection
-              </h3>
-              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
-                <div className="grid grid-cols-2 gap-2">
-                  {['A', 'B', 'C', 'D'].map((zone) => (
-                    <motion.button
-                      key={zone}
-                      className="w-12 h-12 rounded-lg font-bold text-sm border-2 transition-all duration-300"
-                      animate={{
-                        backgroundColor: selectedZone === zone ? "#005060" : "#F3F4F6",
-                        borderColor: selectedZone === zone ? "#005060" : "#E5E7EB",
-                        color: selectedZone === zone ? "#FFFFFF" : "#6B7280",
-                        scale: selectedZone === zone ? 1.1 : 1
-                      }}
-                      whileHover={{ scale: selectedZone === zone ? 1.15 : 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={() => setSelectedZone(zone)}
-                    >
-                      {zone}
-                    </motion.button>
-                  ))}
-                </div>
-                <p className="text-xs text-gray-500 text-center">
-                  Zone {selectedZone} selected • Auto-cycles every 4s
-                </p>
-              </div>
-            </motion.div>
 
-            {/* Vehicle Type Selector */}
-            <motion.div
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
-              variants={cardVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.3, delay: 0.9 }}
-            >
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Vehicle Type
-              </h3>
-              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
-                <div className="flex space-x-2">
-                  {[
-                    { type: 'car', label: 'Car' },
-                    { type: 'suv', label: 'SUV' },
-                    { type: 'motorcycle', label: 'Bike' }
-                  ].map(({ type, label }) => (
-                    <motion.button
-                      key={type}
-                      className="flex flex-col items-center p-3 rounded-lg border-2 transition-all duration-300 min-w-[50px]"
-                      animate={{
-                        backgroundColor: vehicleType === type ? "#00DCB5" : "#F9FAFB",
-                        borderColor: vehicleType === type ? "#00DCB5" : "#E5E7EB",
-                        scale: vehicleType === type ? 1.05 : 1
-                      }}
-                      whileHover={{ scale: vehicleType === type ? 1.1 : 1.02 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={() => setVehicleType(type)}
-                    >
-                      <div className={`w-6 h-4 rounded-sm mb-2 ${
-                        vehicleType === type ? 'bg-white' : 'bg-gray-400'
-                      }`} />
-                      <span className={`text-xs font-medium ${
-                        vehicleType === type ? 'text-gray-700' : 'text-gray-600 dark:text-gray-400'
-                      }`}>
-                        {label}
-                      </span>
-                    </motion.button>
-                  ))}
-                </div>
-                <p className="text-xs text-gray-500 text-center">
-                  {vehicleType === 'car' ? 'Car' : vehicleType === 'suv' ? 'SUV' : 'Motorcycle'} selected
-                </p>
-              </div>
-            </motion.div>
+
+
 
             {/* Parking Duration Slider */}
             <motion.div
