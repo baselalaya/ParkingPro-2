@@ -181,21 +181,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
                 </div>
                 
-                {/* Progress Information */}
-                <div className="flex items-center justify-center w-80 mb-2">
-                  {/* Progress Percentage */}
-                  <motion.div
-                    className="text-2xl font-bold text-gray-800"
-                    key={Math.floor(loadingProgress)}
-                    animate={{ 
-                      scale: [1, 1.1, 1],
-                      opacity: [0.7, 1, 0.7]
-                    }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    {Math.floor(loadingProgress)}%
-                  </motion.div>
-                </div>
+
               </motion.div>
             )}
 
