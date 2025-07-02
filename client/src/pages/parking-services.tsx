@@ -389,7 +389,6 @@ export default function ParkingServices() {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
         >
           {/* Header with Service Info */}
           <div className="p-8 pb-6">
@@ -410,16 +409,15 @@ export default function ParkingServices() {
             {/* Service Tabs */}
             <motion.div
               variants={itemVariants}
-              className="bg-gray-50 dark:bg-gray-700/50 rounded-2xl p-2 border border-gray-200 dark:border-gray-600"
             >
-              <div className="flex space-x-1">
+              <div className="bg-primary-400 rounded-full p-1 flex">
                 {services.map((service) => (
                   <motion.button
                     key={service.id}
-                    className={`flex-1 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 ${
+                    className={`flex-1 px-4 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
                       activeService === service.id
-                        ? 'bg-primary-400 text-white shadow-lg'
-                        : 'text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-600 hover:shadow-md'
+                        ? 'bg-white text-primary-400 shadow-md'
+                        : 'text-white/80 hover:text-white'
                     }`}
                     onClick={() => setActiveService(service.id)}
                     whileHover={{ scale: 1.02 }}
