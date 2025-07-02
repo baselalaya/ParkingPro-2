@@ -300,12 +300,8 @@ export default function MicroAnimations() {
             </div>
             <div className="flex justify-center">
               <motion.button
-                className={`group relative p-6 rounded-2xl transition-all duration-300 shadow-lg border-2 ${
-                  isLiked 
-                    ? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-700/50' 
-                    : 'bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700'
-                }`}
-                whileHover={{ scale: 1.05, rotate: isLiked ? 0 : 3 }}
+                className="group relative p-4 transition-all duration-300"
+                whileHover={{ scale: 1.1, rotate: isLiked ? 0 : 3 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsLiked(!isLiked)}
               >
@@ -396,12 +392,8 @@ export default function MicroAnimations() {
             </div>
             <div className="flex justify-center">
               <motion.button
-                className={`group relative p-6 rounded-2xl transition-all duration-300 shadow-lg border-2 ${
-                  isStarred 
-                    ? 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-700/50' 
-                    : 'bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700'
-                }`}
-                whileHover={{ scale: 1.05, rotate: isStarred ? 0 : -3 }}
+                className="group relative p-4 transition-all duration-300"
+                whileHover={{ scale: 1.1, rotate: isStarred ? 0 : -3 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsStarred(!isStarred)}
               >
