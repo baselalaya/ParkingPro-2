@@ -764,34 +764,43 @@ export default function MicroAnimations() {
                   
                   {/* Magnifying Glass */}
                   <motion.div
-                    className="absolute w-8 h-8"
+                    className="absolute"
                     animate={{
-                      x: [10, 90, 90, 10, 10],
-                      y: [10, 10, 50, 50, 10]
+                      x: [16, 96, 96, 16, 16],
+                      y: [12, 12, 56, 56, 12]
                     }}
                     transition={{
                       duration: 4,
                       repeat: Infinity,
                       ease: "easeInOut"
                     }}
+                    style={{ transformOrigin: 'center' }}
                   >
-                    {/* Magnifier circle */}
-                    <div className="relative w-6 h-6 border-2 border-primary-400 rounded-full bg-white/80 backdrop-blur-sm">
-                      {/* Magnifier handle */}
-                      <div className="absolute -bottom-1 -right-1 w-3 h-0.5 bg-primary-400 rounded-full transform rotate-45 origin-left"></div>
-                      
-                      {/* Magnified area effect */}
+                    {/* Magnifier lens */}
+                    <div className="relative w-5 h-5 border-2 border-primary-400 rounded-full bg-white/90 shadow-sm">
+                      {/* Magnified area glow */}
                       <motion.div
-                        className="absolute inset-0 rounded-full bg-primary-400/20"
+                        className="absolute inset-0.5 rounded-full bg-primary-400/10"
                         animate={{
-                          scale: [1, 1.1, 1]
+                          opacity: [0.3, 0.6, 0.3]
                         }}
                         transition={{
-                          duration: 1,
+                          duration: 1.5,
                           repeat: Infinity
                         }}
                       />
                     </div>
+                    
+                    {/* Magnifier handle */}
+                    <div 
+                      className="absolute w-2 h-0.5 bg-primary-400 rounded-full"
+                      style={{
+                        top: '14px',
+                        left: '14px',
+                        transform: 'rotate(45deg)',
+                        transformOrigin: 'left center'
+                      }}
+                    />
                   </motion.div>
                   
                   {/* Search ripples */}
