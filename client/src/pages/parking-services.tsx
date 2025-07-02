@@ -457,38 +457,42 @@ export default function ParkingServices() {
 
                 {/* Action Button */}
                 <motion.button
-                  className="w-full bg-primary-400 text-white py-4 rounded-2xl font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-3 border-2 border-primary-500 hover:border-secondary-400 transition-all duration-300"
+                  className="w-full px-8 py-4 bg-primary-400 text-white rounded-full font-medium text-lg transition-all duration-300 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                   onClick={handleSubmit}
                   disabled={isProcessing}
                   whileHover={!isProcessing ? { 
                     scale: 1.02,
-                    backgroundColor: "#00C4A7", 
-                    borderColor: "#00DAB2",
-                    boxShadow: "0 10px 30px rgba(0, 218, 178, 0.3)"
+                    backgroundColor: "#004A5C"
                   } : {}}
                   whileTap={!isProcessing ? { scale: 0.98 } : {}}
                 >
-                  {isProcessing ? (
-                    <>
-                      <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                      >
-                        <Timer size={20} />
-                      </motion.div>
-                      <span>Processing...</span>
-                    </>
-                  ) : (
-                    <>
-                      {activeService === 'parking' && <Car size={20} />}
-                      {activeService === 'later' && <Search size={20} />}
-                      {activeService === 'fines' && <Receipt size={20} />}
-                      <span>
-                        {activeService === 'parking' ? 'Continue' : 
-                         activeService === 'later' ? 'Search' : 'Continue'}
-                      </span>
-                    </>
-                  )}
+                  <motion.div 
+                    className="flex items-center justify-center space-x-2"
+                    whileHover={!isProcessing ? { x: 2 } : {}}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {isProcessing ? (
+                      <>
+                        <motion.div
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                        >
+                          <Timer size={20} />
+                        </motion.div>
+                        <span>Processing...</span>
+                      </>
+                    ) : (
+                      <>
+                        {activeService === 'parking' && <Car size={20} />}
+                        {activeService === 'later' && <Search size={20} />}
+                        {activeService === 'fines' && <Receipt size={20} />}
+                        <span>
+                          {activeService === 'parking' ? 'Continue' : 
+                           activeService === 'later' ? 'Search' : 'Continue'}
+                        </span>
+                      </>
+                    )}
+                  </motion.div>
                 </motion.button>
               </motion.div>
             </AnimatePresence>
