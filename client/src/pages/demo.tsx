@@ -545,9 +545,9 @@ export default function MicroAnimations() {
               Counter Animation
             </h3>
             <div className="text-center">
-              <div className="bg-gray-50 dark:bg-gray-700 rounded-2xl p-8 mb-6 border-2 border-gray-100 dark:border-gray-600 shadow-inner">
+              <div className="bg-gray-50 dark:bg-gray-700 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-600">
                 <motion.div
-                  className="text-6xl font-black text-primary-400 mb-3"
+                  className="text-4xl font-black text-primary-400 mb-1"
                   key={counter}
                   animate={{ 
                     scale: [1, 1.2, 1],
@@ -564,41 +564,41 @@ export default function MicroAnimations() {
                   Current Value
                 </div>
               </div>
-              <div className="flex justify-center items-center space-x-6">
+              <div className="flex justify-center items-center space-x-4">
                 <motion.button
-                  className="group relative w-14 h-14 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-2xl shadow-lg border-2 border-gray-200 dark:border-gray-600 hover:border-red-300 dark:hover:border-red-500 transition-all duration-300"
+                  className="group relative w-10 h-10 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-xl shadow-sm border border-gray-200 dark:border-gray-600 hover:border-red-300 dark:hover:border-red-500 transition-all duration-300"
                   whileHover={{ 
                     scale: 1.1,
                     backgroundColor: "#FEF2F2",
                     borderColor: "#FCA5A5",
-                    boxShadow: "0 10px 30px rgba(239, 68, 68, 0.2)"
+                    boxShadow: "0 6px 20px rgba(239, 68, 68, 0.15)"
                   }}
                   whileTap={{ scale: 0.9 }}
                   onClick={() => setCounter(Math.max(0, counter - 1))}
                 >
-                  <span className="text-2xl font-bold group-hover:text-red-500 transition-colors">−</span>
+                  <span className="text-lg font-bold group-hover:text-red-500 transition-colors">−</span>
                 </motion.button>
                 
-                <div className="px-6 py-3 bg-gray-50 dark:bg-gray-700 rounded-xl border border-gray-200 dark:border-gray-600">
-                  <div className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <div className="px-3 py-2 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">
+                  <div className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">
                     Controls
                   </div>
                 </div>
                 
                 <motion.button
-                  className="group relative w-14 h-14 bg-primary-400 text-white rounded-2xl shadow-lg border-2 border-primary-500 hover:border-secondary-400 transition-all duration-300"
+                  className="group relative w-10 h-10 bg-primary-400 text-white rounded-xl shadow-sm border border-primary-500 hover:border-secondary-400 transition-all duration-300"
                   whileHover={{ 
                     scale: 1.1,
                     backgroundColor: "#00C4A7", 
                     borderColor: "#00DAB2",
-                    boxShadow: "0 10px 30px rgba(0, 218, 178, 0.3)"
+                    boxShadow: "0 6px 20px rgba(0, 218, 178, 0.2)"
                   }}
                   whileTap={{ scale: 0.9 }}
                   onClick={() => setCounter(counter + 1)}
                 >
-                  <span className="text-2xl font-bold">+</span>
+                  <span className="text-lg font-bold">+</span>
                   <motion.div
-                    className="absolute inset-0 rounded-2xl border-2 border-white/30"
+                    className="absolute inset-0 rounded-xl border border-white/30"
                     animate={{
                       opacity: [0, 1, 0]
                     }}
