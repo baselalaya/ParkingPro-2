@@ -1714,7 +1714,7 @@ export default function MicroAnimations() {
 
           {/* Expandable Card */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-56 flex flex-col"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
@@ -1723,7 +1723,7 @@ export default function MicroAnimations() {
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
               Expandable Card
             </h3>
-            <div className="text-center">
+            <div className="text-center flex-1 flex flex-col">
               <motion.button
                 className="px-6 py-3 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
@@ -1744,21 +1744,23 @@ export default function MicroAnimations() {
                   <ArrowRight size={18} />
                 </motion.div>
               </motion.button>
-              <AnimatePresence>
-                {isExpanded && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="mt-4 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg"
-                  >
-                    <p className="text-sm text-gray-600 dark:text-gray-300">
-                      This content is revealed with smooth expansion animation!
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <div className="flex-1 flex items-center justify-center mt-4">
+                <AnimatePresence>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.8 }}
+                      transition={{ duration: 0.3 }}
+                      className="p-4 bg-gray-100 dark:bg-gray-700 rounded-lg max-w-full"
+                    >
+                      <p className="text-sm text-gray-600 dark:text-gray-300">
+                        Content revealed with smooth scaling animation!
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
           </motion.div>
 
