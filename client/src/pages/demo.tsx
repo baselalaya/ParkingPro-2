@@ -880,6 +880,51 @@ export default function AutoAnimationDemo() {
                     Current Value
                   </div>
                 </div>
+                
+                {/* Counter Controls */}
+                <div className="flex items-center justify-center space-x-2">
+                  <motion.button
+                    className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-600 text-gray-600 dark:text-gray-300 flex items-center justify-center font-bold text-lg"
+                    whileHover={{ 
+                      scale: 1.1,
+                      backgroundColor: "#EF4444",
+                      color: "#FFFFFF"
+                    }}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => setCounter(prev => Math.max(0, prev - 1))}
+                    transition={{ duration: 0.2 }}
+                  >
+                    -
+                  </motion.button>
+                  
+                  <motion.button
+                    className="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-600 text-gray-600 dark:text-gray-300 text-xs font-bold"
+                    whileHover={{ 
+                      scale: 1.05,
+                      backgroundColor: "#6B7280",
+                      color: "#FFFFFF"
+                    }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setCounter(0)}
+                    transition={{ duration: 0.2 }}
+                  >
+                    Reset
+                  </motion.button>
+                  
+                  <motion.button
+                    className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-600 text-gray-600 dark:text-gray-300 flex items-center justify-center font-bold text-lg"
+                    whileHover={{ 
+                      scale: 1.1,
+                      backgroundColor: "#10B981",
+                      color: "#FFFFFF"
+                    }}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => setCounter(prev => prev + 1)}
+                    transition={{ duration: 0.2 }}
+                  >
+                    +
+                  </motion.button>
+                </div>
               </div>
             </motion.div>
 
