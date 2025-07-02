@@ -1433,13 +1433,13 @@ export default function AutoAnimationDemo() {
               <div className="flex-1 flex flex-col justify-center items-center space-y-4">
                 <div className="flex space-x-2">
                   {[
-                    { type: 'car', icon: '🚗', label: 'Car' },
-                    { type: 'suv', icon: '🚙', label: 'SUV' },
-                    { type: 'motorcycle', icon: '🏍️', label: 'Bike' }
-                  ].map(({ type, icon, label }) => (
+                    { type: 'car', label: 'Car' },
+                    { type: 'suv', label: 'SUV' },
+                    { type: 'motorcycle', label: 'Bike' }
+                  ].map(({ type, label }) => (
                     <motion.button
                       key={type}
-                      className="flex flex-col items-center p-2 rounded-lg border-2 transition-all duration-300"
+                      className="flex flex-col items-center p-3 rounded-lg border-2 transition-all duration-300 min-w-[50px]"
                       animate={{
                         backgroundColor: vehicleType === type ? "#00DCB5" : "#F9FAFB",
                         borderColor: vehicleType === type ? "#00DCB5" : "#E5E7EB",
@@ -1449,8 +1449,12 @@ export default function AutoAnimationDemo() {
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setVehicleType(type)}
                     >
-                      <span className="text-lg mb-1">{icon}</span>
-                      <span className="text-xs font-medium text-gray-600 dark:text-gray-400">
+                      <div className={`w-6 h-4 rounded-sm mb-2 ${
+                        vehicleType === type ? 'bg-white' : 'bg-gray-400'
+                      }`} />
+                      <span className={`text-xs font-medium ${
+                        vehicleType === type ? 'text-gray-700' : 'text-gray-600 dark:text-gray-400'
+                      }`}>
                         {label}
                       </span>
                     </motion.button>
@@ -1531,14 +1535,17 @@ export default function AutoAnimationDemo() {
                     borderColor: { duration: 0.5 }
                   }}
                 >
-                  <motion.span 
-                    className="text-2xl"
-                    animate={{ rotate: [0, 10, -10, 0] }}
+                  <motion.div 
+                    className={`w-8 h-6 rounded-sm flex items-center justify-center text-xs font-bold ${
+                      reservationStatus === 'available' ? 'bg-green-500 text-white' : 
+                      reservationStatus === 'reserved' ? 'bg-yellow-500 text-white' : 'bg-red-500 text-white'
+                    }`}
+                    animate={{ rotate: [0, 5, -5, 0] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   >
-                    {reservationStatus === 'available' ? '🅿️' : 
-                     reservationStatus === 'reserved' ? '⏰' : '🚗'}
-                  </motion.span>
+                    {reservationStatus === 'available' ? 'P' : 
+                     reservationStatus === 'reserved' ? 'R' : 'X'}
+                  </motion.div>
                 </motion.div>
                 
                 <div className="text-center">
@@ -1575,13 +1582,13 @@ export default function AutoAnimationDemo() {
               <div className="flex-1 flex flex-col justify-center items-center space-y-4">
                 <div className="flex space-x-2">
                   {[
-                    { method: 'card', icon: '💳', label: 'Card' },
-                    { method: 'wallet', icon: '📱', label: 'Wallet' },
-                    { method: 'cash', icon: '💵', label: 'Cash' }
-                  ].map(({ method, icon, label }) => (
+                    { method: 'card', label: 'Card' },
+                    { method: 'wallet', label: 'Wallet' },
+                    { method: 'cash', label: 'Cash' }
+                  ].map(({ method, label }) => (
                     <motion.button
                       key={method}
-                      className="flex flex-col items-center p-2 rounded-lg border-2 transition-all duration-300 min-w-[60px]"
+                      className="flex flex-col items-center p-3 rounded-lg border-2 transition-all duration-300 min-w-[60px]"
                       animate={{
                         backgroundColor: paymentMethod === method ? "#005060" : "#F9FAFB",
                         borderColor: paymentMethod === method ? "#005060" : "#E5E7EB",
@@ -1591,7 +1598,13 @@ export default function AutoAnimationDemo() {
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setPaymentMethod(method)}
                     >
-                      <span className="text-lg mb-1">{icon}</span>
+                      <div className={`w-8 h-5 rounded border-2 mb-2 flex items-center justify-center ${
+                        paymentMethod === method ? 'bg-white border-white' : 'bg-gray-300 border-gray-400'
+                      }`}>
+                        <div className={`w-4 h-2 rounded-sm ${
+                          paymentMethod === method ? 'bg-primary-400' : 'bg-gray-500'
+                        }`} />
+                      </div>
                       <span className={`text-xs font-medium ${
                         paymentMethod === method ? 'text-white' : 'text-gray-600 dark:text-gray-400'
                       }`}>
