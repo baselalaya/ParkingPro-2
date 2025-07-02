@@ -287,17 +287,9 @@ export default function MicroAnimations() {
             transition={{ duration: 0.3 }}
             whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
           >
-            <div className="flex items-center space-x-3 mb-6">
-              <div className="p-3 bg-red-500 rounded-xl shadow-lg">
-                <Heart size={20} fill="white" className="text-white" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                  Heart Like Button
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Animated like with particle burst effect</p>
-              </div>
-            </div>
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Heart Like Button
+            </h3>
             <div className="flex justify-center">
               <motion.button
                 className="group relative p-4 transition-all duration-300"
@@ -379,17 +371,9 @@ export default function MicroAnimations() {
             transition={{ duration: 0.3, delay: 0.1 }}
             whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
           >
-            <div className="flex items-center space-x-3 mb-6">
-              <div className="p-3 bg-yellow-500 rounded-xl shadow-lg">
-                <Star size={20} fill="white" className="text-white" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                  Star Rating
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Interactive rating with rotation animation</p>
-              </div>
-            </div>
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Star Rating
+            </h3>
             <div className="flex justify-center">
               <motion.button
                 className="group relative p-4 transition-all duration-300"
@@ -473,20 +457,9 @@ export default function MicroAnimations() {
             transition={{ duration: 0.3, delay: 0.2 }}
             whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
           >
-            <div className="flex items-center space-x-3 mb-6">
-              <div className="p-3 bg-primary-400 rounded-xl shadow-lg">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 2C13.1 2 14 2.9 14 4V20C14 21.1 13.1 22 12 22C10.9 22 10 21.1 10 20V4C10 2.9 10.9 2 12 2Z" fill="white"/>
-                  <path d="M4 10V14C4 15.1 4.9 16 6 16H18C19.1 16 20 15.1 20 14V10C20 8.9 19.1 8 18 8H6C4.9 8 4 8.9 4 10Z" fill="white"/>
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                  Counter Animation
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Interactive increment/decrement with smooth transitions</p>
-              </div>
-            </div>
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Counter Animation
+            </h3>
             <div className="text-center">
               <div className="bg-gray-50 dark:bg-gray-700 rounded-2xl p-8 mb-6 border-2 border-gray-100 dark:border-gray-600 shadow-inner">
                 <motion.div
