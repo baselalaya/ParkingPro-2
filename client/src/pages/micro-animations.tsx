@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle, Clock, Navigation, Smartphone, QrCode, Timer, ParkingCircle, MapPinCheck } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle, Clock, Smartphone, QrCode, Timer, ParkingCircle, MapPinCheck } from 'lucide-react';
 import Preloader from '@/components/preloader';
 
 export default function MicroAnimations() {
@@ -31,7 +31,6 @@ export default function MicroAnimations() {
   const [isParking, setIsParking] = useState(false);
   const [isPaymentFailed, setIsPaymentFailed] = useState(false);
   const [isPaymentSuccess, setIsPaymentSuccess] = useState(false);
-  const [isNavigating, setIsNavigating] = useState(false);
   const [isScanning, setIsScanning] = useState(false);
   const [parkingTimer, setParkingTimer] = useState(0);
   const [isTimerActive, setIsTimerActive] = useState(false);
@@ -1563,10 +1562,10 @@ export default function MicroAnimations() {
             transition={{ duration: 0.3, delay: 2.2 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-              Slide to Unlock
+              Slide to Pay
             </h3>
             <p className="text-xs text-gray-500 mb-4">
-              Drag the slider to unlock with smooth progress tracking
+              Drag the slider to complete payment with smooth progress tracking
             </p>
             <div className="text-center">
               <div className="relative bg-gray-200 rounded-full h-12 w-64 mx-auto overflow-hidden">
@@ -1603,7 +1602,7 @@ export default function MicroAnimations() {
                   <ArrowRight size={16} className="text-primary-400" />
                 </motion.div>
                 <div className="absolute inset-0 flex items-center justify-center text-gray-600 text-sm font-medium pointer-events-none">
-                  {slideValue > 80 ? "Unlocked!" : "Slide to unlock"}
+                  {slideValue > 80 ? "Paid for unlocked!" : "Slide to pay"}
                 </div>
               </div>
             </div>
@@ -1722,75 +1721,7 @@ export default function MicroAnimations() {
             </div>
           </motion.div>
 
-          {/* Navigation Animation */}
-          <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
-            variants={cardVariants}
-            initial="hidden"
-            animate="visible"
-            transition={{ duration: 0.3, delay: 2.5 }}
-          >
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-              Navigation to Spot
-            </h3>
-            <p className="text-xs text-gray-500 mb-4">
-              GPS navigation animation with route guidance
-            </p>
-            <div className="text-center">
-              <motion.button
-                className="px-8 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
-                whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                }}
-                whileTap={{ 
-                  scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                }}
-                onClick={() => setIsNavigating(!isNavigating)}
-              >
-                <motion.div
-                  animate={isNavigating ? {
-                    rotate: [0, 360]
-                  } : {}}
-                  transition={{
-                    duration: 2,
-                    repeat: isNavigating ? Infinity : 0,
-                    ease: "linear"
-                  }}
-                >
-                  <Navigation size={16} />
-                </motion.div>
-                <span>{isNavigating ? "Navigating..." : "Start Navigation"}</span>
-                <motion.div
-                  className="flex space-x-1"
-                  animate={isNavigating ? {
-                    opacity: [1, 0.3, 1]
-                  } : { opacity: 1 }}
-                  transition={{
-                    duration: 1.5,
-                    repeat: isNavigating ? Infinity : 0
-                  }}
-                >
-                  {[1, 2, 3].map((i) => (
-                    <motion.div
-                      key={i}
-                      className="w-1 h-1 bg-white rounded-full"
-                      animate={isNavigating ? {
-                        scale: [1, 1.5, 1],
-                        opacity: [0.5, 1, 0.5]
-                      } : {}}
-                      transition={{
-                        duration: 1,
-                        repeat: isNavigating ? Infinity : 0,
-                        delay: i * 0.2
-                      }}
-                    />
-                  ))}
-                </motion.div>
-              </motion.button>
-            </div>
-          </motion.div>
+          
 
           {/* QR Code Scanner */}
           <motion.div
