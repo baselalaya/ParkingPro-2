@@ -589,7 +589,7 @@ export default function MicroAnimations() {
                     scale: 1.1,
                     backgroundColor: "#FEF2F2",
                     borderColor: "#FCA5A5",
-                    boxShadow: "0 6px 20px rgba(239, 68, 68, 0.15)"
+                    boxShadow: "0 6px 20px rgba(239, 68, 68, 0.2)"
                   }}
                   whileTap={{ 
                     scale: 0.9,
