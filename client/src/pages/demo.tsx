@@ -774,6 +774,79 @@ export default function Demo() {
 
         </div>
       </main>
+
+      {/* Floating Notification */}
+      <AnimatePresence>
+        {showNotification && (
+          <motion.div
+            className="fixed top-20 right-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl p-4 z-50 max-w-sm"
+            initial={{ opacity: 0, x: 300, scale: 0.8 }}
+            animate={{ 
+              opacity: 1, 
+              x: 0, 
+              scale: 1,
+              y: [0, -5, 0]
+            }}
+            exit={{ 
+              opacity: 0, 
+              x: 300, 
+              scale: 0.8,
+              transition: { duration: 0.3 }
+            }}
+            transition={{ 
+              duration: 0.4, 
+              ease: "backOut",
+              y: { duration: 2, repeat: Infinity, ease: "easeInOut" }
+            }}
+            whileHover={{ scale: 1.02 }}
+          >
+            <div className="flex items-start space-x-3">
+              <motion.div
+                className="p-2 bg-secondary-400 rounded-full"
+                animate={{ 
+                  scale: [1, 1.1, 1],
+                  rotate: [0, 5, -5, 0]
+                }}
+                transition={{ 
+                  duration: 0.6,
+                  repeat: Infinity,
+                  repeatDelay: 2
+                }}
+              >
+                <Bell size={16} className="text-white" />
+              </motion.div>
+              <div className="flex-1">
+                <h4 className="text-sm font-bold text-gray-800 dark:text-white mb-1">
+                  Auto Notification
+                </h4>
+                <p className="text-xs text-gray-600 dark:text-gray-400">
+                  This notification appears automatically every 9 seconds as part of the demo showcase.
+                </p>
+              </div>
+              <motion.button
+                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                onClick={() => setShowNotification(false)}
+              >
+                <X size={14} />
+              </motion.button>
+            </div>
+            
+            {/* Progress bar showing time until next notification */}
+            <motion.div
+              className="mt-3 h-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"
+            >
+              <motion.div
+                className="h-full bg-secondary-400 rounded-full"
+                initial={{ width: "100%" }}
+                animate={{ width: "0%" }}
+                transition={{ duration: 3, ease: "linear" }}
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
