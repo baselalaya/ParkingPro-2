@@ -353,42 +353,87 @@ export default function MicroAnimations() {
 
           {/* Counter Animation */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
             transition={{ duration: 0.3, delay: 0.2 }}
+            whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
           >
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-              Counter Animation
-            </h3>
+            <div className="flex items-center space-x-3 mb-6">
+              <div className="p-3 bg-primary-400 rounded-xl shadow-lg">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C13.1 2 14 2.9 14 4V20C14 21.1 13.1 22 12 22C10.9 22 10 21.1 10 20V4C10 2.9 10.9 2 12 2Z" fill="white"/>
+                  <path d="M4 10V14C4 15.1 4.9 16 6 16H18C19.1 16 20 15.1 20 14V10C20 8.9 19.1 8 18 8H6C4.9 8 4 8.9 4 10Z" fill="white"/>
+                </svg>
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                  Counter Animation
+                </h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Interactive increment/decrement with smooth transitions</p>
+              </div>
+            </div>
             <div className="text-center">
-              <motion.div
-                className="text-3xl font-bold text-primary-400 mb-4"
-                key={counter}
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 0.3 }}
-              >
-                {counter}
-              </motion.div>
-              <div className="flex justify-center space-x-2">
+              <div className="bg-gray-50 dark:bg-gray-700 rounded-2xl p-8 mb-6 border-2 border-gray-100 dark:border-gray-600 shadow-inner">
+                <motion.div
+                  className="text-6xl font-black text-primary-400 mb-3"
+                  key={counter}
+                  animate={{ 
+                    scale: [1, 1.2, 1],
+                    y: [0, -5, 0]
+                  }}
+                  transition={{ 
+                    duration: 0.5, 
+                    ease: [0.68, -0.55, 0.265, 1.55]
+                  }}
+                >
+                  {counter}
+                </motion.div>
+                <div className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+                  Current Value
+                </div>
+              </div>
+              <div className="flex justify-center items-center space-x-6">
                 <motion.button
-                  className="px-4 py-2 bg-gray-400 text-white rounded-lg hover:bg-gray-500 transition-colors"
-                  variants={buttonVariants}
-                  whileHover="hover"
-                  whileTap="tap"
+                  className="group relative w-14 h-14 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-2xl shadow-lg border-2 border-gray-200 dark:border-gray-600 hover:border-red-300 dark:hover:border-red-500 transition-all duration-300"
+                  whileHover={{ 
+                    scale: 1.1,
+                    backgroundColor: "#FEF2F2",
+                    borderColor: "#FCA5A5",
+                    boxShadow: "0 10px 30px rgba(239, 68, 68, 0.2)"
+                  }}
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => setCounter(Math.max(0, counter - 1))}
                 >
-                  -
+                  <span className="text-2xl font-bold group-hover:text-red-500 transition-colors">−</span>
                 </motion.button>
+                
+                <div className="px-6 py-3 bg-gray-50 dark:bg-gray-700 rounded-xl border border-gray-200 dark:border-gray-600">
+                  <div className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    Controls
+                  </div>
+                </div>
+                
                 <motion.button
-                  className="px-4 py-2 bg-primary-400 text-white rounded-lg hover:bg-primary-dark transition-colors"
-                  variants={buttonVariants}
-                  whileHover="hover"
-                  whileTap="tap"
+                  className="group relative w-14 h-14 bg-primary-400 text-white rounded-2xl shadow-lg border-2 border-primary-500 hover:border-secondary-400 transition-all duration-300"
+                  whileHover={{ 
+                    scale: 1.1,
+                    backgroundColor: "#00C4A7", 
+                    borderColor: "#00DAB2",
+                    boxShadow: "0 10px 30px rgba(0, 218, 178, 0.3)"
+                  }}
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => setCounter(counter + 1)}
                 >
-                  +
+                  <span className="text-2xl font-bold">+</span>
+                  <motion.div
+                    className="absolute inset-0 rounded-2xl border-2 border-white/30"
+                    animate={{
+                      opacity: [0, 1, 0]
+                    }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  />
                 </motion.button>
               </div>
             </div>

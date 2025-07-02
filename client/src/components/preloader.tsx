@@ -52,7 +52,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
           transition={{ duration: 0.5, ease: "easeInOut" }}
         >
           {/* Background Layer */}
-          <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-100" />
+          <div className="absolute inset-0 bg-gray-50" />
           
           {/* Green Circle Expansion - positioned from logo's green element */}
           {(phase === 'expanding' || phase === 'shrinking') && (
@@ -142,7 +142,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                   {/* Progress Bar Background */}
                   <div className="h-3 bg-gray-200 rounded-full overflow-hidden shadow-inner border border-gray-300">
                     <motion.div
-                      className="h-full bg-gradient-to-r from-secondary-400 via-secondary-400 to-secondary-400 rounded-full relative shadow-sm"
+                      className="h-full bg-secondary-400 rounded-full relative shadow-sm"
                       initial={{ width: '0%' }}
                       animate={{ width: `${loadingProgress}%` }}
                       transition={{ 
@@ -150,10 +150,10 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                         ease: [0.4, 0, 0.2, 1]
                       }}
                     >
-                      {/* Shimmer effect */}
+                      {/* Shine effect */}
                       <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent rounded-full"
-                        animate={{ x: ['-100%', '300%'] }}
+                        className="absolute inset-0 bg-white/30 rounded-full w-4"
+                        animate={{ x: ['-20px', '320px'] }}
                         transition={{ 
                           duration: 2, 
                           repeat: Infinity, 
