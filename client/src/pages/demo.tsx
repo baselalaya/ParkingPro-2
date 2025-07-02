@@ -45,9 +45,27 @@ export default function MicroAnimations() {
       setIsStarred(prev => !prev);
     }, 5000));
 
-    // Counter animation - every 3 seconds
+    // Counter animation - every 3 seconds (alternating between increment and decrement)
+    let counterDirection = 1;
     intervals.push(setInterval(() => {
-      setCounter(prev => (prev + 1) % 10);
+      setCounter(prev => {
+        let newValue;
+        if (counterDirection === 1) {
+          newValue = prev < 9 ? prev + 1 : prev;
+          if (prev >= 8) counterDirection = -1;
+        } else {
+          newValue = prev > 0 ? prev - 1 : prev;
+          if (prev <= 1) counterDirection = 1;
+        }
+        
+        // Add visual ripple effect for auto-animation
+        const ripple = { id: Date.now(), x: 20, y: 20 };
+        setRipples(prevRipples => [...prevRipples, ripple]);
+        setTimeout(() => {
+          setRipples(prevRipples => prevRipples.filter(r => r.id !== ripple.id));
+        }, 600);
+        return newValue;
+      });
     }, 3000));
 
     // Loading states - every 6 seconds
