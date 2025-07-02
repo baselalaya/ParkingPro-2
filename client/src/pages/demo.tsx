@@ -75,11 +75,11 @@ export default function AutoAnimationDemo() {
       }, 200);
     }, 12000));
 
-    // Notification animation - every 9 seconds
-    intervals.push(setInterval(() => {
-      setShowNotification(true);
-      setTimeout(() => setShowNotification(false), 3000);
-    }, 9000));
+    // Notification animation - disabled
+    // intervals.push(setInterval(() => {
+    //   setShowNotification(true);
+    //   setTimeout(() => setShowNotification(false), 3000);
+    // }, 9000));
 
     return () => {
       intervals.forEach(clearInterval);
