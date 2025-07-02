@@ -516,53 +516,85 @@ export default function AutoAnimationDemo() {
 
             {/* Notification Demo */}
             <motion.div
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-64 flex flex-col"
               variants={cardVariants}
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.3, delay: 0.1 }}
             >
               <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Notification
+                Notification Design
               </h3>
-              <div className="text-center flex-1 flex flex-col justify-center">
-                <motion.button
-                  className="px-6 py-3 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
-                  whileHover={{ 
-                    scale: 1.02,
-                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                  }}
-                  whileTap={{ 
-                    scale: 0.98,
-                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                  }}
+              <div className="flex-1 flex items-center justify-center">
+                {/* Static Notification Demo */}
+                <motion.div
+                  className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden max-w-xs w-full"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
                 >
+                  {/* Header with icon and close button */}
+                  <div className="flex items-center justify-between p-3 pb-2">
+                    <div className="flex items-center space-x-2">
+                      <motion.div
+                        animate={{
+                          scale: [1, 1.15, 1]
+                        }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                        className="w-6 h-6 bg-primary-400 rounded-full flex items-center justify-center"
+                      >
+                        <Bell size={12} className="text-white" />
+                      </motion.div>
+                      <div>
+                        <h3 className="text-xs font-semibold text-gray-900 dark:text-white">
+                          Parking Alert
+                        </h3>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                          Zone A - Level 2
+                        </p>
+                      </div>
+                    </div>
+                    <motion.button
+                      className="w-4 h-4 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400"
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
+                    >
+                      <X size={8} />
+                    </motion.button>
+                  </div>
+
+                  {/* Content */}
+                  <div className="px-3 pb-3">
+                    <p className="text-xs text-gray-700 dark:text-gray-300 mb-2">
+                      Session expires in 10 minutes. Extend now to avoid penalties.
+                    </p>
+                    
+                    {/* Action buttons */}
+                    <div className="flex space-x-1">
+                      <motion.button
+                        className="flex-1 px-2 py-1 bg-primary-400 text-white text-xs font-bold rounded"
+                        whileHover={{ scale: 1.02, backgroundColor: "#004A5C" }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        Extend
+                      </motion.button>
+                      <motion.button
+                        className="px-2 py-1 text-gray-500 dark:text-gray-400 text-xs font-bold rounded border border-gray-200 dark:border-gray-600"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        Dismiss
+                      </motion.button>
+                    </div>
+                  </div>
+
+                  {/* Progress indicator */}
                   <motion.div
-                    animate={{
-                      rotate: [0, -10, 10, -10, 0],
-                      scale: [1, 1.1, 1, 1.1, 1]
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut"
-                    }}
-                  >
-                    <Bell size={18} />
-                  </motion.div>
-                  <span>Show Notification</span>
-                  <motion.div
-                    className="w-2 h-2 bg-red-400 rounded-full"
-                    animate={{
-                      scale: [1, 1.3, 1],
-                      opacity: [1, 0.7, 1]
-                    }}
-                    transition={{
-                      duration: 1.5,
-                      repeat: Infinity
-                    }}
+                    className="h-1 bg-orange-400"
+                    animate={{ width: ["100%", "0%", "100%"] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
                   />
-                </motion.button>
+                </motion.div>
               </div>
             </motion.div>
 
