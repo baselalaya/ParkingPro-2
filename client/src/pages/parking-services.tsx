@@ -489,13 +489,6 @@ export default function ParkingServices() {
                       </span>
                     </>
                   )}
-                  <motion.div
-                    className="absolute inset-0 rounded-2xl border-2 border-white/30"
-                    animate={{
-                      opacity: [0, 1, 0]
-                    }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  />
                 </motion.button>
               </motion.div>
             </AnimatePresence>
