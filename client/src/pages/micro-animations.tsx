@@ -373,188 +373,85 @@ export default function MicroAnimations() {
             </p>
             <div className="flex justify-center">
               <motion.button
-                className="relative px-10 py-5 bg-gradient-to-r from-primary-400 to-primary-500 rounded-2xl text-white shadow-lg overflow-hidden border border-primary-300/20"
+                className="relative px-8 py-4 bg-primary-400 rounded-full text-white shadow-sm overflow-hidden"
                 whileHover={{ 
                   scale: 1.02,
-                  boxShadow: "0 20px 40px rgba(0, 80, 96, 0.3)",
-                  background: "linear-gradient(135deg, #005060 0%, #004A5C 100%)"
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                 }}
                 whileTap={{ 
                   scale: 0.98,
-                  boxShadow: "0 8px 20px rgba(0, 80, 96, 0.2)"
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
                 }}
                 onClick={handleParkingDemo}
               >
-                {/* Premium Background Gradient Overlay */}
+                {/* Parking Zone */}
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"
+                  className="absolute left-4 top-1/2 transform -translate-y-1/2 w-8 h-6 border-2 border-white/40 rounded flex items-center justify-center"
                   animate={isParking ? {
-                    opacity: [0.1, 0.2, 0.1]
+                    borderColor: ["rgba(255,255,255,0.4)", "rgba(0,218,178,0.8)", "rgba(0,218,178,0.8)"]
                   } : {}}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-
-                {/* Smart Parking Zone Indicator */}
-                <motion.div
-                  className="absolute left-5 top-1/2 transform -translate-y-1/2 flex flex-col items-center space-y-1"
+                  transition={{ duration: 0.3, delay: 2.5 }}
                 >
-                  {/* Parking Spot Frame */}
-                  <motion.div
-                    className="w-10 h-7 border-2 rounded-md relative"
-                    animate={isParking ? {
-                      borderColor: ["rgba(255,255,255,0.3)", "rgba(0,218,178,1)", "rgba(0,218,178,0.6)"]
-                    } : {
-                      borderColor: "rgba(255,255,255,0.3)"
-                    }}
-                    transition={{ duration: 0.6, delay: 2.2 }}
-                  >
-                    {/* Zone Label */}
-                    <motion.div
-                      className="absolute -top-3 left-1/2 transform -translate-x-1/2 text-xs font-medium text-white/80"
-                      animate={isParking ? {
-                        color: ["rgba(255,255,255,0.8)", "rgba(0,218,178,1)", "rgba(0,218,178,0.9)"]
-                      } : {}}
-                      transition={{ duration: 0.6, delay: 2.5 }}
-                    >
-                      A1
-                    </motion.div>
-                    
-                    {/* Success Check */}
-                    <AnimatePresence>
-                      {isParking && (
-                        <motion.div
-                          className="absolute inset-0 flex items-center justify-center"
-                          initial={{ scale: 0, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          exit={{ scale: 0, opacity: 0 }}
-                          transition={{ duration: 0.4, delay: 2.8 }}
-                        >
-                          <motion.div
-                            className="w-3 h-3 bg-secondary-400 rounded-full flex items-center justify-center"
-                            animate={{
-                              boxShadow: [
-                                "0 0 0 0 rgba(0,218,178,0.4)",
-                                "0 0 0 8px rgba(0,218,178,0)",
-                                "0 0 0 0 rgba(0,218,178,0)"
-                              ]
-                            }}
-                            transition={{ duration: 1.5, repeat: 2 }}
-                          >
-                            <Check size={8} className="text-white" />
-                          </motion.div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </motion.div>
+                  <AnimatePresence>
+                    {isParking && (
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        exit={{ scale: 0 }}
+                        transition={{ duration: 0.2, delay: 2.8 }}
+                      >
+                        <Check size={12} className="text-secondary-400" />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </motion.div>
 
-                {/* Enhanced Car Animation */}
+                {/* Car and Text */}
                 <motion.div
-                  className="flex items-center justify-center space-x-3 relative z-10"
+                  className="flex items-center space-x-2"
                   animate={isParking ? {
-                    x: [0, -25, -25, 0]
+                    x: [0, -20, -20, 0]
                   } : {}}
                   transition={{ 
-                    duration: 3.5, 
-                    times: [0, 0.5, 0.8, 1],
-                    ease: [0.4, 0, 0.2, 1]
+                    duration: 3, 
+                    times: [0, 0.6, 0.8, 1],
+                    ease: "easeInOut"
                   }}
                 >
-                  {/* Car Icon with Premium Animation */}
                   <motion.div
-                    className="relative"
                     animate={isParking ? {
-                      rotate: [0, -12, 0, 0],
-                      scale: [1, 0.95, 0.95, 1]
+                      rotate: [0, -10, 0, 0]
                     } : {}}
                     transition={{ 
-                      duration: 3.5,
-                      times: [0, 0.5, 0.8, 1],
-                      ease: [0.4, 0, 0.2, 1]
+                      duration: 3,
+                      times: [0, 0.6, 0.8, 1]
                     }}
                   >
-                    <Car size={24} className="drop-shadow-sm" />
-                    
-                    {/* Car Glow Effect */}
-                    <motion.div
-                      className="absolute inset-0 blur-md"
-                      animate={isParking ? {
-                        opacity: [0, 0.3, 0]
-                      } : { opacity: 0 }}
-                      transition={{ duration: 3.5 }}
-                    >
-                      <Car size={24} className="text-secondary-400" />
-                    </motion.div>
+                    <Car size={20} />
                   </motion.div>
-
-                  {/* Enhanced Text with Status */}
-                  <div className="text-center">
-                    <motion.span 
-                      className="font-semibold text-lg tracking-wide"
-                      animate={isParking ? {
-                        color: ["#ffffff", "#00DAB2", "#ffffff"]
-                      } : {}}
-                      transition={{ duration: 3.5 }}
-                    >
-                      {isParking ? "Securing Spot..." : "Smart Parking"}
-                    </motion.span>
-                    <motion.div
-                      className="text-xs text-white/70 mt-1"
-                      animate={isParking ? {
-                        opacity: [0.7, 1, 0.7]
-                      } : {}}
-                      transition={{ duration: 2, repeat: Infinity }}
-                    >
-                      {isParking ? "AI-Guided" : "Find • Reserve • Park"}
-                    </motion.div>
-                  </div>
+                  <span className="font-medium">
+                    {isParking ? "Parking..." : "Find Parking"}
+                  </span>
                 </motion.div>
 
-                {/* Premium Success Wave Effect */}
+                {/* Success Effect */}
                 <AnimatePresence>
                   {isParking && (
-                    <>
-                      <motion.div
-                        className="absolute inset-0 bg-secondary-400/15 rounded-2xl"
-                        initial={{ scale: 0, opacity: 0 }}
-                        animate={{ 
-                          scale: [0, 1.2, 1.5],
-                          opacity: [0, 0.8, 0]
-                        }}
-                        exit={{ opacity: 0 }}
-                        transition={{ 
-                          duration: 1.2,
-                          delay: 2.6,
-                          ease: "easeOut"
-                        }}
-                      />
-                      <motion.div
-                        className="absolute inset-0 bg-secondary-400/10 rounded-2xl"
-                        initial={{ scale: 0, opacity: 0 }}
-                        animate={{ 
-                          scale: [0, 1.1, 1.3],
-                          opacity: [0, 0.6, 0]
-                        }}
-                        exit={{ opacity: 0 }}
-                        transition={{ 
-                          duration: 1,
-                          delay: 2.8,
-                          ease: "easeOut"
-                        }}
-                      />
-                    </>
+                    <motion.div
+                      className="absolute inset-0 bg-secondary-400/20 rounded-full"
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ 
+                        scale: [0, 1.2],
+                        opacity: [0, 0.6, 0]
+                      }}
+                      exit={{ opacity: 0 }}
+                      transition={{ 
+                        duration: 0.6,
+                        delay: 2.7
+                      }}
+                    />
                   )}
                 </AnimatePresence>
-
-                {/* Corner Accent */}
-                <motion.div
-                  className="absolute top-2 right-2 w-2 h-2 bg-secondary-400/60 rounded-full"
-                  animate={{
-                    opacity: [0.6, 1, 0.6],
-                    scale: [1, 1.2, 1]
-                  }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                />
               </motion.button>
             </div>
           </motion.div>
