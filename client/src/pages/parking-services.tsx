@@ -97,7 +97,7 @@ export default function ParkingServices() {
                   </select>
                 </div>
                 <motion.button
-                  className="px-6 py-4 bg-white dark:bg-gray-600 border-2 border-gray-200 dark:border-gray-600 rounded-2xl flex items-center space-x-2 text-primary-400 shadow-sm font-medium"
+                  className="px-6 py-4 bg-white dark:bg-gray-600 border-2 border-gray-200 dark:border-gray-600 rounded-2xl flex items-center space-x-2 text-primary-400 shadow-sm font-bold"
                   whileHover={{ 
                     scale: 1.05,
                     backgroundColor: "#F7F8F9",
@@ -160,7 +160,7 @@ export default function ParkingServices() {
                 {['Plate Details', 'License Number', 'Traffic Code Number', 'Fine Number'].map((tab, index) => (
                   <motion.button
                     key={tab}
-                    className={`py-3 px-1 border-b-2 font-medium text-sm ${
+                    className={`py-3 px-1 border-b-2 font-bold text-sm ${
                       index === 0 
                         ? 'border-primary-400 text-primary-400' 
                         : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
@@ -177,7 +177,7 @@ export default function ParkingServices() {
             {/* Form Fields */}
             <div className="grid grid-cols-2 gap-4">
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Country/Emirate
                 </label>
                 <select
@@ -194,7 +194,7 @@ export default function ParkingServices() {
               </motion.div>
 
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Plate Category
                 </label>
                 <select
@@ -213,7 +213,7 @@ export default function ParkingServices() {
 
             <div className="grid grid-cols-2 gap-4">
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Plate Code
                 </label>
                 <select className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-400 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
@@ -222,7 +222,7 @@ export default function ParkingServices() {
               </motion.div>
 
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Plate Number
                 </label>
                 <motion.input
@@ -247,7 +247,7 @@ export default function ParkingServices() {
                 {['Plate Details', 'License Number', 'Traffic Code Number', 'Fine Number'].map((tab, index) => (
                   <motion.button
                     key={tab}
-                    className={`py-3 px-1 border-b-2 font-medium text-sm ${
+                    className={`py-3 px-1 border-b-2 font-bold text-sm ${
                       index === 0 
                         ? 'border-primary-400 text-primary-400' 
                         : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
@@ -264,7 +264,7 @@ export default function ParkingServices() {
             {/* Form Fields */}
             <div className="grid grid-cols-2 gap-4">
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Country/Emirate
                 </label>
                 <select
@@ -281,7 +281,7 @@ export default function ParkingServices() {
               </motion.div>
 
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Plate Category
                 </label>
                 <select
@@ -300,7 +300,7 @@ export default function ParkingServices() {
 
             <div className="grid grid-cols-2 gap-4">
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Plate Code
                 </label>
                 <select className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-400 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
@@ -309,7 +309,7 @@ export default function ParkingServices() {
               </motion.div>
 
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Fine Number
                 </label>
                 <motion.input
@@ -374,7 +374,7 @@ export default function ParkingServices() {
                     className={`flex-1 px-4 py-3 rounded-full text-sm transition-all duration-300 ${
                       activeService === service.id
                         ? 'bg-white text-primary-400 shadow-md font-bold'
-                        : 'text-white/80 hover:text-white font-medium'
+                        : 'text-white/80 hover:text-white font-bold'
                     }`}
                     onClick={() => setActiveService(service.id)}
                     whileHover={{ scale: 1.02 }}
@@ -652,7 +652,7 @@ export default function ParkingServices() {
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
             >
               <Shield size={20} />
-              <span className="font-medium">
+              <span className="font-bold">
                 {activeService === 'parking' ? 'Parking session started!' :
                  activeService === 'later' ? 'Search completed!' : 'Fine payment processed!'}
               </span>

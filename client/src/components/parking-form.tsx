@@ -127,7 +127,7 @@ export default function ParkingForm() {
         {/* Search Button */}
         <motion.button 
           type="submit" 
-          className="w-full bg-primary-400 text-white py-4 rounded-full text-lg font-semibold transform transition-all duration-300 group relative overflow-hidden shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full bg-primary-400 text-white py-4 rounded-full text-lg font-bold transform transition-all duration-300 group relative overflow-hidden shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
           whileHover={!isSubmitting ? { 
             scale: 1.02,
             boxShadow: "0 12px 35px rgba(0, 80, 96, 0.3)"

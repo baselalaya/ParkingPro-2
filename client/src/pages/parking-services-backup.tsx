@@ -1,28 +1,26 @@
-import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { Link } from 'wouter';
-import { ArrowLeft, MapPin, Clock, CreditCard, AlertCircle, Search, Car, Receipt, Shield, ChevronDown, Timer } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Car, MapPin, Clock, ChevronDown, Search, Receipt, Shield, Timer, Check } from 'lucide-react';
 
 export default function ParkingServices() {
   const [activeService, setActiveService] = useState('parking');
   const [selectedZone, setSelectedZone] = useState('');
   const [selectedDuration, setSelectedDuration] = useState('');
-  const [plateNumber, setPlateNumber] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState('Dubai');
+  const [selectedCountry, setSelectedCountry] = useState('UAE');
   const [selectedCategory, setSelectedCategory] = useState('Private');
+  const [plateNumber, setPlateNumber] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
 
   const services = [
     { id: 'parking', label: 'Pay for Parking', icon: Car },
-    { id: 'later', label: 'Pay Later', icon: Clock },
+    { id: 'later', label: 'Pay Later', icon: Search },
     { id: 'fines', label: 'Pay Fines', icon: Receipt }
   ];
 
-  const zones = ['Zone A', 'Zone B', 'Zone C', 'Zone D'];
   const durations = ['30 minutes', '1 hour', '2 hours', '4 hours', '8 hours'];
-  const countries = ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman'];
-  const categories = ['Private', 'Commercial', 'Government'];
+  const countries = ['UAE', 'Saudi Arabia', 'Qatar', 'Kuwait', 'Bahrain', 'Oman'];
+  const categories = ['Private', 'Commercial', 'Government', 'Diplomatic'];
 
   const handleSubmit = () => {
     setIsProcessing(true);
@@ -99,7 +97,7 @@ export default function ParkingServices() {
                   </select>
                 </div>
                 <motion.button
-                  className="px-6 py-4 bg-white dark:bg-gray-600 border-2 border-gray-200 dark:border-gray-600 rounded-2xl flex items-center space-x-2 text-primary-400 shadow-sm font-medium"
+                  className="px-6 py-4 bg-white dark:bg-gray-600 border-2 border-gray-200 dark:border-gray-600 rounded-2xl flex items-center space-x-2 text-primary-400 shadow-sm font-bold"
                   whileHover={{ 
                     scale: 1.05,
                     backgroundColor: "#F7F8F9",
@@ -162,7 +160,7 @@ export default function ParkingServices() {
                 {['Plate Details', 'License Number', 'Traffic Code Number', 'Fine Number'].map((tab, index) => (
                   <motion.button
                     key={tab}
-                    className={`py-3 px-1 border-b-2 font-medium text-sm ${
+                    className={`py-3 px-1 border-b-2 font-bold text-sm ${
                       index === 0 
                         ? 'border-primary-400 text-primary-400' 
                         : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
@@ -179,7 +177,7 @@ export default function ParkingServices() {
             {/* Form Fields */}
             <div className="grid grid-cols-2 gap-4">
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Country/Emirate
                 </label>
                 <select
@@ -196,7 +194,7 @@ export default function ParkingServices() {
               </motion.div>
 
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Plate Category
                 </label>
                 <select
@@ -215,7 +213,7 @@ export default function ParkingServices() {
 
             <div className="grid grid-cols-2 gap-4">
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Plate Code
                 </label>
                 <select className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-400 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
@@ -224,7 +222,7 @@ export default function ParkingServices() {
               </motion.div>
 
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Plate Number
                 </label>
                 <motion.input
@@ -249,12 +247,13 @@ export default function ParkingServices() {
                 {['Plate Details', 'License Number', 'Traffic Code Number', 'Fine Number'].map((tab, index) => (
                   <motion.button
                     key={tab}
-                    className={`py-3 px-1 border-b-2 font-medium text-sm ${
+                    className={`py-3 px-1 border-b-2 font-bold text-sm ${
                       index === 0 
                         ? 'border-primary-400 text-primary-400' 
                         : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
                     }`}
                     whileHover={{ y: -2 }}
+                    whileTap={{ y: 0 }}
                   >
                     {tab}
                   </motion.button>
@@ -262,9 +261,10 @@ export default function ParkingServices() {
               </div>
             </div>
 
+            {/* Form Fields */}
             <div className="grid grid-cols-2 gap-4">
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Country/Emirate
                 </label>
                 <select
@@ -281,7 +281,7 @@ export default function ParkingServices() {
               </motion.div>
 
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Plate Category
                 </label>
                 <select
@@ -300,7 +300,7 @@ export default function ParkingServices() {
 
             <div className="grid grid-cols-2 gap-4">
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
                   Plate Code
                 </label>
                 <select className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-400 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
@@ -309,40 +309,17 @@ export default function ParkingServices() {
               </motion.div>
 
               <motion.div variants={itemVariants}>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Plate Number
+                <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
+                  Fine Number
                 </label>
                 <motion.input
                   type="text"
-                  placeholder="Enter plate number"
-                  value={plateNumber}
-                  onChange={(e) => setPlateNumber(e.target.value)}
+                  placeholder="Enter fine number"
                   className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-400 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   whileFocus={{ scale: 1.02 }}
                 />
               </motion.div>
             </div>
-
-            {/* View All Link */}
-            <motion.div
-              className="text-right"
-              variants={itemVariants}
-            >
-              <motion.a
-                href="#"
-                className="text-sm text-primary-400 hover:text-primary-300 flex items-center justify-end space-x-1"
-                whileHover={{ x: 5 }}
-              >
-                <span>To check all Fine's</span>
-                <span className="font-semibold">View All</span>
-                <motion.span
-                  animate={{ x: [0, 3, 0] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                >
-                  →
-                </motion.span>
-              </motion.a>
-            </motion.div>
           </div>
         );
 
@@ -352,37 +329,317 @@ export default function ParkingServices() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
+    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-gray-900 dark:to-gray-800">
+      {/* Hero Section */}
       <motion.div
-        className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700"
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.3 }}
+        className="relative bg-primary-400 text-white"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
       >
-        <div className="max-w-4xl mx-auto px-4 py-4">
-          <div className="flex items-center space-x-4">
-            <Link href="/micro-animations">
-              <motion.button
-                className="p-2 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300"
-                whileHover={{ scale: 1.05, backgroundColor: "#F3F4F6" }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <ArrowLeft size={20} />
-              </motion.button>
-            </Link>
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-                Parking Services Demo
-              </h1>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
-                Interactive components with micro-animations
-              </p>
-            </div>
-          </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-500/80 to-secondary-400/80" />
+        <div className="relative max-w-7xl mx-auto px-4 py-16 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              Smart Parking Services
+            </h1>
+            <p className="text-xl text-white/90 max-w-2xl mx-auto leading-relaxed">
+              Experience seamless parking management with our comprehensive digital platform. 
+              Pay for parking, manage fines, and track your parking history - all in one place.
+            </p>
+          </motion.div>
         </div>
       </motion.div>
 
+      <div className="max-w-4xl mx-auto px-4 py-8">
+        <motion.div
+          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          {/* Service Tabs */}
+          <div className="p-8 pb-6">
+            <motion.div
+              variants={itemVariants}
+            >
+              <div className="bg-primary-400 rounded-full p-1 flex">
+                {services.map((service) => (
+                  <motion.button
+                    key={service.id}
+                    className={`flex-1 px-4 py-3 rounded-full text-sm transition-all duration-300 ${
+                      activeService === service.id
+                        ? 'bg-white text-primary-400 shadow-md font-bold'
+                        : 'text-white/80 hover:text-white font-bold'
+                    }`}
+                    onClick={() => setActiveService(service.id)}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    layout
+                  >
+                    <motion.div
+                      className="flex items-center justify-center"
+                      animate={{
+                        scale: activeService === service.id ? 1.05 : 1
+                      }}
+                    >
+                      <span>{service.label}</span>
+                    </motion.div>
+                  </motion.button>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Form Content */}
+          <div className="px-8 pb-8">
+            <div className="space-y-6">
+              {/* Content Section */}
+              <div className="bg-gray-50 dark:bg-gray-700/50 rounded-2xl p-6 border border-gray-200 dark:border-gray-600 relative">
+                {/* Loading Overlay */}
+                <AnimatePresence>
+                  {isProcessing && (
+                    <motion.div
+                      className="absolute inset-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl flex items-center justify-center z-10"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <div className="text-center">
+                        {/* Service-specific loading content */}
+                        {activeService === 'parking' && (
+                          <>
+                            <motion.h3 
+                              className="text-lg font-bold text-gray-900 dark:text-white mb-2"
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ delay: 0.1 }}
+                            >
+                              Activating Parking Session
+                            </motion.h3>
+                            <motion.p 
+                              className="text-sm text-gray-600 dark:text-gray-400 mb-6"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              transition={{ delay: 0.2 }}
+                            >
+                              Connecting to parking zone system...
+                            </motion.p>
+                            {/* Parking Meter Animation */}
+                            <div className="flex justify-center space-x-1 mb-4">
+                              {[0, 1, 2, 3, 4].map((i) => (
+                                <motion.div
+                                  key={i}
+                                  className="w-2 h-8 bg-gray-300 dark:bg-gray-600 rounded-sm"
+                                  animate={{
+                                    backgroundColor: i <= 2 ? "#00ADB5" : "#E5E7EB",
+                                    height: [32, 24, 32]
+                                  }}
+                                  transition={{
+                                    duration: 1.5,
+                                    repeat: Infinity,
+                                    delay: i * 0.3,
+                                    ease: "easeInOut"
+                                  }}
+                                />
+                              ))}
+                            </div>
+                          </>
+                        )}
+
+                        {activeService === 'later' && (
+                          <>
+                            <motion.h3 
+                              className="text-lg font-bold text-gray-900 dark:text-white mb-2"
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ delay: 0.1 }}
+                            >
+                              Searching Records
+                            </motion.h3>
+                            <motion.p 
+                              className="text-sm text-gray-600 dark:text-gray-400 mb-6"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              transition={{ delay: 0.2 }}
+                            >
+                              Looking up your vehicle information...
+                            </motion.p>
+                            {/* Search Animation */}
+                            <div className="relative w-20 h-20 mx-auto mb-4">
+                              <motion.div
+                                className="absolute inset-0 border-2 border-primary-400 rounded-full"
+                                animate={{
+                                  scale: [1, 1.2, 1],
+                                  opacity: [0.3, 0.8, 0.3]
+                                }}
+                                transition={{
+                                  duration: 2,
+                                  repeat: Infinity,
+                                  ease: "easeInOut"
+                                }}
+                              />
+                              <motion.div
+                                className="absolute inset-2 border border-primary-400 rounded-full"
+                                animate={{
+                                  scale: [1, 1.1, 1],
+                                  opacity: [0.5, 1, 0.5]
+                                }}
+                                transition={{
+                                  duration: 2,
+                                  repeat: Infinity,
+                                  delay: 0.5,
+                                  ease: "easeInOut"
+                                }}
+                              />
+                              <Search size={20} className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-primary-400" />
+                            </div>
+                          </>
+                        )}
+
+                        {activeService === 'fines' && (
+                          <>
+                            <motion.h3 
+                              className="text-lg font-bold text-gray-900 dark:text-white mb-2"
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ delay: 0.1 }}
+                            >
+                              Processing Payment
+                            </motion.h3>
+                            <motion.p 
+                              className="text-sm text-gray-600 dark:text-gray-400 mb-6"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              transition={{ delay: 0.2 }}
+                            >
+                              Securing your fine payment...
+                            </motion.p>
+                            {/* Payment Progress Animation */}
+                            <div className="flex justify-center space-x-3 mb-4">
+                              <motion.div
+                                className="w-8 h-8 border-2 border-primary-400 rounded-full flex items-center justify-center"
+                                animate={{
+                                  borderColor: ["#00ADB5", "#00DAB2", "#00ADB5"],
+                                  scale: [1, 1.1, 1]
+                                }}
+                                transition={{
+                                  duration: 1.5,
+                                  repeat: Infinity,
+                                  ease: "easeInOut"
+                                }}
+                              >
+                                <Receipt size={16} className="text-primary-400" />
+                              </motion.div>
+                              <motion.div
+                                className="flex items-center space-x-1"
+                                animate={{
+                                  opacity: [0.3, 1, 0.3]
+                                }}
+                                transition={{
+                                  duration: 1.5,
+                                  repeat: Infinity
+                                }}
+                              >
+                                {[0, 1, 2].map((i) => (
+                                  <motion.div
+                                    key={i}
+                                    className="w-1 h-1 bg-primary-400 rounded-full"
+                                    animate={{
+                                      scale: [1, 1.5, 1],
+                                      opacity: [0.5, 1, 0.5]
+                                    }}
+                                    transition={{
+                                      duration: 1,
+                                      repeat: Infinity,
+                                      delay: i * 0.2
+                                    }}
+                                  />
+                                ))}
+                              </motion.div>
+                              <motion.div
+                                className="w-8 h-8 border-2 border-gray-300 dark:border-gray-600 rounded-full flex items-center justify-center"
+                                animate={{
+                                  borderColor: ["#E5E7EB", "#00ADB5", "#E5E7EB"],
+                                  scale: [1, 1.05, 1]
+                                }}
+                                transition={{
+                                  duration: 1.5,
+                                  repeat: Infinity,
+                                  delay: 0.7,
+                                  ease: "easeInOut"
+                                }}
+                              >
+                                <Check size={16} className="text-gray-400" />
+                              </motion.div>
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Form Content with dimmed effect when processing */}
+                <motion.div
+                  animate={{
+                    opacity: isProcessing ? 0.3 : 1,
+                    scale: isProcessing ? 0.95 : 1
+                  }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {renderContent()}
+                </motion.div>
+              </div>
+
+              {/* Action Button */}
+              <motion.button
+                variants={itemVariants}
+                className={`w-full font-bold py-4 px-6 rounded-2xl transition-all duration-300 shadow-lg ${
+                  isProcessing 
+                    ? 'bg-gray-300 dark:bg-gray-600 cursor-not-allowed text-gray-500 dark:text-gray-400' 
+                    : 'bg-primary-400 hover:bg-primary-500 text-white hover:shadow-xl transform hover:scale-105'
+                }`}
+                whileHover={!isProcessing ? { scale: 1.02 } : {}}
+                whileTap={!isProcessing ? { scale: 0.98 } : {}}
+                onClick={handleSubmit}
+                disabled={isProcessing}
+                animate={{
+                  scale: isProcessing ? 0.95 : 1,
+                  opacity: isProcessing ? 0.7 : 1
+                }}
+              >
+                <motion.div 
+                  className="flex items-center justify-center space-x-2"
+                  whileHover={!isProcessing ? { x: 2 } : {}}
+                  transition={{ duration: 0.2 }}
+                >
+                  {isProcessing ? (
+                    <>
+                      <motion.div
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                      >
+                        <Timer size={20} />
+                      </motion.div>
+                      <span>Processing...</span>
+                    </>
+                  ) : (
+                    <span>
+                      {activeService === 'parking' ? 'Continue' : 
+                       activeService === 'later' ? 'Search' : 'Continue'}
+                    </span>
+                  )}
+                </motion.div>
+              </motion.button>
+            </div>
+          </div>
+        </motion.div>
 
         {/* Success Message */}
         <AnimatePresence>
@@ -395,7 +652,7 @@ export default function ParkingServices() {
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
             >
               <Shield size={20} />
-              <span className="font-medium">
+              <span className="font-bold">
                 {activeService === 'parking' ? 'Parking session started!' :
                  activeService === 'later' ? 'Search completed!' : 'Fine payment processed!'}
               </span>
