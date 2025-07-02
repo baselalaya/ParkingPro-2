@@ -399,10 +399,10 @@ export default function ParkingServices() {
                 {services.map((service) => (
                   <motion.button
                     key={service.id}
-                    className={`flex-1 px-4 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
+                    className={`flex-1 px-4 py-3 rounded-full text-sm transition-all duration-300 ${
                       activeService === service.id
-                        ? 'bg-white text-primary-400 shadow-md'
-                        : 'text-white/80 hover:text-white'
+                        ? 'bg-white text-primary-400 shadow-md font-bold'
+                        : 'text-white/80 hover:text-white font-medium'
                     }`}
                     onClick={() => setActiveService(service.id)}
                     whileHover={{ scale: 1.02 }}
