@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle } from 'lucide-react';
 import Preloader from '@/components/preloader';
 
 export default function MicroAnimations() {
@@ -29,6 +29,7 @@ export default function MicroAnimations() {
   const [ripples, setRipples] = useState<Array<{id: number, x: number, y: number}>>([]);
   const [magnetPosition, setMagnetPosition] = useState({ x: 0, y: 0 });
   const [isParking, setIsParking] = useState(false);
+  const [isPaymentFailed, setIsPaymentFailed] = useState(false);
 
   const handleLoadingDemo = () => {
     setIsLoading(true);
