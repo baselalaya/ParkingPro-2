@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard } from 'lucide-react';
 
 export default function AutoAnimationDemo() {
   // Core animation states
@@ -18,6 +18,9 @@ export default function AutoAnimationDemo() {
   const [showNotification, setShowNotification] = useState(false);
   const [primaryHovered, setPrimaryHovered] = useState(false);
   const [secondaryHovered, setSecondaryHovered] = useState(false);
+  const [toggleState, setToggleState] = useState(false);
+  const [sliderValue, setSliderValue] = useState(50);
+  const [cardSelected, setCardSelected] = useState(0);
 
   // Auto animation cycles
   useEffect(() => {
@@ -92,6 +95,29 @@ export default function AutoAnimationDemo() {
     intervals.push(setInterval(() => {
       setSecondaryHovered(prev => !prev);
     }, 5000));
+
+    // Toggle switch animation - every 3.5 seconds
+    intervals.push(setInterval(() => {
+      setToggleState(prev => !prev);
+    }, 3500));
+
+    // Slider animation - continuous sweep every 7 seconds
+    intervals.push(setInterval(() => {
+      let currentValue = 0;
+      const sliderInterval = setInterval(() => {
+        currentValue += 2;
+        setSliderValue(currentValue);
+        if (currentValue >= 100) {
+          clearInterval(sliderInterval);
+          setTimeout(() => setSliderValue(0), 500);
+        }
+      }, 50);
+    }, 7000));
+
+    // Card selection cycle - every 4.5 seconds
+    intervals.push(setInterval(() => {
+      setCardSelected(prev => (prev + 1) % 3);
+    }, 4500));
 
     return () => {
       intervals.forEach(clearInterval);
@@ -691,6 +717,160 @@ export default function AutoAnimationDemo() {
                     transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
                   />
                 </motion.div>
+              </div>
+            </motion.div>
+
+            {/* Toggle Switch Demo */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.2 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Toggle Switch
+              </h3>
+              <div className="flex-1 flex flex-col justify-center space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <Settings size={20} className="text-gray-500" />
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Auto-Lock Vehicle
+                    </span>
+                  </div>
+                  <motion.button
+                    className="relative w-12 h-6 rounded-full focus:outline-none transition-colors duration-300"
+                    animate={{
+                      backgroundColor: toggleState ? "#10B981" : "#E5E7EB"
+                    }}
+                    onClick={() => setToggleState(!toggleState)}
+                  >
+                    <motion.div
+                      className="absolute w-5 h-5 bg-white rounded-full shadow-md"
+                      animate={{
+                        x: toggleState ? 26 : 2,
+                        y: 2
+                      }}
+                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                    />
+                  </motion.button>
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                  Status: {toggleState ? "Enabled" : "Disabled"}
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Progress Slider Demo */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.3 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Progress Slider
+              </h3>
+              <div className="flex-1 flex flex-col justify-center space-y-4">
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Parking Duration
+                    </span>
+                    <span className="text-sm font-bold text-primary-400">
+                      {sliderValue}%
+                    </span>
+                  </div>
+                  <div className="relative w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <motion.div
+                      className="h-full bg-gradient-to-r from-primary-400 to-secondary-400 rounded-full"
+                      initial={{ width: "0%" }}
+                      animate={{ width: `${sliderValue}%` }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                    />
+                    <motion.div
+                      className="absolute top-0 w-8 h-2 bg-white/30 rounded-full"
+                      animate={{
+                        x: `${(sliderValue / 100) * 100}%`,
+                        opacity: sliderValue > 0 ? [0.5, 1, 0.5] : 0
+                      }}
+                      transition={{
+                        x: { duration: 0.3 },
+                        opacity: { duration: 1, repeat: Infinity }
+                      }}
+                    />
+                  </div>
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                  Auto-sweeping every 7 seconds
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Interactive Cards Demo */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.4 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Selection Cards
+              </h3>
+              <div className="flex-1 flex justify-center items-center">
+                <div className="flex space-x-3">
+                  {[
+                    { icon: Wifi, label: "Zone A", color: "#3B82F6" },
+                    { icon: CreditCard, label: "Payment", color: "#8B5CF6" },
+                    { icon: Settings, label: "Settings", color: "#EF4444" }
+                  ].map((item, index) => {
+                    const Icon = item.icon;
+                    const isSelected = cardSelected === index;
+                    return (
+                      <motion.div
+                        key={index}
+                        className="relative w-16 h-16 rounded-lg border-2 cursor-pointer flex flex-col items-center justify-center"
+                        animate={{
+                          borderColor: isSelected ? item.color : "#E5E7EB",
+                          backgroundColor: isSelected ? `${item.color}10` : "#FFFFFF",
+                          scale: isSelected ? 1.05 : 1
+                        }}
+                        transition={{ duration: 0.3 }}
+                        onClick={() => setCardSelected(index)}
+                      >
+                        <motion.div
+                          animate={{
+                            color: isSelected ? item.color : "#6B7280",
+                            scale: isSelected ? 1.1 : 1
+                          }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          <Icon size={20} />
+                        </motion.div>
+                        <motion.span
+                          className="text-xs font-medium mt-1"
+                          animate={{
+                            color: isSelected ? item.color : "#6B7280"
+                          }}
+                        >
+                          {item.label}
+                        </motion.span>
+                        {isSelected && (
+                          <motion.div
+                            className="absolute -top-1 -right-1 w-3 h-3 rounded-full"
+                            style={{ backgroundColor: item.color }}
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                          />
+                        )}
+                      </motion.div>
+                    );
+                  })}
+                </div>
               </div>
             </motion.div>
 
