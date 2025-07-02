@@ -702,56 +702,130 @@ export default function MicroAnimations() {
                 )}
               </motion.button>
               
-              {/* Radar Visualization */}
+              {/* Map Visualization with Magnifier */}
               {isFindingParking && (
                 <motion.div
-                  className="relative w-24 h-24 mx-auto"
+                  className="relative w-32 h-24 mx-auto bg-gray-100 rounded-lg overflow-hidden"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.8 }}
                 >
-                  {/* Radar circles */}
-                  {[1, 2, 3].map((i) => (
+                  {/* Map Grid Pattern */}
+                  <div className="absolute inset-0">
+                    {/* Horizontal lines */}
+                    {[0, 1, 2, 3].map((i) => (
+                      <div
+                        key={`h-${i}`}
+                        className="absolute w-full h-px bg-gray-300"
+                        style={{ top: `${25 * i}%` }}
+                      />
+                    ))}
+                    {/* Vertical lines */}
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <div
+                        key={`v-${i}`}
+                        className="absolute h-full w-px bg-gray-300"
+                        style={{ left: `${25 * i}%` }}
+                      />
+                    ))}
+                  </div>
+                  
+                  {/* Parking Spots */}
+                  {[
+                    { x: 15, y: 20, available: true },
+                    { x: 35, y: 40, available: false },
+                    { x: 60, y: 25, available: true },
+                    { x: 75, y: 60, available: false },
+                    { x: 25, y: 70, available: true }
+                  ].map((spot, index) => (
                     <motion.div
-                      key={i}
-                      className="absolute inset-0 border-2 border-primary-400/30 rounded-full"
+                      key={index}
+                      className={`absolute w-3 h-2 rounded-sm ${
+                        spot.available 
+                          ? 'bg-secondary-400' 
+                          : 'bg-red-400'
+                      }`}
+                      style={{ 
+                        left: `${spot.x}%`, 
+                        top: `${spot.y}%`,
+                        transform: 'translate(-50%, -50%)'
+                      }}
                       animate={{
-                        scale: [0.5, 1.5],
-                        opacity: [0.8, 0]
+                        scale: spot.available ? [1, 1.2, 1] : [1],
+                        opacity: spot.available ? [0.6, 1, 0.6] : [0.8]
                       }}
                       transition={{
                         duration: 2,
-                        repeat: Infinity,
-                        delay: i * 0.6
+                        repeat: spot.available ? Infinity : 0,
+                        delay: index * 0.3
                       }}
                     />
                   ))}
-                  {/* Center dot */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <motion.div
-                      className="w-3 h-3 bg-primary-400 rounded-full"
-                      animate={{
-                        scale: [1, 1.3, 1]
-                      }}
-                      transition={{
-                        duration: 1,
-                        repeat: Infinity
-                      }}
-                    />
-                  </div>
-                  {/* Sweep line */}
+                  
+                  {/* Magnifying Glass */}
                   <motion.div
-                    className="absolute top-1/2 left-1/2 w-10 h-0.5 bg-gradient-to-r from-primary-400 to-transparent origin-left"
-                    style={{ transformOrigin: 'left center' }}
+                    className="absolute w-8 h-8"
                     animate={{
-                      rotate: [0, 360]
+                      x: [10, 90, 90, 10, 10],
+                      y: [10, 10, 50, 50, 10]
+                    }}
+                    transition={{
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    {/* Magnifier circle */}
+                    <div className="relative w-6 h-6 border-2 border-primary-400 rounded-full bg-white/80 backdrop-blur-sm">
+                      {/* Magnifier handle */}
+                      <div className="absolute -bottom-1 -right-1 w-3 h-0.5 bg-primary-400 rounded-full transform rotate-45 origin-left"></div>
+                      
+                      {/* Magnified area effect */}
+                      <motion.div
+                        className="absolute inset-0 rounded-full bg-primary-400/20"
+                        animate={{
+                          scale: [1, 1.1, 1]
+                        }}
+                        transition={{
+                          duration: 1,
+                          repeat: Infinity
+                        }}
+                      />
+                    </div>
+                  </motion.div>
+                  
+                  {/* Search ripples */}
+                  <motion.div
+                    className="absolute inset-0"
+                    animate={{
+                      opacity: [0.3, 0.1, 0.3]
                     }}
                     transition={{
                       duration: 2,
-                      repeat: Infinity,
-                      ease: "linear"
+                      repeat: Infinity
                     }}
-                  />
+                  >
+                    {[1, 2].map((i) => (
+                      <motion.div
+                        key={i}
+                        className="absolute w-4 h-4 border border-primary-400/40 rounded-full"
+                        style={{
+                          left: '60%',
+                          top: '30%',
+                          transform: 'translate(-50%, -50%)'
+                        }}
+                        animate={{
+                          scale: [0.5, 2],
+                          opacity: [0.6, 0]
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          delay: i * 0.5
+                        }}
+                      />
+                    ))}
+                  </motion.div>
                 </motion.div>
               )}
             </div>
