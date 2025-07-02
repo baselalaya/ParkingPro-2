@@ -411,53 +411,32 @@ export default function ParkingServices() {
                       transition={{ duration: 0.3 }}
                     >
                       <div className="text-center">
-                        {/* Animated Loading Icon */}
-                        <motion.div
-                          className="mx-auto mb-4 w-16 h-16 bg-primary-400 rounded-2xl flex items-center justify-center shadow-lg"
-                          animate={{ 
-                            scale: [1, 1.1, 1],
-                            rotate: [0, 180, 360]
-                          }}
-                          transition={{ 
-                            duration: 2, 
-                            repeat: Infinity,
-                            ease: "easeInOut"
-                          }}
-                        >
-                          {activeService === 'parking' && <Car size={32} className="text-white" />}
-                          {activeService === 'later' && <Search size={32} className="text-white" />}
-                          {activeService === 'fines' && <Receipt size={32} className="text-white" />}
-                        </motion.div>
-                        
                         {/* Loading Text */}
-                        <motion.div
+                        <motion.h3 
+                          className="text-lg font-bold text-gray-900 dark:text-white mb-6"
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.2 }}
+                          transition={{ delay: 0.1 }}
                         >
-                          <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                            {activeService === 'parking' ? 'Processing Parking Request...' :
-                             activeService === 'later' ? 'Searching Records...' : 'Processing Fine Payment...'}
-                          </h3>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Please wait while we process your request
-                          </p>
-                        </motion.div>
+                          {activeService === 'parking' ? 'Processing...' :
+                           activeService === 'later' ? 'Searching...' : 'Processing...'}
+                        </motion.h3>
 
-                        {/* Progress Dots */}
-                        <div className="flex space-x-2 mt-6 justify-center">
+                        {/* Bouncing Dots Animation */}
+                        <div className="flex justify-center space-x-2">
                           {[0, 1, 2].map((i) => (
                             <motion.div
                               key={i}
-                              className="w-2 h-2 bg-primary-400 rounded-full"
+                              className="w-3 h-3 bg-primary-400 rounded-full"
                               animate={{
-                                scale: [1, 1.5, 1],
-                                opacity: [0.5, 1, 0.5]
+                                y: [0, -12, 0],
+                                opacity: [0.7, 1, 0.7]
                               }}
                               transition={{
-                                duration: 1,
+                                duration: 0.8,
                                 repeat: Infinity,
-                                delay: i * 0.2
+                                delay: i * 0.2,
+                                ease: "easeInOut"
                               }}
                             />
                           ))}
