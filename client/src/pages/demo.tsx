@@ -566,17 +566,55 @@ export default function MicroAnimations() {
               </div>
               <div className="flex justify-center items-center space-x-4">
                 <motion.button
-                  className="group relative w-10 h-10 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-xl shadow-sm border border-gray-200 dark:border-gray-600 hover:border-red-300 dark:hover:border-red-500 transition-all duration-300"
+                  className="group relative w-10 h-10 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-xl shadow-sm border border-gray-200 dark:border-gray-600 hover:border-red-300 dark:hover:border-red-500 transition-all duration-300 overflow-hidden"
                   whileHover={{ 
                     scale: 1.1,
                     backgroundColor: "#FEF2F2",
                     borderColor: "#FCA5A5",
                     boxShadow: "0 6px 20px rgba(239, 68, 68, 0.15)"
                   }}
-                  whileTap={{ scale: 0.9 }}
-                  onClick={() => setCounter(Math.max(0, counter - 1))}
+                  whileTap={{ 
+                    scale: 0.9,
+                    backgroundColor: "#FEE2E2"
+                  }}
+                  onClick={() => {
+                    setCounter(Math.max(0, counter - 1));
+                    // Add ripple effect
+                    const ripple = { id: Date.now(), x: 20, y: 20 };
+                    setRipples(prev => [...prev, ripple]);
+                    setTimeout(() => {
+                      setRipples(prev => prev.filter(r => r.id !== ripple.id));
+                    }, 600);
+                  }}
                 >
-                  <span className="text-lg font-bold group-hover:text-red-500 transition-colors">−</span>
+                  <span className="text-lg font-bold group-hover:text-red-500 transition-colors relative z-10">−</span>
+                  
+                  {/* Click effect */}
+                  <motion.div
+                    className="absolute inset-0 bg-red-400/20 rounded-xl"
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 0, opacity: 0 }}
+                    whileTap={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.2 }}
+                  />
+                  
+                  {/* Ripple effects */}
+                  <AnimatePresence>
+                    {ripples.map((ripple) => (
+                      <motion.div
+                        key={ripple.id}
+                        className="absolute w-2 h-2 bg-red-400/30 rounded-full"
+                        style={{
+                          left: ripple.x - 4,
+                          top: ripple.y - 4,
+                        }}
+                        initial={{ scale: 0, opacity: 1 }}
+                        animate={{ scale: 4, opacity: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.6 }}
+                      />
+                    ))}
+                  </AnimatePresence>
                 </motion.button>
                 
                 <div className="px-3 py-2 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600">
@@ -586,24 +624,65 @@ export default function MicroAnimations() {
                 </div>
                 
                 <motion.button
-                  className="group relative w-10 h-10 bg-primary-400 text-white rounded-xl shadow-sm border border-primary-500 hover:border-secondary-400 transition-all duration-300"
+                  className="group relative w-10 h-10 bg-primary-400 text-white rounded-xl shadow-sm border border-primary-500 hover:border-secondary-400 transition-all duration-300 overflow-hidden"
                   whileHover={{ 
                     scale: 1.1,
                     backgroundColor: "#00C4A7", 
                     borderColor: "#00DAB2",
                     boxShadow: "0 6px 20px rgba(0, 218, 178, 0.2)"
                   }}
-                  whileTap={{ scale: 0.9 }}
-                  onClick={() => setCounter(counter + 1)}
+                  whileTap={{ 
+                    scale: 0.9,
+                    backgroundColor: "#004A5C"
+                  }}
+                  onClick={() => {
+                    setCounter(counter + 1);
+                    // Add ripple effect
+                    const ripple = { id: Date.now(), x: 20, y: 20 };
+                    setRipples(prev => [...prev, ripple]);
+                    setTimeout(() => {
+                      setRipples(prev => prev.filter(r => r.id !== ripple.id));
+                    }, 600);
+                  }}
                 >
-                  <span className="text-lg font-bold">+</span>
+                  <span className="text-lg font-bold relative z-10">+</span>
+                  
+                  {/* Click effect */}
+                  <motion.div
+                    className="absolute inset-0 bg-secondary-400/30 rounded-xl"
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 0, opacity: 0 }}
+                    whileTap={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.2 }}
+                  />
+                  
+                  {/* Success pulse */}
                   <motion.div
                     className="absolute inset-0 rounded-xl border border-white/30"
                     animate={{
-                      opacity: [0, 1, 0]
+                      opacity: [0, 1, 0],
+                      scale: [0.8, 1, 0.8]
                     }}
                     transition={{ duration: 2, repeat: Infinity }}
                   />
+                  
+                  {/* Ripple effects */}
+                  <AnimatePresence>
+                    {ripples.map((ripple) => (
+                      <motion.div
+                        key={ripple.id}
+                        className="absolute w-2 h-2 bg-secondary-400/40 rounded-full"
+                        style={{
+                          left: ripple.x - 4,
+                          top: ripple.y - 4,
+                        }}
+                        initial={{ scale: 0, opacity: 1 }}
+                        animate={{ scale: 4, opacity: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.6 }}
+                      />
+                    ))}
+                  </AnimatePresence>
                 </motion.button>
               </div>
             </div>
