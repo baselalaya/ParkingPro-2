@@ -648,7 +648,7 @@ export default function MicroAnimations() {
             </div>
           </motion.div>
 
-          {/* Notification Bell */}
+          {/* Enhanced Notification Demo */}
           <motion.div
             className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
             variants={cardVariants}
@@ -657,28 +657,38 @@ export default function MicroAnimations() {
             transition={{ duration: 0.3, delay: 1.0 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-              Notification Bell
+              Parking Notification
             </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Professional notification with parking-specific content and branding
+            </p>
             <div className="text-center">
               <motion.button
-                className="px-6 py-3 bg-secondary-100 text-primary-400 rounded-full font-medium text-sm shadow-sm"
+                className="px-8 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
                 whileHover={{ 
                   scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 218, 178, 0.2)"
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                 }}
                 whileTap={{ 
                   scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 218, 178, 0.1)"
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
                 }}
                 onClick={handleNotification}
               >
                 <motion.div
-                  animate={showNotification ? { rotate: [0, -20, 20, -20, 20, 0] } : {}}
-                  transition={{ duration: 0.5 }}
+                  animate={showNotification ? { 
+                    rotate: [0, -15, 15, -15, 15, 0],
+                    scale: [1, 1.1, 1]
+                  } : {}}
+                  transition={{ duration: 0.6 }}
                 >
-                  <Bell size={24} />
+                  <Bell size={18} />
                 </motion.div>
+                <span>Show Parking Alert</span>
               </motion.button>
+              <p className="text-xs text-gray-500 mt-3">
+                Enhanced design with car icon, zone info, and action buttons
+              </p>
             </div>
           </motion.div>
 
