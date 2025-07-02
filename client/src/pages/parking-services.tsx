@@ -55,7 +55,7 @@ export default function ParkingServices() {
           <div className="space-y-6">
             {/* Parking Zone */}
             <motion.div variants={itemVariants}>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-3">
                 Parking Zone
               </label>
               <div className="relative">
@@ -64,13 +64,13 @@ export default function ParkingServices() {
                   placeholder="Enter Your Zone Code"
                   value={selectedZone}
                   onChange={(e) => setSelectedZone(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-400 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  whileFocus={{ scale: 1.02 }}
-                  transition={{ type: "spring", stiffness: 300 }}
+                  className="w-full px-5 py-4 border-2 border-gray-200 dark:border-gray-600 rounded-2xl focus:ring-0 focus:border-primary-400 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-lg shadow-sm transition-all duration-300"
+                  whileFocus={{ scale: 1.02, borderColor: "#00DAB2" }}
+                  transition={{ duration: 0.2 }}
                 />
                 <motion.div
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2"
-                  whileHover={{ scale: 1.1, rotate: 90 }}
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 p-2 rounded-xl bg-primary-400/10"
+                  whileHover={{ scale: 1.1, rotate: 15 }}
                   whileTap={{ scale: 0.9 }}
                 >
                   <MapPin size={20} className="text-primary-400" />
@@ -80,15 +80,15 @@ export default function ParkingServices() {
 
             {/* Duration */}
             <motion.div variants={itemVariants}>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-3">
                 Duration
               </label>
-              <div className="flex space-x-3">
+              <div className="flex space-x-4">
                 <div className="flex-1">
                   <select
                     value={selectedDuration}
                     onChange={(e) => setSelectedDuration(e.target.value)}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-400 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white appearance-none"
+                    className="w-full px-5 py-4 border-2 border-gray-200 dark:border-gray-600 rounded-2xl focus:ring-0 focus:border-primary-400 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-lg appearance-none shadow-sm transition-all duration-300"
                   >
                     <option value="">Select duration</option>
                     {durations.map((duration) => (
@@ -99,38 +99,56 @@ export default function ParkingServices() {
                   </select>
                 </div>
                 <motion.button
-                  className="px-6 py-3 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg flex items-center space-x-2 text-primary-400"
+                  className="px-6 py-4 bg-white dark:bg-gray-600 border-2 border-gray-200 dark:border-gray-600 rounded-2xl flex items-center space-x-2 text-primary-400 shadow-sm font-medium"
                   whileHover={{ 
                     scale: 1.05,
-                    backgroundColor: "#F3F4F6",
-                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                    backgroundColor: "#F7F8F9",
+                    borderColor: "#00ADB5",
+                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.15)"
                   }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <Clock size={16} />
-                  <span className="text-sm font-medium">Now</span>
-                  <ChevronDown size={14} />
+                  <Clock size={18} />
+                  <span className="text-sm">Now</span>
+                  <ChevronDown size={16} />
                 </motion.button>
               </div>
             </motion.div>
 
             {/* Total */}
             <motion.div
-              className="flex justify-between items-center py-4 border-t border-gray-200 dark:border-gray-600"
+              className="bg-white dark:bg-gray-600 rounded-2xl p-6 border-2 border-gray-100 dark:border-gray-500 shadow-inner"
               variants={itemVariants}
             >
-              <span className="text-lg font-semibold text-gray-700 dark:text-gray-300">
-                Total:
-              </span>
-              <motion.span
-                className="text-2xl font-bold text-primary-400"
-                animate={{
-                  scale: selectedDuration ? [1, 1.1, 1] : 1
-                }}
-                transition={{ duration: 0.3 }}
-              >
-                AED {selectedDuration ? '15' : '--'}
-              </motion.span>
+              <div className="flex justify-between items-center">
+                <div>
+                  <span className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    Total Amount
+                  </span>
+                  <div className="text-lg font-semibold text-gray-700 dark:text-gray-300">
+                    Parking Fee
+                  </div>
+                </div>
+                <motion.div
+                  className="text-right"
+                  animate={{
+                    scale: selectedDuration ? [1, 1.1, 1] : 1
+                  }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <motion.span
+                    className="text-3xl font-black text-primary-400"
+                    animate={{
+                      color: selectedDuration ? "#00ADB5" : "#9CA3AF"
+                    }}
+                  >
+                    AED {selectedDuration ? '15' : '--'}
+                  </motion.span>
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    {selectedDuration ? `for ${selectedDuration}` : 'Select duration'}
+                  </div>
+                </motion.div>
+              </div>
             </motion.div>
           </div>
         );
@@ -367,46 +385,64 @@ export default function ParkingServices() {
 
       <div className="max-w-4xl mx-auto px-4 py-8">
         <motion.div
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden"
+          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
+          whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
         >
-          {/* Service Tabs */}
-          <motion.div
-            className="p-6 pb-0"
-            variants={itemVariants}
-          >
-            <div className="bg-primary-400 rounded-full p-1 flex">
-              {services.map((service) => (
-                <motion.button
-                  key={service.id}
-                  className={`flex-1 px-4 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
-                    activeService === service.id
-                      ? 'bg-white text-primary-400 shadow-md'
-                      : 'text-white/80 hover:text-white'
-                  }`}
-                  onClick={() => setActiveService(service.id)}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  layout
-                >
-                  <motion.div
-                    className="flex items-center justify-center space-x-2"
-                    animate={{
-                      scale: activeService === service.id ? 1.05 : 1
-                    }}
-                  >
-                    <service.icon size={16} />
-                    <span>{service.label}</span>
-                  </motion.div>
-                </motion.button>
-              ))}
+          {/* Header with Service Info */}
+          <div className="p-8 pb-6">
+            <div className="flex items-center space-x-4 mb-6">
+              <div className="p-3 bg-primary-400 rounded-xl shadow-lg">
+                <Car size={24} className="text-white" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                  Parking Services
+                </h2>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Select a service to continue with your parking needs
+                </p>
+              </div>
             </div>
-          </motion.div>
+
+            {/* Service Tabs */}
+            <motion.div
+              variants={itemVariants}
+              className="bg-gray-50 dark:bg-gray-700/50 rounded-2xl p-2 border border-gray-200 dark:border-gray-600"
+            >
+              <div className="flex space-x-1">
+                {services.map((service) => (
+                  <motion.button
+                    key={service.id}
+                    className={`flex-1 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-300 ${
+                      activeService === service.id
+                        ? 'bg-primary-400 text-white shadow-lg'
+                        : 'text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-600 hover:shadow-md'
+                    }`}
+                    onClick={() => setActiveService(service.id)}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    layout
+                  >
+                    <motion.div
+                      className="flex items-center justify-center space-x-2"
+                      animate={{
+                        scale: activeService === service.id ? 1.05 : 1
+                      }}
+                    >
+                      <service.icon size={16} />
+                      <span>{service.label}</span>
+                    </motion.div>
+                  </motion.button>
+                ))}
+              </div>
+            </motion.div>
+          </div>
 
           {/* Form Content */}
-          <div className="p-6">
+          <div className="px-8 pb-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeService}
@@ -414,47 +450,55 @@ export default function ParkingServices() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.3 }}
+                className="space-y-6"
               >
-                {renderContent()}
+                {/* Content Section */}
+                <div className="bg-gray-50 dark:bg-gray-700/50 rounded-2xl p-6 border border-gray-200 dark:border-gray-600">
+                  {renderContent()}
+                </div>
 
                 {/* Action Button */}
-                <motion.div
-                  className="pt-6"
-                  variants={itemVariants}
+                <motion.button
+                  className="w-full bg-primary-400 text-white py-4 rounded-2xl font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-3 border-2 border-primary-500 hover:border-secondary-400 transition-all duration-300"
+                  onClick={handleSubmit}
+                  disabled={isProcessing}
+                  whileHover={!isProcessing ? { 
+                    scale: 1.02,
+                    backgroundColor: "#00C4A7", 
+                    borderColor: "#00DAB2",
+                    boxShadow: "0 10px 30px rgba(0, 218, 178, 0.3)"
+                  } : {}}
+                  whileTap={!isProcessing ? { scale: 0.98 } : {}}
                 >
-                  <motion.button
-                    className="w-full bg-primary-400 text-white py-4 rounded-xl font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
-                    onClick={handleSubmit}
-                    disabled={isProcessing}
-                    whileHover={!isProcessing ? { 
-                      scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                    } : {}}
-                    whileTap={!isProcessing ? { scale: 0.98 } : {}}
-                  >
-                    {isProcessing ? (
-                      <>
-                        <motion.div
-                          animate={{ rotate: 360 }}
-                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                        >
-                          <Timer size={20} />
-                        </motion.div>
-                        <span>Processing...</span>
-                      </>
-                    ) : (
-                      <>
-                        {activeService === 'parking' && <Car size={20} />}
-                        {activeService === 'later' && <Search size={20} />}
-                        {activeService === 'fines' && <Receipt size={20} />}
-                        <span>
-                          {activeService === 'parking' ? 'Continue' : 
-                           activeService === 'later' ? 'Search' : 'Continue'}
-                        </span>
-                      </>
-                    )}
-                  </motion.button>
-                </motion.div>
+                  {isProcessing ? (
+                    <>
+                      <motion.div
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                      >
+                        <Timer size={20} />
+                      </motion.div>
+                      <span>Processing...</span>
+                    </>
+                  ) : (
+                    <>
+                      {activeService === 'parking' && <Car size={20} />}
+                      {activeService === 'later' && <Search size={20} />}
+                      {activeService === 'fines' && <Receipt size={20} />}
+                      <span>
+                        {activeService === 'parking' ? 'Continue' : 
+                         activeService === 'later' ? 'Search' : 'Continue'}
+                      </span>
+                    </>
+                  )}
+                  <motion.div
+                    className="absolute inset-0 rounded-2xl border-2 border-white/30"
+                    animate={{
+                      opacity: [0, 1, 0]
+                    }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  />
+                </motion.button>
               </motion.div>
             </AnimatePresence>
           </div>
