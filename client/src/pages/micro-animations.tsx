@@ -280,74 +280,195 @@ export default function MicroAnimations() {
           
           {/* Heart Like Animation */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
             transition={{ duration: 0.3 }}
+            whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
           >
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-              Heart Like Button
-            </h3>
+            <div className="flex items-center space-x-3 mb-6">
+              <div className="p-3 bg-red-500 rounded-xl shadow-lg">
+                <Heart size={20} fill="white" className="text-white" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                  Heart Like Button
+                </h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Animated like with particle burst effect</p>
+              </div>
+            </div>
             <div className="flex justify-center">
               <motion.button
-                className={`p-4 rounded-full transition-colors ${
-                  isLiked ? 'bg-red-100 dark:bg-red-900/30' : 'bg-gray-100 dark:bg-gray-700'
+                className={`group relative p-6 rounded-2xl transition-all duration-300 shadow-lg border-2 ${
+                  isLiked 
+                    ? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-700/50' 
+                    : 'bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
+                whileHover={{ scale: 1.05, rotate: isLiked ? 0 : 3 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => setIsLiked(!isLiked)}
               >
                 <motion.div
-                  animate={isLiked ? { scale: [1, 1.3, 1] } : { scale: 1 }}
-                  transition={{ duration: 0.3 }}
+                  animate={isLiked ? { 
+                    scale: [1, 1.4, 1.1],
+                    rotate: [0, -10, 5, 0]
+                  } : { scale: 1, rotate: 0 }}
+                  transition={{ duration: 0.6, ease: "backOut" }}
                 >
                   <Heart
-                    size={32}
-                    className={`transition-colors ${
-                      isLiked ? 'text-red-500 fill-red-500' : 'text-gray-400'
+                    size={40}
+                    className={`transition-all duration-300 ${
+                      isLiked ? 'text-red-500 fill-red-500 drop-shadow-lg' : 'text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300'
                     }`}
                   />
                 </motion.div>
+                
+                {/* Heart particles */}
+                <AnimatePresence>
+                  {isLiked && (
+                    <>
+                      {[...Array(6)].map((_, i) => (
+                        <motion.div
+                          key={i}
+                          className="absolute"
+                          style={{
+                            left: '50%',
+                            top: '50%',
+                          }}
+                          initial={{ 
+                            scale: 0,
+                            x: 0,
+                            y: 0,
+                            opacity: 1
+                          }}
+                          animate={{ 
+                            scale: [0, 0.8, 0],
+                            x: Math.cos(i * 60 * Math.PI / 180) * 30,
+                            y: Math.sin(i * 60 * Math.PI / 180) * 30,
+                            opacity: [1, 1, 0]
+                          }}
+                          transition={{ 
+                            duration: 0.8,
+                            delay: 0.2,
+                            ease: "easeOut"
+                          }}
+                        >
+                          <Heart size={8} className="text-red-400 fill-red-400" />
+                        </motion.div>
+                      ))}
+                    </>
+                  )}
+                </AnimatePresence>
               </motion.button>
+            </div>
+            <div className="text-center mt-4">
+              <motion.p 
+                className="text-sm font-medium"
+                animate={{ 
+                  color: isLiked ? "#EF4444" : "#6B7280"
+                }}
+              >
+                {isLiked ? "❤️ Liked!" : "Click to like"}
+              </motion.p>
             </div>
           </motion.div>
 
           {/* Star Rating Animation */}
           <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700"
             variants={cardVariants}
             initial="hidden"
             animate="visible"
             transition={{ duration: 0.3, delay: 0.1 }}
+            whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
           >
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-              Star Rating
-            </h3>
+            <div className="flex items-center space-x-3 mb-6">
+              <div className="p-3 bg-yellow-500 rounded-xl shadow-lg">
+                <Star size={20} fill="white" className="text-white" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                  Star Rating
+                </h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Interactive rating with rotation animation</p>
+              </div>
+            </div>
             <div className="flex justify-center">
               <motion.button
-                className={`p-4 rounded-full transition-colors ${
-                  isStarred ? 'bg-yellow-100 dark:bg-yellow-900/30' : 'bg-gray-100 dark:bg-gray-700'
+                className={`group relative p-6 rounded-2xl transition-all duration-300 shadow-lg border-2 ${
+                  isStarred 
+                    ? 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-700/50' 
+                    : 'bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
+                whileHover={{ scale: 1.05, rotate: isStarred ? 0 : -3 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => setIsStarred(!isStarred)}
               >
                 <motion.div
                   animate={isStarred ? { 
-                    rotate: [0, 360], 
-                    scale: [1, 1.2, 1] 
+                    rotate: [0, 360, 720], 
+                    scale: [1, 1.3, 1.1] 
                   } : { rotate: 0, scale: 1 }}
-                  transition={{ duration: 0.5 }}
+                  transition={{ duration: 0.8, ease: "easeInOut" }}
                 >
                   <Star
-                    size={32}
-                    className={`transition-colors ${
-                      isStarred ? 'text-yellow-500 fill-yellow-500' : 'text-gray-400'
+                    size={40}
+                    className={`transition-all duration-300 ${
+                      isStarred ? 'text-yellow-500 fill-yellow-500 drop-shadow-lg filter brightness-110' : 'text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300'
                     }`}
                   />
                 </motion.div>
+                
+                {/* Star sparkles */}
+                <AnimatePresence>
+                  {isStarred && (
+                    <>
+                      {[...Array(4)].map((_, i) => (
+                        <motion.div
+                          key={i}
+                          className="absolute"
+                          style={{
+                            left: '50%',
+                            top: '50%',
+                          }}
+                          initial={{ 
+                            scale: 0,
+                            x: 0,
+                            y: 0,
+                            rotate: 0,
+                            opacity: 1
+                          }}
+                          animate={{ 
+                            scale: [0, 1, 0],
+                            x: Math.cos(i * 90 * Math.PI / 180) * 35,
+                            y: Math.sin(i * 90 * Math.PI / 180) * 35,
+                            rotate: [0, 180],
+                            opacity: [1, 1, 0]
+                          }}
+                          transition={{ 
+                            duration: 1,
+                            delay: 0.3,
+                            ease: "easeOut"
+                          }}
+                        >
+                          <div className="w-2 h-2 bg-yellow-400 rounded-full shadow-lg"></div>
+                        </motion.div>
+                      ))}
+                    </>
+                  )}
+                </AnimatePresence>
               </motion.button>
+            </div>
+            <div className="text-center mt-4">
+              <motion.p 
+                className="text-sm font-medium"
+                animate={{ 
+                  color: isStarred ? "#EAB308" : "#6B7280"
+                }}
+              >
+                {isStarred ? "⭐ Starred!" : "Click to rate"}
+              </motion.p>
             </div>
           </motion.div>
 
