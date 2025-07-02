@@ -25,7 +25,6 @@ export default function AutoAnimationDemo() {
   const [magnetPosition, setMagnetPosition] = useState({ x: 0, y: 0 });
   const [isFloating, setIsFloating] = useState(false);
   const [circularProgress, setCircularProgress] = useState(0);
-  const [dotsProgress, setDotsProgress] = useState(0);
   const [pulseActive, setPulseActive] = useState(false);
 
   // Auto animation cycles
@@ -147,17 +146,6 @@ export default function AutoAnimationDemo() {
         }
       }, 80);
     }, 8000));
-
-    // Dots progress animation - every 10 seconds
-    intervals.push(setInterval(() => {
-      setDotsProgress(0);
-      let dots = 0;
-      const dotsInterval = setInterval(() => {
-        dots = (dots + 1) % 4;
-        setDotsProgress(dots);
-      }, 500);
-      setTimeout(() => clearInterval(dotsInterval), 4000);
-    }, 10000));
 
     // Pulse animation toggle - every 7 seconds
     intervals.push(setInterval(() => {
@@ -476,51 +464,6 @@ export default function AutoAnimationDemo() {
               </div>
             </motion.div>
 
-            {/* Animated Dots Preloader */}
-            <motion.div
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
-              variants={cardVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.3, delay: 0.1 }}
-            >
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Animated Dots
-              </h3>
-              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
-                <div className="flex space-x-2">
-                  {[0, 1, 2].map((index) => (
-                    <motion.div
-                      key={index}
-                      className="w-3 h-3 rounded-full"
-                      animate={{
-                        backgroundColor: index <= dotsProgress ? "#005060" : "#E5E7EB",
-                        scale: index === dotsProgress ? [1, 1.3, 1] : 1,
-                        y: index === dotsProgress ? [0, -5, 0] : 0
-                      }}
-                      transition={{
-                        scale: { duration: 0.5, ease: "easeInOut" },
-                        y: { duration: 0.5, ease: "easeInOut" },
-                        backgroundColor: { duration: 0.3 }
-                      }}
-                    />
-                  ))}
-                </div>
-                <motion.p
-                  className="text-sm font-medium text-gray-700 dark:text-gray-300"
-                  animate={{
-                    opacity: dotsProgress > 0 ? [0.5, 1, 0.5] : 0.8
-                  }}
-                  transition={{ duration: 1, repeat: Infinity }}
-                >
-                  Loading{"·".repeat(dotsProgress + 1)}
-                </motion.p>
-                <p className="text-xs text-gray-500 text-center">
-                  Sequential dot animation
-                </p>
-              </div>
-            </motion.div>
-
             {/* Pulse Wave Preloader */}
             <motion.div
               className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
@@ -644,48 +587,6 @@ export default function AutoAnimationDemo() {
                 </motion.div>
                 <p className="text-xs text-gray-500 text-center">
                   Styled like homepage preloader
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Spinning Bars Preloader */}
-            <motion.div
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
-              variants={cardVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.3, delay: 0.4 }}
-            >
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Spinning Bars
-              </h3>
-              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
-                <div className="relative w-12 h-12">
-                  {[...Array(8)].map((_, i) => (
-                    <motion.div
-                      key={i}
-                      className="absolute w-1 h-4 bg-primary-400 rounded-full"
-                      style={{
-                        left: "50%",
-                        top: "50%",
-                        transformOrigin: "0 24px",
-                        transform: `rotate(${i * 45}deg) translateX(-50%)`
-                      }}
-                      animate={{
-                        opacity: [0.3, 1, 0.3],
-                        scale: [0.8, 1.2, 0.8]
-                      }}
-                      transition={{
-                        duration: 1.2,
-                        repeat: Infinity,
-                        delay: i * 0.15,
-                        ease: "easeInOut"
-                      }}
-                    />
-                  ))}
-                </div>
-                <p className="text-xs text-gray-500 text-center">
-                  Rotating bar pattern
                 </p>
               </div>
             </motion.div>
