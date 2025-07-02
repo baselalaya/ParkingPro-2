@@ -435,8 +435,84 @@ export default function ParkingServices() {
                 className="space-y-6"
               >
                 {/* Content Section */}
-                <div className="bg-gray-50 dark:bg-gray-700/50 rounded-2xl p-6 border border-gray-200 dark:border-gray-600">
-                  {renderContent()}
+                <div className="bg-gray-50 dark:bg-gray-700/50 rounded-2xl p-6 border border-gray-200 dark:border-gray-600 relative">
+                  {/* Loading Overlay */}
+                  <AnimatePresence>
+                    {isProcessing && (
+                      <motion.div
+                        className="absolute inset-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl flex items-center justify-center z-10"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <div className="text-center">
+                          {/* Animated Loading Icon */}
+                          <motion.div
+                            className="mx-auto mb-4 w-16 h-16 bg-primary-400 rounded-2xl flex items-center justify-center shadow-lg"
+                            animate={{ 
+                              scale: [1, 1.1, 1],
+                              rotate: [0, 180, 360]
+                            }}
+                            transition={{ 
+                              duration: 2, 
+                              repeat: Infinity,
+                              ease: "easeInOut"
+                            }}
+                          >
+                            {activeService === 'parking' && <Car size={32} className="text-white" />}
+                            {activeService === 'later' && <Search size={32} className="text-white" />}
+                            {activeService === 'fines' && <Receipt size={32} className="text-white" />}
+                          </motion.div>
+                          
+                          {/* Loading Text */}
+                          <motion.div
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.2 }}
+                          >
+                            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                              {activeService === 'parking' ? 'Processing Parking Request...' :
+                               activeService === 'later' ? 'Searching Records...' : 'Processing Fine Payment...'}
+                            </h3>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                              Please wait while we process your request
+                            </p>
+                          </motion.div>
+
+                          {/* Progress Dots */}
+                          <div className="flex space-x-2 mt-6 justify-center">
+                            {[0, 1, 2].map((i) => (
+                              <motion.div
+                                key={i}
+                                className="w-2 h-2 bg-primary-400 rounded-full"
+                                animate={{
+                                  scale: [1, 1.5, 1],
+                                  opacity: [0.5, 1, 0.5]
+                                }}
+                                transition={{
+                                  duration: 1,
+                                  repeat: Infinity,
+                                  delay: i * 0.2
+                                }}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Form Content with dimmed effect when processing */}
+                  <motion.div
+                    animate={{
+                      opacity: isProcessing ? 0.3 : 1,
+                      scale: isProcessing ? 0.95 : 1
+                    }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    {renderContent()}
+                  </motion.div>
                 </div>
 
                 {/* Action Button */}
