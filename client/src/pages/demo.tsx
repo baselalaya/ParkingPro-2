@@ -528,22 +528,25 @@ export default function AutoAnimationDemo() {
               <div className="flex-1 flex items-center justify-center">
                 {/* Static Notification Demo */}
                 <motion.div
-                  className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden max-w-xs w-full"
+                  className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden max-w-xs w-full"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, delay: 0.3 }}
                 >
                   {/* Header with icon and close button */}
-                  <div className="flex items-center justify-between p-3 pb-2">
+                  <div className="flex items-center justify-between p-3 pb-1">
                     <div className="flex items-center space-x-2">
                       <motion.div
                         animate={{
                           scale: [1, 1.15, 1]
                         }}
                         transition={{ duration: 2, repeat: Infinity }}
-                        className="w-6 h-6 bg-primary-400 rounded-full flex items-center justify-center"
                       >
-                        <Bell size={12} className="text-white" />
+                        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M5.37142 3.58668C6.59404 2.35921 8.25168 1.66872 9.98072 1.66666C11.7098 1.66872 13.3674 2.35921 14.59 3.58668C15.8126 4.81416 16.5004 6.47837 16.5025 8.21428C16.5025 13.6232 10.5736 18.0485 10.3212 18.2258C10.2213 18.2958 10.1025 18.3333 9.98072 18.3333C9.85895 18.3333 9.74011 18.2958 9.64028 18.2258C9.38784 18.0485 3.45898 13.8167 3.45898 8.21428C3.46104 6.47837 4.1488 4.81416 5.37142 3.58668Z" fill="#3ABA71"/>
+                          <rect x="4.16602" y="2.5" width="11.6667" height="11.6667" rx="5.83333" fill="white"/>
+                          <path d="M8.55921 12.5H7.08398V4.16669H10.0344C12.0164 4.16669 12.8948 5.42795 12.8948 6.93696C12.8948 8.44597 12.0164 9.71849 10.0344 9.71849H8.55921V12.5ZM8.55921 8.29957H10.0344C11.0142 8.29957 11.4308 7.69146 11.4308 6.94822C11.4308 6.20498 11.0142 5.58561 10.0344 5.58561H8.55921V8.29957Z" fill="black"/>
+                        </svg>
                       </motion.div>
                       <div>
                         <h3 className="text-xs font-semibold text-gray-900 dark:text-white">
@@ -566,7 +569,7 @@ export default function AutoAnimationDemo() {
                   {/* Content */}
                   <div className="px-3 pb-3">
                     <p className="text-xs text-gray-700 dark:text-gray-300 mb-2">
-                      Session expires in 10 minutes. Extend now to avoid penalties.
+                      Please select a parking zone to schedule vehicle parking.
                     </p>
                     
                     {/* Action buttons */}
@@ -576,7 +579,7 @@ export default function AutoAnimationDemo() {
                         whileHover={{ scale: 1.02, backgroundColor: "#004A5C" }}
                         whileTap={{ scale: 0.98 }}
                       >
-                        Extend
+                        Select Zone
                       </motion.button>
                       <motion.button
                         className="px-2 py-1 text-gray-500 dark:text-gray-400 text-xs font-bold rounded border border-gray-200 dark:border-gray-600"
@@ -590,7 +593,7 @@ export default function AutoAnimationDemo() {
 
                   {/* Progress indicator */}
                   <motion.div
-                    className="h-1 bg-orange-400"
+                    className="h-1 bg-secondary-400"
                     animate={{ width: ["100%", "0%", "100%"] }}
                     transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
                   />
@@ -626,9 +629,12 @@ export default function AutoAnimationDemo() {
                     scale: [1, 1.15, 1]
                   }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className="w-8 h-8 bg-primary-400 rounded-full flex items-center justify-center"
                 >
-                  <Bell size={16} className="text-white" />
+                  <svg width="32" height="32" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.37142 3.58668C6.59404 2.35921 8.25168 1.66872 9.98072 1.66666C11.7098 1.66872 13.3674 2.35921 14.59 3.58668C15.8126 4.81416 16.5004 6.47837 16.5025 8.21428C16.5025 13.6232 10.5736 18.0485 10.3212 18.2258C10.2213 18.2958 10.1025 18.3333 9.98072 18.3333C9.85895 18.3333 9.74011 18.2958 9.64028 18.2258C9.38784 18.0485 3.45898 13.8167 3.45898 8.21428C3.46104 6.47837 4.1488 4.81416 5.37142 3.58668Z" fill="#3ABA71"/>
+                    <rect x="4.16602" y="2.5" width="11.6667" height="11.6667" rx="5.83333" fill="white"/>
+                    <path d="M8.55921 12.5H7.08398V4.16669H10.0344C12.0164 4.16669 12.8948 5.42795 12.8948 6.93696C12.8948 8.44597 12.0164 9.71849 10.0344 9.71849H8.55921V12.5ZM8.55921 8.29957H10.0344C11.0142 8.29957 11.4308 7.69146 11.4308 6.94822C11.4308 6.20498 11.0142 5.58561 10.0344 5.58561H8.55921V8.29957Z" fill="black"/>
+                  </svg>
                 </motion.div>
                 <div>
                   <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -652,7 +658,7 @@ export default function AutoAnimationDemo() {
             {/* Content */}
             <div className="px-4 pb-4">
               <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">
-                Your parking session will expire in 10 minutes. Extend now to avoid penalties.
+                Please select a parking zone to schedule vehicle parking.
               </p>
               
               {/* Action buttons */}
@@ -662,7 +668,7 @@ export default function AutoAnimationDemo() {
                   whileHover={{ scale: 1.02, backgroundColor: "#004A5C" }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  Extend Time
+                  Select Zone
                 </motion.button>
                 <motion.button
                   className="px-3 py-2 text-gray-500 dark:text-gray-400 text-xs font-bold rounded-lg border border-gray-200 dark:border-gray-600"
@@ -676,7 +682,7 @@ export default function AutoAnimationDemo() {
 
             {/* Progress indicator */}
             <motion.div
-              className="h-1 bg-orange-400"
+              className="h-1 bg-secondary-400"
               initial={{ width: "100%" }}
               animate={{ width: "0%" }}
               transition={{ duration: 3, ease: "linear" }}
