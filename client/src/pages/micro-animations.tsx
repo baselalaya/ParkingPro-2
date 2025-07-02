@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle, Clock, Smartphone, QrCode, Timer, ParkingCircle, MapPinCheck } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle, Clock, Smartphone, QrCode, Timer, ParkingCircle, MapPinCheck, Search, Link2 } from 'lucide-react';
 import Preloader from '@/components/preloader';
 
 export default function MicroAnimations() {
@@ -37,6 +37,9 @@ export default function MicroAnimations() {
   const [initialTime, setInitialTime] = useState(0);
   const [timerWarning, setTimerWarning] = useState(false);
   const [isSpotReserved, setIsSpotReserved] = useState(false);
+  const [isFindingParking, setIsFindingParking] = useState(false);
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const [isConnectingToSpot, setIsConnectingToSpot] = useState(false);
 
   const handleLoadingDemo = () => {
     setIsLoading(true);
@@ -199,6 +202,22 @@ export default function MicroAnimations() {
   const getTimerProgress = () => {
     if (initialTime === 0) return 0;
     return ((initialTime - parkingTimer) / initialTime) * 100;
+  };
+
+  // Parking-specific loading handlers
+  const handleFindingParking = () => {
+    setIsFindingParking(true);
+    setTimeout(() => setIsFindingParking(false), 4000);
+  };
+
+  const handlePaymentProcessing = () => {
+    setIsProcessingPayment(true);
+    setTimeout(() => setIsProcessingPayment(false), 3500);
+  };
+
+  const handleConnectingToSpot = () => {
+    setIsConnectingToSpot(true);
+    setTimeout(() => setIsConnectingToSpot(false), 3000);
   };
 
   const cardVariants = {
@@ -609,6 +628,352 @@ export default function MicroAnimations() {
                   </>
                 )}
               </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Finding Parking Loading */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.0 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Finding Parking
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              GPS-based loading with radar sweep animation
+            </p>
+            <div className="text-center space-y-4">
+              <motion.button
+                className="px-8 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
+                onClick={handleFindingParking}
+                disabled={isFindingParking}
+              >
+                <motion.div
+                  animate={isFindingParking ? {
+                    rotate: [0, 360]
+                  } : {}}
+                  transition={{
+                    duration: 2,
+                    repeat: isFindingParking ? Infinity : 0,
+                    ease: "linear"
+                  }}
+                >
+                  <Search size={16} />
+                </motion.div>
+                <span>{isFindingParking ? "Searching..." : "Find Parking"}</span>
+                {isFindingParking && (
+                  <motion.div
+                    className="flex space-x-1"
+                    animate={{
+                      opacity: [1, 0.3, 1]
+                    }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity
+                    }}
+                  >
+                    {[1, 2, 3].map((i) => (
+                      <motion.div
+                        key={i}
+                        className="w-1.5 h-1.5 bg-white rounded-full"
+                        animate={{
+                          scale: [1, 1.5, 1],
+                          opacity: [0.4, 1, 0.4]
+                        }}
+                        transition={{
+                          duration: 1.2,
+                          repeat: Infinity,
+                          delay: i * 0.3
+                        }}
+                      />
+                    ))}
+                  </motion.div>
+                )}
+              </motion.button>
+              
+              {/* Radar Visualization */}
+              {isFindingParking && (
+                <motion.div
+                  className="relative w-24 h-24 mx-auto"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                >
+                  {/* Radar circles */}
+                  {[1, 2, 3].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="absolute inset-0 border-2 border-primary-400/30 rounded-full"
+                      animate={{
+                        scale: [0.5, 1.5],
+                        opacity: [0.8, 0]
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        delay: i * 0.6
+                      }}
+                    />
+                  ))}
+                  {/* Center dot */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <motion.div
+                      className="w-3 h-3 bg-primary-400 rounded-full"
+                      animate={{
+                        scale: [1, 1.3, 1]
+                      }}
+                      transition={{
+                        duration: 1,
+                        repeat: Infinity
+                      }}
+                    />
+                  </div>
+                  {/* Sweep line */}
+                  <motion.div
+                    className="absolute top-1/2 left-1/2 w-10 h-0.5 bg-gradient-to-r from-primary-400 to-transparent origin-left"
+                    style={{ transformOrigin: 'left center' }}
+                    animate={{
+                      rotate: [0, 360]
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "linear"
+                    }}
+                  />
+                </motion.div>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Processing Payment Loading */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.1 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Processing Payment
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Secure payment processing with card animation
+            </p>
+            <div className="text-center space-y-4">
+              <motion.button
+                className="px-8 py-3 bg-secondary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 218, 178, 0.15)"
+                }}
+                onClick={handlePaymentProcessing}
+                disabled={isProcessingPayment}
+              >
+                <motion.div
+                  animate={isProcessingPayment ? {
+                    scale: [1, 1.1, 1],
+                    rotate: [0, 5, -5, 0]
+                  } : {}}
+                  transition={{
+                    duration: 0.8,
+                    repeat: isProcessingPayment ? Infinity : 0
+                  }}
+                >
+                  <CreditCard size={16} />
+                </motion.div>
+                <span>{isProcessingPayment ? "Processing..." : "Process Payment"}</span>
+                {isProcessingPayment && (
+                  <motion.div
+                    className="w-2 h-2 bg-white rounded-full"
+                    animate={{
+                      opacity: [1, 0.3, 1],
+                      scale: [1, 1.2, 1]
+                    }}
+                    transition={{
+                      duration: 1,
+                      repeat: Infinity
+                    }}
+                  />
+                )}
+              </motion.button>
+              
+              {/* Payment Progress Bars */}
+              {isProcessingPayment && (
+                <motion.div
+                  className="space-y-3"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                >
+                  {[
+                    { label: "Validating", delay: 0 },
+                    { label: "Authorizing", delay: 1 },
+                    { label: "Confirming", delay: 2 }
+                  ].map((step, index) => (
+                    <motion.div
+                      key={step.label}
+                      className="flex items-center space-x-3"
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: step.delay }}
+                    >
+                      <div className="text-xs text-gray-500 w-20 text-left">{step.label}</div>
+                      <div className="flex-1 bg-gray-200 rounded-full h-1.5 overflow-hidden">
+                        <motion.div
+                          className="h-full bg-secondary-400 rounded-full"
+                          initial={{ width: "0%" }}
+                          animate={{ width: "100%" }}
+                          transition={{
+                            duration: 1,
+                            delay: step.delay,
+                            ease: "easeInOut"
+                          }}
+                        />
+                      </div>
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: step.delay + 1 }}
+                      >
+                        <Check size={12} className="text-secondary-400" />
+                      </motion.div>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Connecting to Spot Loading */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.2 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Connecting to Spot
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Establishing connection with smart parking sensor
+            </p>
+            <div className="text-center space-y-4">
+              <motion.button
+                className="px-8 py-3 bg-gray-600 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(75, 85, 99, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(75, 85, 99, 0.15)"
+                }}
+                onClick={handleConnectingToSpot}
+                disabled={isConnectingToSpot}
+              >
+                <motion.div
+                  animate={isConnectingToSpot ? {
+                    scale: [1, 1.2, 1]
+                  } : {}}
+                  transition={{
+                    duration: 1.5,
+                    repeat: isConnectingToSpot ? Infinity : 0
+                  }}
+                >
+                  <Link2 size={16} />
+                </motion.div>
+                <span>{isConnectingToSpot ? "Connecting..." : "Connect to Spot"}</span>
+                {isConnectingToSpot && (
+                  <motion.div
+                    className="flex items-center space-x-1"
+                  >
+                    {[1, 2, 3, 4].map((i) => (
+                      <motion.div
+                        key={i}
+                        className="w-1 h-4 bg-white rounded-full"
+                        animate={{
+                          scaleY: [1, 0.3, 1],
+                          opacity: [0.3, 1, 0.3]
+                        }}
+                        transition={{
+                          duration: 1,
+                          repeat: Infinity,
+                          delay: i * 0.1
+                        }}
+                      />
+                    ))}
+                  </motion.div>
+                )}
+              </motion.button>
+              
+              {/* WiFi Connection Animation */}
+              {isConnectingToSpot && (
+                <motion.div
+                  className="relative w-20 h-16 mx-auto"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                >
+                  {/* WiFi Icon Base */}
+                  <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2">
+                    <Wifi size={20} className="text-gray-400" />
+                  </div>
+                  
+                  {/* Connection Waves */}
+                  {[1, 2, 3].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="absolute bottom-2 left-1/2 transform -translate-x-1/2"
+                      style={{
+                        width: `${20 + i * 8}px`,
+                        height: `${10 + i * 4}px`,
+                        border: '2px solid',
+                        borderRadius: '50% 50% 0 0',
+                        borderBottom: 'none'
+                      }}
+                      animate={{
+                        borderColor: ['rgba(75, 85, 99, 0.2)', 'rgba(75, 85, 99, 0.8)', 'rgba(75, 85, 99, 0.2)']
+                      }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        delay: i * 0.3
+                      }}
+                    />
+                  ))}
+                  
+                  {/* Connection Success Indicator */}
+                  <motion.div
+                    className="absolute top-0 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-green-500 rounded-full"
+                    animate={{
+                      scale: [0, 1, 0],
+                      opacity: [0, 1, 0]
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      delay: 1
+                    }}
+                  />
+                </motion.div>
+              )}
             </div>
           </motion.div>
 
