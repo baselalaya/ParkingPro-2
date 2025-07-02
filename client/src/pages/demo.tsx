@@ -30,6 +30,90 @@ export default function MicroAnimations() {
   const [magnetPosition, setMagnetPosition] = useState({ x: 0, y: 0 });
   const [isParking, setIsParking] = useState(false);
   const [isPaymentFailed, setIsPaymentFailed] = useState(false);
+
+  // Auto animation cycles
+  useEffect(() => {
+    const intervals: NodeJS.Timeout[] = [];
+
+    // Heart like animation - every 4 seconds
+    intervals.push(setInterval(() => {
+      setIsLiked(prev => !prev);
+    }, 4000));
+
+    // Star rating animation - every 5 seconds
+    intervals.push(setInterval(() => {
+      setIsStarred(prev => !prev);
+    }, 5000));
+
+    // Counter animation - every 3 seconds
+    intervals.push(setInterval(() => {
+      setCounter(prev => (prev + 1) % 10);
+    }, 3000));
+
+    // Loading states - every 6 seconds
+    intervals.push(setInterval(() => {
+      setIsLoading(true);
+      setTimeout(() => setIsLoading(false), 3000);
+    }, 6000));
+
+    // Cart animation - every 7 seconds
+    intervals.push(setInterval(() => {
+      setCartItems(prev => (prev + 1) % 5);
+    }, 7000));
+
+    // Download animation - every 8 seconds
+    intervals.push(setInterval(() => {
+      setIsDownloading(true);
+      setTimeout(() => setIsDownloading(false), 4000);
+    }, 8000));
+
+    // Notification animation - every 9 seconds
+    intervals.push(setInterval(() => {
+      setShowNotification(true);
+      setTimeout(() => setShowNotification(false), 3000);
+    }, 9000));
+
+    // Toggle animation - every 4.5 seconds
+    intervals.push(setInterval(() => {
+      setIsToggled(prev => !prev);
+    }, 4500));
+
+    // Expand/collapse animation - every 6.5 seconds
+    intervals.push(setInterval(() => {
+      setIsExpanded(prev => !prev);
+    }, 6500));
+
+    // Audio player animation - every 5.5 seconds
+    intervals.push(setInterval(() => {
+      setIsSubmitting(prev => !prev);
+    }, 5500));
+
+    // Upload progress - every 12 seconds
+    intervals.push(setInterval(() => {
+      setIsUploading(true);
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += 10;
+        setUploadProgress(progress);
+        if (progress >= 100) {
+          clearInterval(progressInterval);
+          setTimeout(() => {
+            setIsUploading(false);
+            setUploadProgress(0);
+          }, 1000);
+        }
+      }, 200);
+    }, 12000));
+
+    // Morphing button - every 10 seconds
+    intervals.push(setInterval(() => {
+      setIsMorphed(prev => !prev);
+    }, 10000));
+
+    return () => {
+      intervals.forEach(clearInterval);
+    };
+  }, []);
   const [isPaymentSuccess, setIsPaymentSuccess] = useState(false);
   const [isScanning, setIsScanning] = useState(false);
   const [parkingTimer, setParkingTimer] = useState(0);
