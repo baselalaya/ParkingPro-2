@@ -776,7 +776,7 @@ export default function MicroAnimations() {
             </h3>
             <div className="text-center">
               <motion.button
-                className="relative w-14 h-14 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center justify-center"
+                className="relative w-14 h-14 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center justify-center mx-auto"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
