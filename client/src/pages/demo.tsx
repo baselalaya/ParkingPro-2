@@ -402,6 +402,81 @@ export default function AutoAnimationDemo() {
               </div>
             </motion.div>
 
+            {/* Morphing Button Demo */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.5 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Morphing Button
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <motion.button
+                  className="bg-primary-400 text-white font-bold text-sm shadow-sm overflow-hidden relative border-none outline-none"
+                  initial={{ 
+                    width: "120px",
+                    height: "48px",
+                    borderRadius: "24px"
+                  }}
+                  animate={{ 
+                    width: isMorphed ? "48px" : "120px",
+                    height: "48px",
+                    borderRadius: isMorphed ? "50%" : "24px"
+                  }}
+                  whileHover={{ 
+                    scale: 1.02,
+                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  }}
+                  whileTap={{ 
+                    scale: 0.98
+                  }}
+                  transition={{ 
+                    duration: 0.4,
+                    ease: [0.4, 0, 0.2, 1]
+                  }}
+                  onClick={() => setIsMorphed(!isMorphed)}
+                >
+                  <motion.div
+                    className="absolute inset-0 bg-secondary-400"
+                    initial={{ x: "-100%" }}
+                    animate={{ 
+                      x: isMorphed ? "0%" : "-100%"
+                    }}
+                    transition={{ duration: 0.4, delay: isMorphed ? 0.2 : 0 }}
+                  />
+                  <motion.span 
+                    className="relative z-10 flex items-center justify-center h-full"
+                    animate={{ 
+                      opacity: isMorphed ? 0 : 1,
+                      scale: isMorphed ? 0.5 : 1
+                    }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    Click Me
+                  </motion.span>
+                  <AnimatePresence>
+                    {isMorphed && (
+                      <motion.div
+                        className="absolute inset-0 flex items-center justify-center text-white z-20"
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0 }}
+                        transition={{ duration: 0.3, delay: 0.3 }}
+                      >
+                        ✓
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
+                <p className="text-xs text-gray-500 text-center">
+                  Auto-morphs every 6 seconds
+                </p>
+              </div>
+            </motion.div>
+
           </div>
         </div>
 
@@ -1124,81 +1199,6 @@ export default function AutoAnimationDemo() {
                     );
                   })}
                 </div>
-              </div>
-            </motion.div>
-
-            {/* Morphing Button Demo */}
-            <motion.div
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
-              variants={cardVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.3, delay: 0.5 }}
-            >
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Morphing Button
-              </h3>
-              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
-                <motion.button
-                  className="bg-primary-400 text-white font-bold text-sm shadow-sm overflow-hidden relative border-none outline-none"
-                  initial={{ 
-                    width: "120px",
-                    height: "48px",
-                    borderRadius: "24px"
-                  }}
-                  animate={{ 
-                    width: isMorphed ? "48px" : "120px",
-                    height: "48px",
-                    borderRadius: isMorphed ? "50%" : "24px"
-                  }}
-                  whileHover={{ 
-                    scale: 1.02,
-                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                  }}
-                  whileTap={{ 
-                    scale: 0.98
-                  }}
-                  transition={{ 
-                    duration: 0.4,
-                    ease: [0.4, 0, 0.2, 1]
-                  }}
-                  onClick={() => setIsMorphed(!isMorphed)}
-                >
-                  <motion.div
-                    className="absolute inset-0 bg-secondary-400"
-                    initial={{ x: "-100%" }}
-                    animate={{ 
-                      x: isMorphed ? "0%" : "-100%"
-                    }}
-                    transition={{ duration: 0.4, delay: isMorphed ? 0.2 : 0 }}
-                  />
-                  <motion.span 
-                    className="relative z-10 flex items-center justify-center h-full"
-                    animate={{ 
-                      opacity: isMorphed ? 0 : 1,
-                      scale: isMorphed ? 0.5 : 1
-                    }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    Click Me
-                  </motion.span>
-                  <AnimatePresence>
-                    {isMorphed && (
-                      <motion.div
-                        className="absolute inset-0 flex items-center justify-center text-white z-20"
-                        initial={{ opacity: 0, scale: 0 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0 }}
-                        transition={{ duration: 0.3, delay: 0.3 }}
-                      >
-                        ✓
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.button>
-                <p className="text-xs text-gray-500 text-center">
-                  Auto-morphs every 6 seconds
-                </p>
               </div>
             </motion.div>
 
