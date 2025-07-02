@@ -21,6 +21,9 @@ export default function AutoAnimationDemo() {
   const [toggleState, setToggleState] = useState(false);
   const [sliderValue, setSliderValue] = useState(50);
   const [cardSelected, setCardSelected] = useState(0);
+  const [isMorphed, setIsMorphed] = useState(false);
+  const [magnetPosition, setMagnetPosition] = useState({ x: 0, y: 0 });
+  const [isFloating, setIsFloating] = useState(false);
 
   // Auto animation cycles
   useEffect(() => {
@@ -118,6 +121,16 @@ export default function AutoAnimationDemo() {
     intervals.push(setInterval(() => {
       setCardSelected(prev => (prev + 1) % 3);
     }, 4500));
+
+    // Morphing button animation - every 6 seconds
+    intervals.push(setInterval(() => {
+      setIsMorphed(prev => !prev);
+    }, 6000));
+
+    // Floating animation toggle - every 5.5 seconds
+    intervals.push(setInterval(() => {
+      setIsFloating(prev => !prev);
+    }, 5500));
 
     return () => {
       intervals.forEach(clearInterval);
@@ -871,6 +884,184 @@ export default function AutoAnimationDemo() {
                     );
                   })}
                 </div>
+              </div>
+            </motion.div>
+
+            {/* Morphing Button Demo */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.5 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Morphing Button
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <motion.button
+                  className="bg-primary-400 text-white font-bold text-sm shadow-sm overflow-hidden relative border-none outline-none"
+                  initial={{ 
+                    width: "120px",
+                    height: "48px",
+                    borderRadius: "24px"
+                  }}
+                  animate={{ 
+                    width: isMorphed ? "48px" : "120px",
+                    height: "48px",
+                    borderRadius: isMorphed ? "50%" : "24px"
+                  }}
+                  whileHover={{ 
+                    scale: 1.02,
+                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  }}
+                  whileTap={{ 
+                    scale: 0.98
+                  }}
+                  transition={{ 
+                    duration: 0.4,
+                    ease: [0.4, 0, 0.2, 1]
+                  }}
+                  onClick={() => setIsMorphed(!isMorphed)}
+                >
+                  <motion.div
+                    className="absolute inset-0 bg-secondary-400"
+                    initial={{ x: "-100%" }}
+                    animate={{ 
+                      x: isMorphed ? "0%" : "-100%"
+                    }}
+                    transition={{ duration: 0.4, delay: isMorphed ? 0.2 : 0 }}
+                  />
+                  <motion.span 
+                    className="relative z-10 flex items-center justify-center h-full"
+                    animate={{ 
+                      opacity: isMorphed ? 0 : 1,
+                      scale: isMorphed ? 0.5 : 1
+                    }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    Click Me
+                  </motion.span>
+                  <AnimatePresence>
+                    {isMorphed && (
+                      <motion.div
+                        className="absolute inset-0 flex items-center justify-center text-white z-20"
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0 }}
+                        transition={{ duration: 0.3, delay: 0.3 }}
+                      >
+                        ✓
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
+                <p className="text-xs text-gray-500 text-center">
+                  Auto-morphs every 6 seconds
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Magnetic Hover Demo */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.6 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Magnetic Effect
+              </h3>
+              <div className="flex-1 flex justify-center items-center">
+                <motion.div
+                  className="relative w-24 h-24 rounded-full border-2 border-gray-200 flex items-center justify-center cursor-pointer"
+                  onHoverStart={() => {
+                    const randomX = (Math.random() - 0.5) * 20;
+                    const randomY = (Math.random() - 0.5) * 20;
+                    setMagnetPosition({ x: randomX, y: randomY });
+                  }}
+                  onHoverEnd={() => setMagnetPosition({ x: 0, y: 0 })}
+                  animate={{
+                    x: magnetPosition.x,
+                    y: magnetPosition.y
+                  }}
+                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                >
+                  <motion.div
+                    className="w-16 h-16 bg-primary-400 rounded-full flex items-center justify-center"
+                    whileHover={{ 
+                      scale: 1.1,
+                      backgroundColor: "#00DAB2"
+                    }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <motion.div
+                      animate={{
+                        rotate: [0, 360]
+                      }}
+                      transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        ease: "linear"
+                      }}
+                    >
+                      <Settings size={24} className="text-white" />
+                    </motion.div>
+                  </motion.div>
+                </motion.div>
+              </div>
+            </motion.div>
+
+            {/* Floating Action Button Demo */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.7 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Floating Action
+              </h3>
+              <div className="flex-1 flex justify-center items-center">
+                <motion.button
+                  className="w-16 h-16 bg-secondary-400 text-white rounded-full shadow-lg relative"
+                  animate={{ 
+                    y: isFloating ? [-5, 5, -5] : [0, -3, 0],
+                    scale: isFloating ? [1, 1.05, 1] : [1, 1.02, 1]
+                  }}
+                  transition={{ 
+                    y: { duration: 2, repeat: Infinity, ease: "easeInOut" },
+                    scale: { duration: 2, repeat: Infinity, ease: "easeInOut" }
+                  }}
+                  whileHover={{ 
+                    scale: 1.1,
+                    boxShadow: "0 15px 35px rgba(0, 218, 178, 0.4)"
+                  }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <motion.div
+                    animate={{
+                      rotate: isFloating ? [0, 180, 360] : [0, 90, 0]
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    <Zap size={28} className="mx-auto" />
+                  </motion.div>
+                  <motion.div
+                    className="absolute inset-0 rounded-full border-2 border-secondary-300"
+                    animate={{ 
+                      scale: [1, 1.4, 1],
+                      opacity: [1, 0, 1]
+                    }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  />
+                </motion.button>
               </div>
             </motion.div>
 
