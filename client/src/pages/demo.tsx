@@ -24,6 +24,9 @@ export default function AutoAnimationDemo() {
   const [isMorphed, setIsMorphed] = useState(false);
   const [magnetPosition, setMagnetPosition] = useState({ x: 0, y: 0 });
   const [isFloating, setIsFloating] = useState(false);
+  const [circularProgress, setCircularProgress] = useState(0);
+  const [dotsProgress, setDotsProgress] = useState(0);
+  const [pulseActive, setPulseActive] = useState(false);
 
   // Auto animation cycles
   useEffect(() => {
@@ -131,6 +134,35 @@ export default function AutoAnimationDemo() {
     intervals.push(setInterval(() => {
       setIsFloating(prev => !prev);
     }, 5500));
+
+    // Circular progress animation - every 8 seconds
+    intervals.push(setInterval(() => {
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += 5;
+        setCircularProgress(progress);
+        if (progress >= 100) {
+          clearInterval(progressInterval);
+          setTimeout(() => setCircularProgress(0), 1000);
+        }
+      }, 80);
+    }, 8000));
+
+    // Dots progress animation - every 10 seconds
+    intervals.push(setInterval(() => {
+      setDotsProgress(0);
+      let dots = 0;
+      const dotsInterval = setInterval(() => {
+        dots = (dots + 1) % 4;
+        setDotsProgress(dots);
+      }, 500);
+      setTimeout(() => clearInterval(dotsInterval), 4000);
+    }, 10000));
+
+    // Pulse animation toggle - every 7 seconds
+    intervals.push(setInterval(() => {
+      setPulseActive(prev => !prev);
+    }, 7000));
 
     return () => {
       intervals.forEach(clearInterval);
@@ -389,6 +421,302 @@ export default function AutoAnimationDemo() {
         <div className="mb-12">
           <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-6">Loading States</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            {/* Circular Progress Preloader */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Circular Progress
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <div className="relative w-20 h-20">
+                  <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 80 80">
+                    <circle
+                      cx="40"
+                      cy="40"
+                      r="35"
+                      stroke="currentColor"
+                      strokeWidth="6"
+                      fill="none"
+                      className="text-gray-200"
+                    />
+                    <motion.circle
+                      cx="40"
+                      cy="40"
+                      r="35"
+                      stroke="currentColor"
+                      strokeWidth="6"
+                      fill="none"
+                      className="text-primary-400"
+                      strokeLinecap="round"
+                      initial={{
+                        strokeDasharray: "220",
+                        strokeDashoffset: 220
+                      }}
+                      animate={{
+                        strokeDashoffset: 220 - (220 * circularProgress) / 100
+                      }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                    />
+                  </svg>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-sm font-bold text-primary-400">
+                      {Math.round(circularProgress)}%
+                    </span>
+                  </div>
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                  Auto-cycles every 8 seconds
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Animated Dots Preloader */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.1 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Animated Dots
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <div className="flex space-x-2">
+                  {[0, 1, 2].map((index) => (
+                    <motion.div
+                      key={index}
+                      className="w-3 h-3 rounded-full"
+                      animate={{
+                        backgroundColor: index <= dotsProgress ? "#005060" : "#E5E7EB",
+                        scale: index === dotsProgress ? [1, 1.3, 1] : 1,
+                        y: index === dotsProgress ? [0, -5, 0] : 0
+                      }}
+                      transition={{
+                        scale: { duration: 0.5, ease: "easeInOut" },
+                        y: { duration: 0.5, ease: "easeInOut" },
+                        backgroundColor: { duration: 0.3 }
+                      }}
+                    />
+                  ))}
+                </div>
+                <motion.p
+                  className="text-sm font-medium text-gray-700 dark:text-gray-300"
+                  animate={{
+                    opacity: dotsProgress > 0 ? [0.5, 1, 0.5] : 0.8
+                  }}
+                  transition={{ duration: 1, repeat: Infinity }}
+                >
+                  Loading{"·".repeat(dotsProgress + 1)}
+                </motion.p>
+                <p className="text-xs text-gray-500 text-center">
+                  Sequential dot animation
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Pulse Wave Preloader */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.2 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Pulse Wave
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <div className="relative w-16 h-16 flex items-center justify-center">
+                  <motion.div
+                    className="w-12 h-12 bg-secondary-400 rounded-full"
+                    animate={{
+                      scale: pulseActive ? [1, 1.2, 1] : [1, 1.1, 1],
+                      opacity: pulseActive ? [1, 0.8, 1] : [1, 0.9, 1]
+                    }}
+                    transition={{
+                      duration: pulseActive ? 1.5 : 2,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                  {[1, 2, 3].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="absolute w-12 h-12 border-2 border-secondary-400 rounded-full"
+                      animate={{
+                        scale: pulseActive ? [1, 1.8, 1] : [1, 1.5, 1],
+                        opacity: [1, 0, 1]
+                      }}
+                      transition={{
+                        duration: pulseActive ? 2 : 2.5,
+                        repeat: Infinity,
+                        delay: i * 0.3,
+                        ease: "easeOut"
+                      }}
+                    />
+                  ))}
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                  Toggles intensity every 7 seconds
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Brand Logo Preloader */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.3 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Brand Logo Loader
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <motion.div
+                  className="relative"
+                  animate={{
+                    scale: [1, 1.05, 1],
+                    opacity: [0.8, 1, 0.8]
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                >
+                  <svg width="48" height="24" viewBox="0 0 122 60" fill="none">
+                    <motion.path 
+                      d="M45.7341 12.2734L33.2616 12.2734V18.7433L0 18.7433L0 38.2084H4.8317L4.8317 33.387H30.46C38.5884 32.9929 45.1916 26.8163 46.2035 18.8651C46.2086 18.8246 46.2126 18.7838 46.2175 18.7433C46.2798 18.2219 46.3193 17.6934 46.3326 17.1584C46.336 17.018 46.3379 16.8771 46.3379 16.7357C46.3379 15.1901 46.127 13.694 45.7341 12.2734ZM39.1177 48.9602C39.1177 52.8318 35.9792 55.9705 32.1076 55.9705C28.2358 55.9705 25.0973 52.8318 25.0973 48.9602C25.0973 45.0886 28.2358 41.9499 32.1076 41.9499C35.9792 41.9499 39.1177 45.0886 39.1177 48.9602Z" 
+                      fill="#00DCB5"
+                      animate={{
+                        scale: [1, 1.1, 1],
+                        opacity: [0.9, 1, 0.9]
+                      }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        ease: 'easeInOut'
+                      }}
+                    />
+                    <path 
+                      d="M103.113 35.5366C103.113 34.4007 103.98 33.534 105.116 33.534C106.251 33.534 107.148 34.4007 107.148 35.5366C107.148 36.6723 106.251 37.5691 105.116 37.5691C103.98 37.5691 103.113 36.6723 103.113 35.5366Z" 
+                      fill="#005060"
+                    />
+                  </svg>
+                </motion.div>
+                <motion.div
+                  className="w-32 h-1 bg-gray-200 rounded-full overflow-hidden"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                >
+                  <motion.div
+                    className="h-full bg-secondary-400 rounded-full"
+                    animate={{
+                      x: ["-100%", "100%"],
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                </motion.div>
+                <p className="text-xs text-gray-500 text-center">
+                  Styled like homepage preloader
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Spinning Bars Preloader */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.4 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Spinning Bars
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <div className="relative w-12 h-12">
+                  {[...Array(8)].map((_, i) => (
+                    <motion.div
+                      key={i}
+                      className="absolute w-1 h-4 bg-primary-400 rounded-full"
+                      style={{
+                        left: "50%",
+                        top: "50%",
+                        transformOrigin: "0 24px",
+                        transform: `rotate(${i * 45}deg) translateX(-50%)`
+                      }}
+                      animate={{
+                        opacity: [0.3, 1, 0.3],
+                        scale: [0.8, 1.2, 0.8]
+                      }}
+                      transition={{
+                        duration: 1.2,
+                        repeat: Infinity,
+                        delay: i * 0.15,
+                        ease: "easeInOut"
+                      }}
+                    />
+                  ))}
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                  Rotating bar pattern
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Bouncing Balls Preloader */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.5 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Bouncing Balls
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <div className="flex space-x-1">
+                  {[0, 1, 2, 3].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="w-3 h-3 rounded-full"
+                      style={{
+                        backgroundColor: i % 2 === 0 ? "#005060" : "#00DCB5"
+                      }}
+                      animate={{
+                        y: [0, -15, 0],
+                        scale: [1, 0.8, 1]
+                      }}
+                      transition={{
+                        duration: 0.8,
+                        repeat: Infinity,
+                        delay: i * 0.1,
+                        ease: "easeInOut"
+                      }}
+                    />
+                  ))}
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                  Alternating brand colors
+                </p>
+              </div>
+            </motion.div>
             
             {/* Loading Animation */}
             <motion.div
