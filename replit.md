@@ -114,6 +114,7 @@ Parkin.ae is a modern, mobile-first interactive homepage for a smart parking ser
 ```
 Changelog:
 - July 01, 2025. Initial setup
+- July 02, 2025. Added automatic animation demo page with 15+ self-running animations
 ```
 
 ## User Preferences

@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Preloader from "@/components/preloader";
 import Home from "@/pages/home";
 import MicroAnimations from "@/pages/micro-animations";
+import Demo from "@/pages/demo";
 import ParkingServices from "@/pages/parking-services";
 import NotFound from "@/pages/not-found";
 import { LoadingProvider } from "@/contexts/LoadingContext";
@@ -16,6 +17,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/micro-animations" component={MicroAnimations} />
+      <Route path="/demo" component={Demo} />
       <Route path="/parking-services" component={ParkingServices} />
       <Route component={NotFound} />
     </Switch>

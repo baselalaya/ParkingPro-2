@@ -47,7 +47,8 @@ export default function Header() {
             { name: 'Individuals', path: '#' },
             { name: 'Business', path: '#' },
             { name: 'About', path: '#' },
-            { name: 'Animations', path: '/micro-animations' }
+            { name: 'Animations', path: '/micro-animations' },
+            { name: 'Demo', path: '/demo' }
           ].map((item, index) => (
             <Link key={item.name} href={item.path}>
               <motion.span
