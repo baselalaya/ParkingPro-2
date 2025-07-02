@@ -26,6 +26,11 @@ export default function AutoAnimationDemo() {
   const [isFloating, setIsFloating] = useState(false);
   const [circularProgress, setCircularProgress] = useState(0);
   const [pulseActive, setPulseActive] = useState(false);
+  const [selectedZone, setSelectedZone] = useState('A');
+  const [parkingDuration, setParkingDuration] = useState(2);
+  const [vehicleType, setVehicleType] = useState('car');
+  const [paymentMethod, setPaymentMethod] = useState('card');
+  const [reservationStatus, setReservationStatus] = useState('available');
 
   // Auto animation cycles
   useEffect(() => {
@@ -151,6 +156,33 @@ export default function AutoAnimationDemo() {
     intervals.push(setInterval(() => {
       setPulseActive(prev => !prev);
     }, 7000));
+
+    // Parking zone cycling - every 4 seconds
+    intervals.push(setInterval(() => {
+      const zones = ['A', 'B', 'C', 'D'];
+      setSelectedZone(prev => {
+        const currentIndex = zones.indexOf(prev);
+        return zones[(currentIndex + 1) % zones.length];
+      });
+    }, 4000));
+
+    // Vehicle type cycling - every 6 seconds  
+    intervals.push(setInterval(() => {
+      const types = ['car', 'suv', 'motorcycle'];
+      setVehicleType(prev => {
+        const currentIndex = types.indexOf(prev);
+        return types[(currentIndex + 1) % types.length];
+      });
+    }, 6000));
+
+    // Reservation status cycling - every 8 seconds
+    intervals.push(setInterval(() => {
+      const statuses = ['available', 'reserved', 'occupied'];
+      setReservationStatus(prev => {
+        const currentIndex = statuses.indexOf(prev);
+        return statuses[(currentIndex + 1) % statuses.length];
+      });
+    }, 8000));
 
     return () => {
       intervals.forEach(clearInterval);
@@ -1347,6 +1379,231 @@ export default function AutoAnimationDemo() {
                     transition={{ duration: 2, repeat: Infinity }}
                   />
                 </motion.button>
+              </div>
+            </motion.div>
+
+            {/* Parking Zone Selector */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.8 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Zone Selection
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <div className="grid grid-cols-2 gap-2">
+                  {['A', 'B', 'C', 'D'].map((zone) => (
+                    <motion.button
+                      key={zone}
+                      className="w-12 h-12 rounded-lg font-bold text-sm border-2 transition-all duration-300"
+                      animate={{
+                        backgroundColor: selectedZone === zone ? "#005060" : "#F3F4F6",
+                        borderColor: selectedZone === zone ? "#005060" : "#E5E7EB",
+                        color: selectedZone === zone ? "#FFFFFF" : "#6B7280",
+                        scale: selectedZone === zone ? 1.1 : 1
+                      }}
+                      whileHover={{ scale: selectedZone === zone ? 1.15 : 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => setSelectedZone(zone)}
+                    >
+                      {zone}
+                    </motion.button>
+                  ))}
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                  Zone {selectedZone} selected • Auto-cycles every 4s
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Vehicle Type Selector */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.9 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Vehicle Type
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <div className="flex space-x-2">
+                  {[
+                    { type: 'car', icon: '🚗', label: 'Car' },
+                    { type: 'suv', icon: '🚙', label: 'SUV' },
+                    { type: 'motorcycle', icon: '🏍️', label: 'Bike' }
+                  ].map(({ type, icon, label }) => (
+                    <motion.button
+                      key={type}
+                      className="flex flex-col items-center p-2 rounded-lg border-2 transition-all duration-300"
+                      animate={{
+                        backgroundColor: vehicleType === type ? "#00DCB5" : "#F9FAFB",
+                        borderColor: vehicleType === type ? "#00DCB5" : "#E5E7EB",
+                        scale: vehicleType === type ? 1.05 : 1
+                      }}
+                      whileHover={{ scale: vehicleType === type ? 1.1 : 1.02 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => setVehicleType(type)}
+                    >
+                      <span className="text-lg mb-1">{icon}</span>
+                      <span className="text-xs font-medium text-gray-600 dark:text-gray-400">
+                        {label}
+                      </span>
+                    </motion.button>
+                  ))}
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                  {vehicleType === 'car' ? 'Car' : vehicleType === 'suv' ? 'SUV' : 'Motorcycle'} selected
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Parking Duration Slider */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 1.0 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Duration
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <div className="w-full px-2">
+                  <input
+                    type="range"
+                    min="0.5"
+                    max="8"
+                    step="0.5"
+                    value={parkingDuration}
+                    onChange={(e) => setParkingDuration(parseFloat(e.target.value))}
+                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                    style={{
+                      background: `linear-gradient(to right, #005060 0%, #005060 ${((parkingDuration - 0.5) / 7.5) * 100}%, #E5E7EB ${((parkingDuration - 0.5) / 7.5) * 100}%, #E5E7EB 100%)`
+                    }}
+                  />
+                </div>
+                <motion.div
+                  key={parkingDuration}
+                  className="text-center"
+                  animate={{ scale: [1, 1.1, 1] }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <div className="text-2xl font-bold text-primary-400">
+                    {parkingDuration}h
+                  </div>
+                  <div className="text-xs text-gray-500">
+                    AED {(parkingDuration * 5).toFixed(1)}
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
+
+            {/* Reservation Status */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 1.1 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Spot Status
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <motion.div
+                  className="relative w-20 h-16 rounded-lg border-2 flex items-center justify-center"
+                  animate={{
+                    backgroundColor: reservationStatus === 'available' ? '#E6FFFA' : 
+                                   reservationStatus === 'reserved' ? '#FEF3C7' : '#FEE2E2',
+                    borderColor: reservationStatus === 'available' ? '#00DCB5' : 
+                                reservationStatus === 'reserved' ? '#F59E0B' : '#EF4444',
+                    scale: [1, 1.05, 1]
+                  }}
+                  transition={{ 
+                    scale: { duration: 2, repeat: Infinity },
+                    backgroundColor: { duration: 0.5 },
+                    borderColor: { duration: 0.5 }
+                  }}
+                >
+                  <motion.span 
+                    className="text-2xl"
+                    animate={{ rotate: [0, 10, -10, 0] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    {reservationStatus === 'available' ? '🅿️' : 
+                     reservationStatus === 'reserved' ? '⏰' : '🚗'}
+                  </motion.span>
+                </motion.div>
+                
+                <div className="text-center">
+                  <motion.div
+                    key={reservationStatus}
+                    className="text-sm font-bold capitalize"
+                    animate={{
+                      color: reservationStatus === 'available' ? '#059669' : 
+                            reservationStatus === 'reserved' ? '#D97706' : '#DC2626',
+                      scale: [1, 1.1, 1]
+                    }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    {reservationStatus}
+                  </motion.div>
+                  <p className="text-xs text-gray-500">
+                    Live status updates
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Payment Method Selector */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 1.2 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Payment Method
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <div className="flex space-x-2">
+                  {[
+                    { method: 'card', icon: '💳', label: 'Card' },
+                    { method: 'wallet', icon: '📱', label: 'Wallet' },
+                    { method: 'cash', icon: '💵', label: 'Cash' }
+                  ].map(({ method, icon, label }) => (
+                    <motion.button
+                      key={method}
+                      className="flex flex-col items-center p-2 rounded-lg border-2 transition-all duration-300 min-w-[60px]"
+                      animate={{
+                        backgroundColor: paymentMethod === method ? "#005060" : "#F9FAFB",
+                        borderColor: paymentMethod === method ? "#005060" : "#E5E7EB",
+                        scale: paymentMethod === method ? 1.05 : 1
+                      }}
+                      whileHover={{ scale: paymentMethod === method ? 1.1 : 1.02 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => setPaymentMethod(method)}
+                    >
+                      <span className="text-lg mb-1">{icon}</span>
+                      <span className={`text-xs font-medium ${
+                        paymentMethod === method ? 'text-white' : 'text-gray-600 dark:text-gray-400'
+                      }`}>
+                        {label}
+                      </span>
+                    </motion.button>
+                  ))}
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                  {paymentMethod === 'card' ? 'Credit Card' : 
+                   paymentMethod === 'wallet' ? 'Digital Wallet' : 'Cash Payment'} selected
+                </p>
               </div>
             </motion.div>
 
