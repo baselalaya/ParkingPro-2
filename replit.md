@@ -50,8 +50,8 @@ Parkin.ae is a modern, mobile-first interactive homepage for a smart parking ser
 ### Styling System
 - **Custom CSS variables** for consistent theming
 - **Responsive design** with mobile-first approach
-- **Brand colors** - Primary teal (#00ADB5) with light and dark variants
-- **Typography** - Inter font family for modern readability
+- **Brand colors** - Primary (#005060) and Secondary (#00DAB2) with proper contrast
+- **Typography** - Custom Effra font family (Regular 400, Bold 700) for brand consistency
 - **Component variants** using class-variance-authority
 
 ## Data Flow
