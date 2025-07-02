@@ -411,36 +411,175 @@ export default function ParkingServices() {
                       transition={{ duration: 0.3 }}
                     >
                       <div className="text-center">
-                        {/* Loading Text */}
-                        <motion.h3 
-                          className="text-lg font-bold text-gray-900 dark:text-white mb-6"
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.1 }}
-                        >
-                          {activeService === 'parking' ? 'Processing...' :
-                           activeService === 'later' ? 'Searching...' : 'Processing...'}
-                        </motion.h3>
+                        {/* Service-specific loading content */}
+                        {activeService === 'parking' && (
+                          <>
+                            <motion.h3 
+                              className="text-lg font-bold text-gray-900 dark:text-white mb-2"
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ delay: 0.1 }}
+                            >
+                              Activating Parking Session
+                            </motion.h3>
+                            <motion.p 
+                              className="text-sm text-gray-600 dark:text-gray-400 mb-6"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              transition={{ delay: 0.2 }}
+                            >
+                              Connecting to parking zone system...
+                            </motion.p>
+                            {/* Parking Meter Animation */}
+                            <div className="flex justify-center space-x-1 mb-4">
+                              {[0, 1, 2, 3, 4].map((i) => (
+                                <motion.div
+                                  key={i}
+                                  className="w-2 h-8 bg-gray-300 dark:bg-gray-600 rounded-sm"
+                                  animate={{
+                                    backgroundColor: i <= 2 ? "#00ADB5" : "#E5E7EB",
+                                    height: [32, 24, 32]
+                                  }}
+                                  transition={{
+                                    duration: 1.5,
+                                    repeat: Infinity,
+                                    delay: i * 0.3,
+                                    ease: "easeInOut"
+                                  }}
+                                />
+                              ))}
+                            </div>
+                          </>
+                        )}
 
-                        {/* Bouncing Dots Animation */}
-                        <div className="flex justify-center space-x-2">
-                          {[0, 1, 2].map((i) => (
-                            <motion.div
-                              key={i}
-                              className="w-3 h-3 bg-primary-400 rounded-full"
-                              animate={{
-                                y: [0, -12, 0],
-                                opacity: [0.7, 1, 0.7]
-                              }}
-                              transition={{
-                                duration: 0.8,
-                                repeat: Infinity,
-                                delay: i * 0.2,
-                                ease: "easeInOut"
-                              }}
-                            />
-                          ))}
-                        </div>
+                        {activeService === 'later' && (
+                          <>
+                            <motion.h3 
+                              className="text-lg font-bold text-gray-900 dark:text-white mb-2"
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ delay: 0.1 }}
+                            >
+                              Searching Records
+                            </motion.h3>
+                            <motion.p 
+                              className="text-sm text-gray-600 dark:text-gray-400 mb-6"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              transition={{ delay: 0.2 }}
+                            >
+                              Looking up your vehicle information...
+                            </motion.p>
+                            {/* Search Animation */}
+                            <div className="relative w-20 h-20 mx-auto mb-4">
+                              <motion.div
+                                className="absolute inset-0 border-2 border-primary-400 rounded-full"
+                                animate={{
+                                  scale: [1, 1.2, 1],
+                                  opacity: [0.3, 0.8, 0.3]
+                                }}
+                                transition={{
+                                  duration: 2,
+                                  repeat: Infinity,
+                                  ease: "easeInOut"
+                                }}
+                              />
+                              <motion.div
+                                className="absolute inset-2 border border-primary-400 rounded-full"
+                                animate={{
+                                  scale: [1, 1.1, 1],
+                                  opacity: [0.5, 1, 0.5]
+                                }}
+                                transition={{
+                                  duration: 2,
+                                  repeat: Infinity,
+                                  delay: 0.5,
+                                  ease: "easeInOut"
+                                }}
+                              />
+                              <Search size={20} className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-primary-400" />
+                            </div>
+                          </>
+                        )}
+
+                        {activeService === 'fines' && (
+                          <>
+                            <motion.h3 
+                              className="text-lg font-bold text-gray-900 dark:text-white mb-2"
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ delay: 0.1 }}
+                            >
+                              Processing Payment
+                            </motion.h3>
+                            <motion.p 
+                              className="text-sm text-gray-600 dark:text-gray-400 mb-6"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              transition={{ delay: 0.2 }}
+                            >
+                              Securing your fine payment...
+                            </motion.p>
+                            {/* Payment Progress Animation */}
+                            <div className="flex justify-center space-x-3 mb-4">
+                              <motion.div
+                                className="w-8 h-8 border-2 border-primary-400 rounded-full flex items-center justify-center"
+                                animate={{
+                                  borderColor: ["#00ADB5", "#00DAB2", "#00ADB5"],
+                                  scale: [1, 1.1, 1]
+                                }}
+                                transition={{
+                                  duration: 1.5,
+                                  repeat: Infinity,
+                                  ease: "easeInOut"
+                                }}
+                              >
+                                <Receipt size={16} className="text-primary-400" />
+                              </motion.div>
+                              <motion.div
+                                className="flex items-center space-x-1"
+                                animate={{
+                                  opacity: [0.3, 1, 0.3]
+                                }}
+                                transition={{
+                                  duration: 1.5,
+                                  repeat: Infinity
+                                }}
+                              >
+                                {[0, 1, 2].map((i) => (
+                                  <motion.div
+                                    key={i}
+                                    className="w-1 h-1 bg-primary-400 rounded-full"
+                                    animate={{
+                                      scale: [1, 1.5, 1],
+                                      opacity: [0.5, 1, 0.5]
+                                    }}
+                                    transition={{
+                                      duration: 1,
+                                      repeat: Infinity,
+                                      delay: i * 0.2
+                                    }}
+                                  />
+                                ))}
+                              </motion.div>
+                              <motion.div
+                                className="w-8 h-8 border-2 border-gray-300 dark:border-gray-600 rounded-full flex items-center justify-center"
+                                animate={{
+                                  borderColor: ["#E5E7EB", "#00ADB5", "#E5E7EB"],
+                                  scale: [1, 1.05, 1]
+                                }}
+                                transition={{
+                                  duration: 1.5,
+                                  repeat: Infinity,
+                                  delay: 0.7,
+                                  ease: "easeInOut"
+                                }}
+                              >
+                                <Check size={16} className="text-gray-400" />
+                              </motion.div>
+                            </div>
+                          </>
+                        )}
                       </div>
                     </motion.div>
                   )}
