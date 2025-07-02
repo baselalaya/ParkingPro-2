@@ -740,17 +740,17 @@ export default function AutoAnimationDemo() {
                     </span>
                   </div>
                   <motion.button
-                    className="relative w-12 h-6 rounded-full focus:outline-none transition-colors duration-300"
+                    className="relative w-12 h-6 rounded-full focus:outline-none"
                     animate={{
                       backgroundColor: toggleState ? "#10B981" : "#E5E7EB"
                     }}
+                    transition={{ duration: 0.3 }}
                     onClick={() => setToggleState(!toggleState)}
                   >
                     <motion.div
-                      className="absolute w-5 h-5 bg-white rounded-full shadow-md"
+                      className="absolute top-0.5 w-5 h-5 bg-white rounded-full shadow-md"
                       animate={{
-                        x: toggleState ? 26 : 2,
-                        y: 2
+                        x: toggleState ? 24 : 2
                       }}
                       transition={{ type: "spring", stiffness: 500, damping: 30 }}
                     />
