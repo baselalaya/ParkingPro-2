@@ -390,23 +390,8 @@ export default function ParkingServices() {
           initial="hidden"
           animate="visible"
         >
-          {/* Header with Service Info */}
+          {/* Service Tabs */}
           <div className="p-8 pb-6">
-            <div className="flex items-center space-x-4 mb-6">
-              <div className="p-3 bg-primary-400 rounded-xl shadow-lg">
-                <Car size={24} className="text-white" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-                  Parking Services
-                </h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Select a service to continue with your parking needs
-                </p>
-              </div>
-            </div>
-
-            {/* Service Tabs */}
             <motion.div
               variants={itemVariants}
             >
@@ -425,12 +410,11 @@ export default function ParkingServices() {
                     layout
                   >
                     <motion.div
-                      className="flex items-center justify-center space-x-2"
+                      className="flex items-center justify-center"
                       animate={{
                         scale: activeService === service.id ? 1.05 : 1
                       }}
                     >
-                      <service.icon size={16} />
                       <span>{service.label}</span>
                     </motion.div>
                   </motion.button>
