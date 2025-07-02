@@ -705,7 +705,7 @@ export default function MicroAnimations() {
               {/* Map Visualization with Magnifier */}
               {isFindingParking && (
                 <motion.div
-                  className="relative w-32 h-24 mx-auto bg-gray-100 rounded-lg overflow-hidden"
+                  className="relative w-40 h-40 mx-auto bg-gray-100 rounded-full overflow-hidden"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.8 }}
@@ -732,11 +732,13 @@ export default function MicroAnimations() {
                   
                   {/* Parking Spots */}
                   {[
-                    { x: 15, y: 20, available: true },
-                    { x: 35, y: 40, available: false },
-                    { x: 60, y: 25, available: true },
-                    { x: 75, y: 60, available: false },
-                    { x: 25, y: 70, available: true }
+                    { x: 25, y: 25, available: true },
+                    { x: 45, y: 35, available: false },
+                    { x: 65, y: 30, available: true },
+                    { x: 75, y: 55, available: false },
+                    { x: 35, y: 65, available: true },
+                    { x: 55, y: 70, available: true },
+                    { x: 30, y: 45, available: false }
                   ].map((spot, index) => (
                     <motion.div
                       key={index}
@@ -771,8 +773,8 @@ export default function MicroAnimations() {
                   <motion.div
                     className="absolute"
                     animate={{
-                      x: [16, 96, 96, 16, 16],
-                      y: [12, 12, 56, 56, 12]
+                      x: [20, 120, 120, 20, 20],
+                      y: [16, 16, 100, 100, 16]
                     }}
                     transition={{
                       duration: 4,
@@ -782,12 +784,12 @@ export default function MicroAnimations() {
                     style={{ transformOrigin: 'center' }}
                   >
                     {/* Magnifier lens */}
-                    <div className="relative w-5 h-5 border-2 border-primary-400 rounded-full bg-white/90 shadow-sm">
+                    <div className="relative w-8 h-8 border-2 border-primary-400 rounded-full bg-white/90 shadow-lg">
                       {/* Magnified area glow */}
                       <motion.div
-                        className="absolute inset-0.5 rounded-full bg-primary-400/10"
+                        className="absolute inset-1 rounded-full bg-primary-400/15"
                         animate={{
-                          opacity: [0.3, 0.6, 0.3]
+                          opacity: [0.3, 0.7, 0.3]
                         }}
                         transition={{
                           duration: 1.5,
@@ -798,10 +800,10 @@ export default function MicroAnimations() {
                     
                     {/* Magnifier handle */}
                     <div 
-                      className="absolute w-2 h-0.5 bg-primary-400 rounded-full"
+                      className="absolute w-4 h-1 bg-primary-400 rounded-full"
                       style={{
-                        top: '14px',
-                        left: '14px',
+                        top: '22px',
+                        left: '22px',
                         transform: 'rotate(45deg)',
                         transformOrigin: 'left center'
                       }}
