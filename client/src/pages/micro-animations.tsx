@@ -1470,18 +1470,90 @@ export default function MicroAnimations() {
           )}
         </AnimatePresence>
 
-        {/* Notification */}
+        {/* Enhanced Parking Notification */}
         <AnimatePresence>
           {showNotification && (
             <motion.div
-              className="fixed top-4 right-4 bg-secondary-400 text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-2"
-              initial={{ opacity: 0, x: 300, scale: 0.8 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: 300, scale: 0.8 }}
-              transition={{ duration: 0.3, type: "spring" }}
+              className="fixed top-4 right-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden max-w-sm"
+              initial={{ opacity: 0, y: -100, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -100, scale: 0.95 }}
+              transition={{ duration: 0.4, type: "spring", stiffness: 300, damping: 30 }}
             >
-              <Bell size={20} />
-              <span>New notification received!</span>
+              {/* Header with icon and close button */}
+              <div className="flex items-center justify-between p-4 pb-2">
+                <div className="flex items-center space-x-3">
+                  <motion.div
+                    className="w-10 h-10 bg-primary-400 rounded-full flex items-center justify-center"
+                    animate={{
+                      scale: [1, 1.1, 1],
+                      boxShadow: [
+                        "0 4px 15px rgba(0, 80, 96, 0.2)",
+                        "0 8px 25px rgba(0, 80, 96, 0.3)",
+                        "0 4px 15px rgba(0, 80, 96, 0.2)"
+                      ]
+                    }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    <Car size={18} className="text-white" />
+                  </motion.div>
+                  <div>
+                    <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
+                      Parking Alert
+                    </h3>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      Zone A - Level 2
+                    </p>
+                  </div>
+                </div>
+                <motion.button
+                  className="w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400"
+                  whileHover={{ scale: 1.1, backgroundColor: "#F3F4F6" }}
+                  whileTap={{ scale: 0.9 }}
+                  onClick={() => setShowNotification(false)}
+                >
+                  <X size={12} />
+                </motion.button>
+              </div>
+
+              {/* Content */}
+              <div className="px-4 pb-4">
+                <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">
+                  Please select a parking zone to schedule vehicle parking.
+                </p>
+                
+                {/* Action buttons */}
+                <div className="flex space-x-2">
+                  <motion.button
+                    className="flex-1 px-3 py-2 bg-primary-400 text-white rounded-lg text-xs font-medium"
+                    whileHover={{ 
+                      scale: 1.02,
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.25)"
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Select Zone
+                  </motion.button>
+                  <motion.button
+                    className="flex-1 px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-xs font-medium"
+                    whileHover={{ 
+                      scale: 1.02,
+                      backgroundColor: "#F9FAFB"
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Dismiss
+                  </motion.button>
+                </div>
+              </div>
+
+              {/* Progress indicator */}
+              <motion.div
+                className="h-1 bg-secondary-400"
+                initial={{ width: "100%" }}
+                animate={{ width: "0%" }}
+                transition={{ duration: 5, ease: "linear" }}
+              />
             </motion.div>
           )}
         </AnimatePresence>
