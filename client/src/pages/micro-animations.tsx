@@ -357,104 +357,7 @@ export default function MicroAnimations() {
             </div>
           </motion.div>
 
-          {/* Smart Parking Animation */}
-          <motion.div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
-            variants={cardVariants}
-            initial="hidden"
-            animate="visible"
-            transition={{ duration: 0.3, delay: 0.4 }}
-          >
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-              Smart Parking
-            </h3>
-            <p className="text-xs text-gray-500 mb-4">
-              Watch the car smoothly park into the designated spot
-            </p>
-            <div className="flex justify-center">
-              <motion.button
-                className="relative px-8 py-4 bg-primary-400 rounded-full text-white shadow-sm overflow-hidden"
-                whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                }}
-                whileTap={{ 
-                  scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                }}
-                onClick={handleParkingDemo}
-              >
-                {/* Parking Zone */}
-                <motion.div
-                  className="absolute left-4 top-1/2 transform -translate-y-1/2 w-8 h-6 border-2 border-white/40 rounded flex items-center justify-center"
-                  animate={isParking ? {
-                    borderColor: ["rgba(255,255,255,0.4)", "rgba(0,218,178,0.8)", "rgba(0,218,178,0.8)"]
-                  } : {}}
-                  transition={{ duration: 0.3, delay: 2.5 }}
-                >
-                  <AnimatePresence>
-                    {isParking && (
-                      <motion.div
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        exit={{ scale: 0 }}
-                        transition={{ duration: 0.2, delay: 2.8 }}
-                      >
-                        <Check size={12} className="text-secondary-400" />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-
-                {/* Car and Text */}
-                <motion.div
-                  className="flex items-center space-x-2"
-                  animate={isParking ? {
-                    x: [0, -20, -20, 0]
-                  } : {}}
-                  transition={{ 
-                    duration: 3, 
-                    times: [0, 0.6, 0.8, 1],
-                    ease: "easeInOut"
-                  }}
-                >
-                  <motion.div
-                    animate={isParking ? {
-                      rotate: [0, -10, 0, 0]
-                    } : {}}
-                    transition={{ 
-                      duration: 3,
-                      times: [0, 0.6, 0.8, 1]
-                    }}
-                  >
-                    <Car size={20} />
-                  </motion.div>
-                  <span className="font-medium">
-                    {isParking ? "Parking..." : "Find Parking"}
-                  </span>
-                </motion.div>
-
-                {/* Success Effect */}
-                <AnimatePresence>
-                  {isParking && (
-                    <motion.div
-                      className="absolute inset-0 bg-secondary-400/20 rounded-full"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ 
-                        scale: [0, 1.2],
-                        opacity: [0, 0.6, 0]
-                      }}
-                      exit={{ opacity: 0 }}
-                      transition={{ 
-                        duration: 0.6,
-                        delay: 2.7
-                      }}
-                    />
-                  )}
-                </AnimatePresence>
-              </motion.button>
-            </div>
-          </motion.div>
+          
 
           {/* Pulse Animation */}
           <motion.div
@@ -1234,6 +1137,101 @@ export default function MicroAnimations() {
                       </motion.div>
                       <span>Pay Now</span>
                     </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Payment Failed Animation */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 1.8 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Payment Failed
+            </h3>
+            <p className="text-xs text-gray-500 mb-4">
+              Simulated payment failure with error animation
+            </p>
+            <div className="text-center">
+              <motion.button
+                className="relative px-8 py-3 bg-red-500 text-white rounded-full font-medium text-sm shadow-sm overflow-hidden"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(239, 68, 68, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(239, 68, 68, 0.15)"
+                }}
+                onClick={() => setIsPaymentFailed(!isPaymentFailed)}
+              >
+                <AnimatePresence mode="wait">
+                  {isPaymentFailed ? (
+                    <motion.div
+                      key="failed"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center space-x-2"
+                    >
+                      <motion.div
+                        animate={{
+                          x: [-2, 2, -2, 2, 0],
+                          rotate: [-5, 5, -5, 5, 0]
+                        }}
+                        transition={{
+                          duration: 0.5,
+                          repeat: 2,
+                          ease: "easeInOut"
+                        }}
+                      >
+                        <AlertCircle size={16} />
+                      </motion.div>
+                      <span>Payment Failed</span>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="retry"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center space-x-2"
+                    >
+                      <motion.div
+                        whileHover={{ 
+                          scale: 1.1,
+                          rotate: [0, -10, 10, 0]
+                        }}
+                        transition={{ duration: 0.4 }}
+                      >
+                        <CreditCard size={16} />
+                      </motion.div>
+                      <span>Retry Payment</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Error shake effect */}
+                <AnimatePresence>
+                  {isPaymentFailed && (
+                    <motion.div
+                      className="absolute inset-0 bg-red-600/20 rounded-full"
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ 
+                        scale: [0, 1.1, 1],
+                        opacity: [0, 0.8, 0]
+                      }}
+                      exit={{ opacity: 0 }}
+                      transition={{ 
+                        duration: 0.8,
+                        delay: 0.2
+                      }}
+                    />
                   )}
                 </AnimatePresence>
               </motion.button>
