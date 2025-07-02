@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
 import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle, Clock, Navigation, Smartphone, QrCode, Timer, ParkingCircle, MapPinCheck } from 'lucide-react';
 import Preloader from '@/components/preloader';
@@ -35,6 +35,8 @@ export default function MicroAnimations() {
   const [isScanning, setIsScanning] = useState(false);
   const [parkingTimer, setParkingTimer] = useState(0);
   const [isTimerActive, setIsTimerActive] = useState(false);
+  const [initialTime, setInitialTime] = useState(0);
+  const [timerWarning, setTimerWarning] = useState(false);
   const [isSpotReserved, setIsSpotReserved] = useState(false);
 
   const handleLoadingDemo = () => {
@@ -144,6 +146,60 @@ export default function MicroAnimations() {
   const handleParkingDemo = () => {
     setIsParking(true);
     setTimeout(() => setIsParking(false), 3500);
+  };
+
+  const handleTimerStart = () => {
+    if (!isTimerActive) {
+      const time = 300; // 5 minutes demo
+      setParkingTimer(time);
+      setInitialTime(time);
+      setIsTimerActive(true);
+      setTimerWarning(false);
+    } else {
+      setIsTimerActive(false);
+      setParkingTimer(0);
+      setTimerWarning(false);
+    }
+  };
+
+  // Timer countdown effect
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (isTimerActive && parkingTimer > 0) {
+      interval = setInterval(() => {
+        setParkingTimer((prev) => {
+          const newTime = prev - 1;
+          // Warning when 1 minute left
+          if (newTime === 60 && !timerWarning) {
+            setTimerWarning(true);
+          }
+          // Auto stop when time runs out
+          if (newTime <= 0) {
+            setIsTimerActive(false);
+            setTimerWarning(false);
+            return 0;
+          }
+          return newTime;
+        });
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [isTimerActive, parkingTimer, timerWarning]);
+
+  const formatTime = (seconds: number) => {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+    
+    if (hours > 0) {
+      return `${hours}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+    return `${minutes}:${String(secs).padStart(2, '0')}`;
+  };
+
+  const getTimerProgress = () => {
+    if (initialTime === 0) return 0;
+    return ((initialTime - parkingTimer) / initialTime) * 100;
   };
 
   const cardVariants = {
@@ -1794,7 +1850,7 @@ export default function MicroAnimations() {
             </div>
           </motion.div>
 
-          {/* Parking Timer */}
+          {/* Enhanced Parking Timer */}
           <motion.div
             className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
             variants={cardVariants}
@@ -1803,52 +1859,159 @@ export default function MicroAnimations() {
             transition={{ duration: 0.3, delay: 2.7 }}
           >
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-              Parking Timer
+              Enhanced Parking Timer
             </h3>
             <p className="text-xs text-gray-500 mb-4">
-              Session timer with countdown animation
+              Advanced session timer with progress ring and warnings
             </p>
-            <div className="text-center">
+            
+            <div className="text-center space-y-4">
+              {/* Circular Progress Timer */}
+              <div className="relative inline-block">
+                <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 100 100">
+                  {/* Background circle */}
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="45"
+                    stroke="currentColor"
+                    strokeWidth="6"
+                    fill="none"
+                    className="text-gray-200 dark:text-gray-700"
+                  />
+                  {/* Progress circle */}
+                  <motion.circle
+                    cx="50"
+                    cy="50"
+                    r="45"
+                    stroke="currentColor"
+                    strokeWidth="6"
+                    fill="none"
+                    className={timerWarning ? "text-red-500" : "text-primary-400"}
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ 
+                      pathLength: isTimerActive ? getTimerProgress() / 100 : 0 
+                    }}
+                    transition={{ duration: 0.5 }}
+                    style={{
+                      pathLength: getTimerProgress() / 100,
+                      strokeDasharray: "283", // 2 * π * 45
+                      strokeDashoffset: `${283 * (1 - getTimerProgress() / 100)}`
+                    }}
+                  />
+                </svg>
+                
+                {/* Timer display in center */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-center">
+                    <motion.div
+                      className={`text-lg font-bold ${timerWarning ? 'text-red-500' : 'text-gray-800 dark:text-white'}`}
+                      animate={timerWarning ? {
+                        scale: [1, 1.1, 1]
+                      } : {}}
+                      transition={{
+                        duration: 0.5,
+                        repeat: timerWarning ? Infinity : 0
+                      }}
+                    >
+                      {isTimerActive ? formatTime(parkingTimer) : "00:00"}
+                    </motion.div>
+                    <div className="text-xs text-gray-500">
+                      {isTimerActive ? (timerWarning ? "Ending Soon" : "Active") : "Ready"}
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Warning pulse effect */}
+                <AnimatePresence>
+                  {timerWarning && (
+                    <motion.div
+                      className="absolute inset-0 border-4 border-red-500 rounded-full"
+                      initial={{ scale: 1, opacity: 0.7 }}
+                      animate={{ 
+                        scale: [1, 1.2, 1],
+                        opacity: [0.7, 0, 0.7]
+                      }}
+                      exit={{ opacity: 0 }}
+                      transition={{
+                        duration: 1,
+                        repeat: Infinity
+                      }}
+                    />
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Control Button */}
               <motion.button
-                className="px-8 py-3 bg-primary-400 text-white rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                className={`px-8 py-3 rounded-full font-medium text-sm shadow-sm flex items-center space-x-2 mx-auto transition-colors duration-300 ${
+                  isTimerActive 
+                    ? (timerWarning ? 'bg-red-500 text-white' : 'bg-secondary-400 text-white')
+                    : 'bg-primary-400 text-white'
+                }`}
                 whileHover={{ 
                   scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  boxShadow: isTimerActive 
+                    ? (timerWarning ? "0 8px 25px rgba(239, 68, 68, 0.25)" : "0 8px 25px rgba(0, 218, 178, 0.25)")
+                    : "0 8px 25px rgba(0, 80, 96, 0.25)"
                 }}
                 whileTap={{ 
                   scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                  boxShadow: isTimerActive 
+                    ? (timerWarning ? "0 4px 15px rgba(239, 68, 68, 0.15)" : "0 4px 15px rgba(0, 218, 178, 0.15)")
+                    : "0 4px 15px rgba(0, 80, 96, 0.15)"
                 }}
-                onClick={() => {
-                  setIsTimerActive(!isTimerActive);
-                  if (!isTimerActive) {
-                    setParkingTimer(120); // 2 minutes demo
-                  }
-                }}
+                onClick={handleTimerStart}
               >
                 <motion.div
                   animate={isTimerActive ? {
-                    scale: [1, 1.1, 1]
+                    rotate: timerWarning ? [0, -5, 5, -5, 5, 0] : [0, 360],
+                    scale: timerWarning ? [1, 1.1, 1] : [1, 1.05, 1]
                   } : {}}
                   transition={{
-                    duration: 1,
-                    repeat: isTimerActive ? Infinity : 0
+                    duration: timerWarning ? 0.5 : 2,
+                    repeat: isTimerActive ? Infinity : 0,
+                    ease: timerWarning ? "easeInOut" : "linear"
                   }}
                 >
                   <Timer size={16} />
                 </motion.div>
-                <span>{isTimerActive ? `${Math.floor(parkingTimer / 60)}:${String(parkingTimer % 60).padStart(2, '0')}` : "Start Timer"}</span>
+                <span>
+                  {isTimerActive ? "Stop Timer" : "Start 5 Min Session"}
+                </span>
+                
+                {/* Status indicator */}
                 <motion.div
-                  className="w-3 h-3 bg-white/20 rounded-full"
+                  className={`w-2 h-2 rounded-full ${
+                    isTimerActive 
+                      ? (timerWarning ? 'bg-white' : 'bg-white/80')
+                      : 'bg-white/40'
+                  }`}
                   animate={isTimerActive ? {
-                    backgroundColor: ["rgba(255,255,255,0.2)", "rgba(255,255,255,0.8)", "rgba(255,255,255,0.2)"]
+                    opacity: timerWarning ? [1, 0.3, 1] : [0.8, 1, 0.8],
+                    scale: timerWarning ? [1, 1.3, 1] : [1, 1.1, 1]
                   } : {}}
                   transition={{
-                    duration: 1,
+                    duration: timerWarning ? 0.3 : 1.5,
                     repeat: isTimerActive ? Infinity : 0
                   }}
                 />
               </motion.button>
+
+              {/* Session info */}
+              <div className="text-xs text-gray-500 space-y-1">
+                <div>Progress: {Math.round(getTimerProgress())}%</div>
+                {isTimerActive && (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className={timerWarning ? "text-red-500 font-medium" : ""}
+                  >
+                    {timerWarning ? "⚠️ Session ending soon!" : "✓ Session active"}
+                  </motion.div>
+                )}
+              </div>
             </div>
           </motion.div>
 
