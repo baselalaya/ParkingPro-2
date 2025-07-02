@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X } from 'lucide-react';
 
 export default function AutoAnimationDemo() {
   // Core animation states
@@ -15,6 +15,7 @@ export default function AutoAnimationDemo() {
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [ripples, setRipples] = useState<Array<{id: number, x: number, y: number}>>([]);
+  const [showNotification, setShowNotification] = useState(false);
 
   // Auto animation cycles
   useEffect(() => {
@@ -73,6 +74,12 @@ export default function AutoAnimationDemo() {
         }
       }, 200);
     }, 12000));
+
+    // Notification animation - every 9 seconds
+    intervals.push(setInterval(() => {
+      setShowNotification(true);
+      setTimeout(() => setShowNotification(false), 3000);
+    }, 9000));
 
     return () => {
       intervals.forEach(clearInterval);
@@ -507,10 +514,144 @@ export default function AutoAnimationDemo() {
               </div>
             </motion.div>
 
+            {/* Notification Demo */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.1 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Notification
+              </h3>
+              <div className="text-center flex-1 flex flex-col justify-center">
+                <motion.button
+                  className="px-6 py-3 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                  whileHover={{ 
+                    scale: 1.02,
+                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  }}
+                  whileTap={{ 
+                    scale: 0.98,
+                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                  }}
+                >
+                  <motion.div
+                    animate={{
+                      rotate: [0, -10, 10, -10, 0],
+                      scale: [1, 1.1, 1, 1.1, 1]
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    <Bell size={18} />
+                  </motion.div>
+                  <span>Show Notification</span>
+                  <motion.div
+                    className="w-2 h-2 bg-red-400 rounded-full"
+                    animate={{
+                      scale: [1, 1.3, 1],
+                      opacity: [1, 0.7, 1]
+                    }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity
+                    }}
+                  />
+                </motion.button>
+              </div>
+            </motion.div>
+
           </div>
         </div>
 
       </main>
+
+      {/* Notification Toast */}
+      <AnimatePresence>
+        {showNotification && (
+          <motion.div
+            className="fixed top-4 right-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden max-w-sm z-50"
+            initial={{ opacity: 0, y: -50, x: 50, scale: 0.8 }}
+            animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -50, x: 50, scale: 0.8 }}
+            transition={{ 
+              type: "spring", 
+              stiffness: 300, 
+              damping: 30,
+              duration: 0.4 
+            }}
+          >
+            {/* Header with icon and close button */}
+            <div className="flex items-center justify-between p-4 pb-2">
+              <div className="flex items-center space-x-3">
+                <motion.div
+                  animate={{
+                    scale: [1, 1.15, 1]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className="w-8 h-8 bg-primary-400 rounded-full flex items-center justify-center"
+                >
+                  <Bell size={16} className="text-white" />
+                </motion.div>
+                <div>
+                  <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
+                    Parking Alert
+                  </h3>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                    Zone A - Level 2
+                  </p>
+                </div>
+              </div>
+              <motion.button
+                className="w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400"
+                whileHover={{ scale: 1.1, backgroundColor: "#F3F4F6" }}
+                whileTap={{ scale: 0.9 }}
+                onClick={() => setShowNotification(false)}
+              >
+                <X size={12} />
+              </motion.button>
+            </div>
+
+            {/* Content */}
+            <div className="px-4 pb-4">
+              <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">
+                Your parking session will expire in 10 minutes. Extend now to avoid penalties.
+              </p>
+              
+              {/* Action buttons */}
+              <div className="flex space-x-2">
+                <motion.button
+                  className="flex-1 px-3 py-2 bg-primary-400 text-white text-xs font-bold rounded-lg"
+                  whileHover={{ scale: 1.02, backgroundColor: "#004A5C" }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  Extend Time
+                </motion.button>
+                <motion.button
+                  className="px-3 py-2 text-gray-500 dark:text-gray-400 text-xs font-bold rounded-lg border border-gray-200 dark:border-gray-600"
+                  whileHover={{ scale: 1.02, backgroundColor: "#F9FAFB" }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  Dismiss
+                </motion.button>
+              </div>
+            </div>
+
+            {/* Progress indicator */}
+            <motion.div
+              className="h-1 bg-orange-400"
+              initial={{ width: "100%" }}
+              animate={{ width: "0%" }}
+              transition={{ duration: 3, ease: "linear" }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
