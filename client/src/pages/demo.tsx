@@ -3477,171 +3477,344 @@ export default function AutoAnimationDemo() {
       </AnimatePresence>
 
       {/* Parkin Wallet Analytics Section */}
-      <div className="bg-gray-50 rounded-lg p-6 mb-8">
-        <div className="flex items-center mb-6">
-          <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center mr-3 shadow-sm">
-            <Wallet className="w-5 h-5 text-gray-600" />
-          </div>
+      <motion.div 
+        className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 mb-8 shadow-lg border border-gray-100"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        <motion.div 
+          className="flex items-center mb-8"
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <motion.div 
+            className="w-12 h-12 bg-gradient-to-br from-[#005060] to-[#00DAB2] rounded-xl flex items-center justify-center mr-4 shadow-lg"
+            whileHover={{ scale: 1.05, rotate: 5 }}
+            transition={{ type: "spring", stiffness: 400, damping: 17 }}
+          >
+            <Wallet className="w-6 h-6 text-white" />
+          </motion.div>
           <div>
-            <h3 className="text-lg font-semibold text-gray-800">Wallet overview</h3>
+            <h3 className="text-2xl font-bold text-gray-800 mb-1">Wallet Analytics</h3>
+            <p className="text-sm text-gray-600">Real-time parking expense tracking</p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Account Info */}
-        <div className="bg-white rounded-lg p-4 mb-6 shadow-sm">
+        <motion.div 
+          className="bg-white rounded-2xl p-6 mb-8 shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300"
+          whileHover={{ y: -2 }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+        >
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-sm text-gray-600">Account number</p>
-              <p className="text-sm font-medium">+971555112659</p>
-            </div>
-            <div className="text-right">
-              <p className="text-sm text-gray-600">Current balance</p>
+              <p className="text-sm text-gray-600 mb-1">Account number</p>
               <motion.p 
-                className="text-sm font-medium"
-                animate={{ color: chartData.currentBalance < 50 ? '#EF4444' : '#1F2937' }}
+                className="text-lg font-semibold text-gray-800"
+                whileHover={{ scale: 1.02 }}
               >
-                AED {chartData.currentBalance}
+                +971555112659
               </motion.p>
             </div>
+            <div className="text-right">
+              <p className="text-sm text-gray-600 mb-1">Current balance</p>
+              <motion.div
+                className="relative inline-block"
+                whileHover={{ scale: 1.05 }}
+              >
+                <motion.p 
+                  className="text-2xl font-bold"
+                  animate={{ 
+                    color: chartData.currentBalance < 50 ? '#EF4444' : '#005060',
+                    scale: chartData.currentBalance < 50 ? [1, 1.05, 1] : 1
+                  }}
+                  transition={{ duration: 0.5 }}
+                >
+                  AED {chartData.currentBalance}
+                </motion.p>
+                <motion.div
+                  className="absolute -inset-2 rounded-lg"
+                  animate={{
+                    backgroundColor: chartData.currentBalance < 50 ? 'rgba(239, 68, 68, 0.1)' : 'rgba(0, 80, 96, 0.1)',
+                    scale: chartData.currentBalance < 50 ? [1, 1.02, 1] : 1
+                  }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                />
+              </motion.div>
+            </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Monthly Usage Chart */}
-        <div className="bg-white rounded-lg p-6 shadow-sm">
-          <div className="flex items-center justify-between mb-6">
-            <h4 className="text-lg font-semibold text-gray-800">Monthly Usage</h4>
-            <select className="text-sm border border-gray-200 rounded-md px-3 py-1 bg-white">
+        <motion.div 
+          className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+        >
+          <div className="flex items-center justify-between mb-8">
+            <motion.h4 
+              className="text-xl font-bold text-gray-800"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+            >
+              Monthly Usage Analytics
+            </motion.h4>
+            <motion.select 
+              className="text-sm border border-gray-200 rounded-xl px-4 py-2 bg-white hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#005060]/20"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
               <option>2025</option>
-            </select>
+            </motion.select>
           </div>
 
-          {/* Legend */}
-          <div className="flex items-center space-x-6 mb-6">
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-              <span className="text-sm text-gray-600">Spent Amount</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              <span className="text-sm text-gray-600">Topup Amount</span>
-            </div>
+          {/* Enhanced Legend */}
+          <div className="flex items-center space-x-8 mb-8">
+            <motion.div 
+              className="flex items-center space-x-3"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.6 }}
+            >
+              <motion.div 
+                className="w-4 h-4 bg-gradient-to-r from-[#005060] to-[#003d4a] rounded-full shadow-md"
+                whileHover={{ scale: 1.2 }}
+              />
+              <span className="text-sm font-medium text-gray-700">Spent Amount</span>
+            </motion.div>
+            <motion.div 
+              className="flex items-center space-x-3"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.7 }}
+            >
+              <motion.div 
+                className="w-4 h-4 bg-gradient-to-r from-[#00DAB2] to-[#00b89c] rounded-full shadow-md"
+                whileHover={{ scale: 1.2 }}
+              />
+              <span className="text-sm font-medium text-gray-700">Topup Amount</span>
+            </motion.div>
           </div>
-          {/* Bar Chart Container */}
-          <div className="relative h-64 mb-8">
-            <div className="flex items-end justify-center h-full space-x-8">
+
+          {/* Enhanced Bar Chart Container */}
+          <div className="relative h-80 mb-8 bg-gradient-to-t from-gray-50/50 to-transparent rounded-xl p-4">
+            <div className="flex items-end justify-center h-full space-x-6">
               {chartData.walletData.map((item, index) => (
-                <div key={item.month} className="flex flex-col items-center space-y-2">
-                  {/* Spent Amount Bar (Red) */}
+                <motion.div 
+                  key={item.month} 
+                  className="flex flex-col items-center space-y-3 group"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 + 0.8 }}
+                  whileHover={{ scale: 1.05 }}
+                >
+                  {/* Spent Amount Bar */}
                   <div className="relative">
                     <motion.div
-                      className="w-12 bg-red-500 rounded-t-sm"
+                      className="w-14 bg-gradient-to-t from-[#005060] to-[#003d4a] rounded-t-lg shadow-lg relative overflow-hidden"
                       initial={{ height: 0 }}
-                      animate={{ height: `${(item.spent / 80) * 120}px` }}
-                      transition={{ duration: 1, delay: index * 0.1 }}
-                    />
+                      animate={{ height: `${(item.spent / 80) * 140}px` }}
+                      transition={{ duration: 1.2, delay: index * 0.15, ease: "easeOut" }}
+                      whileHover={{ 
+                        background: "linear-gradient(to top, #006b7a, #004a5a)",
+                        scale: 1.1 
+                      }}
+                    >
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"
+                        initial={{ x: "-100%" }}
+                        animate={{ x: "100%" }}
+                        transition={{ 
+                          duration: 2, 
+                          delay: index * 0.15 + 1,
+                          ease: "easeInOut"
+                        }}
+                      />
+                    </motion.div>
                     <motion.div
-                      className="absolute -top-6 left-1/2 transform -translate-x-1/2 text-xs font-medium text-gray-700"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: index * 0.1 + 0.5 }}
+                      className="absolute -top-8 left-1/2 transform -translate-x-1/2 text-xs font-bold text-[#005060] bg-white px-2 py-1 rounded-lg shadow-md"
+                      initial={{ opacity: 0, y: 5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.15 + 1.2 }}
                     >
                       {item.spent}
                     </motion.div>
                   </div>
 
-                  {/* Topup Amount Bar (Green) */}
+                  {/* Topup Amount Bar */}
                   <div className="relative">
                     <motion.div
-                      className="w-12 bg-green-500 rounded-t-sm"
+                      className="w-14 bg-gradient-to-t from-[#00DAB2] to-[#00b89c] rounded-t-lg shadow-lg relative overflow-hidden"
                       initial={{ height: 0 }}
-                      animate={{ height: `${(item.topup / 100) * 120}px` }}
-                      transition={{ duration: 1, delay: index * 0.1 + 0.2 }}
-                    />
+                      animate={{ height: `${(item.topup / 100) * 140}px` }}
+                      transition={{ duration: 1.2, delay: index * 0.15 + 0.3, ease: "easeOut" }}
+                      whileHover={{ 
+                        background: "linear-gradient(to top, #00e6c7, #00c9a8)",
+                        scale: 1.1 
+                      }}
+                    >
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"
+                        initial={{ x: "-100%" }}
+                        animate={{ x: "100%" }}
+                        transition={{ 
+                          duration: 2, 
+                          delay: index * 0.15 + 1.3,
+                          ease: "easeInOut"
+                        }}
+                      />
+                    </motion.div>
                     <motion.div
-                      className="absolute -top-6 left-1/2 transform -translate-x-1/2 text-xs font-medium text-gray-700"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: index * 0.1 + 0.7 }}
+                      className="absolute -top-8 left-1/2 transform -translate-x-1/2 text-xs font-bold text-[#00DAB2] bg-white px-2 py-1 rounded-lg shadow-md"
+                      initial={{ opacity: 0, y: 5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.15 + 1.5 }}
                     >
                       {item.topup}
                     </motion.div>
                   </div>
 
                   {/* Month Label */}
-                  <span className="text-sm text-gray-600 mt-2">{item.month}</span>
-                </div>
+                  <motion.span 
+                    className="text-sm font-semibold text-gray-700 mt-2"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: index * 0.15 + 1.7 }}
+                    whileHover={{ scale: 1.1, color: "#005060" }}
+                  >
+                    {item.month}
+                  </motion.span>
+                </motion.div>
               ))}
             </div>
           </div>
 
-          {/* Action Buttons */}
+          {/* Enhanced Action Buttons */}
           <div className="flex space-x-4 mt-8">
             <motion.button
-              className="flex-1 bg-primary-100 hover:bg-primary-200 text-primary-700 font-medium py-3 px-4 rounded-lg flex items-center justify-center space-x-2 transition-colors"
-              whileHover={{ scale: 1.02 }}
+              className="flex-1 bg-gradient-to-r from-[#005060] to-[#003d4a] hover:from-[#006b7a] hover:to-[#004a5a] text-white font-semibold py-4 px-6 rounded-2xl flex items-center justify-center space-x-3 transition-all duration-300 shadow-lg hover:shadow-xl"
+              whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 2.5 }}
             >
               <CreditCardIcon className="w-5 h-5" />
               <span>Topup your wallet</span>
             </motion.button>
             
             <motion.button
-              className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 px-4 rounded-lg flex items-center justify-center space-x-2 transition-colors"
-              whileHover={{ scale: 1.02 }}
+              className="flex-1 bg-gradient-to-r from-[#00DAB2] to-[#00b89c] hover:from-[#00e6c7] hover:to-[#00c9a8] text-white font-semibold py-4 px-6 rounded-2xl flex items-center justify-center space-x-3 transition-all duration-300 shadow-lg hover:shadow-xl"
+              whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 2.7 }}
             >
               <Users className="w-5 h-5" />
-              <span>Topup wallet for someone else</span>
+              <span>Topup for someone else</span>
             </motion.button>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Live Balance Indicator */}
-        <div className="bg-white rounded-lg p-4 shadow-sm mt-6">
+        {/* Enhanced Live Balance Indicator */}
+        <motion.div 
+          className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 mt-6 hover:shadow-xl transition-all duration-300"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 3 }}
+        >
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-4">
               <motion.div
-                className="w-3 h-3 bg-green-500 rounded-full"
-                animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }}
+                className="w-4 h-4 rounded-full relative"
+                animate={{ 
+                  backgroundColor: chartData.currentBalance < 50 ? '#EF4444' : '#00DAB2',
+                  scale: [1, 1.2, 1], 
+                  boxShadow: chartData.currentBalance < 50 ? 
+                    ['0 0 0 0 rgba(239, 68, 68, 0.7)', '0 0 0 10px rgba(239, 68, 68, 0)', '0 0 0 0 rgba(239, 68, 68, 0.7)'] :
+                    ['0 0 0 0 rgba(0, 218, 178, 0.7)', '0 0 0 10px rgba(0, 218, 178, 0)', '0 0 0 0 rgba(0, 218, 178, 0.7)']
+                }}
                 transition={{ duration: 2, repeat: Infinity }}
               />
-              <span className="text-sm text-gray-600">Live balance updates</span>
+              <span className="text-sm font-medium text-gray-700">Live balance updates</span>
             </div>
             <motion.div
-              className="text-lg font-semibold"
-              animate={{ 
-                color: chartData.currentBalance < 50 ? '#EF4444' : '#10B981',
-                scale: chartData.currentBalance < 50 ? [1, 1.1, 1] : 1
-              }}
-              transition={{ duration: 0.5 }}
+              className="relative"
+              whileHover={{ scale: 1.05 }}
             >
-              AED {chartData.currentBalance}
+              <motion.div
+                className="text-2xl font-bold"
+                animate={{ 
+                  color: chartData.currentBalance < 50 ? '#EF4444' : '#005060',
+                  scale: chartData.currentBalance < 50 ? [1, 1.05, 1] : 1
+                }}
+                transition={{ duration: 0.5 }}
+              >
+                AED {chartData.currentBalance}
+              </motion.div>
+              <motion.div
+                className="absolute -inset-3 rounded-xl opacity-20"
+                animate={{
+                  backgroundColor: chartData.currentBalance < 50 ? '#EF4444' : '#005060',
+                  scale: chartData.currentBalance < 50 ? [1, 1.02, 1] : 1
+                }}
+                transition={{ duration: 2, repeat: Infinity }}
+              />
             </motion.div>
           </div>
           
           <AnimatePresence>
             {chartData.currentBalance < 50 && (
               <motion.div
-                className="mt-3 p-3 bg-red-50 border border-red-200 rounded-lg"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
+                className="mt-4 p-4 bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-2xl"
+                initial={{ opacity: 0, height: 0, scale: 0.9 }}
+                animate={{ opacity: 1, height: 'auto', scale: 1 }}
+                exit={{ opacity: 0, height: 0, scale: 0.9 }}
+                transition={{ duration: 0.3 }}
               >
-                <div className="flex items-center space-x-2">
-                  <AlertTriangle className="w-4 h-4 text-red-600" />
-                  <span className="text-sm font-medium text-red-700">Low Balance Alert</span>
+                <div className="flex items-center space-x-3">
+                  <motion.div
+                    animate={{ rotate: [0, 5, -5, 0] }}
+                    transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 2 }}
+                  >
+                    <AlertTriangle className="w-5 h-5 text-red-600" />
+                  </motion.div>
+                  <span className="text-sm font-semibold text-red-700">Low Balance Alert</span>
                 </div>
-                <p className="text-xs text-red-600 mt-1">Your wallet balance is running low. Consider topping up to avoid interruption of parking services.</p>
+                <p className="text-xs text-red-600 mt-2 ml-8">Your wallet balance is running low. Consider topping up to avoid interruption of parking services.</p>
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
+        </motion.div>
 
-        {/* Auto-cycling description */}
-        <div className="text-center text-xs text-gray-400 mt-4">
-          Wallet data auto-cycles every 6 seconds showing different balance amounts
-        </div>
-      </div>
+        {/* Enhanced Description */}
+        <motion.div 
+          className="text-center mt-6 p-4 bg-gradient-to-r from-gray-50 to-gray-100 rounded-2xl border border-gray-200"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 3.5 }}
+        >
+          <motion.div
+            className="inline-flex items-center space-x-2 text-sm font-medium text-gray-600"
+            animate={{ scale: [1, 1.02, 1] }}
+            transition={{ duration: 3, repeat: Infinity }}
+          >
+            <motion.div
+              className="w-2 h-2 bg-[#00DAB2] rounded-full"
+              animate={{ opacity: [0.3, 1, 0.3] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+            <span>Wallet data auto-cycles every 6 seconds showing different balance amounts</span>
+          </motion.div>
+        </motion.div>
+      </motion.div>
       </main>
     </div>
   );
