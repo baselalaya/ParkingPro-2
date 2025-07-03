@@ -2664,7 +2664,7 @@ export default function AutoAnimationDemo() {
                   <motion.div
                     className="absolute top-1 left-1 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center"
                     animate={{
-                      x: swipeStates.confirm.isActive ? `${swipeStates.confirm.progress * 2.5}px` : 0,
+                      x: swipeStates.confirm.isActive ? `${(swipeStates.confirm.progress / 100) * 210}px` : 0,
                       backgroundColor: swipeStates.confirm.status === 'success' ? '#10B981' : '#FFFFFF'
                     }}
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
@@ -2753,7 +2753,7 @@ export default function AutoAnimationDemo() {
                   <motion.div
                     className="absolute top-1 left-1 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center"
                     animate={{
-                      x: swipeStates.cancel.isActive ? `${swipeStates.cancel.progress * 2.5}px` : 0,
+                      x: swipeStates.cancel.isActive ? `${(swipeStates.cancel.progress / 100) * 210}px` : 0,
                       backgroundColor: swipeStates.cancel.status === 'success' ? '#EF4444' : '#FFFFFF'
                     }}
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
@@ -2842,7 +2842,7 @@ export default function AutoAnimationDemo() {
                   <motion.div
                     className="absolute top-1 left-1 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center"
                     animate={{
-                      x: swipeStates.extend.isActive ? `${swipeStates.extend.progress * 2.5}px` : 0,
+                      x: swipeStates.extend.isActive ? `${(swipeStates.extend.progress / 100) * 210}px` : 0,
                       backgroundColor: swipeStates.extend.status === 'success' ? '#00DAB2' : '#FFFFFF'
                     }}
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
