@@ -19,71 +19,73 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="bg-white shadow-lg sticky top-0 z-50 border-b border-gray-100">
+      <header className="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
+          <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <div className="flex-shrink-0">
-                <div className="text-3xl font-black text-primary-400">parkin</div>
+              <div className="flex-shrink-0 mr-8">
+                <div className="flex items-center">
+                  <div className="w-8 h-8 bg-primary-400 rounded-lg flex items-center justify-center mr-2">
+                    <div className="text-white font-bold text-sm">P</div>
+                  </div>
+                  <div className="text-xl font-bold text-gray-900">parkin</div>
+                </div>
               </div>
-              <nav className="hidden md:ml-8 md:flex md:space-x-1">
+              <nav className="hidden md:flex md:space-x-8">
                 <motion.a 
                   href="#" 
-                  className="text-gray-900 hover:text-primary-400 px-4 py-2 text-sm font-bold rounded-lg hover:bg-gray-50 transition-all duration-200"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  className="relative text-gray-900 hover:text-primary-400 px-1 py-2 text-sm font-medium transition-all duration-200"
+                  whileHover={{ scale: 1.02 }}
                 >
                   Home
+                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-400 rounded-full"></div>
+                  <div className="absolute bottom-[-8px] left-0 right-0 text-xs text-gray-400 text-center">
+                    Captured screenshot
+                  </div>
                 </motion.a>
                 <motion.a 
                   href="#" 
-                  className="text-gray-500 hover:text-primary-400 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50 transition-all duration-200"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  className="text-gray-600 hover:text-primary-400 px-1 py-2 text-sm font-medium transition-all duration-200"
+                  whileHover={{ scale: 1.02 }}
                 >
-                  Services
+                  Individuals
                 </motion.a>
                 <motion.a 
                   href="#" 
-                  className="text-gray-500 hover:text-primary-400 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50 transition-all duration-200"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  className="text-gray-600 hover:text-primary-400 px-1 py-2 text-sm font-medium transition-all duration-200"
+                  whileHover={{ scale: 1.02 }}
                 >
-                  About
+                  Investors
                 </motion.a>
                 <motion.a 
                   href="#" 
-                  className="text-gray-500 hover:text-primary-400 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50 transition-all duration-200"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  className="text-gray-600 hover:text-primary-400 px-1 py-2 text-sm font-medium transition-all duration-200"
+                  whileHover={{ scale: 1.02 }}
                 >
-                  Contact
-                </motion.a>
-                <motion.a 
-                  href="#" 
-                  className="text-gray-500 hover:text-primary-400 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50 transition-all duration-200"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  Help
+                  More
                 </motion.a>
               </nav>
             </div>
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-4">
               <motion.button 
-                className="text-gray-500 hover:text-primary-400 px-4 py-2 rounded-lg font-medium hover:bg-gray-50 transition-all duration-200"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                className="text-gray-600 hover:text-primary-400 text-sm font-medium transition-all duration-200"
+                whileHover={{ scale: 1.02 }}
               >
-                Login
+                العربية
               </motion.button>
               <motion.button 
-                className="bg-secondary-400 text-white px-6 py-3 rounded-xl font-bold hover:bg-secondary-500 shadow-lg border border-secondary-300 transition-all duration-200"
-                whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(0, 218, 178, 0.3)" }}
-                whileTap={{ scale: 0.95 }}
+                className="text-primary-400 hover:text-primary-500 text-sm font-medium transition-all duration-200"
+                whileHover={{ scale: 1.02 }}
               >
-                Sign Up
+                Download App
               </motion.button>
+              <motion.div 
+                className="w-8 h-8 bg-primary-400 rounded-full flex items-center justify-center text-white font-bold text-sm cursor-pointer"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                BA
+              </motion.div>
             </div>
           </div>
         </div>
