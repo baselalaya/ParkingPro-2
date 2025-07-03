@@ -3667,41 +3667,41 @@ export default function AutoAnimationDemo() {
         </div>
         
         {/* Notifications Container */}
-        <div className="relative overflow-visible mx-auto max-w-xl">
-          {/* Enhanced Entry Detection Notification - Above Container */}
+        <div className="relative overflow-hidden mx-auto max-w-xl">
+          {/* Enhanced Entry Detection Notification - Inside Container */}
           <motion.div
-            className="absolute -top-20 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-white to-gray-50 rounded-xl p-3 shadow-2xl border border-[#00DAB2] z-40 backdrop-blur-sm w-[240px] max-w-[90vw]"
-          initial={{ opacity: 0, y: -20, scale: 0.9 }}
-          animate={{ 
-            opacity: [0, 1, 1, 0],
-            y: [-20, 0, 0, -20],
-            scale: [0.9, 1, 1, 0.9]
-          }}
-          transition={{ delay: 1.8, duration: 4, repeat: Infinity, repeatDelay: 8 }}
-        >
-          <div className="flex items-center justify-center space-x-3 mb-2">
-            <motion.div 
-              className="w-3 h-3 bg-green-500 rounded-full shadow-lg"
-              animate={{ 
-                boxShadow: [
-                  "0 0 5px rgba(34, 197, 94, 0.3)",
-                  "0 0 15px rgba(34, 197, 94, 0.7)",
-                  "0 0 5px rgba(34, 197, 94, 0.3)"
-                ]
-              }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            />
-            <span className="text-sm font-bold text-[#005060]">Vehicle Detected</span>
-          </div>
-          <div className="text-center space-y-1 text-xs text-gray-700">
-            <div className="font-medium">License: A-12345</div>
-            <div>Entry: 10:05 AM</div>
-          </div>
-        </motion.div>
+            className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-white to-gray-50 rounded-xl p-3 shadow-2xl border border-[#00DAB2] z-40 backdrop-blur-sm w-[220px] max-w-[calc(100%-2rem)]"
+            initial={{ opacity: 0, y: -20, scale: 0.9 }}
+            animate={{ 
+              opacity: [0, 1, 1, 0],
+              y: [-20, 0, 0, -20],
+              scale: [0.9, 1, 1, 0.9]
+            }}
+            transition={{ delay: 1.8, duration: 4, repeat: Infinity, repeatDelay: 8 }}
+          >
+            <div className="flex items-center justify-center space-x-3 mb-2">
+              <motion.div 
+                className="w-3 h-3 bg-green-500 rounded-full shadow-lg"
+                animate={{ 
+                  boxShadow: [
+                    "0 0 5px rgba(34, 197, 94, 0.3)",
+                    "0 0 15px rgba(34, 197, 94, 0.7)",
+                    "0 0 5px rgba(34, 197, 94, 0.3)"
+                  ]
+                }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+              />
+              <span className="text-sm font-bold text-[#005060]">Vehicle Detected</span>
+            </div>
+            <div className="text-center space-y-1 text-xs text-gray-700">
+              <div className="font-medium">License: A-12345</div>
+              <div>Entry: 10:05 AM</div>
+            </div>
+          </motion.div>
         
-          {/* Enhanced Exit Detection & Payment Notification - Above Container */}
+          {/* Enhanced Exit Detection & Payment Notification - Inside Container */}
           <motion.div
-            className="absolute -top-28 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-white to-gray-50 rounded-xl p-3 shadow-2xl border border-[#005060] w-[280px] max-w-[90vw] z-40 backdrop-blur-sm"
+            className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-white to-gray-50 rounded-xl p-3 shadow-2xl border border-[#005060] w-[260px] max-w-[calc(100%-2rem)] z-40 backdrop-blur-sm"
             initial={{ opacity: 0, y: -20, scale: 0.9 }}
             animate={{ 
               opacity: [0, 1, 1, 0],
