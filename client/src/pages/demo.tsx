@@ -27,7 +27,7 @@ export default function AutoAnimationDemo() {
   const [pulseActive, setPulseActive] = useState(false);
   const [parkingDuration, setParkingDuration] = useState(2);
   const [toastType, setToastType] = useState('success');
-  const [reservationStatus, setReservationStatus] = useState('available');
+  const [themeMode, setThemeMode] = useState('light');
 
   // Auto animation cycles
   useEffect(() => {
@@ -158,14 +158,14 @@ export default function AutoAnimationDemo() {
 
 
 
-    // Reservation status cycling - every 8 seconds
+    // Theme mode cycling - every 5 seconds
     intervals.push(setInterval(() => {
-      const statuses = ['available', 'reserved', 'occupied'];
-      setReservationStatus(prev => {
-        const currentIndex = statuses.indexOf(prev);
-        return statuses[(currentIndex + 1) % statuses.length];
+      const modes = ['light', 'auto', 'dark'];
+      setThemeMode(prev => {
+        const currentIndex = modes.indexOf(prev);
+        return modes[(currentIndex + 1) % modes.length];
       });
-    }, 8000));
+    }, 5000));
 
     // Toast type cycle - every 6 seconds
     intervals.push(setInterval(() => {
@@ -1454,7 +1454,7 @@ export default function AutoAnimationDemo() {
               </div>
             </motion.div>
 
-            {/* Reservation Status */}
+            {/* Theme Toggle Switch */}
             <motion.div
               className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
               variants={cardVariants}
@@ -1463,53 +1463,164 @@ export default function AutoAnimationDemo() {
               transition={{ duration: 0.3, delay: 1.1 }}
             >
               <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Spot Status
+                Theme Toggle
               </h3>
               <div className="flex-1 flex flex-col justify-center items-center space-y-4">
                 <motion.div
-                  className="relative w-20 h-16 rounded-lg border-2 flex items-center justify-center"
+                  className="relative w-20 h-20 rounded-full overflow-hidden border-2"
                   animate={{
-                    backgroundColor: reservationStatus === 'available' ? '#E6FFFA' : 
-                                   reservationStatus === 'reserved' ? '#FEF3C7' : '#FEE2E2',
-                    borderColor: reservationStatus === 'available' ? '#00DCB5' : 
-                                reservationStatus === 'reserved' ? '#F59E0B' : '#EF4444',
-                    scale: [1, 1.05, 1]
+                    backgroundColor: themeMode === 'light' ? '#FEF3C7' : 
+                                   themeMode === 'auto' ? '#E0E7FF' : '#1F2937',
+                    borderColor: themeMode === 'light' ? '#F59E0B' : 
+                                themeMode === 'auto' ? '#6366F1' : '#374151',
                   }}
-                  transition={{ 
-                    scale: { duration: 2, repeat: Infinity },
-                    backgroundColor: { duration: 0.5 },
-                    borderColor: { duration: 0.5 }
-                  }}
+                  transition={{ duration: 0.6 }}
                 >
-                  <motion.div 
-                    className={`w-8 h-6 rounded-sm flex items-center justify-center text-xs font-bold ${
-                      reservationStatus === 'available' ? 'bg-green-500 text-white' : 
-                      reservationStatus === 'reserved' ? 'bg-yellow-500 text-white' : 'bg-red-500 text-white'
-                    }`}
-                    animate={{ rotate: [0, 5, -5, 0] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
-                    {reservationStatus === 'available' ? 'P' : 
-                     reservationStatus === 'reserved' ? 'R' : 'X'}
-                  </motion.div>
+                  <AnimatePresence mode="wait">
+                    {themeMode === 'light' && (
+                      <motion.div
+                        key="light"
+                        initial={{ opacity: 0, scale: 0.8, rotate: -90 }}
+                        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                        exit={{ opacity: 0, scale: 0.8, rotate: 90 }}
+                        className="absolute inset-0 flex items-center justify-center"
+                        transition={{ duration: 0.5 }}
+                      >
+                        <motion.div
+                          className="text-yellow-500 text-3xl"
+                          animate={{
+                            rotate: [0, 360],
+                            scale: [1, 1.1, 1]
+                          }}
+                          transition={{
+                            rotate: { duration: 8, repeat: Infinity, ease: "linear" },
+                            scale: { duration: 2, repeat: Infinity }
+                          }}
+                        >
+                          ☀️
+                        </motion.div>
+                        {/* Sun rays */}
+                        {[...Array(8)].map((_, i) => (
+                          <motion.div
+                            key={i}
+                            className="absolute w-1 h-3 bg-yellow-400 rounded-full"
+                            style={{
+                              transformOrigin: "center 40px",
+                              transform: `rotate(${i * 45}deg)`
+                            }}
+                            animate={{
+                              scale: [1, 1.2, 1],
+                              opacity: [0.6, 1, 0.6]
+                            }}
+                            transition={{
+                              duration: 2,
+                              repeat: Infinity,
+                              delay: i * 0.1
+                            }}
+                          />
+                        ))}
+                      </motion.div>
+                    )}
+                    {themeMode === 'auto' && (
+                      <motion.div
+                        key="auto"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.8 }}
+                        className="absolute inset-0 flex items-center justify-center"
+                        transition={{ duration: 0.5 }}
+                      >
+                        <motion.div
+                          className="relative"
+                          animate={{
+                            rotate: [0, 5, -5, 0]
+                          }}
+                          transition={{ duration: 3, repeat: Infinity }}
+                        >
+                          <div className="text-2xl">⚙️</div>
+                          <motion.div
+                            className="absolute -top-1 -right-1 w-3 h-3 bg-indigo-500 rounded-full"
+                            animate={{
+                              scale: [1, 1.3, 1],
+                              opacity: [1, 0.7, 1]
+                            }}
+                            transition={{
+                              duration: 1.5,
+                              repeat: Infinity
+                            }}
+                          />
+                        </motion.div>
+                      </motion.div>
+                    )}
+                    {themeMode === 'dark' && (
+                      <motion.div
+                        key="dark"
+                        initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.8, y: -20 }}
+                        className="absolute inset-0 flex items-center justify-center"
+                        transition={{ duration: 0.5 }}
+                      >
+                        <motion.div
+                          className="text-blue-300 text-3xl relative"
+                          animate={{
+                            rotate: [0, -2, 2, 0]
+                          }}
+                          transition={{ duration: 4, repeat: Infinity }}
+                        >
+                          🌙
+                        </motion.div>
+                        {/* Stars */}
+                        {[...Array(5)].map((_, i) => (
+                          <motion.div
+                            key={i}
+                            className="absolute text-yellow-300 text-xs"
+                            style={{
+                              left: `${20 + i * 15}%`,
+                              top: `${15 + (i % 2) * 20}%`
+                            }}
+                            animate={{
+                              opacity: [0.3, 1, 0.3],
+                              scale: [0.8, 1.2, 0.8]
+                            }}
+                            transition={{
+                              duration: 2 + i * 0.5,
+                              repeat: Infinity,
+                              delay: i * 0.3
+                            }}
+                          >
+                            ✦
+                          </motion.div>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </motion.div>
                 
                 <div className="text-center">
                   <motion.div
-                    key={reservationStatus}
+                    key={themeMode}
                     className="text-sm font-bold capitalize"
                     animate={{
-                      color: reservationStatus === 'available' ? '#059669' : 
-                            reservationStatus === 'reserved' ? '#D97706' : '#DC2626',
+                      color: themeMode === 'light' ? '#D97706' : 
+                            themeMode === 'auto' ? '#6366F1' : '#60A5FA',
                       scale: [1, 1.1, 1]
                     }}
                     transition={{ duration: 0.3 }}
                   >
-                    {reservationStatus}
+                    {themeMode === 'light' ? 'Light Mode' :
+                     themeMode === 'auto' ? 'Auto Mode' : 'Dark Mode'}
                   </motion.div>
-                  <p className="text-xs text-gray-500">
-                    Live status updates
-                  </p>
+                  <motion.p 
+                    className="text-xs text-gray-500"
+                    key={`theme-${themeMode}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.3, delay: 0.2 }}
+                  >
+                    {themeMode === 'light' ? 'Always bright' :
+                     themeMode === 'auto' ? 'System preference' : 'Easy on eyes'}
+                  </motion.p>
                 </div>
               </div>
             </motion.div>
