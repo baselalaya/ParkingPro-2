@@ -3678,7 +3678,7 @@ export default function DemoLight() {
         <div className="relative mx-auto max-w-xl">
           {/* Camera Detection Notification - Shows when vehicle pauses */}
           <motion.div
-            className="absolute -top-16 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-3 shadow-xl border border-green-200 z-50 backdrop-blur-sm w-[240px] max-w-[calc(100%-2rem)]"
+            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-3 shadow-xl border border-green-200 z-50 backdrop-blur-sm w-[240px] max-w-[calc(100%-2rem)]"
             initial={{ opacity: 0, y: -20, scale: 0.9 }}
             animate={{ 
               opacity: [0, 0, 1, 1, 1, 0],
@@ -3718,7 +3718,7 @@ export default function DemoLight() {
         
           {/* Exit Invoice Notification - Shows when vehicle exits */}
           <motion.div
-            className="absolute -top-16 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl p-3 shadow-xl border border-blue-200 w-[280px] max-w-[calc(100%-2rem)] z-50 backdrop-blur-sm"
+            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl p-3 shadow-xl border border-blue-200 w-[280px] max-w-[calc(100%-2rem)] z-50 backdrop-blur-sm"
             initial={{ opacity: 0, y: -20, scale: 0.9 }}
             animate={{ 
               opacity: [0, 0, 0, 0, 1, 1, 0],
