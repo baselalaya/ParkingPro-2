@@ -3665,10 +3665,7 @@ export default function DemoLight() {
                 <div className="w-1 h-1 bg-blue-400 rounded-full animate-pulse"></div>
               </div>
               
-              {/* Premium Brand Label */}
-              <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 text-[8px] text-[#00DAB2] font-bold tracking-wider">
-                PARKIN
-              </div>
+
             </motion.div>
             
           </div>
