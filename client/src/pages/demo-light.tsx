@@ -3672,19 +3672,18 @@ export default function DemoLight() {
         </div>
         
         {/* Notifications Container */}
-        <div className="relative mx-auto max-w-xl h-96 overflow-hidden">
+        <div className="relative mx-auto max-w-xl h-96">
           {/* Camera Detection Notification - Shows when vehicle pauses */}
           <motion.div
-            className="absolute top-8 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-3 shadow-xl border border-green-200 z-50 backdrop-blur-sm w-[240px] max-w-[calc(100%-4rem)] mx-4"
-            initial={{ opacity: 0, y: -20, scale: 0.9 }}
+            className="absolute top-16 left-1/2 transform -translate-x-1/2 bg-green-100 rounded-xl p-4 shadow-2xl border-2 border-green-300 z-50 w-[280px] max-w-[calc(100%-2rem)]"
+            initial={{ opacity: 0, scale: 0.8 }}
             animate={{ 
-              opacity: [0, 0, 1, 1, 1, 0],
-              y: [-20, -20, 0, 0, 0, -20],
-              scale: [0.9, 0.9, 1, 1, 1, 0.9]
+              opacity: [0, 0, 1, 1, 0],
+              scale: [0.8, 0.8, 1, 1, 0.8]
             }}
             transition={{ 
               duration: 12, 
-              times: [0, 0.35, 0.4, 0.55, 0.65, 1],
+              times: [0, 0.35, 0.4, 0.6, 1],
               repeat: Infinity, 
               repeatDelay: 2 
             }}
@@ -3715,16 +3714,15 @@ export default function DemoLight() {
         
           {/* Exit Invoice Notification - Shows when vehicle exits */}
           <motion.div
-            className="absolute top-8 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl p-3 shadow-xl border border-blue-200 w-[280px] max-w-[calc(100%-4rem)] z-50 backdrop-blur-sm mx-4"
-            initial={{ opacity: 0, y: -20, scale: 0.9 }}
+            className="absolute top-16 left-1/2 transform -translate-x-1/2 bg-blue-100 rounded-xl p-4 shadow-2xl border-2 border-blue-300 w-[300px] max-w-[calc(100%-2rem)] z-50"
+            initial={{ opacity: 0, scale: 0.8 }}
             animate={{ 
-              opacity: [0, 0, 0, 0, 1, 1, 0],
-              y: [-20, -20, -20, -20, 0, 0, -20],
-              scale: [0.9, 0.9, 0.9, 0.9, 1, 1, 0.9]
+              opacity: [0, 0, 0, 1, 1, 0],
+              scale: [0.8, 0.8, 0.8, 1, 1, 0.8]
             }}
             transition={{ 
               duration: 12, 
-              times: [0, 0.65, 0.7, 0.75, 0.8, 0.95, 1],
+              times: [0, 0.65, 0.7, 0.75, 0.9, 1],
               repeat: Infinity, 
               repeatDelay: 2 
             }}
