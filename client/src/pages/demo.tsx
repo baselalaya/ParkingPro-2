@@ -33,6 +33,11 @@ export default function AutoAnimationDemo() {
     autoLock: false,
     reminder: false
   });
+  const [activeTab, setActiveTab] = useState(0);
+  const [tabGroupStates, setTabGroupStates] = useState({
+    group1: 0,
+    group2: 1
+  });
 
   // Auto animation cycles
   useEffect(() => {
@@ -180,6 +185,19 @@ export default function AutoAnimationDemo() {
         reminder: !prev.reminder
       }));
     }, 4000));
+
+    // Tab cycling - every 3.5 seconds
+    intervals.push(setInterval(() => {
+      setActiveTab(prev => (prev + 1) % 3);
+    }, 3500));
+
+    // Tab group cycling - every 4.5 seconds
+    intervals.push(setInterval(() => {
+      setTabGroupStates(prev => ({
+        group1: (prev.group1 + 1) % 3,
+        group2: (prev.group2 + 1) % 3
+      }));
+    }, 4500));
 
     // Toast type cycle - every 6 seconds
     intervals.push(setInterval(() => {
@@ -1617,6 +1635,184 @@ export default function AutoAnimationDemo() {
 
                 <p className="text-xs text-gray-500 text-center mt-2">
                   Auto-cycles every 4 seconds
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Interactive Tab Bar */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.7 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Smart Tab Navigation
+              </h3>
+              <div className="flex-1 flex flex-col justify-center space-y-4">
+                
+                {/* Tab Bar */}
+                <div className="relative bg-gray-100 dark:bg-gray-700 rounded-lg p-1 flex">
+                  {/* Animated Background */}
+                  <motion.div
+                    className="absolute top-1 bottom-1 bg-white dark:bg-gray-600 rounded-md shadow-sm"
+                    animate={{
+                      x: activeTab * 100 / 3 + '%',
+                      width: '33.333%'
+                    }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 300,
+                      damping: 30
+                    }}
+                  />
+                  
+                  {/* Tab Buttons */}
+                  {['Bookings', 'History', 'Settings'].map((tab, index) => (
+                    <motion.button
+                      key={index}
+                      className="relative z-10 flex-1 py-2 px-3 text-xs font-medium rounded-md transition-colors duration-200"
+                      animate={{
+                        color: activeTab === index 
+                          ? '#005060' 
+                          : '#6B7280'
+                      }}
+                      whileHover={{ 
+                        scale: 1.02,
+                        color: activeTab === index ? '#005060' : '#374151'
+                      }}
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => setActiveTab(index)}
+                    >
+                      {tab}
+                    </motion.button>
+                  ))}
+                </div>
+
+                {/* Tab Content */}
+                <div className="relative h-16 bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeTab}
+                      className="absolute inset-0 flex items-center justify-center"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <div className="text-center">
+                        <motion.div
+                          className="text-sm font-bold text-primary-400 mb-1"
+                          animate={{ scale: [1, 1.05, 1] }}
+                          transition={{ duration: 0.5 }}
+                        >
+                          {activeTab === 0 && 'My Bookings'}
+                          {activeTab === 1 && 'Parking History'}
+                          {activeTab === 2 && 'App Settings'}
+                        </motion.div>
+                        <p className="text-xs text-gray-500">
+                          {activeTab === 0 && '3 active reservations'}
+                          {activeTab === 1 && '24 completed sessions'}
+                          {activeTab === 2 && 'Notifications & preferences'}
+                        </p>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                <p className="text-xs text-gray-500 text-center">
+                  Auto-cycles every 3.5 seconds
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Multi-Tab Groups */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.8 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Grouped Tabs
+              </h3>
+              <div className="flex-1 flex flex-col justify-center space-y-3">
+                
+                {/* First Tab Group */}
+                <div className="relative">
+                  <div className="flex bg-gray-100 dark:bg-gray-700 rounded-md p-0.5">
+                    <motion.div
+                      className="absolute top-0.5 bottom-0.5 bg-primary-400 rounded-md"
+                      animate={{
+                        x: tabGroupStates.group1 * 33.333 + '%',
+                        width: '33.333%'
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 30
+                      }}
+                    />
+                    {['Zones', 'Rates', 'Time'].map((label, index) => (
+                      <motion.button
+                        key={index}
+                        className="relative z-10 flex-1 py-1.5 px-2 text-xs font-medium rounded-md"
+                        animate={{
+                          color: tabGroupStates.group1 === index ? '#FFFFFF' : '#6B7280'
+                        }}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => setTabGroupStates(prev => ({
+                          ...prev,
+                          group1: index
+                        }))}
+                      >
+                        {label}
+                      </motion.button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Second Tab Group */}
+                <div className="relative">
+                  <div className="flex bg-gray-100 dark:bg-gray-700 rounded-md p-0.5">
+                    <motion.div
+                      className="absolute top-0.5 bottom-0.5 bg-secondary-400 rounded-md"
+                      animate={{
+                        x: tabGroupStates.group2 * 33.333 + '%',
+                        width: '33.333%'
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 30,
+                        delay: 0.1
+                      }}
+                    />
+                    {['Daily', 'Monthly', 'Yearly'].map((label, index) => (
+                      <motion.button
+                        key={index}
+                        className="relative z-10 flex-1 py-1.5 px-2 text-xs font-medium rounded-md"
+                        animate={{
+                          color: tabGroupStates.group2 === index ? '#FFFFFF' : '#6B7280'
+                        }}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => setTabGroupStates(prev => ({
+                          ...prev,
+                          group2: index
+                        }))}
+                      >
+                        {label}
+                      </motion.button>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="text-xs text-gray-500 text-center">
+                  Independent group cycling
                 </p>
               </div>
             </motion.div>
