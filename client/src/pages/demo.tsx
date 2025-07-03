@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark, Car, Scan, Timer, Activity, CheckCircle, Target, MapPin, Check } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark, Car, Scan, Timer, Activity, CheckCircle, Target, MapPin, Check, FileText, Search, Scale, AlertTriangle, Clock, DollarSign } from 'lucide-react';
 
 export default function AutoAnimationDemo() {
   // Core animation states
@@ -3075,10 +3075,18 @@ export default function AutoAnimationDemo() {
                     delay: 0.3 
                   }}
                 >
-                  {fineStates.fineStatus === 'paid' ? '✓ PAID' :
-                   fineStates.fineStatus === 'overdue' ? '⚠ OVERDUE' :
-                   fineStates.fineStatus === 'disputed' ? '⚖ DISPUTED' :
-                   '⏳ PENDING'}
+                  <div className="flex items-center space-x-1">
+                    {fineStates.fineStatus === 'paid' && <Check size={12} />}
+                    {fineStates.fineStatus === 'overdue' && <AlertTriangle size={12} />}
+                    {fineStates.fineStatus === 'disputed' && <Scale size={12} />}
+                    {fineStates.fineStatus === 'pending' && <Clock size={12} />}
+                    <span>
+                      {fineStates.fineStatus === 'paid' ? 'PAID' :
+                       fineStates.fineStatus === 'overdue' ? 'OVERDUE' :
+                       fineStates.fineStatus === 'disputed' ? 'DISPUTED' :
+                       'PENDING'}
+                    </span>
+                  </div>
                 </motion.div>
 
                 <p className="text-xs text-gray-500 text-center">
@@ -3133,11 +3141,12 @@ export default function AutoAnimationDemo() {
                       animate={{ width: `${fineStates.paymentProgress}%` }}
                       transition={{ duration: 0.3, ease: "easeOut" }}
                     >
-                      {/* Progress shine effect */}
+                      {/* Progress pulse effect */}
                       <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-30"
+                        className="absolute inset-0 bg-white opacity-20 rounded-full"
                         animate={{
-                          x: fineStates.paymentProgress > 0 ? ["0%", "100%"] : "0%"
+                          scale: fineStates.paymentProgress > 0 && fineStates.paymentProgress < 100 ? [1, 1.1, 1] : 1,
+                          opacity: fineStates.paymentProgress > 0 && fineStates.paymentProgress < 100 ? [0.2, 0.4, 0.2] : 0.2
                         }}
                         transition={{
                           duration: 1,
@@ -3169,7 +3178,7 @@ export default function AutoAnimationDemo() {
                           animate={{ scale: [1, 1.2, 1], rotate: [0, 360] }}
                           transition={{ duration: 0.5 }}
                         >
-                          ✓
+                          <Check size={16} />
                         </motion.div>
                         <span className="text-sm font-bold">Payment Complete</span>
                       </motion.div>
@@ -3207,9 +3216,9 @@ export default function AutoAnimationDemo() {
                 {/* Dispute Steps */}
                 <div className="space-y-3">
                   {[
-                    { step: 1, label: 'Submit Evidence', icon: '📄' },
-                    { step: 2, label: 'Under Review', icon: '🔍' },
-                    { step: 3, label: 'Decision Pending', icon: '⚖️' }
+                    { step: 1, label: 'Submit Evidence' },
+                    { step: 2, label: 'Under Review' },
+                    { step: 3, label: 'Decision Pending' }
                   ].map((item, index) => (
                     <motion.div
                       key={item.step}
@@ -3257,17 +3266,19 @@ export default function AutoAnimationDemo() {
                         </motion.div>
                       </div>
                       <motion.div
-                        className="text-lg"
+                        className="text-gray-600"
                         animate={{
                           scale: fineStates.disputeStage === item.step ? [1, 1.2, 1] : 1,
-                          rotate: fineStates.disputeStage === item.step ? [0, 10, -10, 0] : 0
+                          rotate: fineStates.disputeStage === item.step ? [0, 5, -5, 0] : 0
                         }}
                         transition={{ 
                           duration: 1, 
                           repeat: fineStates.disputeStage === item.step ? Infinity : 0 
                         }}
                       >
-                        {item.icon}
+                        {item.step === 1 && <FileText size={18} />}
+                        {item.step === 2 && <Search size={18} />}
+                        {item.step === 3 && <Scale size={18} />}
                       </motion.div>
                     </motion.div>
                   ))}
