@@ -26,7 +26,7 @@ export default function AutoAnimationDemo() {
   const [circularProgress, setCircularProgress] = useState(0);
   const [pulseActive, setPulseActive] = useState(false);
   const [parkingDuration, setParkingDuration] = useState(2);
-  const [paymentMethod, setPaymentMethod] = useState('card');
+  const [toastType, setToastType] = useState('success');
   const [reservationStatus, setReservationStatus] = useState('available');
 
   // Auto animation cycles
@@ -166,6 +166,15 @@ export default function AutoAnimationDemo() {
         return statuses[(currentIndex + 1) % statuses.length];
       });
     }, 8000));
+
+    // Toast type cycle - every 6 seconds
+    intervals.push(setInterval(() => {
+      const toastTypes = ['success', 'warning', 'error'];
+      setToastType(prev => {
+        const currentIndex = toastTypes.indexOf(prev);
+        return toastTypes[(currentIndex + 1) % toastTypes.length];
+      });
+    }, 6000));
 
     return () => {
       intervals.forEach(clearInterval);
@@ -1505,7 +1514,7 @@ export default function AutoAnimationDemo() {
               </div>
             </motion.div>
 
-            {/* Payment Method Selector */}
+            {/* Toast Notification Demo */}
             <motion.div
               className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
               variants={cardVariants}
@@ -1514,36 +1523,41 @@ export default function AutoAnimationDemo() {
               transition={{ duration: 0.3, delay: 1.2 }}
             >
               <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Payment Method
+                Toast Notifications
               </h3>
               <div className="flex-1 flex flex-col justify-center items-center space-y-4">
                 <div className="flex space-x-2">
                   {[
-                    { method: 'card', label: 'Card' },
-                    { method: 'wallet', label: 'Wallet' },
-                    { method: 'cash', label: 'Cash' }
-                  ].map(({ method, label }) => (
+                    { type: 'success', label: 'Success', color: '#10B981', icon: '✓' },
+                    { type: 'warning', label: 'Warning', color: '#F59E0B', icon: '⚠' },
+                    { type: 'error', label: 'Error', color: '#EF4444', icon: '✕' }
+                  ].map(({ type, label, color, icon }) => (
                     <motion.button
-                      key={method}
+                      key={type}
                       className="flex flex-col items-center p-3 rounded-lg border-2 transition-all duration-300 min-w-[60px]"
                       animate={{
-                        backgroundColor: paymentMethod === method ? "#005060" : "#F9FAFB",
-                        borderColor: paymentMethod === method ? "#005060" : "#E5E7EB",
-                        scale: paymentMethod === method ? 1.05 : 1
+                        backgroundColor: toastType === type ? color : "#F9FAFB",
+                        borderColor: toastType === type ? color : "#E5E7EB",
+                        scale: toastType === type ? 1.05 : 1
                       }}
-                      whileHover={{ scale: paymentMethod === method ? 1.1 : 1.02 }}
+                      whileHover={{ scale: toastType === type ? 1.1 : 1.02 }}
                       whileTap={{ scale: 0.95 }}
-                      onClick={() => setPaymentMethod(method)}
+                      onClick={() => setToastType(type)}
                     >
-                      <div className={`w-8 h-5 rounded border-2 mb-2 flex items-center justify-center ${
-                        paymentMethod === method ? 'bg-white border-white' : 'bg-gray-300 border-gray-400'
-                      }`}>
-                        <div className={`w-4 h-2 rounded-sm ${
-                          paymentMethod === method ? 'bg-primary-400' : 'bg-gray-500'
-                        }`} />
-                      </div>
+                      <motion.div 
+                        className={`w-6 h-6 rounded-full mb-2 flex items-center justify-center text-sm font-bold ${
+                          toastType === type ? 'bg-white text-gray-800' : 'bg-gray-200 text-gray-600'
+                        }`}
+                        animate={toastType === type ? {
+                          rotate: [0, 10, -10, 0],
+                          scale: [1, 1.1, 1]
+                        } : { rotate: 0, scale: 1 }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        {icon}
+                      </motion.div>
                       <span className={`text-xs font-medium ${
-                        paymentMethod === method ? 'text-white' : 'text-gray-600 dark:text-gray-400'
+                        toastType === type ? 'text-white' : 'text-gray-600 dark:text-gray-400'
                       }`}>
                         {label}
                       </span>
@@ -1551,8 +1565,7 @@ export default function AutoAnimationDemo() {
                   ))}
                 </div>
                 <p className="text-xs text-gray-500 text-center">
-                  {paymentMethod === 'card' ? 'Credit Card' : 
-                   paymentMethod === 'wallet' ? 'Digital Wallet' : 'Cash Payment'} selected
+                  Auto-shows different toast types
                 </p>
               </div>
             </motion.div>
@@ -1562,86 +1575,152 @@ export default function AutoAnimationDemo() {
 
       </main>
 
-      {/* Notification Toast */}
+      {/* Dynamic Toast Notifications */}
       <AnimatePresence>
         {showNotification && (
           <motion.div
-            className="fixed top-4 right-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden max-w-sm z-50"
+            key={toastType}
+            className={`fixed top-4 right-4 rounded-2xl shadow-xl border overflow-hidden max-w-sm z-50 ${
+              toastType === 'success' ? 'bg-green-50 border-green-200' :
+              toastType === 'warning' ? 'bg-yellow-50 border-yellow-200' :
+              'bg-red-50 border-red-200'
+            }`}
             initial={{ opacity: 0, y: -50, x: 50, scale: 0.8 }}
             animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
             exit={{ opacity: 0, y: -50, x: 50, scale: 0.8 }}
             transition={{ 
               type: "spring", 
-              stiffness: 300, 
-              damping: 30,
-              duration: 0.4 
+              stiffness: 400, 
+              damping: 25,
+              duration: 0.5 
             }}
           >
-            {/* Header with icon and close button */}
+            {/* Header with dynamic icon and close button */}
             <div className="flex items-center justify-between p-4 pb-2">
               <div className="flex items-center space-x-3">
                 <motion.div
+                  className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg ${
+                    toastType === 'success' ? 'bg-green-500' :
+                    toastType === 'warning' ? 'bg-yellow-500' :
+                    'bg-red-500'
+                  }`}
                   animate={{
-                    scale: [1, 1.15, 1]
+                    scale: [1, 1.15, 1],
+                    rotate: toastType === 'error' ? [0, -5, 5, 0] : [0, 0, 0]
                   }}
-                  transition={{ duration: 2, repeat: Infinity }}
+                  transition={{ 
+                    duration: 2, 
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
                 >
-                  <svg width="32" height="32" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M5.37142 3.58668C6.59404 2.35921 8.25168 1.66872 9.98072 1.66666C11.7098 1.66872 13.3674 2.35921 14.59 3.58668C15.8126 4.81416 16.5004 6.47837 16.5025 8.21428C16.5025 13.6232 10.5736 18.0485 10.3212 18.2258C10.2213 18.2958 10.1025 18.3333 9.98072 18.3333C9.85895 18.3333 9.74011 18.2958 9.64028 18.2258C9.38784 18.0485 3.45898 13.8167 3.45898 8.21428C3.46104 6.47837 4.1488 4.81416 5.37142 3.58668Z" fill="#3ABA71"/>
-                    <rect x="4.16602" y="2.5" width="11.6667" height="11.6667" rx="5.83333" fill="white"/>
-                    <path d="M8.55921 12.5H7.08398V4.16669H10.0344C12.0164 4.16669 12.8948 5.42795 12.8948 6.93696C12.8948 8.44597 12.0164 9.71849 10.0344 9.71849H8.55921V12.5ZM8.55921 8.29957H10.0344C11.0142 8.29957 11.4308 7.69146 11.4308 6.94822C11.4308 6.20498 11.0142 5.58561 10.0344 5.58561H8.55921V8.29957Z" fill="black"/>
-                  </svg>
+                  {toastType === 'success' ? '✓' : 
+                   toastType === 'warning' ? '⚠' : '✕'}
                 </motion.div>
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
-                    Parking Alert
-                  </h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    Zone A - Level 2
-                  </p>
+                  <motion.h3 
+                    className={`text-sm font-bold ${
+                      toastType === 'success' ? 'text-green-800' :
+                      toastType === 'warning' ? 'text-yellow-800' :
+                      'text-red-800'
+                    }`}
+                    key={`title-${toastType}`}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: 0.1 }}
+                  >
+                    {toastType === 'success' ? 'Parking Confirmed!' :
+                     toastType === 'warning' ? 'Time Expiring Soon' :
+                     'Parking Session Failed'}
+                  </motion.h3>
+                  <motion.p 
+                    className={`text-xs ${
+                      toastType === 'success' ? 'text-green-600' :
+                      toastType === 'warning' ? 'text-yellow-600' :
+                      'text-red-600'
+                    }`}
+                    key={`subtitle-${toastType}`}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: 0.2 }}
+                  >
+                    {toastType === 'success' ? 'Zone A - Level 2' :
+                     toastType === 'warning' ? '5 minutes remaining' :
+                     'Payment declined'}
+                  </motion.p>
                 </div>
               </div>
               <motion.button
-                className="w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400"
-                whileHover={{ scale: 1.1, backgroundColor: "#F3F4F6" }}
+                className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${
+                  toastType === 'success' ? 'bg-green-100 text-green-600' :
+                  toastType === 'warning' ? 'bg-yellow-100 text-yellow-600' :
+                  'bg-red-100 text-red-600'
+                }`}
+                whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setShowNotification(false)}
               >
-                <X size={12} />
+                ✕
               </motion.button>
             </div>
 
             {/* Content */}
-            <div className="px-4 pb-4">
-              <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">
-                Please select a parking zone to schedule vehicle parking.
+            <motion.div 
+              className="px-4 pb-4"
+              key={`content-${toastType}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.3 }}
+            >
+              <p className={`text-sm mb-3 ${
+                toastType === 'success' ? 'text-green-700' :
+                toastType === 'warning' ? 'text-yellow-700' :
+                'text-red-700'
+              }`}>
+                {toastType === 'success' ? 'Your parking spot has been successfully reserved. Enjoy your visit!' :
+                 toastType === 'warning' ? 'Your parking session expires in 5 minutes. Extend now to avoid penalties.' :
+                 'Payment could not be processed. Please check your payment method and try again.'}
               </p>
               
               {/* Action buttons */}
               <div className="flex space-x-2">
                 <motion.button
-                  className="flex-1 px-3 py-2 bg-primary-400 text-white text-xs font-bold rounded-lg"
-                  whileHover={{ scale: 1.02, backgroundColor: "#004A5C" }}
+                  className={`flex-1 px-3 py-2 text-white text-xs font-bold rounded-lg ${
+                    toastType === 'success' ? 'bg-green-600 hover:bg-green-700' :
+                    toastType === 'warning' ? 'bg-yellow-600 hover:bg-yellow-700' :
+                    'bg-red-600 hover:bg-red-700'
+                  }`}
+                  whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  Select Zone
+                  {toastType === 'success' ? 'View Details' :
+                   toastType === 'warning' ? 'Extend Time' :
+                   'Retry Payment'}
                 </motion.button>
                 <motion.button
-                  className="px-3 py-2 text-gray-500 dark:text-gray-400 text-xs font-bold rounded-lg border border-gray-200 dark:border-gray-600"
-                  whileHover={{ scale: 1.02, backgroundColor: "#F9FAFB" }}
+                  className={`px-3 py-2 text-xs font-bold rounded-lg border ${
+                    toastType === 'success' ? 'text-green-600 border-green-200 hover:bg-green-50' :
+                    toastType === 'warning' ? 'text-yellow-600 border-yellow-200 hover:bg-yellow-50' :
+                    'text-red-600 border-red-200 hover:bg-red-50'
+                  }`}
+                  whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
                   Dismiss
                 </motion.button>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Progress indicator */}
+            {/* Animated progress indicator */}
             <motion.div
-              className="h-1 bg-secondary-400"
+              className={`h-1 ${
+                toastType === 'success' ? 'bg-green-400' :
+                toastType === 'warning' ? 'bg-yellow-400' :
+                'bg-red-400'
+              }`}
               initial={{ width: "100%" }}
               animate={{ width: "0%" }}
-              transition={{ duration: 3, ease: "linear" }}
+              transition={{ duration: 4, ease: "linear" }}
             />
           </motion.div>
         )}
