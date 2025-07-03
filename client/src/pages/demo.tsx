@@ -2652,7 +2652,7 @@ export default function AutoAnimationDemo() {
                 <div className="relative w-full h-12 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                   {/* Background Track */}
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-primary-400 to-primary-500 rounded-full"
+                    className="absolute inset-0 bg-primary-400 rounded-full"
                     initial={{ opacity: 0 }}
                     animate={{ 
                       opacity: swipeStates.confirm.isActive ? 1 : 0 
@@ -2741,7 +2741,7 @@ export default function AutoAnimationDemo() {
                 <div className="relative w-full h-12 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                   {/* Background Track */}
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-red-400 to-red-500 rounded-full"
+                    className="absolute inset-0 bg-red-500 rounded-full"
                     initial={{ opacity: 0 }}
                     animate={{ 
                       opacity: swipeStates.cancel.isActive ? 1 : 0 
@@ -2830,7 +2830,7 @@ export default function AutoAnimationDemo() {
                 <div className="relative w-full h-12 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                   {/* Background Track */}
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-secondary-400 to-secondary-500 rounded-full"
+                    className="absolute inset-0 bg-secondary-400 rounded-full"
                     initial={{ opacity: 0 }}
                     animate={{ 
                       opacity: swipeStates.extend.isActive ? 1 : 0 
