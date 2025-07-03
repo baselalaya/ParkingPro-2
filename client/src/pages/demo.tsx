@@ -3556,7 +3556,7 @@ export default function AutoAnimationDemo() {
               />
             </motion.div>
             
-            {/* Premium Car Animation */}
+            {/* Premium SVG Vehicle Animation */}
             <motion.div
               className="relative z-10"
               initial={{ x: -400, opacity: 0 }}
@@ -3570,60 +3570,56 @@ export default function AutoAnimationDemo() {
                 opacity: { duration: 1 }
               }}
             >
-              {/* Premium Sedan Body */}
-              <div className="relative">
-                {/* Main Sedan Body */}
-                <motion.div 
-                  className="w-28 h-12 bg-gradient-to-r from-[#005060] via-[#006b7a] to-[#005060] rounded-lg shadow-2xl relative"
-                  animate={{
-                    boxShadow: [
-                      "0 4px 20px rgba(0, 80, 96, 0.3)",
-                      "0 6px 30px rgba(0, 80, 96, 0.5)",
-                      "0 4px 20px rgba(0, 80, 96, 0.3)"
-                    ]
+              {/* SVG Vehicle Container */}
+              <motion.div
+                className="relative w-32 h-16"
+                animate={{
+                  filter: [
+                    "drop-shadow(0 4px 20px rgba(0, 80, 96, 0.3))",
+                    "drop-shadow(0 6px 30px rgba(0, 80, 96, 0.5))",
+                    "drop-shadow(0 4px 20px rgba(0, 80, 96, 0.3))"
+                  ]
+                }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                {/* SVG Vehicle */}
+                <svg 
+                  viewBox="0 0 1598.52 573.98" 
+                  className="w-full h-full"
+                  style={{
+                    filter: 'hue-rotate(180deg) saturate(1.2) brightness(0.8)'
                   }}
-                  transition={{ duration: 2, repeat: Infinity }}
                 >
-                  {/* Sedan Hood */}
-                  <div className="absolute left-0 top-0 w-8 h-12 bg-gradient-to-r from-[#004855] to-[#005060] rounded-l-lg"></div>
-                  
-                  {/* Sedan Trunk */}
-                  <div className="absolute right-0 top-0 w-6 h-12 bg-gradient-to-r from-[#005060] to-[#004855] rounded-r-lg"></div>
-                  
-                  {/* Premium Sedan Windows */}
-                  <div className="absolute top-1 left-6 right-4 h-4 bg-gradient-to-b from-slate-300 via-slate-200 to-slate-300 rounded opacity-90 shadow-inner">
-                    {/* Window Pillars */}
-                    <div className="absolute top-0 left-4 w-0.5 h-full bg-[#005060] opacity-50"></div>
-                    <div className="absolute top-0 left-8 w-0.5 h-full bg-[#005060] opacity-50"></div>
-                    <div className="absolute top-0 left-12 w-0.5 h-full bg-[#005060] opacity-50"></div>
-                  </div>
-                  
-                  {/* Premium Sedan Headlights */}
-                  <motion.div 
-                    className="absolute left-0 top-2 w-2 h-3 bg-gradient-to-r from-[#00DAB2] to-white rounded-l shadow-lg"
-                    animate={{
-                      boxShadow: [
-                        "0 0 5px rgba(0, 218, 178, 0.4)",
-                        "0 0 15px rgba(0, 218, 178, 0.7)",
-                        "0 0 5px rgba(0, 218, 178, 0.4)"
-                      ]
-                    }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                  />
-                  
-                  {/* Sedan Taillights */}
-                  <motion.div 
-                    className="absolute right-0 top-2 w-1.5 h-3 bg-gradient-to-l from-red-500 to-red-400 rounded-r shadow-lg"
-                    animate={{
-                      boxShadow: [
-                        "0 0 3px rgba(239, 68, 68, 0.3)",
-                        "0 0 8px rgba(239, 68, 68, 0.5)",
-                        "0 0 3px rgba(239, 68, 68, 0.3)"
-                      ]
-                    }}
-                    transition={{ duration: 1.8, repeat: Infinity }}
-                  />
-                </motion.div>
+                  <defs>
+                    <style>
+                      {`.cls-1{fill:#005060;}.cls-2{fill:#00DAB2;}.cls-3{fill:#003a45;}.cls-4{fill:#006b7a;}`}
+                    </style>
+                  </defs>
+                  <g id="Object">
+                    <path className="cls-3" d="M632.12,24.58l334.65,59.13s79.12,22.71,86.08,43.53,7.49,130.98,7.49,130.98c0,0-22.27,18.52-92.7,9.83-70.43-8.69-299.98-51.63-299.98-51.63l-29.86-39.57-5.69-152.26Z"/>
+                    <path className="cls-1" d="M1573.32,474.07c-3.37-6.07-4.27-14.01.26-24.3.21-.46.41-.94.65-1.4.52-1.11,1.05-2.22,1.55-3.33,1.32-2.98,2.48-5.9,3.54-8.79,10.12-28.09,7.73-51.02,7.73-51.02-12.47-100.96-348.7-166.99-348.7-166.99C776.13-181.92,93.18,90.65,93.18,90.65l-39.48,78.06-10.4,83.94-18.22,17.55c-37.64,13.34-26.89,113.63-6.74,163.6,20.13,49.97,47.86,52.74,47.86,52.74h66.62l49.97-43.01s185.31,2.77,188.79,24.97c3.44,22.22,18.71,28.47,18.71,28.47h700.93c25.66,0,29.14-47.9,29.14-47.9,0,0,218.6-14.56,224.85,13.21,6.25,27.74,38.16,43.02,38.16,43.02h215.16v-13.88s-18.14-4.38-25.2-17.34ZM751.52,205.38l-82.83-9.64-1.63-.21-30.96-152.85c1.55,0,3.12.02,4.71.06,70.85,1.2,134.02,17.51,188.14,40.34,20.26,8.53,39.25,17.98,56.91,27.88,101.49,56.84,158.85,128.53,158.85,128.53l-293.19-34.12Z"/>
+                    <path className="cls-4" d="M603.85,188.19l-175.29-20.41-20.77-2.42-165.65-19.27-26.05-3.04c0-22.93,48.89-50.82,131.92-71.38,36.39-9.02,79.32-16.65,127.6-21.82,33.06-3.56,68.66-5.96,106.34-6.89.47,0,.96-.03,1.43-.03l2.04,14.6,18.43,130.66Z"/>
+                    {/* Front Wheel */}
+                    <motion.g
+                      animate={{ rotate: [0, 360] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                      style={{ transformOrigin: "255.22px 453.23px" }}
+                    >
+                      <circle className="cls-3" cx="255.22" cy="453.23" r="120.75"/>
+                      <circle className="cls-2" cx="255.22" cy="453.23" r="58.99"/>
+                    </motion.g>
+                    
+                    {/* Rear Wheel */}
+                    <motion.g
+                      animate={{ rotate: [0, 360] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                      style={{ transformOrigin: "1235.81px 453.23px" }}
+                    >
+                      <circle className="cls-3" cx="1235.81" cy="453.23" r="120.75"/>
+                      <circle className="cls-2" cx="1235.81" cy="453.23" r="58.99"/>
+                    </motion.g>
+                  </g>
+                </svg>
                 
                 {/* Premium UAE License Plate */}
                 <motion.div
@@ -3640,25 +3636,7 @@ export default function AutoAnimationDemo() {
                 >
                   A-12345
                 </motion.div>
-                
-                {/* Premium Sedan Wheels */}
-                <motion.div 
-                  className="absolute -bottom-1 left-6 w-4 h-4 bg-gradient-to-br from-[#005060] to-[#004855] rounded-full shadow-lg"
-                  animate={{ rotate: [0, 360] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                >
-                  <div className="absolute inset-0.5 bg-gradient-to-br from-[#00DAB2] to-[#005060] rounded-full"></div>
-                  <div className="absolute inset-1 bg-[#005060] rounded-full"></div>
-                </motion.div>
-                <motion.div 
-                  className="absolute -bottom-1 right-6 w-4 h-4 bg-gradient-to-br from-[#005060] to-[#004855] rounded-full shadow-lg"
-                  animate={{ rotate: [0, 360] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                >
-                  <div className="absolute inset-0.5 bg-gradient-to-br from-[#00DAB2] to-[#005060] rounded-full"></div>
-                  <div className="absolute inset-1 bg-[#005060] rounded-full"></div>
-                </motion.div>
-              </div>
+              </motion.div>
             </motion.div>
             
             {/* Premium Camera Scanner */}
