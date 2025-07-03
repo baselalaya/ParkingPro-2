@@ -19,55 +19,110 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-50">
+      <header className="bg-white shadow-lg sticky top-0 z-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex justify-between items-center h-20">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <div className="text-2xl font-bold text-primary-400">parkin</div>
+                <div className="text-3xl font-black text-primary-400">parkin</div>
               </div>
-              <nav className="hidden md:ml-6 md:flex md:space-x-8">
-                <a href="#" className="text-gray-900 hover:text-primary-400 px-3 py-2 text-sm font-medium">Home</a>
-                <a href="#" className="text-gray-500 hover:text-primary-400 px-3 py-2 text-sm font-medium">Services</a>
-                <a href="#" className="text-gray-500 hover:text-primary-400 px-3 py-2 text-sm font-medium">About</a>
-                <a href="#" className="text-gray-500 hover:text-primary-400 px-3 py-2 text-sm font-medium">Help</a>
+              <nav className="hidden md:ml-8 md:flex md:space-x-1">
+                <motion.a 
+                  href="#" 
+                  className="text-gray-900 hover:text-primary-400 px-4 py-2 text-sm font-bold rounded-lg hover:bg-gray-50 transition-all duration-200"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Home
+                </motion.a>
+                <motion.a 
+                  href="#" 
+                  className="text-gray-500 hover:text-primary-400 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50 transition-all duration-200"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Services
+                </motion.a>
+                <motion.a 
+                  href="#" 
+                  className="text-gray-500 hover:text-primary-400 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50 transition-all duration-200"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  About
+                </motion.a>
+                <motion.a 
+                  href="#" 
+                  className="text-gray-500 hover:text-primary-400 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50 transition-all duration-200"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Help
+                </motion.a>
               </nav>
             </div>
-            <div className="flex items-center space-x-4">
-              <button className="text-gray-500 hover:text-primary-400">Login</button>
-              <button className="bg-secondary-400 text-white px-4 py-2 rounded-lg font-medium hover:bg-secondary-500">
+            <div className="flex items-center space-x-3">
+              <motion.button 
+                className="text-gray-500 hover:text-primary-400 px-4 py-2 rounded-lg font-medium hover:bg-gray-50 transition-all duration-200"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                Login
+              </motion.button>
+              <motion.button 
+                className="bg-secondary-400 text-white px-6 py-3 rounded-xl font-bold hover:bg-secondary-500 shadow-lg border border-secondary-300 transition-all duration-200"
+                whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(0, 218, 178, 0.3)" }}
+                whileTap={{ scale: 0.95 }}
+              >
                 Sign Up
-              </button>
+              </motion.button>
             </div>
           </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-gray-50 to-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <section className="relative bg-gradient-to-br from-gray-50 via-white to-gray-100 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.8, ease: [0.6, -0.05, 0.01, 0.99] }}
             >
-              <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-                Variable parking tariff
-              </h1>
-              <p className="text-lg text-gray-600 mb-8">
+              <motion.h1 
+                className="text-5xl lg:text-6xl font-black text-gray-900 mb-6 leading-tight"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+              >
+                Variable parking
+                <span className="text-primary-400 block">tariff</span>
+              </motion.h1>
+              <motion.p 
+                className="text-xl text-gray-600 mb-10 leading-relaxed"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+              >
                 Smart parking solutions that adapt to your needs. Find, book, and pay for parking seamlessly across Dubai.
-              </p>
+              </motion.p>
 
               {/* Parking Search Form */}
-              <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+              <motion.div 
+                className="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                whileHover={{ y: -2, boxShadow: "0 30px 60px rgba(0, 0, 0, 0.15)" }}
+              >
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                   <div className="relative">
-                    <MapPin className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+                    <MapPin className="absolute left-4 top-4 h-5 w-5 text-gray-400" />
                     <select 
                       value={selectedZone}
                       onChange={(e) => setSelectedZone(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-400 focus:border-transparent"
+                      className="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 font-medium transition-all duration-200"
                     >
                       <option value="">Choose Location</option>
                       <option value="dubai-mall">Dubai Mall</option>
@@ -77,11 +132,11 @@ export default function Home() {
                     </select>
                   </div>
                   <div className="relative">
-                    <Clock className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+                    <Clock className="absolute left-4 top-4 h-5 w-5 text-gray-400" />
                     <select 
                       value={selectedDuration}
                       onChange={(e) => setSelectedDuration(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-400 focus:border-transparent"
+                      className="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 font-medium transition-all duration-200"
                     >
                       <option value="">Duration</option>
                       <option value="1h">1 Hour</option>
@@ -91,54 +146,91 @@ export default function Home() {
                     </select>
                   </div>
                   <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="bg-primary-400 text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-500 flex items-center justify-center"
+                    whileHover={{ scale: 1.03, boxShadow: "0 15px 30px rgba(0, 80, 96, 0.4)" }}
+                    whileTap={{ scale: 0.97 }}
+                    className="bg-primary-400 text-white px-6 py-4 rounded-xl font-bold hover:bg-primary-500 flex items-center justify-center shadow-lg border border-primary-300 transition-all duration-200"
                   >
                     <Search className="h-5 w-5 mr-2" />
                     Search
                   </motion.button>
                 </div>
-                <div className="text-sm text-gray-500">
-                  From <span className="font-bold text-gray-900">AED 5.0</span> per hour
+                <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                  <div className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-1">
+                    Starting Price
+                  </div>
+                  <div className="text-lg font-black text-gray-900">
+                    From <span className="text-2xl text-primary-400">AED 5.0</span> per hour
+                  </div>
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.8, delay: 0.3, ease: [0.6, -0.05, 0.01, 0.99] }}
               className="relative"
             >
               <div className="relative z-10">
-                <img
+                <motion.img
                   src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
                   alt="Professional woman using parking app"
-                  className="rounded-2xl shadow-2xl"
+                  className="rounded-3xl shadow-2xl border border-gray-200"
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.3 }}
                 />
               </div>
-              <div className="absolute top-4 right-4 bg-secondary-400 text-white px-4 py-2 rounded-full text-sm font-medium">
+              <motion.div 
+                className="absolute top-6 right-6 bg-secondary-400 text-white px-6 py-3 rounded-full text-sm font-bold shadow-lg border border-secondary-300"
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.8, type: "spring", stiffness: 300 }}
+                whileHover={{ scale: 1.1, boxShadow: "0 10px 20px rgba(0, 218, 178, 0.4)" }}
+              >
                 Pay Now
-              </div>
+              </motion.div>
               {/* Decorative elements */}
-              <div className="absolute -top-4 -left-4 w-20 h-20 bg-secondary-400/20 rounded-full"></div>
-              <div className="absolute -bottom-4 -right-4 w-16 h-16 bg-primary-400/20 rounded-full"></div>
+              <motion.div 
+                className="absolute -top-6 -left-6 w-24 h-24 bg-secondary-400/20 rounded-full"
+                animate={{ 
+                  scale: [1, 1.1, 1],
+                  rotate: [0, 180, 360]
+                }}
+                transition={{ 
+                  duration: 8,
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+              ></motion.div>
+              <motion.div 
+                className="absolute -bottom-6 -right-6 w-20 h-20 bg-primary-400/20 rounded-full"
+                animate={{ 
+                  scale: [1, 1.2, 1],
+                  rotate: [360, 180, 0]
+                }}
+                transition={{ 
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+              ></motion.div>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* How to Pay for Parking */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            transition={{ duration: 0.8 }}
+            className="text-center mb-16"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">How to Pay for Parking</h2>
+            <h2 className="text-4xl lg:text-5xl font-black text-gray-900 mb-6">How to Pay for Parking</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">Simple steps to get started with smart parking</p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -164,24 +256,42 @@ export default function Home() {
             ].map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                transition={{ delay: index * 0.2, duration: 0.8 }}
+                className="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 group"
+                whileHover={{ y: -8, boxShadow: "0 25px 50px rgba(0, 0, 0, 0.15)" }}
               >
-                <div className="relative h-48">
-                  <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
-                  <div className={`absolute top-4 left-4 w-8 h-8 ${item.color} rounded-full flex items-center justify-center text-white font-bold text-sm`}>
+                <div className="relative h-56 overflow-hidden">
+                  <motion.img 
+                    src={item.image} 
+                    alt={item.title} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                  />
+                  <motion.div 
+                    className={`absolute top-6 left-6 w-12 h-12 ${item.color} rounded-2xl flex items-center justify-center text-white font-black text-lg shadow-lg border-2 border-white`}
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                  >
                     {index + 1}
-                  </div>
+                  </motion.div>
                 </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{item.title}</h3>
-                  <p className="text-gray-600">{item.description}</p>
-                  <button className="mt-4 text-primary-400 font-medium hover:text-primary-500">
+                <div className="p-8">
+                  <h3 className="text-2xl font-black text-gray-900 mb-3">{item.title}</h3>
+                  <p className="text-gray-600 mb-6 leading-relaxed">{item.description}</p>
+                  <motion.button 
+                    className="text-primary-400 font-bold hover:text-primary-500 flex items-center group"
+                    whileHover={{ x: 5 }}
+                  >
                     Learn More
-                  </button>
+                    <motion.span 
+                      className="ml-2 transition-transform group-hover:translate-x-1"
+                      initial={{ x: 0 }}
+                      whileHover={{ x: 3 }}
+                    >
+                      →
+                    </motion.span>
+                  </motion.button>
                 </div>
               </motion.div>
             ))}
@@ -190,18 +300,20 @@ export default function Home() {
       </section>
 
       {/* Discover the Key to Stress-Free Parking */}
-      <section className="py-16 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            transition={{ duration: 0.8 }}
+            className="text-center mb-16"
           >
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Discover the Key to Stress-Free Parking!</h2>
+            <h2 className="text-4xl lg:text-5xl font-black text-gray-900 mb-6">Discover the Key to Stress-Free Parking!</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">Experience parking like never before with our innovative features</p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-10">
             {[
               {
                 icon: Shield,
@@ -221,17 +333,31 @@ export default function Home() {
             ].map((feature, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="text-center"
+                transition={{ delay: index * 0.2, duration: 0.8 }}
+                className="text-center group"
+                whileHover={{ y: -5 }}
               >
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-secondary-100 rounded-full mb-6">
-                  <feature.icon className="h-8 w-8 text-secondary-500" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
-                <p className="text-gray-600">{feature.description}</p>
+                <motion.div 
+                  className="inline-flex items-center justify-center w-20 h-20 bg-secondary-100 rounded-2xl mb-8 border border-secondary-200 group-hover:shadow-lg"
+                  whileHover={{ 
+                    scale: 1.1, 
+                    backgroundColor: "#00DCB5",
+                    rotate: 5 
+                  }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <motion.div
+                    whileHover={{ color: "#FFFFFF" }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <feature.icon className="h-10 w-10 text-secondary-500 group-hover:text-white" />
+                  </motion.div>
+                </motion.div>
+                <h3 className="text-2xl font-black text-gray-900 mb-4">{feature.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{feature.description}</p>
               </motion.div>
             ))}
           </div>
@@ -239,37 +365,118 @@ export default function Home() {
       </section>
 
       {/* New Featured */}
-      <section className="py-16 bg-gradient-to-r from-primary-400 to-primary-600">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-8 items-center">
+      <section className="py-20 bg-gradient-to-br from-primary-400 via-primary-500 to-primary-600 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute inset-0 bg-white/5" style={{
+            backgroundImage: 'radial-gradient(circle at 25px 25px, rgba(255, 255, 255, 0.1) 2px, transparent 0)',
+            backgroundSize: '50px 50px'
+          }}></div>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
               className="text-white"
             >
-              <h2 className="text-3xl font-bold mb-4">New Featured</h2>
-              <p className="text-lg mb-6 text-blue-100">
+              <motion.h2 
+                className="text-4xl lg:text-5xl font-black mb-6"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+              >
+                New Featured
+              </motion.h2>
+              <motion.p 
+                className="text-xl mb-8 text-blue-100 leading-relaxed"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+              >
                 Discover our latest innovative parking solutions designed to make your experience even better.
-              </p>
-              <button className="bg-white text-primary-400 px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors">
+              </motion.p>
+              <motion.button 
+                className="bg-white text-primary-400 px-8 py-4 rounded-xl font-black hover:bg-gray-50 transition-all duration-200 shadow-xl border border-white/20"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(255, 255, 255, 0.2)" }}
+                whileTap={{ scale: 0.95 }}
+              >
                 Explore Now
-              </button>
+              </motion.button>
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
               className="relative"
             >
-              <div className="bg-white/10 rounded-2xl p-8 backdrop-blur-sm">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-secondary-400 rounded-lg h-20"></div>
-                  <div className="bg-white/20 rounded-lg h-20"></div>
-                  <div className="bg-white/20 rounded-lg h-20"></div>
-                  <div className="bg-secondary-400 rounded-lg h-20"></div>
+              <motion.div 
+                className="bg-white/10 rounded-3xl p-10 backdrop-blur-sm border border-white/20 shadow-2xl"
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="grid grid-cols-2 gap-6">
+                  <motion.div 
+                    className="bg-secondary-400 rounded-2xl h-24 shadow-lg"
+                    animate={{ 
+                      scale: [1, 1.05, 1],
+                      rotate: [0, 2, 0]
+                    }}
+                    transition={{ 
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  ></motion.div>
+                  <motion.div 
+                    className="bg-white/30 rounded-2xl h-24 shadow-lg"
+                    animate={{ 
+                      scale: [1, 1.05, 1],
+                      rotate: [0, -2, 0]
+                    }}
+                    transition={{ 
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: 1
+                    }}
+                  ></motion.div>
+                  <motion.div 
+                    className="bg-white/30 rounded-2xl h-24 shadow-lg"
+                    animate={{ 
+                      scale: [1, 1.05, 1],
+                      rotate: [0, 2, 0]
+                    }}
+                    transition={{ 
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: 2
+                    }}
+                  ></motion.div>
+                  <motion.div 
+                    className="bg-secondary-400 rounded-2xl h-24 shadow-lg"
+                    animate={{ 
+                      scale: [1, 1.05, 1],
+                      rotate: [0, -2, 0]
+                    }}
+                    transition={{ 
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: 3
+                    }}
+                  ></motion.div>
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
           </div>
         </div>
