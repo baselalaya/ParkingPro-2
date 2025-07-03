@@ -3537,11 +3537,12 @@ export default function DemoLight() {
               className="relative z-10"
               initial={{ x: -250, opacity: 0 }}
               animate={{ 
-                x: [-250, -60, 40, 120, -250],
-                opacity: [0, 1, 1, 1, 0]
+                x: [-250, -60, 0, 0, 120, -250],
+                opacity: [0, 1, 1, 1, 1, 0]
               }}
               transition={{ 
-                duration: 12, 
+                duration: 15, 
+                times: [0, 0.2, 0.35, 0.65, 0.8, 1],
                 ease: [0.25, 0.1, 0.25, 1],
                 repeat: Infinity,
                 repeatDelay: 3
@@ -3668,20 +3669,25 @@ export default function DemoLight() {
         
         {/* Notifications Container */}
         <div className="relative overflow-hidden mx-auto max-w-xl">
-          {/* Enhanced Entry Detection Notification - Inside Container */}
+          {/* Camera Detection Notification - Shows when vehicle pauses */}
           <motion.div
-            className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-white to-gray-50 rounded-xl p-3 shadow-2xl border border-[#00DAB2] z-40 backdrop-blur-sm w-[220px] max-w-[calc(100%-2rem)]"
+            className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-3 shadow-xl border border-green-200 z-40 backdrop-blur-sm w-[240px] max-w-[calc(100%-2rem)]"
             initial={{ opacity: 0, y: -20, scale: 0.9 }}
             animate={{ 
-              opacity: [0, 1, 1, 0],
-              y: [-20, 0, 0, -20],
-              scale: [0.9, 1, 1, 0.9]
+              opacity: [0, 0, 1, 1, 0, 0],
+              y: [-20, -20, 0, 0, -20, -20],
+              scale: [0.9, 0.9, 1, 1, 0.9, 0.9]
             }}
-            transition={{ delay: 1.8, duration: 4, repeat: Infinity, repeatDelay: 8 }}
+            transition={{ 
+              duration: 15, 
+              times: [0, 0.35, 0.4, 0.6, 0.65, 1],
+              repeat: Infinity, 
+              repeatDelay: 3 
+            }}
           >
             <div className="flex items-center justify-center space-x-3 mb-2">
               <motion.div 
-                className="w-3 h-3 bg-green-500 rounded-full shadow-lg"
+                className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center shadow-lg"
                 animate={{ 
                   boxShadow: [
                     "0 0 5px rgba(34, 197, 94, 0.3)",
@@ -3690,55 +3696,81 @@ export default function DemoLight() {
                   ]
                 }}
                 transition={{ duration: 1.5, repeat: Infinity }}
-              />
-              <span className="text-sm font-bold text-[#005060]">Vehicle Detected</span>
+              >
+                <Camera className="w-4 h-4 text-white" />
+              </motion.div>
+              <div>
+                <div className="text-sm font-bold text-green-800">License Detected</div>
+                <div className="text-xs text-green-600">Plate: A-12345</div>
+              </div>
             </div>
-            <div className="text-center space-y-1 text-xs text-gray-700">
-              <div className="font-medium">License: A-12345</div>
-              <div>Entry: 10:05 AM</div>
+            <div className="text-center text-xs text-green-700">
+              Entry: 10:05 AM • Processing...
             </div>
           </motion.div>
         
-          {/* Enhanced Exit Detection & Payment Notification - Inside Container */}
+          {/* Exit Invoice Notification - Shows when vehicle exits */}
           <motion.div
-            className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-white to-gray-50 rounded-xl p-3 shadow-2xl border border-[#005060] w-[260px] max-w-[calc(100%-2rem)] z-40 backdrop-blur-sm"
+            className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl p-3 shadow-xl border border-blue-200 w-[280px] max-w-[calc(100%-2rem)] z-40 backdrop-blur-sm"
             initial={{ opacity: 0, y: -20, scale: 0.9 }}
             animate={{ 
-              opacity: [0, 1, 1, 0],
-              y: [-20, 0, 0, -20],
-              scale: [0.9, 1, 1, 0.9]
+              opacity: [0, 0, 0, 0, 1, 1, 0],
+              y: [-20, -20, -20, -20, 0, 0, -20],
+              scale: [0.9, 0.9, 0.9, 0.9, 1, 1, 0.9]
             }}
-            transition={{ delay: 6, duration: 4, repeat: Infinity, repeatDelay: 8 }}
+            transition={{ 
+              duration: 15, 
+              times: [0, 0.65, 0.7, 0.75, 0.8, 0.95, 1],
+              repeat: Infinity, 
+              repeatDelay: 3 
+            }}
           >
-            <div className="flex items-center justify-center space-x-3 mb-3">
-              <motion.div 
-                className="w-3 h-3 bg-red-500 rounded-full shadow-lg"
-                animate={{ 
-                  boxShadow: [
-                    "0 0 5px rgba(239, 68, 68, 0.3)",
-                    "0 0 15px rgba(239, 68, 68, 0.7)",
-                    "0 0 5px rgba(239, 68, 68, 0.3)"
-                  ]
-                }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-              />
-              <span className="text-sm font-bold text-[#005060]">Vehicle Exit</span>
-            </div>
-            <div className="text-center space-y-2 text-xs text-gray-700">
-              <div className="font-medium">License: A-12345</div>
-              <div>Exit: 10:35 AM • Duration: 30 minutes</div>
-              <div className="flex justify-center items-center space-x-2 pt-2 border-t border-gray-200">
-                <span>Amount:</span>
-                <span className="font-bold text-[#005060] text-sm">AED 15.00</span>
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center space-x-2">
+                <motion.div 
+                  className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center shadow-lg"
+                  animate={{ 
+                    boxShadow: [
+                      "0 0 5px rgba(59, 130, 246, 0.3)",
+                      "0 0 15px rgba(59, 130, 246, 0.7)",
+                      "0 0 5px rgba(59, 130, 246, 0.3)"
+                    ]
+                  }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                >
+                  <CreditCard className="w-4 h-4 text-white" />
+                </motion.div>
+                <div>
+                  <div className="text-sm font-bold text-blue-800">Parking Invoice</div>
+                  <div className="text-xs text-blue-600">License: A-12345</div>
+                </div>
               </div>
               <motion.div 
-                className="text-green-600 font-bold flex items-center justify-center space-x-1"
-                animate={{ scale: [1, 1.05, 1] }}
+                className="flex items-center space-x-1 text-green-600 font-bold text-xs"
+                animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
-                <span>✓</span>
-                <span>Payment Complete</span>
+                <CheckCircle className="w-3 h-3" />
+                <span>PAID</span>
               </motion.div>
+            </div>
+            <div className="space-y-2 text-xs text-blue-700">
+              <div className="flex justify-between">
+                <span>Entry:</span>
+                <span>10:05 AM</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Exit:</span>
+                <span>10:35 AM</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Duration:</span>
+                <span>30 minutes</span>
+              </div>
+              <div className="border-t border-blue-200 pt-2 flex justify-between font-bold">
+                <span>Total Amount:</span>
+                <span className="text-[#005060]">AED 15.00</span>
+              </div>
             </div>
           </motion.div>
         </div>
