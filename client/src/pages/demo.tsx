@@ -286,14 +286,10 @@ export default function AutoAnimationDemo() {
                   whileTap={{ scale: 0.92 }}
                   onClick={() => setIsBookmarked(!isBookmarked)}
                 >
-                  {/* Animated background circle */}
+                  {/* Animated background circle - hidden when active */}
                   <motion.div
                     className="absolute inset-0 rounded-full border-2 border-primary-400/20"
-                    animate={isBookmarked ? { 
-                      scale: [1, 1.4, 1.2],
-                      opacity: [0.2, 0.8, 0.3],
-                      rotate: [0, 180, 360]
-                    } : { scale: 1, opacity: 0, rotate: 0 }}
+                    animate={{ scale: 1, opacity: 0, rotate: 0 }}
                     transition={{ duration: 0.8, ease: "easeInOut" }}
                   />
                   
