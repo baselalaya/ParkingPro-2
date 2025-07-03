@@ -19,67 +19,108 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+      <header className="bg-white/95 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-gray-200/20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="flex justify-between items-center h-18">
             <div className="flex items-center">
-              <div className="flex-shrink-0 mr-8">
-                <div className="flex items-center">
-                  <div className="w-8 h-8 bg-primary-400 rounded-lg flex items-center justify-center mr-2">
-                    <div className="text-white font-bold text-sm">P</div>
+              <div className="flex-shrink-0 mr-12">
+                <motion.div 
+                  className="flex items-center group cursor-pointer"
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <motion.div 
+                    className="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-dark rounded-xl flex items-center justify-center mr-3 shadow-lg group-hover:shadow-xl transition-all duration-300"
+                    whileHover={{ rotate: 5 }}
+                  >
+                    <div className="text-white font-black text-lg">P</div>
+                  </motion.div>
+                  <div className="text-2xl font-black text-gray-900" style={{ fontFamily: 'Effra, sans-serif' }}>
+                    parkin
                   </div>
-                  <div className="text-xl font-bold text-gray-900">parkin</div>
-                </div>
+                </motion.div>
               </div>
-              <nav className="hidden md:flex md:space-x-8">
+              <nav className="hidden md:flex md:space-x-10">
                 <motion.a 
                   href="#" 
-                  className="relative text-gray-900 hover:text-primary-400 px-1 py-2 text-sm font-medium transition-all duration-200"
-                  whileHover={{ scale: 1.02 }}
+                  className="relative text-gray-900 hover:text-primary-400 px-2 py-3 text-sm font-bold transition-all duration-300 group"
+                  whileHover={{ y: -1 }}
+                  style={{ fontFamily: 'Effra, sans-serif' }}
                 >
                   Home
-                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-400 rounded-full"></div>
+                  <motion.div 
+                    className="absolute bottom-0 left-0 right-0 h-1 bg-primary-400 rounded-full"
+                    initial={{ scaleX: 1 }}
+                    whileHover={{ scaleX: 1.1 }}
+                    transition={{ duration: 0.2 }}
+                  ></motion.div>
                 </motion.a>
                 <motion.a 
                   href="#" 
-                  className="text-gray-600 hover:text-primary-400 px-1 py-2 text-sm font-medium transition-all duration-200"
-                  whileHover={{ scale: 1.02 }}
+                  className="relative text-gray-600 hover:text-primary-400 px-2 py-3 text-sm font-semibold transition-all duration-300 group"
+                  whileHover={{ y: -1 }}
+                  style={{ fontFamily: 'Effra, sans-serif' }}
                 >
                   Individuals
+                  <motion.div 
+                    className="absolute bottom-0 left-0 right-0 h-1 bg-primary-400 rounded-full origin-center"
+                    initial={{ scaleX: 0 }}
+                    whileHover={{ scaleX: 1 }}
+                    transition={{ duration: 0.3 }}
+                  ></motion.div>
                 </motion.a>
                 <motion.a 
                   href="#" 
-                  className="text-gray-600 hover:text-primary-400 px-1 py-2 text-sm font-medium transition-all duration-200"
-                  whileHover={{ scale: 1.02 }}
+                  className="relative text-gray-600 hover:text-primary-400 px-2 py-3 text-sm font-semibold transition-all duration-300 group"
+                  whileHover={{ y: -1 }}
+                  style={{ fontFamily: 'Effra, sans-serif' }}
                 >
                   Investors
+                  <motion.div 
+                    className="absolute bottom-0 left-0 right-0 h-1 bg-primary-400 rounded-full origin-center"
+                    initial={{ scaleX: 0 }}
+                    whileHover={{ scaleX: 1 }}
+                    transition={{ duration: 0.3 }}
+                  ></motion.div>
                 </motion.a>
                 <motion.a 
                   href="#" 
-                  className="text-gray-600 hover:text-primary-400 px-1 py-2 text-sm font-medium transition-all duration-200"
-                  whileHover={{ scale: 1.02 }}
+                  className="relative text-gray-600 hover:text-primary-400 px-2 py-3 text-sm font-semibold transition-all duration-300 group"
+                  whileHover={{ y: -1 }}
+                  style={{ fontFamily: 'Effra, sans-serif' }}
                 >
                   More
+                  <motion.div 
+                    className="absolute bottom-0 left-0 right-0 h-1 bg-primary-400 rounded-full origin-center"
+                    initial={{ scaleX: 0 }}
+                    whileHover={{ scaleX: 1 }}
+                    transition={{ duration: 0.3 }}
+                  ></motion.div>
                 </motion.a>
               </nav>
             </div>
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-6">
               <motion.button 
-                className="text-gray-600 hover:text-primary-400 text-sm font-medium transition-all duration-200"
-                whileHover={{ scale: 1.02 }}
+                className="text-gray-600 hover:text-primary-400 text-sm font-semibold transition-all duration-300 px-3 py-2 rounded-lg hover:bg-gray-50"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                style={{ fontFamily: 'Effra, sans-serif' }}
               >
                 العربية
               </motion.button>
               <motion.button 
-                className="text-primary-400 hover:text-primary-500 text-sm font-medium transition-all duration-200"
-                whileHover={{ scale: 1.02 }}
+                className="text-primary-400 hover:text-primary-dark font-bold text-sm transition-all duration-300 px-4 py-2 rounded-lg hover:bg-primary-light border border-primary-400/20 hover:border-primary-400/40"
+                whileHover={{ scale: 1.05, boxShadow: "0 8px 20px rgba(0, 80, 96, 0.15)" }}
+                whileTap={{ scale: 0.95 }}
+                style={{ fontFamily: 'Effra, sans-serif' }}
               >
                 Download App
               </motion.button>
               <motion.div 
-                className="w-8 h-8 bg-primary-400 rounded-full flex items-center justify-center text-white font-bold text-sm cursor-pointer"
-                whileHover={{ scale: 1.1 }}
+                className="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-dark rounded-full flex items-center justify-center text-white font-black text-sm cursor-pointer shadow-lg border-2 border-white"
+                whileHover={{ scale: 1.1, boxShadow: "0 8px 20px rgba(0, 80, 96, 0.25)" }}
                 whileTap={{ scale: 0.9 }}
+                style={{ fontFamily: 'Effra, sans-serif' }}
               >
                 BA
               </motion.div>
@@ -99,6 +140,7 @@ export default function Home() {
             >
               <motion.h1 
                 className="text-5xl lg:text-6xl font-black text-gray-900 mb-6 leading-tight"
+                style={{ fontFamily: 'Effra, sans-serif' }}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
@@ -236,7 +278,7 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl lg:text-5xl font-black text-gray-900 mb-6">How to Pay for Parking</h2>
+            <h2 className="text-4xl lg:text-5xl font-black text-gray-900 mb-6" style={{ fontFamily: 'Effra, sans-serif' }}>How to Pay for Parking</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">Simple steps to get started with smart parking</p>
           </motion.div>
 
