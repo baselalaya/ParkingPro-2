@@ -3325,8 +3325,6 @@ export default function AutoAnimationDemo() {
           </div>
         </div>
 
-      </main>
-
       {/* Dynamic Toast Notifications */}
       <AnimatePresence>
         {showNotification && (
