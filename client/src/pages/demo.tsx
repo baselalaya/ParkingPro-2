@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark, Car, Scan, Timer, Activity, CheckCircle, Target, MapPin, Check, FileText, Search, Scale, AlertTriangle, Clock, DollarSign, TrendingUp, BarChart3, PieChart, Users, Calendar, Wallet, CreditCard as CreditCardIcon } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark, Car, Scan, Timer, Activity, CheckCircle, Target, MapPin, Check, FileText, Search, Scale, AlertTriangle, Clock, DollarSign, TrendingUp, BarChart3, PieChart, Users, Calendar, Wallet, CreditCard as CreditCardIcon, Camera } from 'lucide-react';
 
 export default function AutoAnimationDemo() {
   // Core animation states
@@ -3631,21 +3631,21 @@ export default function AutoAnimationDemo() {
               step: 1,
               title: "Drive In",
               description: "Simply drive into any Parkin-operated car park",
-              icon: "🚗",
+              icon: Car,
               delay: 0.7
             },
             {
               step: 2,
               title: "Auto Recognition",
               description: "Our cameras automatically scan your license plate",
-              icon: "📷",
+              icon: Camera,
               delay: 0.9
             },
             {
               step: 3,
               title: "Smart Payment",
               description: "Parking fee is automatically deducted when you exit",
-              icon: "💳",
+              icon: CreditCard,
               delay: 1.1
             }
           ].map((item, index) => (
@@ -3658,11 +3658,12 @@ export default function AutoAnimationDemo() {
               whileHover={{ y: -5, shadow: "0 10px 25px -5px rgba(0,0,0,0.1)" }}
             >
               <motion.div
-                className="text-4xl mb-4"
-                animate={{ scale: [1, 1.1, 1] }}
+                className="w-16 h-16 bg-gradient-to-br from-[#005060] to-[#00DAB2] rounded-xl flex items-center justify-center mb-4 mx-auto shadow-lg"
+                animate={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 2, delay: item.delay + 0.5, repeat: Infinity }}
+                whileHover={{ scale: 1.1, rotate: 5 }}
               >
-                {item.icon}
+                <item.icon className="w-8 h-8 text-white" />
               </motion.div>
               <div className="w-8 h-8 bg-[#005060] text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto mb-3">
                 {item.step}
