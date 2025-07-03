@@ -1,11 +1,12 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark } from 'lucide-react';
 
 export default function AutoAnimationDemo() {
   // Core animation states
   const [isLiked, setIsLiked] = useState(false);
+  const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [counter, setCounter] = useState(0);
@@ -36,6 +37,11 @@ export default function AutoAnimationDemo() {
     intervals.push(setInterval(() => {
       setIsLiked(prev => !prev);
     }, 4000));
+
+    // Bookmark animation - every 4.5 seconds (between heart and star)
+    intervals.push(setInterval(() => {
+      setIsBookmarked(prev => !prev);
+    }, 4500));
 
     // Star rating animation - every 5 seconds
     intervals.push(setInterval(() => {
@@ -248,6 +254,75 @@ export default function AutoAnimationDemo() {
                       }`}
                     />
                   </motion.div>
+                </motion.button>
+              </div>
+            </motion.div>
+
+            {/* Bookmark Animation */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.05 }}
+              whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Bookmark Button
+              </h3>
+              <div className="flex justify-center flex-1 items-center">
+                <motion.button
+                  className="group relative p-4 transition-all duration-300"
+                  whileHover={{ scale: 1.1, rotate: isBookmarked ? 0 : -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => setIsBookmarked(!isBookmarked)}
+                >
+                  <motion.div
+                    animate={isBookmarked ? { 
+                      scale: [1, 1.3, 1.1],
+                      rotate: [0, 8, 0],
+                      y: [0, -4, 0]
+                    } : { scale: 1, rotate: 0, y: 0 }}
+                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                  >
+                    <Bookmark
+                      size={40}
+                      className={`transition-all duration-300 ${
+                        isBookmarked ? 'text-primary-400 fill-primary-400 drop-shadow-lg filter brightness-110' : 'text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300'
+                      }`}
+                    />
+                  </motion.div>
+                  {/* Floating particles effect when bookmarked */}
+                  <AnimatePresence>
+                    {isBookmarked && (
+                      <>
+                        {[...Array(3)].map((_, i) => (
+                          <motion.div
+                            key={i}
+                            className="absolute w-2 h-2 bg-secondary-400 rounded-full"
+                            initial={{
+                              x: 0,
+                              y: 0,
+                              scale: 0,
+                              opacity: 1
+                            }}
+                            animate={{
+                              x: [0, (i - 1) * 20],
+                              y: [0, -30 - i * 10],
+                              scale: [0, 1, 0],
+                              opacity: [1, 1, 0]
+                            }}
+                            exit={{ opacity: 0 }}
+                            transition={{
+                              duration: 0.8,
+                              delay: i * 0.1,
+                              ease: "easeOut"
+                            }}
+                          />
+                        ))}
+                      </>
+                    )}
+                  </AnimatePresence>
                 </motion.button>
               </div>
             </motion.div>
