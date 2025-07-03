@@ -1653,17 +1653,17 @@ export default function AutoAnimationDemo() {
               <div className="flex-1 flex flex-col justify-center space-y-4">
                 
                 {/* Tab Bar */}
-                <div className="relative bg-gray-100 dark:bg-gray-700 rounded-lg p-1 flex">
+                <div className="relative bg-gray-100 dark:bg-gray-700 rounded-full p-1 flex">
                   {/* Animated Background */}
                   <motion.div
-                    className="absolute top-1 bottom-1 bg-white dark:bg-gray-600 rounded-md shadow-sm"
+                    className="absolute top-1 bottom-1 bg-primary-400 rounded-full shadow-lg"
                     animate={{
                       x: activeTab * 100 / 3 + '%',
                       width: '33.333%'
                     }}
                     transition={{
                       type: "spring",
-                      stiffness: 300,
+                      stiffness: 400,
                       damping: 30
                     }}
                   />
@@ -1672,15 +1672,15 @@ export default function AutoAnimationDemo() {
                   {['Bookings', 'History', 'Settings'].map((tab, index) => (
                     <motion.button
                       key={index}
-                      className="relative z-10 flex-1 py-2 px-3 text-xs font-medium rounded-md transition-colors duration-200"
+                      className="relative z-10 flex-1 py-2 px-3 text-xs font-medium rounded-full transition-colors duration-200"
                       animate={{
                         color: activeTab === index 
-                          ? '#005060' 
+                          ? '#FFFFFF' 
                           : '#6B7280'
                       }}
                       whileHover={{ 
                         scale: 1.02,
-                        color: activeTab === index ? '#005060' : '#374151'
+                        color: activeTab === index ? '#FFFFFF' : '#374151'
                       }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => setActiveTab(index)}
@@ -1742,9 +1742,9 @@ export default function AutoAnimationDemo() {
                 
                 {/* First Tab Group */}
                 <div className="relative">
-                  <div className="flex bg-gray-100 dark:bg-gray-700 rounded-md p-0.5">
+                  <div className="flex bg-gray-100 dark:bg-gray-700 rounded-full p-0.5">
                     <motion.div
-                      className="absolute top-0.5 bottom-0.5 bg-primary-400 rounded-md"
+                      className="absolute top-0.5 bottom-0.5 bg-primary-400 rounded-full shadow-sm"
                       animate={{
                         x: tabGroupStates.group1 * 33.333 + '%',
                         width: '33.333%'
@@ -1758,7 +1758,7 @@ export default function AutoAnimationDemo() {
                     {['Zones', 'Rates', 'Time'].map((label, index) => (
                       <motion.button
                         key={index}
-                        className="relative z-10 flex-1 py-1.5 px-2 text-xs font-medium rounded-md"
+                        className="relative z-10 flex-1 py-1.5 px-2 text-xs font-medium rounded-full"
                         animate={{
                           color: tabGroupStates.group1 === index ? '#FFFFFF' : '#6B7280'
                         }}
@@ -1777,9 +1777,9 @@ export default function AutoAnimationDemo() {
 
                 {/* Second Tab Group */}
                 <div className="relative">
-                  <div className="flex bg-gray-100 dark:bg-gray-700 rounded-md p-0.5">
+                  <div className="flex bg-gray-100 dark:bg-gray-700 rounded-full p-0.5">
                     <motion.div
-                      className="absolute top-0.5 bottom-0.5 bg-secondary-400 rounded-md"
+                      className="absolute top-0.5 bottom-0.5 bg-primary-400 rounded-full shadow-sm"
                       animate={{
                         x: tabGroupStates.group2 * 33.333 + '%',
                         width: '33.333%'
@@ -1794,7 +1794,7 @@ export default function AutoAnimationDemo() {
                     {['Daily', 'Monthly', 'Yearly'].map((label, index) => (
                       <motion.button
                         key={index}
-                        className="relative z-10 flex-1 py-1.5 px-2 text-xs font-medium rounded-md"
+                        className="relative z-10 flex-1 py-1.5 px-2 text-xs font-medium rounded-full"
                         animate={{
                           color: tabGroupStates.group2 === index ? '#FFFFFF' : '#6B7280'
                         }}
