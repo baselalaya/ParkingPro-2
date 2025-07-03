@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark, Car, Scan, Timer, Activity, CheckCircle, Target, MapPin } from 'lucide-react';
 
 export default function AutoAnimationDemo() {
   // Core animation states
@@ -997,6 +997,486 @@ export default function AutoAnimationDemo() {
                     />
                   </motion.div>
                 )}
+              </div>
+            </motion.div>
+
+          </div>
+        </div>
+
+        {/* CREATIVE ANIMATIONS Section */}
+        <div className="mb-12">
+          <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-6">Creative Animations - Parkin.ae Branded</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            {/* Parking Zone Detector */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Zone Detector
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <motion.div
+                  className="relative w-20 h-20 rounded-lg border-2 border-primary-400 bg-primary-50 dark:bg-primary-900/20 overflow-hidden"
+                  animate={{
+                    scale: [1, 1.05, 1],
+                    borderColor: ["#005060", "#00DAB2", "#005060"]
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                >
+                  {/* Car icon */}
+                  <motion.div
+                    className="absolute inset-0 flex items-center justify-center"
+                    animate={{
+                      y: [0, -2, 0],
+                      rotate: [0, 1, -1, 0]
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    <Car size={24} className="text-primary-400" />
+                  </motion.div>
+                  
+                  {/* Scanning lines */}
+                  <motion.div
+                    className="absolute inset-0 border-2 border-secondary-400/50 rounded-lg"
+                    animate={{
+                      scale: [1, 1.2, 1],
+                      opacity: [0.3, 1, 0.3]
+                    }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                  
+                  {/* Corner markers */}
+                  {[0, 1, 2, 3].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="absolute w-2 h-2 bg-secondary-400 rounded-full"
+                      style={{
+                        top: i < 2 ? "4px" : "calc(100% - 12px)",
+                        left: i % 2 === 0 ? "4px" : "calc(100% - 12px)"
+                      }}
+                      animate={{
+                        scale: [1, 1.5, 1],
+                        opacity: [0.6, 1, 0.6]
+                      }}
+                      transition={{
+                        duration: 1,
+                        repeat: Infinity,
+                        delay: i * 0.2,
+                        ease: "easeInOut"
+                      }}
+                    />
+                  ))}
+                </motion.div>
+                
+                <div className="text-center">
+                  <div className="text-sm font-bold text-primary-400">
+                    Zone A-2 Detected
+                  </div>
+                  <p className="text-xs text-gray-500">
+                    Smart zone recognition
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Payment Processing */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.1 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Payment Flow
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <motion.div
+                  className="relative w-16 h-12 bg-primary-400 rounded-lg flex items-center justify-center overflow-hidden"
+                  animate={{
+                    scale: [1, 1.02, 1]
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                >
+                  <motion.div
+                    className="text-white text-xl font-bold"
+                  >
+                    💳
+                  </motion.div>
+                  
+                  {/* Processing wave */}
+                  <motion.div
+                    className="absolute inset-0 bg-secondary-400/30"
+                    animate={{
+                      x: ["-100%", "100%"]
+                    }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                  
+                  {/* Success checkmark overlay */}
+                  <AnimatePresence>
+                    <motion.div
+                      className="absolute inset-0 bg-green-500 flex items-center justify-center text-white text-xl"
+                      initial={{ opacity: 0, scale: 0 }}
+                      animate={{ 
+                        opacity: [0, 1, 1, 0],
+                        scale: [0, 1.2, 1, 0]
+                      }}
+                      transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        times: [0, 0.3, 0.7, 1],
+                        ease: "easeInOut"
+                      }}
+                    >
+                      ✓
+                    </motion.div>
+                  </AnimatePresence>
+                </motion.div>
+                
+                <div className="text-center">
+                  <motion.div
+                    className="text-sm font-bold"
+                    animate={{
+                      color: ["#005060", "#10B981", "#005060"]
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    AED 15.0 Processed
+                  </motion.div>
+                  <p className="text-xs text-gray-500">
+                    Secure payment gateway
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Parking Timer */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.2 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Parking Timer
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <div className="relative w-20 h-20">
+                  <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 80 80">
+                    <circle
+                      cx="40"
+                      cy="40"
+                      r="35"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                      fill="none"
+                      className="text-gray-200"
+                    />
+                    <motion.circle
+                      cx="40"
+                      cy="40"
+                      r="35"
+                      stroke="#00DAB2"
+                      strokeWidth="4"
+                      fill="none"
+                      strokeLinecap="round"
+                      animate={{
+                        strokeDasharray: "220",
+                        strokeDashoffset: [220, 55, 220]
+                      }}
+                      transition={{
+                        duration: 4,
+                        repeat: Infinity,
+                        ease: "linear"
+                      }}
+                    />
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <motion.span
+                      className="text-lg font-bold text-primary-400"
+                      animate={{
+                        scale: [1, 1.1, 1]
+                      }}
+                      transition={{
+                        duration: 1,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    >
+                      2:45
+                    </motion.span>
+                    <span className="text-xs text-gray-500">left</span>
+                  </div>
+                </div>
+                
+                <div className="text-center">
+                  <div className="text-sm font-bold text-secondary-400">
+                    Active Session
+                  </div>
+                  <p className="text-xs text-gray-500">
+                    Real-time countdown
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Vehicle Animation */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.3 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Vehicle Entry
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <div className="relative w-24 h-16 bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden border-2 border-primary-400">
+                  {/* Parking space */}
+                  <div className="absolute inset-2 border-2 border-dashed border-gray-300 rounded"></div>
+                  
+                  {/* Moving car */}
+                  <motion.div
+                    className="absolute top-1/2 transform -translate-y-1/2 text-xl"
+                    animate={{
+                      x: [-40, 8, -40]
+                    }}
+                    transition={{
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    🚗
+                  </motion.div>
+                  
+                  {/* Entry sensor beam */}
+                  <motion.div
+                    className="absolute left-0 top-0 bottom-0 w-1 bg-secondary-400"
+                    animate={{
+                      opacity: [0.3, 1, 0.3],
+                      scaleY: [0.8, 1, 0.8]
+                    }}
+                    transition={{
+                      duration: 1,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                </div>
+                
+                <div className="text-center">
+                  <motion.div
+                    className="text-sm font-bold text-secondary-400"
+                    animate={{
+                      opacity: [1, 0.6, 1]
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    Vehicle Entering
+                  </motion.div>
+                  <p className="text-xs text-gray-500">
+                    Automated detection
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Parking Confirmation */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.4 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Booking Success
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <motion.div
+                  className="relative w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/20 flex items-center justify-center"
+                  animate={{
+                    scale: [1, 1.1, 1],
+                    backgroundColor: ["#DCFCE7", "#BBF7D0", "#DCFCE7"]
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                >
+                  <motion.div
+                    className="text-3xl text-green-600"
+                    animate={{
+                      scale: [1, 1.2, 1],
+                      rotate: [0, 5, -5, 0]
+                    }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    ✓
+                  </motion.div>
+                  
+                  {/* Success rings */}
+                  {[1, 2].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="absolute inset-0 border-2 border-green-400 rounded-full"
+                      animate={{
+                        scale: [1, 1.5, 1],
+                        opacity: [0.8, 0, 0.8]
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        delay: i * 0.3,
+                        ease: "easeOut"
+                      }}
+                    />
+                  ))}
+                </motion.div>
+                
+                <div className="text-center">
+                  <div className="text-sm font-bold text-green-600">
+                    Booking Confirmed
+                  </div>
+                  <p className="text-xs text-gray-500">
+                    SMS sent to +971-XXX-XXXX
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* QR Code Scanner */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.5 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                QR Scanner
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                <div className="relative w-20 h-20">
+                  {/* QR Code grid */}
+                  <div className="grid grid-cols-8 gap-0.5 w-full h-full">
+                    {[...Array(64)].map((_, i) => (
+                      <motion.div
+                        key={i}
+                        className="bg-gray-800 dark:bg-white rounded-sm"
+                        animate={{
+                          opacity: Math.random() > 0.5 ? [1, 0.3, 1] : [0.3, 1, 0.3]
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          delay: Math.random() * 2,
+                          ease: "easeInOut"
+                        }}
+                      />
+                    ))}
+                  </div>
+                  
+                  {/* Scanning lines */}
+                  <motion.div
+                    className="absolute inset-0 border-2 border-secondary-400 rounded-lg"
+                    animate={{
+                      scale: [1, 1.1, 1],
+                      opacity: [0.5, 1, 0.5]
+                    }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                  
+                  {/* Corner brackets */}
+                  {[0, 1, 2, 3].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="absolute w-4 h-4 border-2 border-secondary-400"
+                      style={{
+                        top: i < 2 ? "-2px" : "calc(100% - 14px)",
+                        left: i % 2 === 0 ? "-2px" : "calc(100% - 14px)",
+                        borderRight: i % 2 === 0 ? "none" : "2px solid #00DAB2",
+                        borderLeft: i % 2 === 1 ? "none" : "2px solid #00DAB2",
+                        borderBottom: i < 2 ? "none" : "2px solid #00DAB2",
+                        borderTop: i >= 2 ? "none" : "2px solid #00DAB2"
+                      }}
+                      animate={{
+                        opacity: [0.6, 1, 0.6]
+                      }}
+                      transition={{
+                        duration: 1,
+                        repeat: Infinity,
+                        delay: i * 0.2,
+                        ease: "easeInOut"
+                      }}
+                    />
+                  ))}
+                </div>
+                
+                <div className="text-center">
+                  <motion.div
+                    className="text-sm font-bold text-secondary-400"
+                    animate={{
+                      opacity: [1, 0.7, 1]
+                    }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    Scanning QR Code
+                  </motion.div>
+                  <p className="text-xs text-gray-500">
+                    Hold steady to scan
+                  </p>
+                </div>
               </div>
             </motion.div>
 
