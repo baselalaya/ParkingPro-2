@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark, Car, Scan, Timer, Activity, CheckCircle, Target, MapPin } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark, Car, Scan, Timer, Activity, CheckCircle, Target, MapPin, Check } from 'lucide-react';
 
 export default function AutoAnimationDemo() {
   // Core animation states
@@ -28,6 +28,11 @@ export default function AutoAnimationDemo() {
   const [parkingDuration, setParkingDuration] = useState(2);
   const [toastType, setToastType] = useState('success');
   const [themeMode, setThemeMode] = useState('light');
+  const [checkboxStates, setCheckboxStates] = useState({
+    notification: false,
+    autoLock: false,
+    reminder: false
+  });
 
   // Auto animation cycles
   useEffect(() => {
@@ -166,6 +171,15 @@ export default function AutoAnimationDemo() {
         return modes[(currentIndex + 1) % modes.length];
       });
     }, 5000));
+
+    // Checkbox cycling - every 4 seconds
+    intervals.push(setInterval(() => {
+      setCheckboxStates(prev => ({
+        notification: !prev.notification,
+        autoLock: !prev.autoLock,
+        reminder: !prev.reminder
+      }));
+    }, 4000));
 
     // Toast type cycle - every 6 seconds
     intervals.push(setInterval(() => {
@@ -1480,6 +1494,133 @@ export default function AutoAnimationDemo() {
               </div>
             </motion.div>
 
+            {/* Premium Checkboxes */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.6 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Smart Preferences
+              </h3>
+              <div className="flex-1 flex flex-col justify-center space-y-3">
+                
+                {/* Notification Checkbox */}
+                <div className="flex items-center space-x-3">
+                  <motion.button
+                    className="relative w-5 h-5 rounded border-2 focus:outline-none overflow-hidden"
+                    animate={{
+                      backgroundColor: checkboxStates.notification ? "#005060" : "#FFFFFF",
+                      borderColor: checkboxStates.notification ? "#005060" : "#D1D5DB",
+                      scale: checkboxStates.notification ? [1, 1.1, 1] : 1
+                    }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setCheckboxStates(prev => ({
+                      ...prev,
+                      notification: !prev.notification
+                    }))}
+                  >
+                    <AnimatePresence>
+                      {checkboxStates.notification && (
+                        <motion.div
+                          className="absolute inset-0 flex items-center justify-center"
+                          initial={{ opacity: 0, scale: 0, rotate: -90 }}
+                          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                          exit={{ opacity: 0, scale: 0, rotate: 90 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                        >
+                          <Check size={12} className="text-white" strokeWidth={3} />
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.button>
+                  <span className="text-sm text-gray-700 dark:text-gray-300">
+                    Push Notifications
+                  </span>
+                </div>
+
+                {/* Auto-Lock Checkbox */}
+                <div className="flex items-center space-x-3">
+                  <motion.button
+                    className="relative w-5 h-5 rounded border-2 focus:outline-none overflow-hidden"
+                    animate={{
+                      backgroundColor: checkboxStates.autoLock ? "#005060" : "#FFFFFF",
+                      borderColor: checkboxStates.autoLock ? "#005060" : "#D1D5DB",
+                      scale: checkboxStates.autoLock ? [1, 1.1, 1] : 1
+                    }}
+                    transition={{ duration: 0.3, ease: "easeInOut", delay: 0.1 }}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setCheckboxStates(prev => ({
+                      ...prev,
+                      autoLock: !prev.autoLock
+                    }))}
+                  >
+                    <AnimatePresence>
+                      {checkboxStates.autoLock && (
+                        <motion.div
+                          className="absolute inset-0 flex items-center justify-center"
+                          initial={{ opacity: 0, scale: 0, rotate: -90 }}
+                          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                          exit={{ opacity: 0, scale: 0, rotate: 90 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                        >
+                          <Check size={12} className="text-white" strokeWidth={3} />
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.button>
+                  <span className="text-sm text-gray-700 dark:text-gray-300">
+                    Auto-Lock Vehicle
+                  </span>
+                </div>
+
+                {/* Reminder Checkbox */}
+                <div className="flex items-center space-x-3">
+                  <motion.button
+                    className="relative w-5 h-5 rounded border-2 focus:outline-none overflow-hidden"
+                    animate={{
+                      backgroundColor: checkboxStates.reminder ? "#005060" : "#FFFFFF",
+                      borderColor: checkboxStates.reminder ? "#005060" : "#D1D5DB",
+                      scale: checkboxStates.reminder ? [1, 1.1, 1] : 1
+                    }}
+                    transition={{ duration: 0.3, ease: "easeInOut", delay: 0.2 }}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setCheckboxStates(prev => ({
+                      ...prev,
+                      reminder: !prev.reminder
+                    }))}
+                  >
+                    <AnimatePresence>
+                      {checkboxStates.reminder && (
+                        <motion.div
+                          className="absolute inset-0 flex items-center justify-center"
+                          initial={{ opacity: 0, scale: 0, rotate: -90 }}
+                          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                          exit={{ opacity: 0, scale: 0, rotate: 90 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                        >
+                          <Check size={12} className="text-white" strokeWidth={3} />
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.button>
+                  <span className="text-sm text-gray-700 dark:text-gray-300">
+                    Time Reminders
+                  </span>
+                </div>
+
+                <p className="text-xs text-gray-500 text-center mt-2">
+                  Auto-cycles every 4 seconds
+                </p>
+              </div>
+            </motion.div>
+
           </div>
         </div>
 
@@ -1753,19 +1894,51 @@ export default function AutoAnimationDemo() {
                     </span>
                   </div>
                   <motion.button
-                    className="relative w-12 h-6 rounded-full focus:outline-none"
+                    className="relative w-14 h-7 rounded-full focus:outline-none shadow-sm"
                     animate={{
-                      backgroundColor: toggleState ? "#00DAB2" : "#E5E7EB"
+                      backgroundColor: toggleState ? "#005060" : "#E5E7EB"
                     }}
-                    transition={{ duration: 0.3 }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
                     onClick={() => setToggleState(!toggleState)}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                   >
                     <motion.div
-                      className="absolute top-0.5 w-5 h-5 bg-white rounded-full shadow-md"
+                      className="absolute top-0.5 w-6 h-6 bg-white rounded-full shadow-lg flex items-center justify-center"
                       animate={{
-                        x: toggleState ? 24 : 2
+                        x: toggleState ? 28 : 2,
+                        backgroundColor: toggleState ? "#FFFFFF" : "#FFFFFF"
                       }}
-                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                      transition={{ 
+                        type: "spring", 
+                        stiffness: 400, 
+                        damping: 25,
+                        duration: 0.4
+                      }}
+                    >
+                      <AnimatePresence>
+                        {toggleState && (
+                          <motion.div
+                            initial={{ opacity: 0, scale: 0 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0 }}
+                            transition={{ duration: 0.2, delay: 0.1 }}
+                          >
+                            <Check size={14} className="text-primary-400" strokeWidth={3} />
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </motion.div>
+                    
+                    {/* Background glow effect when active */}
+                    <motion.div
+                      className="absolute inset-0 rounded-full"
+                      animate={{
+                        boxShadow: toggleState 
+                          ? "0 0 0 3px rgba(0, 80, 96, 0.2)" 
+                          : "0 0 0 0px rgba(0, 80, 96, 0)"
+                      }}
+                      transition={{ duration: 0.3 }}
                     />
                   </motion.button>
                 </div>
