@@ -3603,8 +3603,8 @@ export default function AutoAnimationDemo() {
           </div>
 
           {/* Enhanced Bar Chart Container */}
-          <div className="relative h-80 mb-8 bg-gradient-to-t from-gray-50/50 to-transparent rounded-xl p-6">
-            <div className="flex items-end justify-center h-full space-x-8">
+          <div className="relative h-96 mb-8 bg-gradient-to-t from-gray-50/50 to-transparent rounded-xl p-6 pt-16">
+            <div className="flex items-end justify-center h-full space-x-10">
               {chartData.walletData.map((item, index) => (
                 <motion.div 
                   key={item.month} 
@@ -3617,15 +3617,16 @@ export default function AutoAnimationDemo() {
                   {/* Spent Amount Bar */}
                   <div className="relative">
                     <motion.div
-                      className="w-14 bg-gradient-to-t from-red-500 to-red-600 rounded-t-lg shadow-lg relative overflow-hidden"
+                      className="w-16 bg-gradient-to-t from-red-500 to-red-600 rounded-t-lg shadow-lg relative overflow-hidden flex flex-col justify-center items-center"
                       initial={{ height: 0 }}
                       animate={{ height: `${(item.spent / 80) * 140}px` }}
                       transition={{ duration: 1.2, delay: index * 0.15, ease: "easeOut" }}
                       whileHover={{ 
                         background: "linear-gradient(to top, #ef4444, #dc2626)",
-                        scale: 1.1 
+                        scale: 1.05 
                       }}
                     >
+                      {/* Shimmer effect */}
                       <motion.div
                         className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"
                         initial={{ x: "-100%" }}
@@ -3636,30 +3637,41 @@ export default function AutoAnimationDemo() {
                           ease: "easeInOut"
                         }}
                       />
-                    </motion.div>
-                    <motion.div
-                      className="absolute -top-10 left-1/2 transform -translate-x-1/2 text-xs font-semibold text-red-700 bg-white px-3 py-2 rounded-xl shadow-lg border border-red-100"
-                      initial={{ opacity: 0, y: 8, scale: 0.8 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      transition={{ delay: index * 0.15 + 1.2, type: "spring", stiffness: 200 }}
-                      whileHover={{ scale: 1.1 }}
-                    >
-                      AED {item.spent}
+                      
+                      {/* Amount inside bar */}
+                      <motion.div
+                        className="text-white font-bold text-sm transform -rotate-90 whitespace-nowrap"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.15 + 1.5 }}
+                      >
+                        <div className="text-xs opacity-80">AED</div>
+                        <div className="text-sm">{item.spent}</div>
+                      </motion.div>
+                      
+                      {/* Glowing dot at top */}
+                      <motion.div
+                        className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-white rounded-full shadow-lg"
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.15 + 1.8 }}
+                      />
                     </motion.div>
                   </div>
 
                   {/* Topup Amount Bar */}
                   <div className="relative">
                     <motion.div
-                      className="w-14 bg-gradient-to-t from-[#00DAB2] to-[#00b89c] rounded-t-lg shadow-lg relative overflow-hidden"
+                      className="w-16 bg-gradient-to-t from-[#00DAB2] to-[#00b89c] rounded-t-lg shadow-lg relative overflow-hidden flex flex-col justify-center items-center"
                       initial={{ height: 0 }}
                       animate={{ height: `${(item.topup / 100) * 140}px` }}
                       transition={{ duration: 1.2, delay: index * 0.15 + 0.3, ease: "easeOut" }}
                       whileHover={{ 
                         background: "linear-gradient(to top, #00e6c7, #00c9a8)",
-                        scale: 1.1 
+                        scale: 1.05 
                       }}
                     >
+                      {/* Shimmer effect */}
                       <motion.div
                         className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"
                         initial={{ x: "-100%" }}
@@ -3670,15 +3682,25 @@ export default function AutoAnimationDemo() {
                           ease: "easeInOut"
                         }}
                       />
-                    </motion.div>
-                    <motion.div
-                      className="absolute -top-10 left-1/2 transform -translate-x-1/2 text-xs font-semibold text-[#00DAB2] bg-white px-3 py-2 rounded-xl shadow-lg border border-teal-100"
-                      initial={{ opacity: 0, y: 8, scale: 0.8 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      transition={{ delay: index * 0.15 + 1.5, type: "spring", stiffness: 200 }}
-                      whileHover={{ scale: 1.1 }}
-                    >
-                      AED {item.topup}
+                      
+                      {/* Amount inside bar */}
+                      <motion.div
+                        className="text-white font-bold text-sm transform -rotate-90 whitespace-nowrap"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.15 + 1.8 }}
+                      >
+                        <div className="text-xs opacity-80">AED</div>
+                        <div className="text-sm">{item.topup}</div>
+                      </motion.div>
+                      
+                      {/* Glowing dot at top */}
+                      <motion.div
+                        className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-white rounded-full shadow-lg"
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.15 + 2.1 }}
+                      />
                     </motion.div>
                   </div>
 
