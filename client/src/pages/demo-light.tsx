@@ -3675,7 +3675,7 @@ export default function DemoLight() {
         </div>
         
         {/* Notifications Container */}
-        <div className="relative mx-auto max-w-xl">
+        <div className="relative mx-auto max-w-xl h-96 overflow-hidden">
           {/* Camera Detection Notification - Shows when vehicle pauses */}
           <motion.div
             className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-3 shadow-xl border border-green-200 z-50 backdrop-blur-sm w-[240px] max-w-[calc(100%-2rem)]"
