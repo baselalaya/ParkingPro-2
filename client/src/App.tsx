@@ -8,6 +8,7 @@ import Preloader from "@/components/preloader";
 import Home from "@/pages/home";
 import MicroAnimations from "@/pages/micro-animations";
 import Demo from "@/pages/demo";
+import DemoLight from "@/pages/demo-light";
 import ParkingServices from "@/pages/parking-services";
 import NotFound from "@/pages/not-found";
 import { LoadingProvider } from "@/contexts/LoadingContext";
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/micro-animations" component={MicroAnimations} />
       <Route path="/demo" component={Demo} />
+      <Route path="/demo-light" component={DemoLight} />
       <Route path="/parking-services" component={ParkingServices} />
       <Route component={NotFound} />
     </Switch>
