@@ -3535,17 +3535,17 @@ export default function DemoLight() {
             {/* Enhanced Premium Vehicle Animation */}
             <motion.div
               className="relative z-10"
-              initial={{ x: -250, opacity: 0 }}
+              initial={{ x: -280, opacity: 0 }}
               animate={{ 
-                x: [-250, -60, 0, 0, 120, -250],
+                x: [-280, -80, 0, 0, 200, 280],
                 opacity: [0, 1, 1, 1, 1, 0]
               }}
               transition={{ 
-                duration: 15, 
-                times: [0, 0.2, 0.35, 0.65, 0.8, 1],
-                ease: [0.25, 0.1, 0.25, 1],
+                duration: 12, 
+                times: [0, 0.25, 0.4, 0.7, 0.85, 1],
+                ease: "easeInOut",
                 repeat: Infinity,
-                repeatDelay: 3
+                repeatDelay: 2
               }}
             >
               {/* Premium SVG Vehicle Container */}
@@ -3616,19 +3616,26 @@ export default function DemoLight() {
               </motion.div>
             </motion.div>
             
-            {/* Centered Premium Camera */}
+            {/* Left-Positioned Top Camera */}
             <motion.div
-              className="absolute top-4 left-1/2 transform -translate-x-1/2 w-16 h-12 md:w-20 md:h-14 bg-gradient-to-br from-[#005060] via-[#004855] to-[#003a45] rounded-xl shadow-2xl border border-[#006b7a]/30 z-20"
+              className="absolute top-4 left-1/3 transform -translate-x-1/2 w-16 h-12 md:w-20 md:h-14 bg-gradient-to-br from-[#005060] via-[#004855] to-[#003a45] rounded-xl shadow-2xl border border-[#006b7a]/30 z-20"
               animate={{ 
-                scale: [1, 1.05, 1],
-                rotateY: [0, 2, 0],
+                scale: [1, 1.05, 1.1, 1.05, 1],
+                rotateY: [0, 2, 0, -2, 0],
                 boxShadow: [
                   "0 4px 20px rgba(0, 80, 96, 0.4)",
+                  "0 8px 40px rgba(0, 218, 178, 0.7)",
+                  "0 12px 60px rgba(34, 197, 94, 0.8)",
                   "0 8px 40px rgba(0, 218, 178, 0.7)",
                   "0 4px 20px rgba(0, 80, 96, 0.4)"
                 ]
               }}
-              transition={{ duration: 1.5, delay: 1.5, repeat: Infinity, repeatDelay: 10 }}
+              transition={{ 
+                duration: 12, 
+                times: [0, 0.4, 0.5, 0.6, 1],
+                repeat: Infinity, 
+                repeatDelay: 2 
+              }}
             >
               {/* Premium Camera Lens */}
               <div className="absolute top-3 left-1/2 transform -translate-x-1/2 w-7 h-7 md:w-8 md:h-8 bg-gradient-to-br from-[#00DAB2] via-[#00c2a8] to-[#005060] rounded-full shadow-xl">
@@ -3679,10 +3686,10 @@ export default function DemoLight() {
               scale: [0.9, 0.9, 1, 1, 0.9, 0.9]
             }}
             transition={{ 
-              duration: 15, 
-              times: [0, 0.35, 0.4, 0.6, 0.65, 1],
+              duration: 12, 
+              times: [0, 0.4, 0.45, 0.65, 0.7, 1],
               repeat: Infinity, 
-              repeatDelay: 3 
+              repeatDelay: 2 
             }}
           >
             <div className="flex items-center justify-center space-x-3 mb-2">
@@ -3719,10 +3726,10 @@ export default function DemoLight() {
               scale: [0.9, 0.9, 0.9, 0.9, 1, 1, 0.9]
             }}
             transition={{ 
-              duration: 15, 
-              times: [0, 0.65, 0.7, 0.75, 0.8, 0.95, 1],
+              duration: 12, 
+              times: [0, 0.7, 0.75, 0.8, 0.85, 0.95, 1],
               repeat: Infinity, 
-              repeatDelay: 3 
+              repeatDelay: 2 
             }}
           >
             <div className="flex items-center justify-between mb-3">
