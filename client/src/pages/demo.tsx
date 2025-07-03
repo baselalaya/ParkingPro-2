@@ -391,16 +391,10 @@ export default function AutoAnimationDemo() {
                     )}
                   </AnimatePresence>
                   
-                  {/* Subtle glow when bookmarked */}
+                  {/* Subtle glow when bookmarked - disabled */}
                   <motion.div
                     className="absolute inset-0 rounded-full"
-                    animate={isBookmarked ? {
-                      boxShadow: [
-                        "0 0 0 rgba(0, 80, 96, 0)",
-                        "0 0 20px rgba(0, 80, 96, 0.3)",
-                        "0 0 10px rgba(0, 80, 96, 0.1)"
-                      ]
-                    } : {
+                    animate={{
                       boxShadow: "0 0 0 rgba(0, 80, 96, 0)"
                     }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
