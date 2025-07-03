@@ -1290,7 +1290,7 @@ export default function AutoAnimationDemo() {
                   </motion.button>
                 </div>
                 <p className="text-xs text-gray-500 text-center">
-                  Status: {toggleState ? "Enabled" : "Disabled"}
+                  Status: {toggleState ? "Enabled" : "Enabled"}
                 </p>
               </div>
             </motion.div>
