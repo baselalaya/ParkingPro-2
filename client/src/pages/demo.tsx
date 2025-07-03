@@ -3476,6 +3476,204 @@ export default function AutoAnimationDemo() {
         )}
       </AnimatePresence>
 
+      {/* Parkin Autopay Demo */}
+      <motion.div
+        className="bg-white rounded-2xl shadow-xl p-8 mb-12"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+      >
+        <motion.h2 
+          className="text-3xl font-bold text-[#005060] mb-6 text-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+        >
+          Parkin Autopay Experience
+        </motion.h2>
+        
+        <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-8 mb-8 overflow-hidden">
+          {/* Car Park Entrance Scene */}
+          <div className="relative h-64 flex items-center justify-center">
+            {/* Road Background */}
+            <div className="absolute inset-0 bg-gradient-to-r from-gray-400 via-gray-300 to-gray-400 rounded-lg">
+              {/* Road Lines */}
+              <div className="absolute top-1/2 left-0 right-0 h-1 bg-yellow-400 transform -translate-y-1/2"></div>
+              <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-white transform -translate-y-1/2 opacity-60"></div>
+            </div>
+            
+            {/* Parking Gate */}
+            <motion.div
+              className="absolute right-8 top-4 w-6 h-32 bg-gradient-to-b from-[#005060] to-[#003a45] rounded-t-lg shadow-lg"
+              initial={{ height: 128 }}
+              animate={{ height: [128, 32, 128] }}
+              transition={{ duration: 4, delay: 2, ease: "easeInOut" }}
+            >
+              {/* Gate Barrier */}
+              <motion.div
+                className="absolute -left-16 top-0 w-16 h-3 bg-gradient-to-r from-red-500 to-yellow-400 rounded-full shadow-md"
+                initial={{ rotate: 0 }}
+                animate={{ rotate: [0, -75, 0] }}
+                transition={{ duration: 4, delay: 2, ease: "easeInOut" }}
+              />
+            </motion.div>
+            
+            {/* Car Animation */}
+            <motion.div
+              className="relative z-10"
+              initial={{ x: -400 }}
+              animate={{ x: [-400, -100, 50] }}
+              transition={{ duration: 6, ease: "easeInOut" }}
+            >
+              {/* Car Body */}
+              <div className="relative">
+                <div className="w-20 h-12 bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg shadow-lg">
+                  {/* Car Windows */}
+                  <div className="absolute top-1 left-2 right-2 h-4 bg-gradient-to-b from-blue-200 to-blue-300 rounded opacity-80"></div>
+                  {/* Car Lights */}
+                  <div className="absolute right-0 top-3 w-1 h-3 bg-yellow-300 rounded-r"></div>
+                </div>
+                {/* License Plate */}
+                <motion.div
+                  className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-12 h-3 bg-white border border-gray-400 rounded text-[8px] font-bold text-gray-800 flex items-center justify-center"
+                  whileHover={{ scale: 1.2 }}
+                >
+                  ABC123
+                </motion.div>
+                {/* Car Wheels */}
+                <div className="absolute -bottom-1 left-2 w-3 h-3 bg-gray-800 rounded-full"></div>
+                <div className="absolute -bottom-1 right-2 w-3 h-3 bg-gray-800 rounded-full"></div>
+              </div>
+            </motion.div>
+            
+            {/* Camera Scanner */}
+            <motion.div
+              className="absolute top-8 right-16 w-8 h-6 bg-gradient-to-b from-gray-700 to-gray-900 rounded shadow-lg"
+              initial={{ scale: 1 }}
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{ duration: 0.5, delay: 1.5, repeat: 2 }}
+            >
+              {/* Camera Lens */}
+              <div className="absolute top-1 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full">
+                <div className="absolute inset-0.5 bg-blue-200 rounded-full opacity-50"></div>
+              </div>
+            </motion.div>
+            
+            {/* Scanning Effect */}
+            <motion.div
+              className="absolute top-12 right-12 w-16 h-16 border-2 border-[#00DAB2] rounded-lg"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: [0, 1, 0], scale: [0.8, 1.2, 0.8] }}
+              transition={{ duration: 1, delay: 1.5, repeat: 2 }}
+            >
+              {/* Scanning Lines */}
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-b from-transparent via-[#00DAB2] to-transparent opacity-30"
+                animate={{ y: [-20, 20, -20] }}
+                transition={{ duration: 0.8, delay: 1.5, repeat: 2 }}
+              />
+            </motion.div>
+          </div>
+          
+          {/* Recognition Status */}
+          <motion.div
+            className="absolute top-4 left-4 bg-white rounded-lg p-3 shadow-lg"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 1.8 }}
+          >
+            <motion.div
+              className="flex items-center space-x-2"
+              animate={{ color: ["#6b7280", "#00DAB2", "#00DAB2"] }}
+              transition={{ duration: 0.5, delay: 2 }}
+            >
+              <div className="w-2 h-2 bg-[#00DAB2] rounded-full animate-pulse"></div>
+              <span className="text-sm font-medium">Plate Recognized: ABC123</span>
+            </motion.div>
+          </motion.div>
+          
+          {/* Payment Processing */}
+          <motion.div
+            className="absolute bottom-4 right-4 bg-white rounded-lg p-4 shadow-lg min-w-[200px]"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.5 }}
+          >
+            <div className="text-sm font-medium text-gray-800 mb-2">Autopay Processing</div>
+            <motion.div
+              className="w-full h-2 bg-gray-200 rounded-full overflow-hidden"
+              initial={{ width: 0 }}
+              animate={{ width: "100%" }}
+              transition={{ delay: 2.8 }}
+            >
+              <motion.div
+                className="h-full bg-gradient-to-r from-[#00DAB2] to-[#00b89c]"
+                initial={{ width: "0%" }}
+                animate={{ width: "100%" }}
+                transition={{ duration: 2, delay: 3 }}
+              />
+            </motion.div>
+            <motion.div
+              className="mt-2 text-xs text-gray-600"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 4 }}
+            >
+              ✓ AED 15.00 deducted from wallet
+            </motion.div>
+          </motion.div>
+        </div>
+        
+        {/* Feature Steps */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            {
+              step: 1,
+              title: "Drive In",
+              description: "Simply drive into any Parkin-operated car park",
+              icon: "🚗",
+              delay: 0.7
+            },
+            {
+              step: 2,
+              title: "Auto Recognition",
+              description: "Our cameras automatically scan your license plate",
+              icon: "📷",
+              delay: 0.9
+            },
+            {
+              step: 3,
+              title: "Smart Payment",
+              description: "Parking fee is automatically deducted when you exit",
+              icon: "💳",
+              delay: 1.1
+            }
+          ].map((item, index) => (
+            <motion.div
+              key={item.step}
+              className="text-center p-6 bg-gradient-to-br from-gray-50 to-white rounded-xl shadow-sm border border-gray-100"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: item.delay }}
+              whileHover={{ y: -5, shadow: "0 10px 25px -5px rgba(0,0,0,0.1)" }}
+            >
+              <motion.div
+                className="text-4xl mb-4"
+                animate={{ scale: [1, 1.1, 1] }}
+                transition={{ duration: 2, delay: item.delay + 0.5, repeat: Infinity }}
+              >
+                {item.icon}
+              </motion.div>
+              <div className="w-8 h-8 bg-[#005060] text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto mb-3">
+                {item.step}
+              </div>
+              <h3 className="font-bold text-gray-800 mb-2">{item.title}</h3>
+              <p className="text-sm text-gray-600">{item.description}</p>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+
       {/* Parkin Wallet Analytics Section */}
       <motion.div 
         className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 mb-8 shadow-lg border border-gray-100"
