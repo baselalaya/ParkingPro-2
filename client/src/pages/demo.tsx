@@ -3603,8 +3603,8 @@ export default function AutoAnimationDemo() {
           </div>
 
           {/* Enhanced Bar Chart Container */}
-          <div className="relative h-80 mb-8 bg-gradient-to-t from-gray-50/50 to-transparent rounded-xl p-4">
-            <div className="flex items-end justify-center h-full space-x-6">
+          <div className="relative h-80 mb-8 bg-gradient-to-t from-gray-50/50 to-transparent rounded-xl p-6">
+            <div className="flex items-end justify-center h-full space-x-8">
               {chartData.walletData.map((item, index) => (
                 <motion.div 
                   key={item.month} 
@@ -3638,12 +3638,13 @@ export default function AutoAnimationDemo() {
                       />
                     </motion.div>
                     <motion.div
-                      className="absolute -top-8 left-1/2 transform -translate-x-1/2 text-xs font-bold text-red-600 bg-white px-2 py-1 rounded-lg shadow-md"
-                      initial={{ opacity: 0, y: 5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.15 + 1.2 }}
+                      className="absolute -top-10 left-1/2 transform -translate-x-1/2 text-xs font-semibold text-red-700 bg-white px-3 py-2 rounded-xl shadow-lg border border-red-100"
+                      initial={{ opacity: 0, y: 8, scale: 0.8 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ delay: index * 0.15 + 1.2, type: "spring", stiffness: 200 }}
+                      whileHover={{ scale: 1.1 }}
                     >
-                      {item.spent}
+                      AED {item.spent}
                     </motion.div>
                   </div>
 
@@ -3671,12 +3672,13 @@ export default function AutoAnimationDemo() {
                       />
                     </motion.div>
                     <motion.div
-                      className="absolute -top-8 left-1/2 transform -translate-x-1/2 text-xs font-bold text-[#00DAB2] bg-white px-2 py-1 rounded-lg shadow-md"
-                      initial={{ opacity: 0, y: 5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.15 + 1.5 }}
+                      className="absolute -top-10 left-1/2 transform -translate-x-1/2 text-xs font-semibold text-[#00DAB2] bg-white px-3 py-2 rounded-xl shadow-lg border border-teal-100"
+                      initial={{ opacity: 0, y: 8, scale: 0.8 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ delay: index * 0.15 + 1.5, type: "spring", stiffness: 200 }}
+                      whileHover={{ scale: 1.1 }}
                     >
-                      {item.topup}
+                      AED {item.topup}
                     </motion.div>
                   </div>
 
