@@ -39,6 +39,13 @@ export default function AutoAnimationDemo() {
     group2: 1
   });
 
+  // Swipe button states
+  const [swipeStates, setSwipeStates] = useState({
+    confirm: { isActive: false, progress: 0, status: 'idle' as 'idle' | 'loading' | 'success' },
+    cancel: { isActive: false, progress: 0, status: 'idle' as 'idle' | 'loading' | 'success' },
+    extend: { isActive: false, progress: 0, status: 'idle' as 'idle' | 'loading' | 'success' }
+  });
+
   // Auto animation cycles
   useEffect(() => {
     const intervals: NodeJS.Timeout[] = [];
@@ -207,6 +214,49 @@ export default function AutoAnimationDemo() {
         return toastTypes[(currentIndex + 1) % toastTypes.length];
       });
     }, 6000));
+
+    // Swipe buttons cycling - every 10 seconds
+    intervals.push(setInterval(() => {
+      const swipeTypes = ['confirm', 'cancel', 'extend'] as const;
+      const currentType = swipeTypes[Math.floor(Date.now() / 10000) % swipeTypes.length];
+      
+      setSwipeStates(prev => ({
+        ...prev,
+        [currentType]: { isActive: true, progress: 0, status: 'idle' }
+      }));
+
+      // Simulate swipe animation
+      let progress = 0;
+      const swipeInterval = setInterval(() => {
+        progress += 5;
+        setSwipeStates(prev => ({
+          ...prev,
+          [currentType]: { ...prev[currentType], progress }
+        }));
+
+        if (progress >= 100) {
+          clearInterval(swipeInterval);
+          setSwipeStates(prev => ({
+            ...prev,
+            [currentType]: { ...prev[currentType], status: 'loading' }
+          }));
+
+          setTimeout(() => {
+            setSwipeStates(prev => ({
+              ...prev,
+              [currentType]: { ...prev[currentType], status: 'success' }
+            }));
+
+            setTimeout(() => {
+              setSwipeStates(prev => ({
+                ...prev,
+                [currentType]: { isActive: false, progress: 0, status: 'idle' }
+              }));
+            }, 2000);
+          }, 1500);
+        }
+      }, 100);
+    }, 10000));
 
     return () => {
       intervals.forEach(clearInterval);
@@ -2574,6 +2624,281 @@ export default function AutoAnimationDemo() {
                 
                 <p className="text-xs text-gray-500 text-center mt-3">
                   Auto-cycles every 6 seconds
+                </p>
+              </div>
+            </motion.div>
+
+          </div>
+        </div>
+
+        {/* SWIPE BUTTONS Section */}
+        <div className="mb-12">
+          <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-6">Interactive Swipe Buttons</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            {/* Confirm Parking Swipe Button */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 h-64 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3 }}
+              whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Confirm Parking
+              </h3>
+              <div className="flex-1 flex flex-col justify-center">
+                <div className="relative w-full h-12 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                  {/* Background Track */}
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-primary-400 to-primary-500 rounded-full"
+                    initial={{ opacity: 0 }}
+                    animate={{ 
+                      opacity: swipeStates.confirm.isActive ? 1 : 0 
+                    }}
+                    transition={{ duration: 0.3 }}
+                  />
+                  
+                  {/* Slider Handle */}
+                  <motion.div
+                    className="absolute top-1 left-1 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center"
+                    animate={{
+                      x: swipeStates.confirm.isActive ? `${swipeStates.confirm.progress * 2.5}px` : 0,
+                      backgroundColor: swipeStates.confirm.status === 'success' ? '#10B981' : '#FFFFFF'
+                    }}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  >
+                    <AnimatePresence mode="wait">
+                      {swipeStates.confirm.status === 'loading' && (
+                        <motion.div
+                          key="loading"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                        >
+                          <Loader2 size={16} className="text-primary-400 animate-spin" />
+                        </motion.div>
+                      )}
+                      {swipeStates.confirm.status === 'success' && (
+                        <motion.div
+                          key="success"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                        >
+                          <Check size={16} className="text-white" />
+                        </motion.div>
+                      )}
+                      {swipeStates.confirm.status === 'idle' && (
+                        <motion.div
+                          key="idle"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                          className="flex"
+                        >
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="text-primary-400">
+                            <path d="M4 2L8 6L4 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          </svg>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                  
+                  {/* Text */}
+                  <motion.div
+                    className="absolute inset-0 flex items-center justify-center text-sm font-medium"
+                    animate={{
+                      color: swipeStates.confirm.isActive && swipeStates.confirm.progress > 30 ? '#FFFFFF' : '#6B7280'
+                    }}
+                  >
+                    {swipeStates.confirm.status === 'success' ? 'Parking Confirmed!' :
+                     swipeStates.confirm.status === 'loading' ? 'Processing...' :
+                     'Swipe to confirm'}
+                  </motion.div>
+                </div>
+                
+                <p className="text-xs text-gray-500 text-center mt-4">
+                  Auto-cycles every 10 seconds
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Cancel Booking Swipe Button */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 h-64 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.1 }}
+              whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Cancel Booking
+              </h3>
+              <div className="flex-1 flex flex-col justify-center">
+                <div className="relative w-full h-12 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                  {/* Background Track */}
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-red-400 to-red-500 rounded-full"
+                    initial={{ opacity: 0 }}
+                    animate={{ 
+                      opacity: swipeStates.cancel.isActive ? 1 : 0 
+                    }}
+                    transition={{ duration: 0.3 }}
+                  />
+                  
+                  {/* Slider Handle */}
+                  <motion.div
+                    className="absolute top-1 left-1 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center"
+                    animate={{
+                      x: swipeStates.cancel.isActive ? `${swipeStates.cancel.progress * 2.5}px` : 0,
+                      backgroundColor: swipeStates.cancel.status === 'success' ? '#EF4444' : '#FFFFFF'
+                    }}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  >
+                    <AnimatePresence mode="wait">
+                      {swipeStates.cancel.status === 'loading' && (
+                        <motion.div
+                          key="loading"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                        >
+                          <Loader2 size={16} className="text-red-400 animate-spin" />
+                        </motion.div>
+                      )}
+                      {swipeStates.cancel.status === 'success' && (
+                        <motion.div
+                          key="success"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                        >
+                          <X size={16} className="text-white" />
+                        </motion.div>
+                      )}
+                      {swipeStates.cancel.status === 'idle' && (
+                        <motion.div
+                          key="idle"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                          className="flex"
+                        >
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="text-red-400">
+                            <path d="M4 2L8 6L4 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          </svg>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                  
+                  {/* Text */}
+                  <motion.div
+                    className="absolute inset-0 flex items-center justify-center text-sm font-medium"
+                    animate={{
+                      color: swipeStates.cancel.isActive && swipeStates.cancel.progress > 30 ? '#FFFFFF' : '#6B7280'
+                    }}
+                  >
+                    {swipeStates.cancel.status === 'success' ? 'Booking Cancelled!' :
+                     swipeStates.cancel.status === 'loading' ? 'Cancelling...' :
+                     'Swipe to cancel'}
+                  </motion.div>
+                </div>
+                
+                <p className="text-xs text-gray-500 text-center mt-4">
+                  Red theme for destructive actions
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Extend Time Swipe Button */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 h-64 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.2 }}
+              whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Extend Time
+              </h3>
+              <div className="flex-1 flex flex-col justify-center">
+                <div className="relative w-full h-12 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                  {/* Background Track */}
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-secondary-400 to-secondary-500 rounded-full"
+                    initial={{ opacity: 0 }}
+                    animate={{ 
+                      opacity: swipeStates.extend.isActive ? 1 : 0 
+                    }}
+                    transition={{ duration: 0.3 }}
+                  />
+                  
+                  {/* Slider Handle */}
+                  <motion.div
+                    className="absolute top-1 left-1 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center"
+                    animate={{
+                      x: swipeStates.extend.isActive ? `${swipeStates.extend.progress * 2.5}px` : 0,
+                      backgroundColor: swipeStates.extend.status === 'success' ? '#00DAB2' : '#FFFFFF'
+                    }}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  >
+                    <AnimatePresence mode="wait">
+                      {swipeStates.extend.status === 'loading' && (
+                        <motion.div
+                          key="loading"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                        >
+                          <Loader2 size={16} className="text-secondary-400 animate-spin" />
+                        </motion.div>
+                      )}
+                      {swipeStates.extend.status === 'success' && (
+                        <motion.div
+                          key="success"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                        >
+                          <Timer size={16} className="text-white" />
+                        </motion.div>
+                      )}
+                      {swipeStates.extend.status === 'idle' && (
+                        <motion.div
+                          key="idle"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                          className="flex"
+                        >
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="text-secondary-400">
+                            <path d="M4 2L8 6L4 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          </svg>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                  
+                  {/* Text */}
+                  <motion.div
+                    className="absolute inset-0 flex items-center justify-center text-sm font-medium"
+                    animate={{
+                      color: swipeStates.extend.isActive && swipeStates.extend.progress > 30 ? '#FFFFFF' : '#6B7280'
+                    }}
+                  >
+                    {swipeStates.extend.status === 'success' ? 'Time Extended!' :
+                     swipeStates.extend.status === 'loading' ? 'Extending...' :
+                     'Swipe to extend'}
+                  </motion.div>
+                </div>
+                
+                <p className="text-xs text-gray-500 text-center mt-4">
+                  Secondary brand color theme
                 </p>
               </div>
             </motion.div>
