@@ -57,6 +57,14 @@ export default function Home() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
+                  Contact
+                </motion.a>
+                <motion.a 
+                  href="#" 
+                  className="text-gray-500 hover:text-primary-400 px-4 py-2 text-sm font-medium rounded-lg hover:bg-gray-50 transition-all duration-200"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
                   Help
                 </motion.a>
               </nav>
