@@ -2664,10 +2664,17 @@ export default function AutoAnimationDemo() {
                   <motion.div
                     className="absolute top-1 left-1 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center"
                     animate={{
-                      x: swipeStates.confirm.isActive ? `${(swipeStates.confirm.progress / 100) * 210}px` : 0,
+                      left: swipeStates.confirm.isActive ? 
+                        `calc(${swipeStates.confirm.progress}% - 0.25rem)` : 
+                        '0.25rem',
                       backgroundColor: swipeStates.confirm.status === 'success' ? '#10B981' : '#FFFFFF'
                     }}
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    transition={{ 
+                      type: "spring", 
+                      stiffness: 200,
+                      damping: 20,
+                      mass: 0.8
+                    }}
                   >
                     <AnimatePresence mode="wait">
                       {swipeStates.confirm.status === 'loading' && (
@@ -2753,10 +2760,17 @@ export default function AutoAnimationDemo() {
                   <motion.div
                     className="absolute top-1 left-1 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center"
                     animate={{
-                      x: swipeStates.cancel.isActive ? `${(swipeStates.cancel.progress / 100) * 210}px` : 0,
+                      left: swipeStates.cancel.isActive ? 
+                        `calc(${swipeStates.cancel.progress}% - 0.25rem)` : 
+                        '0.25rem',
                       backgroundColor: swipeStates.cancel.status === 'success' ? '#EF4444' : '#FFFFFF'
                     }}
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    transition={{ 
+                      type: "spring", 
+                      stiffness: 200,
+                      damping: 20,
+                      mass: 0.8
+                    }}
                   >
                     <AnimatePresence mode="wait">
                       {swipeStates.cancel.status === 'loading' && (
@@ -2842,10 +2856,17 @@ export default function AutoAnimationDemo() {
                   <motion.div
                     className="absolute top-1 left-1 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center"
                     animate={{
-                      x: swipeStates.extend.isActive ? `${(swipeStates.extend.progress / 100) * 210}px` : 0,
+                      left: swipeStates.extend.isActive ? 
+                        `calc(${swipeStates.extend.progress}% - 0.25rem)` : 
+                        '0.25rem',
                       backgroundColor: swipeStates.extend.status === 'success' ? '#00DAB2' : '#FFFFFF'
                     }}
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    transition={{ 
+                      type: "spring", 
+                      stiffness: 200,
+                      damping: 20,
+                      mass: 0.8
+                    }}
                   >
                     <AnimatePresence mode="wait">
                       {swipeStates.extend.status === 'loading' && (
