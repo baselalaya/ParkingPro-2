@@ -46,6 +46,16 @@ export default function AutoAnimationDemo() {
     extend: { isActive: false, progress: 0, status: 'idle' as 'idle' | 'loading' | 'success' }
   });
 
+  // Parking fine animation states
+  const [fineStates, setFineStates] = useState({
+    fineAmount: 150,
+    paymentProgress: 0,
+    isDisputing: false,
+    disputeStage: 0,
+    violationType: 'overtime',
+    fineStatus: 'pending' as 'pending' | 'paid' | 'disputed' | 'overdue'
+  });
+
   // Auto animation cycles
   useEffect(() => {
     const intervals: NodeJS.Timeout[] = [];
@@ -257,6 +267,64 @@ export default function AutoAnimationDemo() {
         }
       }, 100);
     }, 10000));
+
+    // Parking fine animations - every 8 seconds
+    intervals.push(setInterval(() => {
+      const violationTypes = ['overtime', 'noPayment', 'wrongZone', 'disabled'];
+      const fineAmounts = [150, 200, 100, 300];
+      const statuses = ['pending', 'overdue', 'disputed'] as const;
+      
+      const currentViolation = violationTypes[Math.floor(Date.now() / 8000) % violationTypes.length];
+      const currentAmount = fineAmounts[violationTypes.indexOf(currentViolation)];
+      const currentStatus = statuses[Math.floor(Date.now() / 8000) % statuses.length];
+      
+      setFineStates(prev => ({
+        ...prev,
+        violationType: currentViolation,
+        fineAmount: currentAmount,
+        fineStatus: currentStatus,
+        paymentProgress: 0
+      }));
+
+      // Simulate payment progress for pending fines
+      if (currentStatus === 'pending') {
+        setTimeout(() => {
+          let progress = 0;
+          const paymentInterval = setInterval(() => {
+            progress += 10;
+            setFineStates(prev => ({ ...prev, paymentProgress: progress }));
+            
+            if (progress >= 100) {
+              clearInterval(paymentInterval);
+              setTimeout(() => {
+                setFineStates(prev => ({ ...prev, fineStatus: 'paid' }));
+                setTimeout(() => {
+                  setFineStates(prev => ({ ...prev, paymentProgress: 0 }));
+                }, 1500);
+              }, 500);
+            }
+          }, 150);
+        }, 2000);
+      }
+
+      // Simulate dispute process
+      if (currentStatus === 'disputed') {
+        setTimeout(() => {
+          setFineStates(prev => ({ ...prev, isDisputing: true, disputeStage: 0 }));
+          
+          const disputeStages = [1, 2, 3];
+          disputeStages.forEach((stage, index) => {
+            setTimeout(() => {
+              setFineStates(prev => ({ ...prev, disputeStage: stage }));
+            }, (index + 1) * 800);
+          });
+          
+          setTimeout(() => {
+            setFineStates(prev => ({ ...prev, isDisputing: false, disputeStage: 0 }));
+          }, 4000);
+        }, 1000);
+      }
+    }, 8000));
 
     return () => {
       intervals.forEach(clearInterval);
@@ -2920,6 +2988,293 @@ export default function AutoAnimationDemo() {
                 
                 <p className="text-xs text-gray-500 text-center mt-4">
                   Secondary brand color theme
+                </p>
+              </div>
+            </motion.div>
+
+          </div>
+        </div>
+
+        {/* PARKING FINES Section */}
+        <div className="mb-12">
+          <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-6">Parking Fine Animations</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            {/* Fine Notice Animation */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 h-64 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3 }}
+              whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Fine Notice
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                
+                {/* Fine Amount Display */}
+                <motion.div
+                  className="text-center"
+                  key={`fine-${fineStates.fineAmount}-${fineStates.violationType}`}
+                  initial={{ scale: 0.8, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: 0.5, type: "spring" }}
+                >
+                  <motion.div
+                    className={`text-3xl font-bold mb-2 ${
+                      fineStates.fineStatus === 'paid' ? 'text-green-500' :
+                      fineStates.fineStatus === 'overdue' ? 'text-red-500' :
+                      fineStates.fineStatus === 'disputed' ? 'text-yellow-500' :
+                      'text-orange-500'
+                    }`}
+                    animate={{
+                      scale: fineStates.fineStatus === 'overdue' ? [1, 1.1, 1] : 1,
+                      color: fineStates.fineStatus === 'paid' ? '#10B981' :
+                             fineStates.fineStatus === 'overdue' ? '#EF4444' :
+                             fineStates.fineStatus === 'disputed' ? '#F59E0B' : '#F97316'
+                    }}
+                    transition={{ 
+                      scale: { duration: 2, repeat: Infinity },
+                      color: { duration: 0.3 }
+                    }}
+                  >
+                    AED {fineStates.fineAmount}
+                  </motion.div>
+                  
+                  <motion.div
+                    className="text-xs text-gray-600 dark:text-gray-400"
+                    key={fineStates.violationType}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                  >
+                    {fineStates.violationType === 'overtime' ? 'Overtime Parking' :
+                     fineStates.violationType === 'noPayment' ? 'No Payment' :
+                     fineStates.violationType === 'wrongZone' ? 'Wrong Zone' :
+                     'Disabled Space Violation'}
+                  </motion.div>
+                </motion.div>
+
+                {/* Status Badge */}
+                <motion.div
+                  className={`px-3 py-1 rounded-full text-xs font-bold ${
+                    fineStates.fineStatus === 'paid' ? 'bg-green-100 text-green-700' :
+                    fineStates.fineStatus === 'overdue' ? 'bg-red-100 text-red-700' :
+                    fineStates.fineStatus === 'disputed' ? 'bg-yellow-100 text-yellow-700' :
+                    'bg-orange-100 text-orange-700'
+                  }`}
+                  key={fineStates.fineStatus}
+                  initial={{ scale: 0, rotate: -10 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ 
+                    type: "spring", 
+                    stiffness: 400, 
+                    damping: 15,
+                    delay: 0.3 
+                  }}
+                >
+                  {fineStates.fineStatus === 'paid' ? '✓ PAID' :
+                   fineStates.fineStatus === 'overdue' ? '⚠ OVERDUE' :
+                   fineStates.fineStatus === 'disputed' ? '⚖ DISPUTED' :
+                   '⏳ PENDING'}
+                </motion.div>
+
+                <p className="text-xs text-gray-500 text-center">
+                  Auto-cycles violation types
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Payment Progress Animation */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 h-64 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.1 }}
+              whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Payment Progress
+              </h3>
+              <div className="flex-1 flex flex-col justify-center space-y-4">
+                
+                {/* Payment Amount */}
+                <div className="text-center">
+                  <motion.div
+                    className="text-2xl font-bold text-primary-400 mb-2"
+                    animate={{
+                      scale: fineStates.paymentProgress > 0 ? [1, 1.05, 1] : 1
+                    }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    AED {fineStates.fineAmount}
+                  </motion.div>
+                  <div className="text-xs text-gray-500">Fine Payment</div>
+                </div>
+
+                {/* Progress Bar */}
+                <div className="space-y-2">
+                  <div className="flex justify-between text-xs">
+                    <span className="text-gray-600">Processing...</span>
+                    <motion.span 
+                      className="font-bold text-primary-400"
+                      animate={{ opacity: fineStates.paymentProgress > 0 ? [0.5, 1, 0.5] : 1 }}
+                      transition={{ duration: 1, repeat: Infinity }}
+                    >
+                      {fineStates.paymentProgress}%
+                    </motion.span>
+                  </div>
+                  <div className="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                    <motion.div
+                      className="h-full bg-primary-400 rounded-full relative"
+                      animate={{ width: `${fineStates.paymentProgress}%` }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                    >
+                      {/* Progress shine effect */}
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-30"
+                        animate={{
+                          x: fineStates.paymentProgress > 0 ? ["0%", "100%"] : "0%"
+                        }}
+                        transition={{
+                          duration: 1,
+                          repeat: fineStates.paymentProgress > 0 && fineStates.paymentProgress < 100 ? Infinity : 0,
+                          ease: "easeInOut"
+                        }}
+                      />
+                    </motion.div>
+                  </div>
+                </div>
+
+                {/* Payment Status */}
+                <motion.div
+                  className="text-center"
+                  animate={{
+                    color: fineStates.fineStatus === 'paid' ? '#10B981' : '#6B7280'
+                  }}
+                >
+                  <AnimatePresence mode="wait">
+                    {fineStates.fineStatus === 'paid' && (
+                      <motion.div
+                        key="paid"
+                        initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.8, y: -10 }}
+                        className="flex items-center justify-center space-x-2"
+                      >
+                        <motion.div
+                          animate={{ scale: [1, 1.2, 1], rotate: [0, 360] }}
+                          transition={{ duration: 0.5 }}
+                        >
+                          ✓
+                        </motion.div>
+                        <span className="text-sm font-bold">Payment Complete</span>
+                      </motion.div>
+                    )}
+                    {fineStates.fineStatus !== 'paid' && (
+                      <motion.div
+                        key="pending"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="text-xs text-gray-500"
+                      >
+                        Simulated payment processing
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              </div>
+            </motion.div>
+
+            {/* Dispute Process Animation */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 h-64 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.2 }}
+              whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Dispute Process
+              </h3>
+              <div className="flex-1 flex flex-col justify-center space-y-4">
+                
+                {/* Dispute Steps */}
+                <div className="space-y-3">
+                  {[
+                    { step: 1, label: 'Submit Evidence', icon: '📄' },
+                    { step: 2, label: 'Under Review', icon: '🔍' },
+                    { step: 3, label: 'Decision Pending', icon: '⚖️' }
+                  ].map((item, index) => (
+                    <motion.div
+                      key={item.step}
+                      className="flex items-center space-x-3"
+                      animate={{
+                        opacity: fineStates.isDisputing && fineStates.disputeStage >= item.step ? 1 : 0.3,
+                        scale: fineStates.isDisputing && fineStates.disputeStage === item.step ? [1, 1.05, 1] : 1
+                      }}
+                      transition={{ 
+                        opacity: { duration: 0.3 },
+                        scale: { duration: 0.5, repeat: fineStates.disputeStage === item.step ? Infinity : 0 }
+                      }}
+                    >
+                      <motion.div
+                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs ${
+                          fineStates.isDisputing && fineStates.disputeStage >= item.step
+                            ? 'bg-yellow-400 text-white'
+                            : 'bg-gray-200 text-gray-500'
+                        }`}
+                        animate={{
+                          backgroundColor: fineStates.isDisputing && fineStates.disputeStage >= item.step 
+                            ? '#FBBF24' : '#E5E7EB',
+                          rotate: fineStates.disputeStage === item.step ? [0, 5, -5, 0] : 0
+                        }}
+                        transition={{ 
+                          backgroundColor: { duration: 0.3 },
+                          rotate: { duration: 2, repeat: Infinity }
+                        }}
+                      >
+                        {item.step}
+                      </motion.div>
+                      <div className="flex-1">
+                        <motion.div
+                          className={`text-sm font-medium ${
+                            fineStates.isDisputing && fineStates.disputeStage >= item.step
+                              ? 'text-yellow-600'
+                              : 'text-gray-500'
+                          }`}
+                          animate={{
+                            color: fineStates.isDisputing && fineStates.disputeStage >= item.step 
+                              ? '#D97706' : '#6B7280'
+                          }}
+                        >
+                          {item.label}
+                        </motion.div>
+                      </div>
+                      <motion.div
+                        className="text-lg"
+                        animate={{
+                          scale: fineStates.disputeStage === item.step ? [1, 1.2, 1] : 1,
+                          rotate: fineStates.disputeStage === item.step ? [0, 10, -10, 0] : 0
+                        }}
+                        transition={{ 
+                          duration: 1, 
+                          repeat: fineStates.disputeStage === item.step ? Infinity : 0 
+                        }}
+                      >
+                        {item.icon}
+                      </motion.div>
+                    </motion.div>
+                  ))}
+                </div>
+
+                <p className="text-xs text-gray-500 text-center">
+                  Multi-stage dispute animation
                 </p>
               </div>
             </motion.div>
