@@ -3795,15 +3795,7 @@ export default function AutoAnimationDemo() {
                         <div className="text-sm font-extrabold">{item.spent}</div>
                       </motion.div>
                       
-                      {/* Glowing cap */}
-                      <motion.div
-                        className="absolute -top-2 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gradient-to-br from-red-300 to-red-400 rounded-full shadow-lg border-2 border-white/50"
-                        initial={{ opacity: 0, scale: 0 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.15 + 1.8 }}
-                      >
-                        <div className="absolute inset-1 bg-white/30 rounded-full"></div>
-                      </motion.div>
+
                     </motion.div>
                   </div>
 
@@ -3853,15 +3845,7 @@ export default function AutoAnimationDemo() {
                         <div className="text-sm font-extrabold">{item.topup}</div>
                       </motion.div>
                       
-                      {/* Glowing cap */}
-                      <motion.div
-                        className="absolute -top-2 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gradient-to-br from-teal-200 to-teal-300 rounded-full shadow-lg border-2 border-white/50"
-                        initial={{ opacity: 0, scale: 0 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.15 + 2.1 }}
-                      >
-                        <div className="absolute inset-1 bg-white/30 rounded-full"></div>
-                      </motion.div>
+
                     </motion.div>
                   </div>
 
