@@ -3492,12 +3492,12 @@ export default function AutoAnimationDemo() {
           Parkin Autopay Experience
         </motion.h2>
         
-        <div className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-xl p-8 mb-8 overflow-hidden shadow-2xl">
+        <div className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-xl p-4 md:p-8 mb-8 overflow-hidden shadow-2xl max-w-4xl mx-auto">
           {/* Ambient Lighting Effects */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#005060]/10 via-transparent to-[#00DAB2]/10 rounded-xl"></div>
           
           {/* Car Park Entrance Scene */}
-          <div className="relative h-64 flex items-center justify-center">
+          <div className="relative h-48 md:h-64 flex items-center justify-center w-full">
             {/* Premium Road Background */}
             <div className="absolute inset-0 bg-gradient-to-r from-gray-600 via-gray-500 to-gray-600 rounded-lg shadow-inner">
               {/* Animated Road Lines */}
@@ -3521,10 +3521,10 @@ export default function AutoAnimationDemo() {
             
             {/* Premium Parking Gate */}
             <motion.div
-              className="absolute right-8 top-4 w-8 h-32 bg-gradient-to-b from-[#005060] via-[#004855] to-[#003a45] rounded-t-lg shadow-2xl"
-              initial={{ height: 128 }}
-              animate={{ height: [128, 32, 128] }}
-              transition={{ duration: 4, delay: 2, ease: "easeInOut" }}
+              className="absolute right-4 md:right-8 top-2 md:top-4 w-6 md:w-8 h-24 md:h-32 bg-gradient-to-b from-[#005060] via-[#004855] to-[#003a45] rounded-t-lg shadow-2xl"
+              initial={{ height: "6rem" }}
+              animate={{ height: ["6rem", "2rem", "6rem"] }}
+              transition={{ duration: 4, delay: 2, ease: "easeInOut", repeat: Infinity, repeatDelay: 2 }}
             >
               {/* Gate Status Light */}
               <motion.div
@@ -3537,12 +3537,12 @@ export default function AutoAnimationDemo() {
                     "0 0 5px #ef4444"
                   ]
                 }}
-                transition={{ duration: 4, delay: 2, ease: "easeInOut" }}
+                transition={{ duration: 4, delay: 2, ease: "easeInOut", repeat: Infinity, repeatDelay: 2 }}
               />
               
               {/* Premium Gate Barrier */}
               <motion.div
-                className="absolute -left-16 top-0 w-16 h-4 bg-gradient-to-r from-red-500 via-orange-400 to-yellow-400 rounded-full shadow-lg"
+                className="absolute -left-10 md:-left-16 top-0 w-10 md:w-16 h-3 md:h-4 bg-gradient-to-r from-red-500 via-orange-400 to-yellow-400 rounded-full shadow-lg"
                 initial={{ rotate: 0 }}
                 animate={{ 
                   rotate: [0, -75, 0],
@@ -3552,27 +3552,28 @@ export default function AutoAnimationDemo() {
                     "0 2px 10px rgba(239, 68, 68, 0.3)"
                   ]
                 }}
-                transition={{ duration: 4, delay: 2, ease: "easeInOut" }}
+                transition={{ duration: 4, delay: 2, ease: "easeInOut", repeat: Infinity, repeatDelay: 2 }}
               />
             </motion.div>
             
             {/* Premium SVG Vehicle Animation */}
             <motion.div
               className="relative z-10"
-              initial={{ x: -400, opacity: 0 }}
+              initial={{ x: -300, opacity: 0 }}
               animate={{ 
-                x: [-400, -100, 50],
-                opacity: [0, 1, 1]
+                x: [-300, -50, 100, 250, -300],
+                opacity: [0, 1, 1, 1, 0]
               }}
               transition={{ 
-                duration: 6, 
+                duration: 10, 
                 ease: "easeInOut",
-                opacity: { duration: 1 }
+                repeat: Infinity,
+                repeatDelay: 2
               }}
             >
               {/* SVG Vehicle Container */}
               <motion.div
-                className="relative w-32 h-16"
+                className="relative w-20 h-12 md:w-32 md:h-16"
                 animate={{
                   filter: [
                     "drop-shadow(0 4px 20px rgba(0, 80, 96, 0.3))",
@@ -3620,7 +3621,7 @@ export default function AutoAnimationDemo() {
                 
                 {/* Premium UAE License Plate */}
                 <motion.div
-                  className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-16 h-4 bg-gradient-to-b from-white to-gray-100 border-2 border-[#005060] rounded text-[10px] font-bold text-[#005060] flex items-center justify-center shadow-lg"
+                  className="absolute -bottom-1 md:-bottom-2 left-1/2 transform -translate-x-1/2 w-12 h-3 md:w-16 md:h-4 bg-gradient-to-b from-white to-gray-100 border-2 border-[#005060] rounded text-[8px] md:text-[10px] font-bold text-[#005060] flex items-center justify-center shadow-lg"
                   whileHover={{ scale: 1.2 }}
                   animate={{
                     boxShadow: [
@@ -3636,80 +3637,133 @@ export default function AutoAnimationDemo() {
               </motion.div>
             </motion.div>
             
-            {/* Premium Camera Scanner */}
+            {/* Premium Camera Detection System */}
             <motion.div
-              className="absolute top-8 right-16 w-10 h-8 bg-gradient-to-b from-gray-800 via-gray-700 to-gray-900 rounded shadow-2xl"
-              initial={{ scale: 1 }}
+              className="absolute top-4 md:top-6 right-16 md:right-24 w-12 h-8 md:w-16 md:h-12 perspective-1000"
+              initial={{ scale: 1, opacity: 0.8 }}
               animate={{ 
-                scale: [1, 1.15, 1],
-                rotateY: [0, 5, 0]
+                scale: [1, 1.1, 1],
+                rotateY: [0, 8, 0],
+                opacity: [0.8, 1, 0.8]
               }}
-              transition={{ duration: 0.8, delay: 1.5, repeat: 2 }}
+              transition={{ duration: 1.2, delay: 3, repeat: Infinity, repeatDelay: 6 }}
             >
-              {/* Premium Camera Lens */}
-              <motion.div 
-                className="absolute top-1 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 rounded-full shadow-lg"
+              {/* Main Camera Housing */}
+              <motion.div
+                className="relative w-full h-full bg-gradient-to-br from-[#005060] via-[#004855] to-[#003a45] rounded-lg shadow-2xl"
                 animate={{
                   boxShadow: [
-                    "0 0 5px rgba(59, 130, 246, 0.3)",
-                    "0 0 15px rgba(59, 130, 246, 0.6)",
-                    "0 0 5px rgba(59, 130, 246, 0.3)"
+                    "0 4px 20px rgba(0, 80, 96, 0.3)",
+                    "0 8px 40px rgba(0, 80, 96, 0.6)",
+                    "0 4px 20px rgba(0, 80, 96, 0.3)"
                   ]
                 }}
-                transition={{ duration: 1, delay: 1.5, repeat: 2 }}
+                transition={{ duration: 1.5, repeat: Infinity }}
               >
-                <div className="absolute inset-0.5 bg-blue-200 rounded-full opacity-70"></div>
-                <div className="absolute inset-1 bg-blue-100 rounded-full opacity-40"></div>
+                {/* Premium Camera Mount */}
+                <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-4 h-2 bg-gradient-to-b from-[#006b7a] to-[#005060] rounded-t"></div>
+                
+                {/* Premium Camera Lens */}
+                <motion.div 
+                  className="absolute top-2 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-gradient-to-br from-[#00DAB2] via-[#00b89c] to-[#005060] rounded-full shadow-lg"
+                  animate={{
+                    boxShadow: [
+                      "0 0 8px rgba(0, 218, 178, 0.4)",
+                      "0 0 20px rgba(0, 218, 178, 0.8)",
+                      "0 0 8px rgba(0, 218, 178, 0.4)"
+                    ],
+                    scale: [1, 1.05, 1]
+                  }}
+                  transition={{ duration: 1, delay: 1.5, repeat: 2 }}
+                >
+                  {/* Multi-layer lens effect */}
+                  <div className="absolute inset-0.5 bg-gradient-to-br from-white via-[#00DAB2] to-transparent rounded-full opacity-80"></div>
+                  <div className="absolute inset-1 bg-gradient-to-br from-[#00DAB2] to-[#005060] rounded-full opacity-90"></div>
+                  <div className="absolute inset-1.5 bg-[#005060] rounded-full"></div>
+                  
+                  {/* Lens reflection */}
+                  <motion.div
+                    className="absolute top-0.5 left-0.5 w-2 h-2 bg-white rounded-full opacity-60"
+                    animate={{ opacity: [0.3, 0.8, 0.3] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  />
+                </motion.div>
+                
+                {/* Premium Status Indicators */}
+                <div className="absolute bottom-1 left-1 flex space-x-1">
+                  <motion.div
+                    className="w-1.5 h-1.5 rounded-full"
+                    animate={{
+                      backgroundColor: ["#ef4444", "#00DAB2", "#ef4444"],
+                      boxShadow: [
+                        "0 0 4px #ef4444",
+                        "0 0 8px #00DAB2",
+                        "0 0 4px #ef4444"
+                      ]
+                    }}
+                    transition={{ duration: 2, delay: 1.5, repeat: 2 }}
+                  />
+                  <motion.div
+                    className="w-1.5 h-1.5 bg-[#00DAB2] rounded-full"
+                    animate={{
+                      boxShadow: [
+                        "0 0 2px rgba(0, 218, 178, 0.3)",
+                        "0 0 6px rgba(0, 218, 178, 0.6)",
+                        "0 0 2px rgba(0, 218, 178, 0.3)"
+                      ]
+                    }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                  />
+                </div>
+                
+                {/* Brand accent line */}
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#00DAB2] to-transparent rounded-b"></div>
               </motion.div>
               
-              {/* Camera Status LED */}
+              {/* Detection Field Indicator */}
               <motion.div
-                className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full"
+                className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-1 h-4 bg-gradient-to-b from-[#00DAB2] to-transparent"
                 animate={{
-                  backgroundColor: ["#ef4444", "#22c55e", "#ef4444"],
-                  boxShadow: [
-                    "0 0 3px #ef4444",
-                    "0 0 8px #22c55e",
-                    "0 0 3px #ef4444"
-                  ]
+                  opacity: [0.3, 1, 0.3],
+                  scaleY: [0.8, 1.2, 0.8]
                 }}
-                transition={{ duration: 2, delay: 1.5, repeat: 2 }}
+                transition={{ duration: 1, delay: 1.8, repeat: 2 }}
               />
             </motion.div>
             
             {/* Premium Scanning Effect */}
             <motion.div
-              className="absolute top-12 right-12 w-20 h-20 border-2 border-[#00DAB2] rounded-lg"
+              className="absolute top-8 md:top-12 right-12 md:right-20 w-16 h-16 md:w-20 md:h-20 border-2 border-[#00DAB2] rounded-lg"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: [0, 1, 0], scale: [0.8, 1.2, 0.8] }}
-              transition={{ duration: 1, delay: 1.5, repeat: 2 }}
+              transition={{ duration: 1, delay: 3.5, repeat: Infinity, repeatDelay: 8 }}
             >
               {/* Multiple Scanning Lines */}
               <motion.div
                 className="absolute inset-0 bg-gradient-to-b from-transparent via-[#00DAB2] to-transparent opacity-40"
-                animate={{ y: [-25, 25, -25] }}
-                transition={{ duration: 0.8, delay: 1.5, repeat: 2 }}
+                animate={{ y: [-20, 20, -20] }}
+                transition={{ duration: 0.8, delay: 3.5, repeat: Infinity, repeatDelay: 8 }}
               />
               <motion.div
                 className="absolute inset-0 bg-gradient-to-b from-transparent via-[#005060] to-transparent opacity-20"
-                animate={{ y: [25, -25, 25] }}
-                transition={{ duration: 0.8, delay: 1.7, repeat: 2 }}
+                animate={{ y: [20, -20, 20] }}
+                transition={{ duration: 0.8, delay: 3.7, repeat: Infinity, repeatDelay: 8 }}
               />
               
               {/* Corner Indicators */}
-              <div className="absolute top-0 left-0 w-3 h-3 border-l-2 border-t-2 border-[#00DAB2]"></div>
-              <div className="absolute top-0 right-0 w-3 h-3 border-r-2 border-t-2 border-[#00DAB2]"></div>
-              <div className="absolute bottom-0 left-0 w-3 h-3 border-l-2 border-b-2 border-[#00DAB2]"></div>
-              <div className="absolute bottom-0 right-0 w-3 h-3 border-r-2 border-b-2 border-[#00DAB2]"></div>
+              <div className="absolute top-0 left-0 w-2 h-2 md:w-3 md:h-3 border-l-2 border-t-2 border-[#00DAB2]"></div>
+              <div className="absolute top-0 right-0 w-2 h-2 md:w-3 md:h-3 border-r-2 border-t-2 border-[#00DAB2]"></div>
+              <div className="absolute bottom-0 left-0 w-2 h-2 md:w-3 md:h-3 border-l-2 border-b-2 border-[#00DAB2]"></div>
+              <div className="absolute bottom-0 right-0 w-2 h-2 md:w-3 md:h-3 border-r-2 border-b-2 border-[#00DAB2]"></div>
             </motion.div>
           </div>
           
           {/* Premium Recognition Status */}
           <motion.div
-            className="absolute top-4 left-4 bg-gradient-to-r from-white via-gray-50 to-white rounded-lg p-4 shadow-2xl border border-[#00DAB2]/20"
+            className="absolute top-4 left-4 bg-gradient-to-r from-white via-gray-50 to-white rounded-lg p-3 md:p-4 shadow-2xl border border-[#00DAB2]/20 max-w-xs"
             initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 1.8 }}
+            animate={{ opacity: [0, 1, 1, 0] }}
+            transition={{ delay: 3.8, duration: 4, repeat: Infinity, repeatDelay: 4 }}
           >
             <motion.div
               className="flex items-center space-x-3"
@@ -3736,10 +3790,10 @@ export default function AutoAnimationDemo() {
           
           {/* Premium Payment Processing */}
           <motion.div
-            className="absolute bottom-4 right-4 bg-gradient-to-r from-white via-gray-50 to-white rounded-lg p-5 shadow-2xl border border-[#005060]/20 min-w-[240px]"
+            className="absolute bottom-4 right-4 bg-gradient-to-r from-white via-gray-50 to-white rounded-lg p-4 md:p-5 shadow-2xl border border-[#005060]/20 min-w-[200px] md:min-w-[240px]"
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 2.5 }}
+            animate={{ opacity: [0, 1, 1, 0] }}
+            transition={{ delay: 5.5, duration: 4, repeat: Infinity, repeatDelay: 4 }}
           >
             <div className="flex items-center space-x-2 mb-3">
               <div className="w-2 h-2 bg-[#00DAB2] rounded-full animate-pulse"></div>
