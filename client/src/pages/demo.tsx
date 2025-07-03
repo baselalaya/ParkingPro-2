@@ -272,34 +272,65 @@ export default function AutoAnimationDemo() {
               </h3>
               <div className="flex justify-center flex-1 items-center">
                 <motion.button
-                  className="group relative p-4 transition-all duration-300"
-                  whileHover={{ scale: 1.1, rotate: isBookmarked ? 0 : -2 }}
-                  whileTap={{ scale: 0.95 }}
+                  className="group relative p-6 transition-all duration-300 overflow-visible"
+                  whileHover={{ scale: 1.08, rotate: isBookmarked ? 0 : -1 }}
+                  whileTap={{ scale: 0.92 }}
                   onClick={() => setIsBookmarked(!isBookmarked)}
                 >
+                  {/* Animated background circle */}
                   <motion.div
+                    className="absolute inset-0 rounded-full border-2 border-primary-400/20"
                     animate={isBookmarked ? { 
-                      scale: [1, 1.3, 1.1],
-                      rotate: [0, 8, 0],
-                      y: [0, -4, 0]
+                      scale: [1, 1.4, 1.2],
+                      opacity: [0.2, 0.8, 0.3],
+                      rotate: [0, 180, 360]
+                    } : { scale: 1, opacity: 0, rotate: 0 }}
+                    transition={{ duration: 0.8, ease: "easeInOut" }}
+                  />
+                  
+                  {/* Ripple effect background */}
+                  <motion.div
+                    className="absolute inset-0 rounded-full bg-primary-400/10"
+                    animate={isBookmarked ? { 
+                      scale: [1, 1.6, 1],
+                      opacity: [0, 0.4, 0]
+                    } : { scale: 1, opacity: 0 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                  />
+                  
+                  {/* Main bookmark icon */}
+                  <motion.div
+                    className="relative z-10"
+                    animate={isBookmarked ? { 
+                      scale: [1, 1.35, 1.15],
+                      rotate: [0, 12, -2, 0],
+                      y: [0, -6, 0]
                     } : { scale: 1, rotate: 0, y: 0 }}
-                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                    transition={{ duration: 0.7, ease: [0.34, 1.56, 0.64, 1] }}
                   >
                     <Bookmark
-                      size={40}
-                      className={`transition-all duration-300 ${
-                        isBookmarked ? 'text-primary-400 fill-primary-400 drop-shadow-lg filter brightness-110' : 'text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300'
+                      size={42}
+                      className={`transition-all duration-400 ${
+                        isBookmarked 
+                          ? 'text-primary-400 fill-primary-400 drop-shadow-lg filter brightness-110 contrast-110' 
+                          : 'text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300'
                       }`}
                     />
                   </motion.div>
-                  {/* Floating particles effect when bookmarked */}
+                  
+                  {/* Enhanced floating particles effect */}
                   <AnimatePresence>
                     {isBookmarked && (
                       <>
-                        {[...Array(3)].map((_, i) => (
+                        {[...Array(5)].map((_, i) => (
                           <motion.div
                             key={i}
-                            className="absolute w-2 h-2 bg-secondary-400 rounded-full"
+                            className="absolute rounded-full"
+                            style={{
+                              width: i < 2 ? '6px' : '4px',
+                              height: i < 2 ? '6px' : '4px',
+                              backgroundColor: i % 2 === 0 ? '#00DAB2' : '#005060',
+                            }}
                             initial={{
                               x: 0,
                               y: 0,
@@ -307,22 +338,68 @@ export default function AutoAnimationDemo() {
                               opacity: 1
                             }}
                             animate={{
-                              x: [0, (i - 1) * 20],
-                              y: [0, -30 - i * 10],
-                              scale: [0, 1, 0],
-                              opacity: [1, 1, 0]
+                              x: [0, (i - 2) * 25 + Math.sin(i) * 10],
+                              y: [0, -35 - i * 8 + Math.cos(i) * 5],
+                              scale: [0, 1.2, 0.8, 0],
+                              opacity: [1, 1, 0.8, 0],
+                              rotate: [0, 360 * (i % 2 === 0 ? 1 : -1)]
+                            }}
+                            exit={{ opacity: 0 }}
+                            transition={{
+                              duration: 1.2,
+                              delay: i * 0.08,
+                              ease: [0.25, 0.46, 0.45, 0.94]
+                            }}
+                          />
+                        ))}
+                        
+                        {/* Sparkle effect */}
+                        {[...Array(3)].map((_, i) => (
+                          <motion.div
+                            key={`sparkle-${i}`}
+                            className="absolute text-secondary-400 font-bold text-xs"
+                            style={{
+                              left: `${20 + i * 15}px`,
+                              top: `${15 + i * 10}px`,
+                            }}
+                            initial={{
+                              scale: 0,
+                              opacity: 0,
+                              rotate: 0
+                            }}
+                            animate={{
+                              scale: [0, 1.5, 0],
+                              opacity: [0, 1, 0],
+                              rotate: [0, 180, 360]
                             }}
                             exit={{ opacity: 0 }}
                             transition={{
                               duration: 0.8,
-                              delay: i * 0.1,
+                              delay: 0.3 + i * 0.15,
                               ease: "easeOut"
                             }}
-                          />
+                          >
+                            ✦
+                          </motion.div>
                         ))}
                       </>
                     )}
                   </AnimatePresence>
+                  
+                  {/* Subtle glow when bookmarked */}
+                  <motion.div
+                    className="absolute inset-0 rounded-full"
+                    animate={isBookmarked ? {
+                      boxShadow: [
+                        "0 0 0 rgba(0, 80, 96, 0)",
+                        "0 0 20px rgba(0, 80, 96, 0.3)",
+                        "0 0 10px rgba(0, 80, 96, 0.1)"
+                      ]
+                    } : {
+                      boxShadow: "0 0 0 rgba(0, 80, 96, 0)"
+                    }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                  />
                 </motion.button>
               </div>
             </motion.div>
