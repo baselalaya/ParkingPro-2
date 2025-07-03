@@ -1525,47 +1525,105 @@ export default function AutoAnimationDemo() {
               <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
                 Toast Notifications
               </h3>
-              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
-                <div className="flex space-x-2">
-                  {[
-                    { type: 'success', label: 'Success', color: '#10B981', icon: '✓' },
-                    { type: 'warning', label: 'Warning', color: '#F59E0B', icon: '⚠' },
-                    { type: 'error', label: 'Error', color: '#EF4444', icon: '✕' }
-                  ].map(({ type, label, color, icon }) => (
-                    <motion.button
-                      key={type}
-                      className="flex flex-col items-center p-3 rounded-lg border-2 transition-all duration-300 min-w-[60px]"
-                      animate={{
-                        backgroundColor: toastType === type ? color : "#F9FAFB",
-                        borderColor: toastType === type ? color : "#E5E7EB",
-                        scale: toastType === type ? 1.05 : 1
-                      }}
-                      whileHover={{ scale: toastType === type ? 1.1 : 1.02 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={() => setToastType(type)}
-                    >
-                      <motion.div 
-                        className={`w-6 h-6 rounded-full mb-2 flex items-center justify-center text-sm font-bold ${
-                          toastType === type ? 'bg-white text-gray-800' : 'bg-gray-200 text-gray-600'
+              <div className="flex-1 flex flex-col justify-center items-center">
+                <motion.div
+                  key={toastType}
+                  className={`w-full max-w-xs rounded-lg shadow-lg border overflow-hidden ${
+                    toastType === 'success' ? 'bg-green-50 border-green-200' :
+                    toastType === 'warning' ? 'bg-yellow-50 border-yellow-200' :
+                    'bg-red-50 border-red-200'
+                  }`}
+                  initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{ 
+                    type: "spring", 
+                    stiffness: 400, 
+                    damping: 25,
+                    duration: 0.5 
+                  }}
+                >
+                  {/* Mini toast header */}
+                  <div className="flex items-center justify-between p-3">
+                    <div className="flex items-center space-x-2">
+                      <motion.div
+                        className={`w-6 h-6 rounded-full flex items-center justify-center text-white font-bold text-xs ${
+                          toastType === 'success' ? 'bg-green-500' :
+                          toastType === 'warning' ? 'bg-yellow-500' :
+                          'bg-red-500'
                         }`}
-                        animate={toastType === type ? {
-                          rotate: [0, 10, -10, 0],
-                          scale: [1, 1.1, 1]
-                        } : { rotate: 0, scale: 1 }}
-                        transition={{ duration: 0.5 }}
+                        animate={{
+                          scale: [1, 1.1, 1],
+                          rotate: toastType === 'error' ? [0, -3, 3, 0] : [0, 0, 0]
+                        }}
+                        transition={{ 
+                          duration: 2, 
+                          repeat: Infinity,
+                          ease: "easeInOut"
+                        }}
                       >
-                        {icon}
+                        {toastType === 'success' ? '✓' : 
+                         toastType === 'warning' ? '⚠' : '✕'}
                       </motion.div>
-                      <span className={`text-xs font-medium ${
-                        toastType === type ? 'text-white' : 'text-gray-600 dark:text-gray-400'
-                      }`}>
-                        {label}
-                      </span>
-                    </motion.button>
-                  ))}
-                </div>
-                <p className="text-xs text-gray-500 text-center">
-                  Auto-shows different toast types
+                      <div>
+                        <motion.div 
+                          className={`text-xs font-bold ${
+                            toastType === 'success' ? 'text-green-800' :
+                            toastType === 'warning' ? 'text-yellow-800' :
+                            'text-red-800'
+                          }`}
+                          key={`mini-title-${toastType}`}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.3, delay: 0.1 }}
+                        >
+                          {toastType === 'success' ? 'Parking Confirmed' :
+                           toastType === 'warning' ? 'Time Expiring' :
+                           'Payment Failed'}
+                        </motion.div>
+                        <motion.div 
+                          className={`text-xs ${
+                            toastType === 'success' ? 'text-green-600' :
+                            toastType === 'warning' ? 'text-yellow-600' :
+                            'text-red-600'
+                          }`}
+                          key={`mini-subtitle-${toastType}`}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.3, delay: 0.2 }}
+                        >
+                          {toastType === 'success' ? 'Zone A-2' :
+                           toastType === 'warning' ? '5 min left' :
+                           'Try again'}
+                        </motion.div>
+                      </div>
+                    </div>
+                    <motion.div
+                      className={`w-4 h-4 rounded-full flex items-center justify-center text-xs ${
+                        toastType === 'success' ? 'bg-green-100 text-green-600' :
+                        toastType === 'warning' ? 'bg-yellow-100 text-yellow-600' :
+                        'bg-red-100 text-red-600'
+                      }`}
+                      whileHover={{ scale: 1.1 }}
+                    >
+                      ✕
+                    </motion.div>
+                  </div>
+
+                  {/* Mini progress bar */}
+                  <motion.div
+                    className={`h-1 ${
+                      toastType === 'success' ? 'bg-green-400' :
+                      toastType === 'warning' ? 'bg-yellow-400' :
+                      'bg-red-400'
+                    }`}
+                    initial={{ width: "100%" }}
+                    animate={{ width: "30%" }}
+                    transition={{ duration: 3, ease: "linear" }}
+                  />
+                </motion.div>
+                
+                <p className="text-xs text-gray-500 text-center mt-3">
+                  Auto-cycles every 6 seconds
                 </p>
               </div>
             </motion.div>
