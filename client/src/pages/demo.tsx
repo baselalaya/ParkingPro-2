@@ -3737,6 +3737,149 @@ export default function AutoAnimationDemo() {
             </div>
           </div>
 
+          {/* Enhanced Bar Chart - Alternative Version */}
+          <div className="relative h-96 mb-8 bg-gradient-to-t from-gray-50/50 to-transparent rounded-xl p-6 pt-16">
+            <div className="flex items-end justify-center h-full space-x-10">
+              {chartData.walletData.map((item, index) => (
+                <motion.div 
+                  key={`bar-${item.month}`} 
+                  className="flex flex-col items-center space-y-3 group"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 + 0.8 }}
+                  whileHover={{ scale: 1.05 }}
+                >
+                  {/* Spent Amount Bar */}
+                  <div className="relative">
+                    {/* Base shadow */}
+                    <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-2 bg-red-500/20 rounded-full blur-md"></div>
+                    
+                    <motion.div
+                      className="w-16 bg-gradient-to-t from-red-500 via-red-500 to-red-400 rounded-t-xl shadow-2xl relative overflow-hidden flex flex-col justify-center items-center border-2 border-red-400/30"
+                      initial={{ height: 0 }}
+                      animate={{ height: `${(item.spent / 80) * 140}px` }}
+                      transition={{ duration: 1.2, delay: index * 0.15, ease: "easeOut" }}
+                      whileHover={{ 
+                        background: "linear-gradient(to top, #ef4444, #f87171, #fca5a5)",
+                        scale: 1.05,
+                        boxShadow: "0 25px 50px -12px rgba(239, 68, 68, 0.5)"
+                      }}
+                    >
+                      {/* Inner glow */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-transparent via-white/10 to-white/20 rounded-t-xl"></div>
+                      
+                      {/* Side highlights */}
+                      <div className="absolute left-0 top-0 w-1 h-full bg-gradient-to-b from-white/40 to-transparent rounded-l-xl"></div>
+                      <div className="absolute right-0 top-0 w-1 h-full bg-gradient-to-b from-transparent to-white/20 rounded-r-xl"></div>
+                      
+                      {/* Shimmer effect */}
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                        initial={{ x: "-100%" }}
+                        animate={{ x: "100%" }}
+                        transition={{ 
+                          duration: 2, 
+                          delay: index * 0.15 + 1,
+                          ease: "easeInOut"
+                        }}
+                      />
+                      
+                      {/* Amount inside bar */}
+                      <motion.div
+                        className="text-white font-bold text-sm transform -rotate-90 whitespace-nowrap drop-shadow-lg"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.15 + 1.5 }}
+                      >
+                        <div className="text-xs opacity-90 font-medium">AED</div>
+                        <div className="text-sm font-extrabold">{item.spent}</div>
+                      </motion.div>
+                      
+                      {/* Glowing cap */}
+                      <motion.div
+                        className="absolute -top-2 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gradient-to-br from-red-300 to-red-400 rounded-full shadow-lg border-2 border-white/50"
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.15 + 1.8 }}
+                      >
+                        <div className="absolute inset-1 bg-white/30 rounded-full"></div>
+                      </motion.div>
+                    </motion.div>
+                  </div>
+
+                  {/* Topup Amount Bar */}
+                  <div className="relative">
+                    {/* Base shadow */}
+                    <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-2 bg-teal-500/20 rounded-full blur-md"></div>
+                    
+                    <motion.div
+                      className="w-16 bg-gradient-to-t from-[#00DAB2] via-[#00DAB2] to-[#00e6c7] rounded-t-xl shadow-2xl relative overflow-hidden flex flex-col justify-center items-center border-2 border-teal-300/30"
+                      initial={{ height: 0 }}
+                      animate={{ height: `${(item.topup / 100) * 140}px` }}
+                      transition={{ duration: 1.2, delay: index * 0.15 + 0.3, ease: "easeOut" }}
+                      whileHover={{ 
+                        background: "linear-gradient(to top, #00b89c, #00DAB2, #00e6c7)",
+                        scale: 1.05,
+                        boxShadow: "0 25px 50px -12px rgba(0, 218, 178, 0.5)"
+                      }}
+                    >
+                      {/* Inner glow */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-transparent via-white/10 to-white/20 rounded-t-xl"></div>
+                      
+                      {/* Side highlights */}
+                      <div className="absolute left-0 top-0 w-1 h-full bg-gradient-to-b from-white/40 to-transparent rounded-l-xl"></div>
+                      <div className="absolute right-0 top-0 w-1 h-full bg-gradient-to-b from-transparent to-white/20 rounded-r-xl"></div>
+                      
+                      {/* Shimmer effect */}
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                        initial={{ x: "-100%" }}
+                        animate={{ x: "100%" }}
+                        transition={{ 
+                          duration: 2, 
+                          delay: index * 0.15 + 1.3,
+                          ease: "easeInOut"
+                        }}
+                      />
+                      
+                      {/* Amount inside bar */}
+                      <motion.div
+                        className="text-white font-bold text-sm transform -rotate-90 whitespace-nowrap drop-shadow-lg"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.15 + 1.8 }}
+                      >
+                        <div className="text-xs opacity-90 font-medium">AED</div>
+                        <div className="text-sm font-extrabold">{item.topup}</div>
+                      </motion.div>
+                      
+                      {/* Glowing cap */}
+                      <motion.div
+                        className="absolute -top-2 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gradient-to-br from-teal-200 to-teal-300 rounded-full shadow-lg border-2 border-white/50"
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.15 + 2.1 }}
+                      >
+                        <div className="absolute inset-1 bg-white/30 rounded-full"></div>
+                      </motion.div>
+                    </motion.div>
+                  </div>
+
+                  {/* Month Label */}
+                  <motion.span 
+                    className="text-sm font-semibold text-gray-700 mt-2"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: index * 0.15 + 1.7 }}
+                    whileHover={{ scale: 1.1, color: "#005060" }}
+                  >
+                    {item.month}
+                  </motion.span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
           {/* Enhanced Action Buttons */}
           <div className="flex space-x-4 mt-8">
             <motion.button
