@@ -3583,7 +3583,7 @@ export default function AutoAnimationDemo() {
               transition={{ delay: 0.6 }}
             >
               <motion.div 
-                className="w-4 h-4 bg-gradient-to-r from-[#005060] to-[#003d4a] rounded-full shadow-md"
+                className="w-4 h-4 bg-gradient-to-r from-red-500 to-red-600 rounded-full shadow-md"
                 whileHover={{ scale: 1.2 }}
               />
               <span className="text-sm font-medium text-gray-700">Spent Amount</span>
@@ -3617,12 +3617,12 @@ export default function AutoAnimationDemo() {
                   {/* Spent Amount Bar */}
                   <div className="relative">
                     <motion.div
-                      className="w-14 bg-gradient-to-t from-[#005060] to-[#003d4a] rounded-t-lg shadow-lg relative overflow-hidden"
+                      className="w-14 bg-gradient-to-t from-red-500 to-red-600 rounded-t-lg shadow-lg relative overflow-hidden"
                       initial={{ height: 0 }}
                       animate={{ height: `${(item.spent / 80) * 140}px` }}
                       transition={{ duration: 1.2, delay: index * 0.15, ease: "easeOut" }}
                       whileHover={{ 
-                        background: "linear-gradient(to top, #006b7a, #004a5a)",
+                        background: "linear-gradient(to top, #ef4444, #dc2626)",
                         scale: 1.1 
                       }}
                     >
@@ -3638,7 +3638,7 @@ export default function AutoAnimationDemo() {
                       />
                     </motion.div>
                     <motion.div
-                      className="absolute -top-8 left-1/2 transform -translate-x-1/2 text-xs font-bold text-[#005060] bg-white px-2 py-1 rounded-lg shadow-md"
+                      className="absolute -top-8 left-1/2 transform -translate-x-1/2 text-xs font-bold text-red-600 bg-white px-2 py-1 rounded-lg shadow-md"
                       initial={{ opacity: 0, y: 5 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.15 + 1.2 }}
