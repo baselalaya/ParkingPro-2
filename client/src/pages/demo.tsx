@@ -3478,341 +3478,173 @@ export default function AutoAnimationDemo() {
         )}
       </AnimatePresence>
 
-      {/* Modern Data Visualization Section */}
-      <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
-              <Wallet className="w-5 h-5 text-primary-600" />
-            </div>
+      {/* Parkin Wallet Analytics Section */}
+      <div className="bg-gray-50 rounded-lg p-6 mb-8">
+        <div className="flex items-center mb-6">
+          <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center mr-3 shadow-sm">
+            <Wallet className="w-5 h-5 text-gray-600" />
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold text-gray-800">Wallet overview</h3>
+          </div>
+        </div>
+
+        {/* Account Info */}
+        <div className="bg-white rounded-lg p-4 mb-6 shadow-sm">
+          <div className="flex justify-between items-start">
             <div>
-              <h3 className="text-lg font-bold text-gray-800">Parkin Wallet Analytics</h3>
-              <p className="text-sm text-gray-500">Spending, topups, and balance visualization</p>
+              <p className="text-sm text-gray-600">Account number</p>
+              <p className="text-sm font-medium">+971555112659</p>
+            </div>
+            <div className="text-right">
+              <p className="text-sm text-gray-600">Current balance</p>
+              <motion.p 
+                className="text-sm font-medium"
+                animate={{ color: chartData.currentBalance < 50 ? '#EF4444' : '#1F2937' }}
+              >
+                AED {chartData.currentBalance}
+              </motion.p>
             </div>
           </div>
-          <motion.div
-            className="text-xs text-gray-400 bg-gray-50 px-2 py-1 rounded-full"
-            animate={{ opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            Auto-cycling metrics
-          </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Spent Amount Card */}
-          <div className="bg-red-50 rounded-xl p-4 border border-red-100">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center space-x-2">
-                <DollarSign className="w-4 h-4 text-red-600" />
-                <span className="text-sm font-semibold text-red-800">Spent Amount (AED)</span>
-              </div>
-              <motion.div
-                className="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full"
-                animate={{ scale: chartData.currentMetric === 'spent' ? [1, 1.1, 1] : 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                {chartData.currentMetric === 'spent' ? 'ACTIVE' : 'IDLE'}
-              </motion.div>
+        {/* Monthly Usage Chart */}
+        <div className="bg-white rounded-lg p-6 shadow-sm">
+          <div className="flex items-center justify-between mb-6">
+            <h4 className="text-lg font-semibold text-gray-800">Monthly Usage</h4>
+            <select className="text-sm border border-gray-200 rounded-md px-3 py-1 bg-white">
+              <option>2025</option>
+            </select>
+          </div>
+
+          {/* Legend */}
+          <div className="flex items-center space-x-6 mb-6">
+            <div className="flex items-center space-x-2">
+              <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+              <span className="text-sm text-gray-600">Spent Amount</span>
             </div>
-            
-            {/* Bar Chart */}
-            <div className="flex items-end space-x-2 h-24 mb-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+              <span className="text-sm text-gray-600">Topup Amount</span>
+            </div>
+          </div>
+          {/* Bar Chart Container */}
+          <div className="relative h-64 mb-8">
+            <div className="flex items-end justify-center h-full space-x-8">
               {chartData.walletData.map((item, index) => (
-                <motion.div
-                  key={item.month}
-                  className="flex-1 bg-red-500 rounded-t-sm relative"
-                  initial={{ height: 0 }}
-                  animate={{ 
-                    height: chartData.currentMetric === 'spent' ? `${(item.spent / 68) * 100}%` : `${(item.spent / 68) * 60}%`,
-                    backgroundColor: chartData.currentMetric === 'spent' ? '#EF4444' : '#94A3B8'
-                  }}
-                  transition={{ duration: 0.8, delay: index * 0.1 }}
-                >
-                  <motion.div
-                    className="absolute -top-6 left-1/2 transform -translate-x-1/2 text-xs font-semibold text-red-700"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: chartData.currentMetric === 'spent' ? 1 : 0 }}
-                    transition={{ duration: 0.3, delay: 0.5 }}
-                  >
-                    {chartData.currentMetric === 'spent' ? `${item.spent}` : ''}
-                  </motion.div>
-                </motion.div>
-              ))}
-            </div>
-            
-            <div className="flex justify-between text-xs text-gray-500">
-              {chartData.walletData.map(item => (
-                <span key={item.month}>{item.month}</span>
-              ))}
-            </div>
-          </div>
-
-          {/* Topup Amount Card */}
-          <div className="bg-green-50 rounded-xl p-4 border border-green-100">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center space-x-2">
-                <CreditCardIcon className="w-4 h-4 text-green-600" />
-                <span className="text-sm font-semibold text-green-800">Topup Amount (AED)</span>
-              </div>
-              <motion.div
-                className="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full"
-                animate={{ scale: chartData.currentMetric === 'topup' ? [1, 1.1, 1] : 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                {chartData.currentMetric === 'topup' ? 'ACTIVE' : 'IDLE'}
-              </motion.div>
-            </div>
-            
-            {/* Line Chart */}
-            <div className="relative h-24 mb-3">
-              <svg className="w-full h-full" viewBox="0 0 300 100">
-                <motion.path
-                  d={`M 20,20 L 70,50 L 120,25 L 170,70 L 220,20 L 270,40`}
-                  fill="none"
-                  stroke={chartData.currentMetric === 'topup' ? '#10B981' : '#94A3B8'}
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.5, ease: "easeInOut" }}
-                />
-                {chartData.walletData.map((item, index) => (
-                  <motion.circle
-                    key={item.month}
-                    cx={20 + index * 50}
-                    cy={80 - (item.topup / 100) * 60}
-                    r="3"
-                    fill={chartData.currentMetric === 'topup' ? '#10B981' : '#94A3B8'}
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 0.3, delay: index * 0.1 + 0.5 }}
-                  />
-                ))}
-              </svg>
-            </div>
-            
-            <div className="text-center">
-              <motion.div
-                className="text-2xl font-bold text-green-700"
-                animate={{ scale: chartData.currentMetric === 'topup' ? [1, 1.1, 1] : 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                {chartData.currentMetric === 'topup' ? '80' : '60'}
-              </motion.div>
-              <div className="text-xs text-green-600">Average Topup</div>
-            </div>
-          </div>
-
-          {/* Current Balance Card */}
-          <div className="bg-primary-50 rounded-xl p-4 border border-primary-100">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center space-x-2">
-                <Wallet className="w-4 h-4 text-primary-600" />
-                <span className="text-sm font-semibold text-primary-800">Current Balance</span>
-              </div>
-              <motion.div
-                className="text-xs bg-primary-100 text-primary-600 px-2 py-1 rounded-full"
-                animate={{ scale: chartData.currentMetric === 'balance' ? [1, 1.1, 1] : 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                {chartData.currentMetric === 'balance' ? 'ACTIVE' : 'IDLE'}
-              </motion.div>
-            </div>
-            
-            {/* Balance Display */}
-            <div className="flex items-center justify-center h-24 mb-3">
-              <motion.div
-                className="text-center"
-                animate={{ scale: chartData.currentMetric === 'balance' ? [1, 1.1, 1] : 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                <div className="text-3xl font-bold text-primary-700">
-                  <motion.span
-                    animate={{ color: chartData.currentBalance < 50 ? '#EF4444' : '#005060' }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    AED {chartData.currentBalance}
-                  </motion.span>
-                </div>
-                <div className="text-xs text-primary-600 mt-1">Available Balance</div>
-              </motion.div>
-            </div>
-            
-            {/* Low Balance Warning */}
-            <AnimatePresence>
-              {chartData.currentBalance < 50 && (
-                <motion.div
-                  className="bg-red-100 border border-red-200 rounded-lg p-3 text-center"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                >
-                  <div className="flex items-center justify-center space-x-2">
-                    <AlertTriangle className="w-4 h-4 text-red-600" />
-                    <span className="text-xs font-semibold text-red-700">Low Balance</span>
-                  </div>
-                  <p className="text-xs text-red-600 mt-1">Consider topping up your wallet</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Wallet Summary KPIs */}
-          <div className="bg-orange-50 rounded-xl p-4 border border-orange-100">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center space-x-2">
-                <BarChart3 className="w-4 h-4 text-orange-600" />
-                <span className="text-sm font-semibold text-orange-800">Wallet Summary</span>
-              </div>
-              <motion.div
-                className="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-full"
-                animate={{ opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              >
-                LIVE
-              </motion.div>
-            </div>
-            
-            <div className="space-y-4">
-              {[
-                { label: 'Monthly Spent', value: 'AED 42', change: '-8%', icon: DollarSign },
-                { label: 'Average Topup', value: 'AED 65', change: '+15%', icon: CreditCardIcon },
-                { label: 'Current Balance', value: `AED ${chartData.currentBalance}`, change: chartData.currentBalance < 50 ? 'LOW' : 'OK', icon: Wallet }
-              ].map((kpi, index) => (
-                <motion.div
-                  key={kpi.label}
-                  className="flex items-center justify-between p-3 bg-white rounded-lg"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  whileHover={{ scale: 1.02 }}
-                >
-                  <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
-                      <kpi.icon className="w-4 h-4 text-orange-600" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-gray-800">{kpi.value}</div>
-                      <div className="text-xs text-gray-500">{kpi.label}</div>
-                    </div>
-                  </div>
-                  <motion.div
-                    className={`text-xs font-semibold px-2 py-1 rounded-full ${
-                      kpi.change === 'LOW' ? 'text-red-600 bg-red-50' : 
-                      kpi.change === 'OK' ? 'text-green-600 bg-green-50' :
-                      'text-green-600 bg-green-50'
-                    }`}
-                    animate={{ scale: [1, 1.1, 1] }}
-                    transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}
-                  >
-                    {kpi.change}
-                  </motion.div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* Real-time Activity Feed */}
-          <div className="bg-teal-50 rounded-xl p-4 border border-teal-100">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center space-x-2">
-                <Activity className="w-4 h-4 text-teal-600" />
-                <span className="text-sm font-semibold text-teal-800">Live Activity</span>
-              </div>
-              <motion.div
-                className="w-2 h-2 bg-green-500 rounded-full"
-                animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
-                transition={{ duration: 1, repeat: Infinity }}
-              />
-            </div>
-            
-            <div className="space-y-3">
-              {[
-                { time: '2s ago', action: 'New parking session', location: 'Zone A-12' },
-                { time: '15s ago', action: 'Payment processed', location: 'Zone B-07' },
-                { time: '32s ago', action: 'Session extended', location: 'Zone C-15' },
-                { time: '1m ago', action: 'Monthly pass renewed', location: 'Premium Zone' }
-              ].map((activity, index) => (
-                <motion.div
-                  key={index}
-                  className="flex items-center space-x-3 p-2 bg-white rounded-lg"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                >
-                  <div className="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center">
-                    <Car className="w-4 h-4 text-teal-600" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="text-sm font-medium text-gray-800">{activity.action}</div>
-                    <div className="text-xs text-gray-500">{activity.location}</div>
-                  </div>
-                  <div className="text-xs text-teal-600 font-medium">{activity.time}</div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* Performance Metrics */}
-          <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center space-x-2">
-                <Target className="w-4 h-4 text-slate-600" />
-                <span className="text-sm font-semibold text-slate-800">Performance</span>
-              </div>
-              <motion.div
-                className="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded-full"
-                animate={{ rotate: [0, 360] }}
-                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-              >
-                SYNC
-              </motion.div>
-            </div>
-            
-            <div className="space-y-4">
-              {[
-                { label: 'System Uptime', value: 99.9, color: 'green' },
-                { label: 'Response Time', value: 87, color: 'blue' },
-                { label: 'Error Rate', value: 25, color: 'red' },
-                { label: 'Satisfaction', value: 94, color: 'purple' }
-              ].map((metric, index) => (
-                <motion.div
-                  key={metric.label}
-                  className="space-y-2"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: index * 0.1 }}
-                >
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">{metric.label}</span>
-                    <span className="text-sm font-semibold text-gray-800">{metric.value}%</span>
-                  </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2">
+                <div key={item.month} className="flex flex-col items-center space-y-2">
+                  {/* Spent Amount Bar (Red) */}
+                  <div className="relative">
                     <motion.div
-                      className={`h-2 rounded-full ${
-                        metric.color === 'green' ? 'bg-green-500' :
-                        metric.color === 'blue' ? 'bg-blue-500' :
-                        metric.color === 'red' ? 'bg-red-500' :
-                        'bg-purple-500'
-                      }`}
-                      initial={{ width: 0 }}
-                      animate={{ width: `${metric.value}%` }}
-                      transition={{ duration: 1, delay: index * 0.2 + 0.5 }}
+                      className="w-12 bg-red-500 rounded-t-sm"
+                      initial={{ height: 0 }}
+                      animate={{ height: `${(item.spent / 80) * 120}px` }}
+                      transition={{ duration: 1, delay: index * 0.1 }}
                     />
+                    <motion.div
+                      className="absolute -top-6 left-1/2 transform -translate-x-1/2 text-xs font-medium text-gray-700"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: index * 0.1 + 0.5 }}
+                    >
+                      {item.spent}
+                    </motion.div>
                   </div>
-                </motion.div>
+
+                  {/* Topup Amount Bar (Green) */}
+                  <div className="relative">
+                    <motion.div
+                      className="w-12 bg-green-500 rounded-t-sm"
+                      initial={{ height: 0 }}
+                      animate={{ height: `${(item.topup / 100) * 120}px` }}
+                      transition={{ duration: 1, delay: index * 0.1 + 0.2 }}
+                    />
+                    <motion.div
+                      className="absolute -top-6 left-1/2 transform -translate-x-1/2 text-xs font-medium text-gray-700"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: index * 0.1 + 0.7 }}
+                    >
+                      {item.topup}
+                    </motion.div>
+                  </div>
+
+                  {/* Month Label */}
+                  <span className="text-sm text-gray-600 mt-2">{item.month}</span>
+                </div>
               ))}
             </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex space-x-4 mt-8">
+            <motion.button
+              className="flex-1 bg-primary-100 hover:bg-primary-200 text-primary-700 font-medium py-3 px-4 rounded-lg flex items-center justify-center space-x-2 transition-colors"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <CreditCardIcon className="w-5 h-5" />
+              <span>Topup your wallet</span>
+            </motion.button>
+            
+            <motion.button
+              className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 px-4 rounded-lg flex items-center justify-center space-x-2 transition-colors"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <Users className="w-5 h-5" />
+              <span>Topup wallet for someone else</span>
+            </motion.button>
           </div>
         </div>
 
-        <div className="mt-6 text-center">
-          <p className="text-xs text-gray-400">
-            Wallet analytics automatically cycle through spent amounts, topup amounts, and balance data every 6 seconds
-          </p>
+        {/* Live Balance Indicator */}
+        <div className="bg-white rounded-lg p-4 shadow-sm mt-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <motion.div
+                className="w-3 h-3 bg-green-500 rounded-full"
+                animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              />
+              <span className="text-sm text-gray-600">Live balance updates</span>
+            </div>
+            <motion.div
+              className="text-lg font-semibold"
+              animate={{ 
+                color: chartData.currentBalance < 50 ? '#EF4444' : '#10B981',
+                scale: chartData.currentBalance < 50 ? [1, 1.1, 1] : 1
+              }}
+              transition={{ duration: 0.5 }}
+            >
+              AED {chartData.currentBalance}
+            </motion.div>
+          </div>
+          
+          <AnimatePresence>
+            {chartData.currentBalance < 50 && (
+              <motion.div
+                className="mt-3 p-3 bg-red-50 border border-red-200 rounded-lg"
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+              >
+                <div className="flex items-center space-x-2">
+                  <AlertTriangle className="w-4 h-4 text-red-600" />
+                  <span className="text-sm font-medium text-red-700">Low Balance Alert</span>
+                </div>
+                <p className="text-xs text-red-600 mt-1">Your wallet balance is running low. Consider topping up to avoid interruption of parking services.</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Auto-cycling description */}
+        <div className="text-center text-xs text-gray-400 mt-4">
+          Wallet data auto-cycles every 6 seconds showing different balance amounts
         </div>
       </div>
+      </main>
     </div>
   );
 }
