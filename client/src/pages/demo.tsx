@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark, Car, Scan, Timer, Activity, CheckCircle, Target, MapPin, Check, FileText, Search, Scale, AlertTriangle, Clock, DollarSign } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark, Car, Scan, Timer, Activity, CheckCircle, Target, MapPin, Check, FileText, Search, Scale, AlertTriangle, Clock, DollarSign, TrendingUp, BarChart3, PieChart, Users, Calendar, Wallet, CreditCard as CreditCardIcon } from 'lucide-react';
 
 export default function AutoAnimationDemo() {
   // Core animation states
@@ -54,6 +54,26 @@ export default function AutoAnimationDemo() {
     disputeStage: 0,
     violationType: 'overtime',
     fineStatus: 'pending' as 'pending' | 'paid' | 'disputed' | 'overdue'
+  });
+
+  // Data visualization states
+  const [chartData, setChartData] = useState({
+    currentMetric: 'revenue',
+    animationPhase: 0,
+    monthlyData: [
+      { month: 'Jan', revenue: 45000, users: 1200, transactions: 890 },
+      { month: 'Feb', revenue: 52000, users: 1450, transactions: 1020 },
+      { month: 'Mar', revenue: 38000, users: 1100, transactions: 750 },
+      { month: 'Apr', revenue: 61000, users: 1680, transactions: 1200 },
+      { month: 'May', revenue: 55000, users: 1520, transactions: 1080 },
+      { month: 'Jun', revenue: 48000, users: 1300, transactions: 940 }
+    ],
+    pieData: [
+      { name: 'Street Parking', value: 45, color: '#005060' },
+      { name: 'Monthly Passes', value: 25, color: '#00DAB2' },
+      { name: 'Hourly Parking', value: 20, color: '#F7F8F9' },
+      { name: 'Reservations', value: 10, color: '#E5E7EB' }
+    ]
   });
 
   // Auto animation cycles
@@ -325,6 +345,16 @@ export default function AutoAnimationDemo() {
         }, 1000);
       }
     }, 8000));
+
+    // Data visualization cycling - every 6 seconds
+    intervals.push(setInterval(() => {
+      const metrics = ['revenue', 'users', 'transactions'];
+      setChartData(prev => ({
+        ...prev,
+        currentMetric: metrics[Math.floor(Math.random() * metrics.length)],
+        animationPhase: (prev.animationPhase + 1) % 4
+      }));
+    }, 6000));
 
     return () => {
       intervals.forEach(clearInterval);
@@ -3445,6 +3475,361 @@ export default function AutoAnimationDemo() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Modern Data Visualization Section */}
+      <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+              <BarChart3 className="w-5 h-5 text-primary-600" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-gray-800">Modern Data Visualization</h3>
+              <p className="text-sm text-gray-500">Interactive charts with smooth animations</p>
+            </div>
+          </div>
+          <motion.div
+            className="text-xs text-gray-400 bg-gray-50 px-2 py-1 rounded-full"
+            animate={{ opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            Auto-cycling metrics
+          </motion.div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Revenue Trend Card */}
+          <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center space-x-2">
+                <TrendingUp className="w-4 h-4 text-blue-600" />
+                <span className="text-sm font-semibold text-blue-800">Revenue Trend</span>
+              </div>
+              <motion.div
+                className="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full"
+                animate={{ scale: chartData.currentMetric === 'revenue' ? [1, 1.1, 1] : 1 }}
+                transition={{ duration: 0.5 }}
+              >
+                {chartData.currentMetric === 'revenue' ? 'ACTIVE' : 'IDLE'}
+              </motion.div>
+            </div>
+            
+            {/* Bar Chart */}
+            <div className="flex items-end space-x-2 h-24 mb-3">
+              {chartData.monthlyData.map((item, index) => (
+                <motion.div
+                  key={item.month}
+                  className="flex-1 bg-blue-500 rounded-t-sm relative"
+                  initial={{ height: 0 }}
+                  animate={{ 
+                    height: chartData.currentMetric === 'revenue' ? `${(item.revenue / 61000) * 100}%` : `${(item.revenue / 61000) * 60}%`,
+                    backgroundColor: chartData.currentMetric === 'revenue' ? '#3B82F6' : '#94A3B8'
+                  }}
+                  transition={{ duration: 0.8, delay: index * 0.1 }}
+                >
+                  <motion.div
+                    className="absolute -top-6 left-1/2 transform -translate-x-1/2 text-xs font-semibold text-blue-700"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: chartData.currentMetric === 'revenue' ? 1 : 0 }}
+                    transition={{ duration: 0.3, delay: 0.5 }}
+                  >
+                    {chartData.currentMetric === 'revenue' ? `$${(item.revenue / 1000).toFixed(0)}K` : ''}
+                  </motion.div>
+                </motion.div>
+              ))}
+            </div>
+            
+            <div className="flex justify-between text-xs text-gray-500">
+              {chartData.monthlyData.map(item => (
+                <span key={item.month}>{item.month}</span>
+              ))}
+            </div>
+          </div>
+
+          {/* User Growth Card */}
+          <div className="bg-green-50 rounded-xl p-4 border border-green-100">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center space-x-2">
+                <Users className="w-4 h-4 text-green-600" />
+                <span className="text-sm font-semibold text-green-800">User Growth</span>
+              </div>
+              <motion.div
+                className="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full"
+                animate={{ scale: chartData.currentMetric === 'users' ? [1, 1.1, 1] : 1 }}
+                transition={{ duration: 0.5 }}
+              >
+                {chartData.currentMetric === 'users' ? 'ACTIVE' : 'IDLE'}
+              </motion.div>
+            </div>
+            
+            {/* Line Chart */}
+            <div className="relative h-24 mb-3">
+              <svg className="w-full h-full" viewBox="0 0 300 100">
+                <motion.path
+                  d={`M 20,80 L 70,60 L 120,85 L 170,40 L 220,50 L 270,70`}
+                  fill="none"
+                  stroke={chartData.currentMetric === 'users' ? '#10B981' : '#94A3B8'}
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 1.5, ease: "easeInOut" }}
+                />
+                {chartData.monthlyData.map((item, index) => (
+                  <motion.circle
+                    key={item.month}
+                    cx={20 + index * 50}
+                    cy={80 - (item.users / 1680) * 40}
+                    r="3"
+                    fill={chartData.currentMetric === 'users' ? '#10B981' : '#94A3B8'}
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.3, delay: index * 0.1 + 0.5 }}
+                  />
+                ))}
+              </svg>
+            </div>
+            
+            <div className="text-center">
+              <motion.div
+                className="text-2xl font-bold text-green-700"
+                animate={{ scale: chartData.currentMetric === 'users' ? [1, 1.1, 1] : 1 }}
+                transition={{ duration: 0.5 }}
+              >
+                {chartData.currentMetric === 'users' ? '1,680' : '1,420'}
+              </motion.div>
+              <div className="text-xs text-green-600">Active Users</div>
+            </div>
+          </div>
+
+          {/* Transaction Distribution Card */}
+          <div className="bg-purple-50 rounded-xl p-4 border border-purple-100">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center space-x-2">
+                <PieChart className="w-4 h-4 text-purple-600" />
+                <span className="text-sm font-semibold text-purple-800">Transaction Mix</span>
+              </div>
+              <motion.div
+                className="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded-full"
+                animate={{ scale: chartData.currentMetric === 'transactions' ? [1, 1.1, 1] : 1 }}
+                transition={{ duration: 0.5 }}
+              >
+                {chartData.currentMetric === 'transactions' ? 'ACTIVE' : 'IDLE'}
+              </motion.div>
+            </div>
+            
+            {/* Pie Chart */}
+            <div className="flex items-center justify-center h-24 mb-3">
+              <div className="relative w-20 h-20">
+                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 42 42">
+                  <circle
+                    cx="21"
+                    cy="21"
+                    r="15.915"
+                    fill="transparent"
+                    stroke="#E5E7EB"
+                    strokeWidth="3"
+                  />
+                  {chartData.pieData.map((item, index) => {
+                    const circumference = 100;
+                    const offset = chartData.pieData.slice(0, index).reduce((acc, curr) => acc + curr.value, 0);
+                    return (
+                      <motion.circle
+                        key={item.name}
+                        cx="21"
+                        cy="21"
+                        r="15.915"
+                        fill="transparent"
+                        stroke={item.color}
+                        strokeWidth="3"
+                        strokeDasharray={`${item.value} ${circumference - item.value}`}
+                        initial={{ strokeDashoffset: circumference }}
+                        animate={{ 
+                          strokeDashoffset: circumference - offset,
+                          stroke: chartData.currentMetric === 'transactions' ? item.color : '#94A3B8'
+                        }}
+                        transition={{ duration: 1, delay: index * 0.2 }}
+                      />
+                    );
+                  })}
+                </svg>
+              </div>
+            </div>
+            
+            {/* Legend */}
+            <div className="space-y-1">
+              {chartData.pieData.map((item, index) => (
+                <motion.div
+                  key={item.name}
+                  className="flex items-center justify-between text-xs"
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.1 + 0.5 }}
+                >
+                  <div className="flex items-center space-x-2">
+                    <div
+                      className="w-2 h-2 rounded-full"
+                      style={{ backgroundColor: chartData.currentMetric === 'transactions' ? item.color : '#94A3B8' }}
+                    />
+                    <span className="text-gray-600">{item.name}</span>
+                  </div>
+                  <span className="font-semibold text-gray-700">{item.value}%</span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* KPI Cards */}
+          <div className="bg-orange-50 rounded-xl p-4 border border-orange-100">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center space-x-2">
+                <DollarSign className="w-4 h-4 text-orange-600" />
+                <span className="text-sm font-semibold text-orange-800">Revenue KPIs</span>
+              </div>
+              <motion.div
+                className="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-full"
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                LIVE
+              </motion.div>
+            </div>
+            
+            <div className="space-y-4">
+              {[
+                { label: 'Monthly Revenue', value: '$55,000', change: '+12%', icon: TrendingUp },
+                { label: 'Average Transaction', value: '$42', change: '+8%', icon: CreditCardIcon },
+                { label: 'Active Sessions', value: '1,245', change: '+15%', icon: Activity }
+              ].map((kpi, index) => (
+                <motion.div
+                  key={kpi.label}
+                  className="flex items-center justify-between p-3 bg-white rounded-lg"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ scale: 1.02 }}
+                >
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                      <kpi.icon className="w-4 h-4 text-orange-600" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-semibold text-gray-800">{kpi.value}</div>
+                      <div className="text-xs text-gray-500">{kpi.label}</div>
+                    </div>
+                  </div>
+                  <motion.div
+                    className="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded-full"
+                    animate={{ scale: [1, 1.1, 1] }}
+                    transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}
+                  >
+                    {kpi.change}
+                  </motion.div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Real-time Activity Feed */}
+          <div className="bg-teal-50 rounded-xl p-4 border border-teal-100">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center space-x-2">
+                <Activity className="w-4 h-4 text-teal-600" />
+                <span className="text-sm font-semibold text-teal-800">Live Activity</span>
+              </div>
+              <motion.div
+                className="w-2 h-2 bg-green-500 rounded-full"
+                animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
+                transition={{ duration: 1, repeat: Infinity }}
+              />
+            </div>
+            
+            <div className="space-y-3">
+              {[
+                { time: '2s ago', action: 'New parking session', location: 'Zone A-12' },
+                { time: '15s ago', action: 'Payment processed', location: 'Zone B-07' },
+                { time: '32s ago', action: 'Session extended', location: 'Zone C-15' },
+                { time: '1m ago', action: 'Monthly pass renewed', location: 'Premium Zone' }
+              ].map((activity, index) => (
+                <motion.div
+                  key={index}
+                  className="flex items-center space-x-3 p-2 bg-white rounded-lg"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <div className="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center">
+                    <Car className="w-4 h-4 text-teal-600" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="text-sm font-medium text-gray-800">{activity.action}</div>
+                    <div className="text-xs text-gray-500">{activity.location}</div>
+                  </div>
+                  <div className="text-xs text-teal-600 font-medium">{activity.time}</div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Performance Metrics */}
+          <div className="bg-slate-50 rounded-xl p-4 border border-slate-100">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center space-x-2">
+                <Target className="w-4 h-4 text-slate-600" />
+                <span className="text-sm font-semibold text-slate-800">Performance</span>
+              </div>
+              <motion.div
+                className="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded-full"
+                animate={{ rotate: [0, 360] }}
+                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+              >
+                SYNC
+              </motion.div>
+            </div>
+            
+            <div className="space-y-4">
+              {[
+                { label: 'System Uptime', value: 99.9, color: 'green' },
+                { label: 'Response Time', value: 87, color: 'blue' },
+                { label: 'Error Rate', value: 25, color: 'red' },
+                { label: 'Satisfaction', value: 94, color: 'purple' }
+              ].map((metric, index) => (
+                <motion.div
+                  key={metric.label}
+                  className="space-y-2"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600">{metric.label}</span>
+                    <span className="text-sm font-semibold text-gray-800">{metric.value}%</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <motion.div
+                      className={`h-2 rounded-full ${
+                        metric.color === 'green' ? 'bg-green-500' :
+                        metric.color === 'blue' ? 'bg-blue-500' :
+                        metric.color === 'red' ? 'bg-red-500' :
+                        'bg-purple-500'
+                      }`}
+                      initial={{ width: 0 }}
+                      animate={{ width: `${metric.value}%` }}
+                      transition={{ duration: 1, delay: index * 0.2 + 0.5 }}
+                    />
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-6 text-center">
+          <p className="text-xs text-gray-400">
+            Data visualizations automatically cycle through different metrics and states every 6 seconds
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
