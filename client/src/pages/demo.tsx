@@ -3492,59 +3492,74 @@ export default function AutoAnimationDemo() {
           Parkin Autopay Experience
         </motion.h2>
         
-        <div className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-xl p-4 md:p-8 mb-8 overflow-hidden shadow-2xl max-w-xl mx-auto">
-          {/* Ambient Lighting Effects */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#005060]/10 via-transparent to-[#00DAB2]/10 rounded-xl"></div>
+        <div className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-2xl p-4 md:p-8 mb-8 overflow-hidden shadow-2xl max-w-xl mx-auto border border-gray-700/50">
+          {/* Enhanced Background Pattern */}
+          <div className="absolute inset-0 bg-gradient-to-br from-[#005060]/20 via-transparent to-[#00DAB2]/20 rounded-2xl"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent rounded-2xl"></div>
+          
+          {/* Subtle Grid Pattern */}
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute inset-0" style={{
+              backgroundImage: `linear-gradient(rgba(0, 218, 178, 0.1) 1px, transparent 1px),
+                               linear-gradient(90deg, rgba(0, 218, 178, 0.1) 1px, transparent 1px)`,
+              backgroundSize: '20px 20px'
+            }}></div>
+          </div>
+          
+          {/* Premium Road Surface */}
+          <div className="absolute bottom-0 left-0 right-0 h-3/4 bg-gradient-to-t from-gray-600 via-gray-500 to-gray-400 rounded-b-2xl">
+            {/* Road Texture */}
+            <div className="absolute inset-0 bg-gradient-to-r from-gray-600/50 via-gray-500/30 to-gray-600/50"></div>
+            
+            {/* Center Road Lines */}
+            <motion.div 
+              className="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent transform -translate-y-1/2"
+              animate={{ 
+                opacity: [0.6, 1, 0.6],
+                boxShadow: [
+                  "0 0 5px rgba(255, 193, 7, 0.3)",
+                  "0 0 15px rgba(255, 193, 7, 0.6)",
+                  "0 0 5px rgba(255, 193, 7, 0.3)"
+                ]
+              }}
+              transition={{ duration: 3, repeat: Infinity }}
+            />
+            
+            {/* Side Road Markings */}
+            <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-white/40 transform -translate-y-1/2"></div>
+          </div>
           
           {/* Car Park Entrance Scene */}
-          <div className="relative h-48 md:h-64 flex items-center justify-center w-full">
-            {/* Premium Road Background */}
-            <div className="absolute inset-0 bg-gradient-to-r from-gray-600 via-gray-500 to-gray-600 rounded-lg shadow-inner">
-              {/* Animated Road Lines */}
-              <motion.div 
-                className="absolute top-1/2 left-0 right-0 h-1 bg-yellow-400 transform -translate-y-1/2 shadow-lg"
-                animate={{ 
-                  boxShadow: [
-                    "0 0 10px rgba(255, 193, 7, 0.3)",
-                    "0 0 20px rgba(255, 193, 7, 0.6)",
-                    "0 0 10px rgba(255, 193, 7, 0.3)"
-                  ]
-                }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-              <motion.div 
-                className="absolute top-1/2 left-0 right-0 h-0.5 bg-white transform -translate-y-1/2"
-                animate={{ opacity: [0.6, 1, 0.6] }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-              />
-            </div>
+          <div className="relative h-48 md:h-64 flex items-center justify-center w-full z-10">
             
-            {/* Simplified Vehicle Animation - Entry */}
+            {/* Enhanced Premium Vehicle Animation */}
             <motion.div
               className="relative z-10"
-              initial={{ x: -200, opacity: 0 }}
+              initial={{ x: -250, opacity: 0 }}
               animate={{ 
-                x: [-200, -40, 60, -200],
-                opacity: [0, 1, 1, 0]
+                x: [-250, -60, 40, 120, -250],
+                opacity: [0, 1, 1, 1, 0]
               }}
               transition={{ 
-                duration: 8, 
-                ease: "easeInOut",
+                duration: 12, 
+                ease: [0.25, 0.1, 0.25, 1],
                 repeat: Infinity,
-                repeatDelay: 4
+                repeatDelay: 3
               }}
             >
-              {/* SVG Vehicle Container */}
+              {/* Premium SVG Vehicle Container */}
               <motion.div
-                className="relative w-20 h-12 md:w-32 md:h-16"
+                className="relative w-24 h-14 md:w-32 md:h-16"
                 animate={{
                   filter: [
-                    "drop-shadow(0 4px 20px rgba(0, 80, 96, 0.3))",
-                    "drop-shadow(0 6px 30px rgba(0, 80, 96, 0.5))",
-                    "drop-shadow(0 4px 20px rgba(0, 80, 96, 0.3))"
-                  ]
+                    "drop-shadow(0 6px 25px rgba(0, 80, 96, 0.4))",
+                    "drop-shadow(0 10px 40px rgba(0, 80, 96, 0.6))",
+                    "drop-shadow(0 6px 25px rgba(0, 80, 96, 0.4))"
+                  ],
+                  scale: [1, 1.02, 1],
+                  rotateY: [0, 1, 0]
                 }}
-                transition={{ duration: 2, repeat: Infinity }}
+                transition={{ duration: 3, repeat: Infinity }}
               >
                 {/* SVG Vehicle */}
                 <svg 
@@ -3600,95 +3615,133 @@ export default function AutoAnimationDemo() {
               </motion.div>
             </motion.div>
             
-            {/* Camera Pole System */}
-            <div className="absolute right-6 md:right-8 top-0 bottom-0 flex flex-col items-center">
-              {/* Pole */}
-              <div className="w-2 h-full bg-gradient-to-t from-gray-700 via-gray-600 to-gray-500 shadow-lg relative">
-                {/* Pole Base */}
-                <div className="absolute -bottom-1 -left-2 w-6 h-4 bg-gray-800 rounded-b-lg shadow-md"></div>
-                
-                {/* Camera Mount at top */}
+            {/* Centered Premium Camera */}
+            <motion.div
+              className="absolute top-4 left-1/2 transform -translate-x-1/2 w-16 h-12 md:w-20 md:h-14 bg-gradient-to-br from-[#005060] via-[#004855] to-[#003a45] rounded-xl shadow-2xl border border-[#006b7a]/30 z-20"
+              animate={{ 
+                scale: [1, 1.05, 1],
+                rotateY: [0, 2, 0],
+                boxShadow: [
+                  "0 4px 20px rgba(0, 80, 96, 0.4)",
+                  "0 8px 40px rgba(0, 218, 178, 0.7)",
+                  "0 4px 20px rgba(0, 80, 96, 0.4)"
+                ]
+              }}
+              transition={{ duration: 1.5, delay: 1.5, repeat: Infinity, repeatDelay: 10 }}
+            >
+              {/* Premium Camera Lens */}
+              <div className="absolute top-3 left-1/2 transform -translate-x-1/2 w-7 h-7 md:w-8 md:h-8 bg-gradient-to-br from-[#00DAB2] via-[#00c2a8] to-[#005060] rounded-full shadow-xl">
+                <div className="absolute inset-1 bg-gradient-to-br from-[#005060] to-[#003a45] rounded-full"></div>
+                <div className="absolute inset-2 bg-[#001a1f] rounded-full"></div>
+                <motion.div 
+                  className="absolute top-1 left-1 w-2 h-2 bg-white rounded-full opacity-80"
+                  animate={{ opacity: [0.5, 1, 0.5] }}
+                  transition={{ duration: 3, repeat: Infinity }}
+                />
+              </div>
+              
+              {/* Enhanced Status LEDs */}
+              <div className="absolute top-1 right-1 flex space-x-1">
                 <motion.div
-                  className="absolute -top-2 -left-4 w-10 h-8 md:w-12 md:h-10 bg-gradient-to-br from-[#005060] to-[#003a45] rounded-lg shadow-lg"
-                  animate={{ 
-                    scale: [1, 1.05, 1],
+                  className="w-1.5 h-1.5 rounded-full"
+                  animate={{
+                    backgroundColor: ["#ef4444", "#00DAB2", "#ef4444"],
                     boxShadow: [
-                      "0 2px 10px rgba(0, 80, 96, 0.3)",
-                      "0 4px 20px rgba(0, 218, 178, 0.6)",
-                      "0 2px 10px rgba(0, 80, 96, 0.3)"
+                      "0 0 4px #ef4444",
+                      "0 0 8px #00DAB2",
+                      "0 0 4px #ef4444"
                     ]
                   }}
-                  transition={{ duration: 1, delay: 1.5, repeat: Infinity, repeatDelay: 10 }}
-                >
-                  {/* Camera Lens */}
-                  <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-4 h-4 md:w-5 md:h-5 bg-gradient-to-br from-[#00DAB2] to-[#005060] rounded-full shadow-lg">
-                    <div className="absolute inset-1 bg-[#005060] rounded-full"></div>
-                    <div className="absolute top-0.5 left-0.5 w-1.5 h-1.5 bg-white rounded-full opacity-70"></div>
-                  </div>
-                  
-                  {/* Status LED */}
-                  <motion.div
-                    className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full"
-                    animate={{
-                      backgroundColor: ["#ef4444", "#00DAB2", "#ef4444"],
-                      boxShadow: [
-                        "0 0 3px #ef4444",
-                        "0 0 6px #00DAB2",
-                        "0 0 3px #ef4444"
-                      ]
-                    }}
-                    transition={{ duration: 2, delay: 1.5, repeat: Infinity, repeatDelay: 10 }}
-                  />
-                  
-                  {/* Brand Label */}
-                  <div className="absolute bottom-0.5 left-1/2 transform -translate-x-1/2 text-[6px] text-[#00DAB2] font-bold">
-                    PARKIN
-                  </div>
-                </motion.div>
+                  transition={{ duration: 2, delay: 1.5, repeat: Infinity, repeatDelay: 10 }}
+                />
+                <div className="w-1 h-1 bg-blue-400 rounded-full animate-pulse"></div>
               </div>
-            </div>
+              
+              {/* Premium Brand Label */}
+              <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 text-[8px] text-[#00DAB2] font-bold tracking-wider">
+                PARKIN
+              </div>
+            </motion.div>
             
           </div>
-          
         </div>
         
-        {/* Entry Detection Notification - Outside container */}
-        <motion.div
-          className="absolute top-8 left-8 bg-white rounded-lg p-3 shadow-lg border-l-4 border-[#00DAB2] z-20"
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: [0, 1, 1, 0] }}
-          transition={{ delay: 1.8, duration: 3, repeat: Infinity, repeatDelay: 8 }}
+        {/* Notifications Container */}
+        <div className="relative overflow-visible mx-auto max-w-xl">
+          {/* Enhanced Entry Detection Notification - Above Container */}
+          <motion.div
+            className="absolute -top-20 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-white to-gray-50 rounded-xl p-3 shadow-2xl border border-[#00DAB2] z-40 backdrop-blur-sm w-[240px] max-w-[90vw]"
+          initial={{ opacity: 0, y: -20, scale: 0.9 }}
+          animate={{ 
+            opacity: [0, 1, 1, 0],
+            y: [-20, 0, 0, -20],
+            scale: [0.9, 1, 1, 0.9]
+          }}
+          transition={{ delay: 1.8, duration: 4, repeat: Infinity, repeatDelay: 8 }}
         >
-          <div className="flex items-center space-x-2 mb-1">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-sm font-semibold text-[#005060]">Vehicle Detected</span>
+          <div className="flex items-center justify-center space-x-3 mb-2">
+            <motion.div 
+              className="w-3 h-3 bg-green-500 rounded-full shadow-lg"
+              animate={{ 
+                boxShadow: [
+                  "0 0 5px rgba(34, 197, 94, 0.3)",
+                  "0 0 15px rgba(34, 197, 94, 0.7)",
+                  "0 0 5px rgba(34, 197, 94, 0.3)"
+                ]
+              }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            />
+            <span className="text-sm font-bold text-[#005060]">Vehicle Detected</span>
           </div>
-          <div className="text-xs text-gray-600">License: A-12345</div>
-          <div className="text-xs text-gray-600">Entry: 10:05 AM</div>
+          <div className="text-center space-y-1 text-xs text-gray-700">
+            <div className="font-medium">License: A-12345</div>
+            <div>Entry: 10:05 AM</div>
+          </div>
         </motion.div>
         
-        {/* Exit Detection & Payment Notification - Outside container */}
-        <motion.div
-          className="absolute top-32 right-8 bg-white rounded-lg p-3 shadow-lg border-l-4 border-[#005060] min-w-[200px] z-20"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: [0, 1, 1, 0] }}
-          transition={{ delay: 6, duration: 3, repeat: Infinity, repeatDelay: 8 }}
-        >
-          <div className="flex items-center space-x-2 mb-2">
-            <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-            <span className="text-sm font-semibold text-[#005060]">Vehicle Exit</span>
-          </div>
-          <div className="space-y-1 text-xs text-gray-600">
-            <div>License: A-12345</div>
-            <div>Exit: 10:35 AM</div>
-            <div>Duration: 30 minutes</div>
-            <div className="flex justify-between">
-              <span>Amount:</span>
-              <span className="font-semibold text-[#005060]">AED 15.00</span>
+          {/* Enhanced Exit Detection & Payment Notification - Above Container */}
+          <motion.div
+            className="absolute -top-28 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-white to-gray-50 rounded-xl p-3 shadow-2xl border border-[#005060] w-[280px] max-w-[90vw] z-40 backdrop-blur-sm"
+            initial={{ opacity: 0, y: -20, scale: 0.9 }}
+            animate={{ 
+              opacity: [0, 1, 1, 0],
+              y: [-20, 0, 0, -20],
+              scale: [0.9, 1, 1, 0.9]
+            }}
+            transition={{ delay: 6, duration: 4, repeat: Infinity, repeatDelay: 8 }}
+          >
+            <div className="flex items-center justify-center space-x-3 mb-3">
+              <motion.div 
+                className="w-3 h-3 bg-red-500 rounded-full shadow-lg"
+                animate={{ 
+                  boxShadow: [
+                    "0 0 5px rgba(239, 68, 68, 0.3)",
+                    "0 0 15px rgba(239, 68, 68, 0.7)",
+                    "0 0 5px rgba(239, 68, 68, 0.3)"
+                  ]
+                }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+              />
+              <span className="text-sm font-bold text-[#005060]">Vehicle Exit</span>
             </div>
-            <div className="text-green-600 font-semibold">✓ Payment Complete</div>
-          </div>
-        </motion.div>
+            <div className="text-center space-y-2 text-xs text-gray-700">
+              <div className="font-medium">License: A-12345</div>
+              <div>Exit: 10:35 AM • Duration: 30 minutes</div>
+              <div className="flex justify-center items-center space-x-2 pt-2 border-t border-gray-200">
+                <span>Amount:</span>
+                <span className="font-bold text-[#005060] text-sm">AED 15.00</span>
+              </div>
+              <motion.div 
+                className="text-green-600 font-bold flex items-center justify-center space-x-1"
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                <span>✓</span>
+                <span>Payment Complete</span>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
         
         {/* Feature Steps */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
