@@ -1658,7 +1658,7 @@ export default function AutoAnimationDemo() {
                   <motion.div
                     className="absolute top-1 bottom-1 bg-primary-400 rounded-full shadow-lg"
                     animate={{
-                      x: activeTab * 100 / 3 + '%',
+                      left: `${activeTab * 33.333}%`,
                       width: '33.333%'
                     }}
                     transition={{
@@ -1746,7 +1746,7 @@ export default function AutoAnimationDemo() {
                     <motion.div
                       className="absolute top-0.5 bottom-0.5 bg-primary-400 rounded-full shadow-sm"
                       animate={{
-                        x: tabGroupStates.group1 * 33.333 + '%',
+                        left: `${tabGroupStates.group1 * 33.333}%`,
                         width: '33.333%'
                       }}
                       transition={{
@@ -1781,7 +1781,7 @@ export default function AutoAnimationDemo() {
                     <motion.div
                       className="absolute top-0.5 bottom-0.5 bg-primary-400 rounded-full shadow-sm"
                       animate={{
-                        x: tabGroupStates.group2 * 33.333 + '%',
+                        left: `${tabGroupStates.group2 * 33.333}%`,
                         width: '33.333%'
                       }}
                       transition={{
