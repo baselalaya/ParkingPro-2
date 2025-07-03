@@ -3602,120 +3602,138 @@ export default function AutoAnimationDemo() {
             </motion.div>
           </div>
 
-          {/* Enhanced Bar Chart Container */}
-          <div className="relative h-96 mb-8 bg-gradient-to-t from-gray-50/50 to-transparent rounded-xl p-6 pt-16">
-            <div className="flex items-end justify-center h-full space-x-10">
-              {chartData.walletData.map((item, index) => (
-                <motion.div 
-                  key={item.month} 
-                  className="flex flex-col items-center space-y-3 group"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 + 0.8 }}
-                  whileHover={{ scale: 1.05 }}
-                >
-                  {/* Spent Amount Bar */}
-                  <div className="relative">
-                    <motion.div
-                      className="w-16 bg-gradient-to-t from-red-500 to-red-600 rounded-t-lg shadow-lg relative overflow-hidden flex flex-col justify-center items-center"
-                      initial={{ height: 0 }}
-                      animate={{ height: `${(item.spent / 80) * 140}px` }}
-                      transition={{ duration: 1.2, delay: index * 0.15, ease: "easeOut" }}
-                      whileHover={{ 
-                        background: "linear-gradient(to top, #ef4444, #dc2626)",
-                        scale: 1.05 
-                      }}
-                    >
-                      {/* Shimmer effect */}
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"
-                        initial={{ x: "-100%" }}
-                        animate={{ x: "100%" }}
-                        transition={{ 
-                          duration: 2, 
-                          delay: index * 0.15 + 1,
-                          ease: "easeInOut"
-                        }}
-                      />
-                      
-                      {/* Amount inside bar */}
-                      <motion.div
-                        className="text-white font-bold text-sm transform -rotate-90 whitespace-nowrap"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.15 + 1.5 }}
-                      >
-                        <div className="text-xs opacity-80">AED</div>
-                        <div className="text-sm">{item.spent}</div>
-                      </motion.div>
-                      
-                      {/* Glowing dot at top */}
-                      <motion.div
-                        className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-white rounded-full shadow-lg"
-                        initial={{ opacity: 0, scale: 0 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.15 + 1.8 }}
-                      />
-                    </motion.div>
-                  </div>
-
-                  {/* Topup Amount Bar */}
-                  <div className="relative">
-                    <motion.div
-                      className="w-16 bg-gradient-to-t from-[#00DAB2] to-[#00b89c] rounded-t-lg shadow-lg relative overflow-hidden flex flex-col justify-center items-center"
-                      initial={{ height: 0 }}
-                      animate={{ height: `${(item.topup / 100) * 140}px` }}
-                      transition={{ duration: 1.2, delay: index * 0.15 + 0.3, ease: "easeOut" }}
-                      whileHover={{ 
-                        background: "linear-gradient(to top, #00e6c7, #00c9a8)",
-                        scale: 1.05 
-                      }}
-                    >
-                      {/* Shimmer effect */}
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"
-                        initial={{ x: "-100%" }}
-                        animate={{ x: "100%" }}
-                        transition={{ 
-                          duration: 2, 
-                          delay: index * 0.15 + 1.3,
-                          ease: "easeInOut"
-                        }}
-                      />
-                      
-                      {/* Amount inside bar */}
-                      <motion.div
-                        className="text-white font-bold text-sm transform -rotate-90 whitespace-nowrap"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.15 + 1.8 }}
-                      >
-                        <div className="text-xs opacity-80">AED</div>
-                        <div className="text-sm">{item.topup}</div>
-                      </motion.div>
-                      
-                      {/* Glowing dot at top */}
-                      <motion.div
-                        className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-white rounded-full shadow-lg"
-                        initial={{ opacity: 0, scale: 0 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.15 + 2.1 }}
-                      />
-                    </motion.div>
-                  </div>
-
-                  {/* Month Label */}
-                  <motion.span 
-                    className="text-sm font-semibold text-gray-700 mt-2"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: index * 0.15 + 1.7 }}
-                    whileHover={{ scale: 1.1, color: "#005060" }}
+          {/* Circular Progress Chart */}
+          <div className="relative h-[500px] mb-8 bg-gradient-to-br from-gray-50/50 to-transparent rounded-2xl p-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 h-full">
+              {chartData.walletData.map((item, index) => {
+                const maxValue = Math.max(...chartData.walletData.map(d => Math.max(d.spent, d.topup)));
+                const spentPercentage = (item.spent / maxValue) * 100;
+                const topupPercentage = (item.topup / maxValue) * 100;
+                const radius = 45;
+                const circumference = 2 * Math.PI * radius;
+                const spentOffset = circumference - (spentPercentage / 100) * circumference;
+                const topupOffset = circumference - (topupPercentage / 100) * circumference;
+                
+                return (
+                  <motion.div
+                    key={item.month}
+                    className="flex flex-col items-center justify-center relative"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: index * 0.2 + 0.5 }}
+                    whileHover={{ scale: 1.05 }}
                   >
-                    {item.month}
-                  </motion.span>
-                </motion.div>
-              ))}
+                    {/* Circular Chart */}
+                    <div className="relative w-32 h-32 mb-4">
+                      <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                        {/* Background Circle */}
+                        <circle
+                          cx="50"
+                          cy="50"
+                          r={radius}
+                          fill="none"
+                          stroke="rgb(243 244 246)"
+                          strokeWidth="6"
+                        />
+                        
+                        {/* Spent Amount Circle (Outer) */}
+                        <motion.circle
+                          cx="50"
+                          cy="50"
+                          r={radius}
+                          fill="none"
+                          stroke="url(#redGradient)"
+                          strokeWidth="6"
+                          strokeLinecap="round"
+                          strokeDasharray={circumference}
+                          strokeDashoffset={circumference}
+                          animate={{ strokeDashoffset: spentOffset }}
+                          transition={{ duration: 1.5, delay: index * 0.2 + 0.8, ease: "easeOut" }}
+                        />
+                        
+                        {/* Topup Amount Circle (Inner) */}
+                        <motion.circle
+                          cx="50"
+                          cy="50"
+                          r={radius - 10}
+                          fill="none"
+                          stroke="url(#tealGradient)"
+                          strokeWidth="4"
+                          strokeLinecap="round"
+                          strokeDasharray={circumference - 10 * 2 * Math.PI}
+                          strokeDashoffset={circumference - 10 * 2 * Math.PI}
+                          animate={{ strokeDashoffset: (circumference - 10 * 2 * Math.PI) - (topupPercentage / 100) * (circumference - 10 * 2 * Math.PI) }}
+                          transition={{ duration: 1.5, delay: index * 0.2 + 1.1, ease: "easeOut" }}
+                        />
+                        
+                        {/* Gradients */}
+                        <defs>
+                          <linearGradient id="redGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#ef4444" />
+                            <stop offset="100%" stopColor="#dc2626" />
+                          </linearGradient>
+                          <linearGradient id="tealGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#00DAB2" />
+                            <stop offset="100%" stopColor="#00b89c" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                      
+                      {/* Center Values */}
+                      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                        <motion.div
+                          className="text-sm font-bold text-gray-800"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: index * 0.2 + 1.5 }}
+                        >
+                          {item.month}
+                        </motion.div>
+                        <motion.div
+                          className="text-xs font-medium text-gray-500"
+                          initial={{ opacity: 0, y: 3 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: index * 0.2 + 1.8 }}
+                        >
+                          Balance
+                        </motion.div>
+                        <motion.div
+                          className={`text-sm font-bold ${item.topup - item.spent >= 0 ? 'text-green-600' : 'text-red-600'}`}
+                          initial={{ opacity: 0, y: 3 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: index * 0.2 + 2.1 }}
+                        >
+                          {item.topup - item.spent >= 0 ? '+' : ''}{item.topup - item.spent}
+                        </motion.div>
+                      </div>
+                    </div>
+                    
+                    {/* Detailed Info Card */}
+                    <motion.div
+                      className="bg-white rounded-xl p-4 shadow-lg border border-gray-100 min-w-[120px]"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.2 + 2.4 }}
+                      whileHover={{ y: -2, shadow: "0 10px 25px -5px rgba(0,0,0,0.1)" }}
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center">
+                          <div className="w-3 h-3 bg-gradient-to-r from-red-500 to-red-600 rounded-full mr-2"></div>
+                          <span className="text-xs font-medium text-gray-600">Spent</span>
+                        </div>
+                        <span className="text-sm font-bold text-red-700">AED {item.spent}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center">
+                          <div className="w-3 h-3 bg-gradient-to-r from-[#00DAB2] to-[#00b89c] rounded-full mr-2"></div>
+                          <span className="text-xs font-medium text-gray-600">Topup</span>
+                        </div>
+                        <span className="text-sm font-bold text-teal-700">AED {item.topup}</span>
+                      </div>
+                    </motion.div>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
 
