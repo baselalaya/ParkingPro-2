@@ -233,6 +233,636 @@ export default function MicroAnimations() {
     setTimeout(() => setIsReservingSpot(false), 4000);
   };
 
+  // Generate specific Lottie animations based on the selected animation type
+  const generateLottieAnimation = (animationName: string) => {
+    const baseAnimation = {
+      v: "5.7.4",
+      fr: 60,
+      ip: 0,
+      op: 120,
+      w: 200,
+      h: 200,
+      nm: `Parkin ${animationName}`,
+      ddd: 0,
+      assets: []
+    };
+
+    switch (animationName) {
+      case 'Like Button':
+        return {
+          ...baseAnimation,
+          layers: [
+            {
+              ddd: 0,
+              ind: 1,
+              ty: 4,
+              nm: "Heart",
+              sr: 1,
+              ks: {
+                o: { a: 0, k: 100, ix: 11 },
+                r: { a: 0, k: 0, ix: 10 },
+                p: { a: 0, k: [100, 100, 0], ix: 2 },
+                a: { a: 0, k: [0, 0, 0], ix: 1 },
+                s: { 
+                  a: 1, 
+                  k: [
+                    { i: { x: [0.833], y: [0.833] }, o: { x: [0.167], y: [0.167] }, t: 0, s: [80, 80, 100] },
+                    { i: { x: [0.833], y: [0.833] }, o: { x: [0.167], y: [0.167] }, t: 15, s: [120, 120, 100] },
+                    { t: 30, s: [100, 100, 100] }
+                  ], 
+                  ix: 6 
+                }
+              },
+              ao: 0,
+              shapes: [
+                {
+                  ty: "gr",
+                  it: [
+                    {
+                      ind: 0,
+                      ty: "sh",
+                      ks: {
+                        a: 0,
+                        k: {
+                          i: [[0,0],[-5.5,-5.5],[0,-7.5],[5.5,-5.5],[0,0],[5.5,-5.5],[0,-7.5],[-5.5,-5.5]],
+                          o: [[5.5,-5.5],[0,-7.5],[-5.5,-5.5],[0,0],[-5.5,-5.5],[0,-7.5],[5.5,-5.5],[0,0]],
+                          v: [[0,15],[10,5],[10,-10],[0,-20],[-10,-10],[-10,5],[0,15],[0,15]],
+                          c: true
+                        },
+                        ix: 2
+                      },
+                      nm: "Heart Path"
+                    },
+                    {
+                      ty: "fl",
+                      c: { 
+                        a: 1,
+                        k: [
+                          { t: 0, s: [0.8, 0.8, 0.8, 1] },
+                          { t: 15, s: [0.9, 0.2, 0.3, 1] },
+                          { t: 30, s: [0.9, 0.2, 0.3, 1] }
+                        ],
+                        ix: 4 
+                      },
+                      o: { a: 0, k: 100, ix: 5 },
+                      nm: "Heart Fill"
+                    },
+                    {
+                      ty: "tr",
+                      p: { a: 0, k: [0, 0], ix: 2 },
+                      a: { a: 0, k: [0, 0], ix: 1 },
+                      s: { a: 0, k: [100, 100], ix: 3 },
+                      r: { a: 0, k: 0, ix: 6 },
+                      o: { a: 0, k: 100, ix: 7 }
+                    }
+                  ],
+                  nm: "Heart Group"
+                }
+              ],
+              ip: 0,
+              op: 120,
+              st: 0,
+              bm: 0
+            }
+          ]
+        };
+
+      case 'Loading Button':
+        return {
+          ...baseAnimation,
+          layers: [
+            {
+              ddd: 0,
+              ind: 1,
+              ty: 4,
+              nm: "Spinner",
+              sr: 1,
+              ks: {
+                o: { a: 0, k: 100, ix: 11 },
+                r: { 
+                  a: 1,
+                  k: [
+                    { t: 0, s: [0] },
+                    { t: 120, s: [360] }
+                  ],
+                  ix: 10 
+                },
+                p: { a: 0, k: [100, 100, 0], ix: 2 },
+                a: { a: 0, k: [0, 0, 0], ix: 1 },
+                s: { a: 0, k: [100, 100, 100], ix: 6 }
+              },
+              ao: 0,
+              shapes: [
+                {
+                  ty: "gr",
+                  it: [
+                    {
+                      ty: "el",
+                      d: 1,
+                      s: { a: 0, k: [40, 40], ix: 2 },
+                      p: { a: 0, k: [0, 0], ix: 3 },
+                      nm: "Circle"
+                    },
+                    {
+                      ty: "st",
+                      c: { a: 0, k: [0, 0.314, 0.376, 1], ix: 3 },
+                      o: { a: 0, k: 100, ix: 4 },
+                      w: { a: 0, k: 4, ix: 5 },
+                      lc: 2,
+                      lj: 1,
+                      ml: 4,
+                      d: [{ n: "d", nm: "dash", v: { a: 0, k: 10, ix: 1 } }, { n: "g", nm: "gap", v: { a: 0, k: 10, ix: 2 } }],
+                      nm: "Stroke"
+                    },
+                    {
+                      ty: "tr",
+                      p: { a: 0, k: [0, 0], ix: 2 },
+                      a: { a: 0, k: [0, 0], ix: 1 },
+                      s: { a: 0, k: [100, 100], ix: 3 },
+                      r: { a: 0, k: 0, ix: 6 },
+                      o: { a: 0, k: 100, ix: 7 }
+                    }
+                  ],
+                  nm: "Spinner Group"
+                }
+              ],
+              ip: 0,
+              op: 120,
+              st: 0,
+              bm: 0
+            }
+          ]
+        };
+
+      case 'Star Rating':
+        return {
+          ...baseAnimation,
+          layers: [
+            {
+              ddd: 0,
+              ind: 1,
+              ty: 4,
+              nm: "Star",
+              sr: 1,
+              ks: {
+                o: { a: 0, k: 100, ix: 11 },
+                r: { 
+                  a: 1,
+                  k: [
+                    { t: 0, s: [0] },
+                    { t: 30, s: [15] },
+                    { t: 60, s: [0] }
+                  ],
+                  ix: 10 
+                },
+                p: { a: 0, k: [100, 100, 0], ix: 2 },
+                a: { a: 0, k: [0, 0, 0], ix: 1 },
+                s: { 
+                  a: 1,
+                  k: [
+                    { t: 0, s: [80, 80, 100] },
+                    { t: 20, s: [120, 120, 100] },
+                    { t: 40, s: [100, 100, 100] }
+                  ],
+                  ix: 6 
+                }
+              },
+              ao: 0,
+              shapes: [
+                {
+                  ty: "gr",
+                  it: [
+                    {
+                      ty: "sr",
+                      sy: 1,
+                      d: 1,
+                      pt: { a: 0, k: 5, ix: 3 },
+                      p: { a: 0, k: [0, 0], ix: 4 },
+                      r: { a: 0, k: 0, ix: 5 },
+                      ir: { a: 0, k: 10, ix: 6 },
+                      or: { a: 0, k: 20, ix: 7 },
+                      nm: "Star"
+                    },
+                    {
+                      ty: "fl",
+                      c: { a: 0, k: [1, 0.84, 0, 1], ix: 4 },
+                      o: { a: 0, k: 100, ix: 5 },
+                      nm: "Star Fill"
+                    },
+                    {
+                      ty: "tr",
+                      p: { a: 0, k: [0, 0], ix: 2 },
+                      a: { a: 0, k: [0, 0], ix: 1 },
+                      s: { a: 0, k: [100, 100], ix: 3 },
+                      r: { a: 0, k: 0, ix: 6 },
+                      o: { a: 0, k: 100, ix: 7 }
+                    }
+                  ],
+                  nm: "Star Group"
+                }
+              ],
+              ip: 0,
+              op: 120,
+              st: 0,
+              bm: 0
+            }
+          ]
+        };
+
+      case 'Toggle Switch':
+        return {
+          ...baseAnimation,
+          w: 120,
+          h: 60,
+          layers: [
+            {
+              ddd: 0,
+              ind: 1,
+              ty: 4,
+              nm: "Toggle Background",
+              sr: 1,
+              ks: {
+                o: { a: 0, k: 100, ix: 11 },
+                r: { a: 0, k: 0, ix: 10 },
+                p: { a: 0, k: [60, 30, 0], ix: 2 },
+                a: { a: 0, k: [0, 0, 0], ix: 1 },
+                s: { a: 0, k: [100, 100, 100], ix: 6 }
+              },
+              ao: 0,
+              shapes: [
+                {
+                  ty: "gr",
+                  it: [
+                    {
+                      ty: "rc",
+                      d: 1,
+                      s: { a: 0, k: [80, 40], ix: 2 },
+                      p: { a: 0, k: [0, 0], ix: 3 },
+                      r: { a: 0, k: 20, ix: 4 },
+                      nm: "Background"
+                    },
+                    {
+                      ty: "fl",
+                      c: { 
+                        a: 1,
+                        k: [
+                          { t: 0, s: [0.8, 0.8, 0.8, 1] },
+                          { t: 60, s: [0, 0.314, 0.376, 1] }
+                        ],
+                        ix: 4 
+                      },
+                      o: { a: 0, k: 100, ix: 5 },
+                      nm: "Background Fill"
+                    },
+                    {
+                      ty: "tr",
+                      p: { a: 0, k: [0, 0], ix: 2 },
+                      a: { a: 0, k: [0, 0], ix: 1 },
+                      s: { a: 0, k: [100, 100], ix: 3 },
+                      r: { a: 0, k: 0, ix: 6 },
+                      o: { a: 0, k: 100, ix: 7 }
+                    }
+                  ],
+                  nm: "Background Group"
+                }
+              ],
+              ip: 0,
+              op: 120,
+              st: 0,
+              bm: 0
+            },
+            {
+              ddd: 0,
+              ind: 2,
+              ty: 4,
+              nm: "Toggle Handle",
+              sr: 1,
+              ks: {
+                o: { a: 0, k: 100, ix: 11 },
+                r: { a: 0, k: 0, ix: 10 },
+                p: { 
+                  a: 1,
+                  k: [
+                    { t: 0, s: [40, 30, 0] },
+                    { t: 60, s: [80, 30, 0] }
+                  ],
+                  ix: 2 
+                },
+                a: { a: 0, k: [0, 0, 0], ix: 1 },
+                s: { a: 0, k: [100, 100, 100], ix: 6 }
+              },
+              ao: 0,
+              shapes: [
+                {
+                  ty: "gr",
+                  it: [
+                    {
+                      ty: "el",
+                      d: 1,
+                      s: { a: 0, k: [30, 30], ix: 2 },
+                      p: { a: 0, k: [0, 0], ix: 3 },
+                      nm: "Handle Circle"
+                    },
+                    {
+                      ty: "fl",
+                      c: { a: 0, k: [1, 1, 1, 1], ix: 4 },
+                      o: { a: 0, k: 100, ix: 5 },
+                      nm: "Handle Fill"
+                    },
+                    {
+                      ty: "tr",
+                      p: { a: 0, k: [0, 0], ix: 2 },
+                      a: { a: 0, k: [0, 0], ix: 1 },
+                      s: { a: 0, k: [100, 100], ix: 3 },
+                      r: { a: 0, k: 0, ix: 6 },
+                      o: { a: 0, k: 100, ix: 7 }
+                    }
+                  ],
+                  nm: "Handle Group"
+                }
+              ],
+              ip: 0,
+              op: 120,
+              st: 0,
+              bm: 0
+            }
+          ]
+        };
+
+      case 'Shopping Cart':
+        return {
+          ...baseAnimation,
+          layers: [
+            {
+              ddd: 0,
+              ind: 1,
+              ty: 4,
+              nm: "Cart Bounce",
+              sr: 1,
+              ks: {
+                o: { a: 0, k: 100, ix: 11 },
+                r: { a: 0, k: 0, ix: 10 },
+                p: { 
+                  a: 1,
+                  k: [
+                    { t: 0, s: [100, 100, 0] },
+                    { t: 15, s: [100, 85, 0] },
+                    { t: 30, s: [100, 100, 0] }
+                  ],
+                  ix: 2 
+                },
+                a: { a: 0, k: [0, 0, 0], ix: 1 },
+                s: { 
+                  a: 1,
+                  k: [
+                    { t: 0, s: [100, 100, 100] },
+                    { t: 15, s: [110, 90, 100] },
+                    { t: 30, s: [100, 100, 100] }
+                  ],
+                  ix: 6 
+                }
+              },
+              ao: 0,
+              shapes: [
+                {
+                  ty: "gr",
+                  it: [
+                    {
+                      ty: "rc",
+                      d: 1,
+                      s: { a: 0, k: [50, 40], ix: 2 },
+                      p: { a: 0, k: [0, 0], ix: 3 },
+                      r: { a: 0, k: 5, ix: 4 },
+                      nm: "Cart Body"
+                    },
+                    {
+                      ty: "fl",
+                      c: { a: 0, k: [0, 0.314, 0.376, 1], ix: 4 },
+                      o: { a: 0, k: 100, ix: 5 },
+                      nm: "Cart Fill"
+                    },
+                    {
+                      ty: "tr",
+                      p: { a: 0, k: [0, 0], ix: 2 },
+                      a: { a: 0, k: [0, 0], ix: 1 },
+                      s: { a: 0, k: [100, 100], ix: 3 },
+                      r: { a: 0, k: 0, ix: 6 },
+                      o: { a: 0, k: 100, ix: 7 }
+                    }
+                  ],
+                  nm: "Cart Group"
+                }
+              ],
+              ip: 0,
+              op: 120,
+              st: 0,
+              bm: 0
+            }
+          ]
+        };
+
+      case 'Download Progress':
+        return {
+          ...baseAnimation,
+          layers: [
+            {
+              ddd: 0,
+              ind: 1,
+              ty: 4,
+              nm: "Progress Bar",
+              sr: 1,
+              ks: {
+                o: { a: 0, k: 100, ix: 11 },
+                r: { a: 0, k: 0, ix: 10 },
+                p: { a: 0, k: [100, 100, 0], ix: 2 },
+                a: { a: 0, k: [0, 0, 0], ix: 1 },
+                s: { a: 0, k: [100, 100, 100], ix: 6 }
+              },
+              ao: 0,
+              shapes: [
+                {
+                  ty: "gr",
+                  it: [
+                    {
+                      ty: "rc",
+                      d: 1,
+                      s: { 
+                        a: 1,
+                        k: [
+                          { t: 0, s: [10, 20] },
+                          { t: 120, s: [80, 20] }
+                        ],
+                        ix: 2 
+                      },
+                      p: { a: 0, k: [0, 0], ix: 3 },
+                      r: { a: 0, k: 10, ix: 4 },
+                      nm: "Progress Fill"
+                    },
+                    {
+                      ty: "fl",
+                      c: { a: 0, k: [0, 0.855, 0.698, 1], ix: 4 },
+                      o: { a: 0, k: 100, ix: 5 },
+                      nm: "Progress Color"
+                    },
+                    {
+                      ty: "tr",
+                      p: { a: 0, k: [0, 0], ix: 2 },
+                      a: { a: 0, k: [0, 0], ix: 1 },
+                      s: { a: 0, k: [100, 100], ix: 3 },
+                      r: { a: 0, k: 0, ix: 6 },
+                      o: { a: 0, k: 100, ix: 7 }
+                    }
+                  ],
+                  nm: "Progress Group"
+                }
+              ],
+              ip: 0,
+              op: 120,
+              st: 0,
+              bm: 0
+            }
+          ]
+        };
+
+      case 'Counter':
+        return {
+          ...baseAnimation,
+          layers: [
+            {
+              ddd: 0,
+              ind: 1,
+              ty: 4,
+              nm: "Counter Pulse",
+              sr: 1,
+              ks: {
+                o: { a: 0, k: 100, ix: 11 },
+                r: { a: 0, k: 0, ix: 10 },
+                p: { a: 0, k: [100, 100, 0], ix: 2 },
+                a: { a: 0, k: [0, 0, 0], ix: 1 },
+                s: { 
+                  a: 1,
+                  k: [
+                    { t: 0, s: [100, 100, 100] },
+                    { t: 20, s: [120, 120, 100] },
+                    { t: 40, s: [100, 100, 100] },
+                    { t: 60, s: [120, 120, 100] },
+                    { t: 80, s: [100, 100, 100] }
+                  ],
+                  ix: 6 
+                }
+              },
+              ao: 0,
+              shapes: [
+                {
+                  ty: "gr",
+                  it: [
+                    {
+                      ty: "el",
+                      d: 1,
+                      s: { a: 0, k: [60, 60], ix: 2 },
+                      p: { a: 0, k: [0, 0], ix: 3 },
+                      nm: "Counter Circle"
+                    },
+                    {
+                      ty: "fl",
+                      c: { 
+                        a: 1,
+                        k: [
+                          { t: 0, s: [0, 0.314, 0.376, 1] },
+                          { t: 40, s: [0, 0.855, 0.698, 1] },
+                          { t: 80, s: [0, 0.314, 0.376, 1] }
+                        ],
+                        ix: 4 
+                      },
+                      o: { a: 0, k: 100, ix: 5 },
+                      nm: "Counter Fill"
+                    },
+                    {
+                      ty: "tr",
+                      p: { a: 0, k: [0, 0], ix: 2 },
+                      a: { a: 0, k: [0, 0], ix: 1 },
+                      s: { a: 0, k: [100, 100], ix: 3 },
+                      r: { a: 0, k: 0, ix: 6 },
+                      o: { a: 0, k: 100, ix: 7 }
+                    }
+                  ],
+                  nm: "Counter Group"
+                }
+              ],
+              ip: 0,
+              op: 120,
+              st: 0,
+              bm: 0
+            }
+          ]
+        };
+
+      default:
+        return {
+          ...baseAnimation,
+          layers: [
+            {
+              ddd: 0,
+              ind: 1,
+              ty: 4,
+              nm: "Generic Animation",
+              sr: 1,
+              ks: {
+                o: { a: 0, k: 100, ix: 11 },
+                r: { a: 0, k: 0, ix: 10 },
+                p: { a: 0, k: [100, 100, 0], ix: 2 },
+                a: { a: 0, k: [0, 0, 0], ix: 1 },
+                s: { 
+                  a: 1,
+                  k: [
+                    { t: 0, s: [80, 80, 100] },
+                    { t: 60, s: [120, 120, 100] },
+                    { t: 120, s: [80, 80, 100] }
+                  ],
+                  ix: 6 
+                }
+              },
+              ao: 0,
+              shapes: [
+                {
+                  ty: "gr",
+                  it: [
+                    {
+                      ty: "rc",
+                      d: 1,
+                      s: { a: 0, k: [60, 60], ix: 2 },
+                      p: { a: 0, k: [0, 0], ix: 3 },
+                      r: { a: 0, k: 15, ix: 4 },
+                      nm: "Rectangle"
+                    },
+                    {
+                      ty: "fl",
+                      c: { a: 0, k: [0, 0.314, 0.376, 1], ix: 4 },
+                      o: { a: 0, k: 100, ix: 5 },
+                      nm: "Fill"
+                    },
+                    {
+                      ty: "tr",
+                      p: { a: 0, k: [0, 0], ix: 2 },
+                      a: { a: 0, k: [0, 0], ix: 1 },
+                      s: { a: 0, k: [100, 100], ix: 3 },
+                      r: { a: 0, k: 0, ix: 6 },
+                      o: { a: 0, k: 100, ix: 7 }
+                    }
+                  ],
+                  nm: "Rectangle Group"
+                }
+              ],
+              ip: 0,
+              op: 120,
+              st: 0,
+              bm: 0
+            }
+          ]
+        };
+    }
+  };
+
   // Export animation as Lottie JSON
   const exportAnimationAsLottie = async (animationName: string) => {
     setIsExporting(true);
@@ -250,70 +880,8 @@ export default function MicroAnimations() {
         });
       }, 200);
 
-      // Create a mock Lottie animation data structure
-      const lottieData = {
-        v: "5.7.4",
-        fr: 30,
-        ip: 0,
-        op: 90,
-        w: 400,
-        h: 400,
-        nm: `Parkin ${animationName}`,
-        ddd: 0,
-        assets: [],
-        layers: [
-          {
-            ddd: 0,
-            ind: 1,
-            ty: 4,
-            nm: "Animation Layer",
-            sr: 1,
-            ks: {
-              o: { a: 0, k: 100, ix: 11 },
-              r: { a: 0, k: 0, ix: 10 },
-              p: { a: 0, k: [200, 200, 0], ix: 2 },
-              a: { a: 0, k: [0, 0, 0], ix: 1 },
-              s: { a: 0, k: [100, 100, 100], ix: 6 }
-            },
-            ao: 0,
-            shapes: [
-              {
-                ty: "gr",
-                it: [
-                  {
-                    ty: "rc",
-                    d: 1,
-                    s: { a: 0, k: [100, 100], ix: 2 },
-                    p: { a: 0, k: [0, 0], ix: 3 },
-                    r: { a: 0, k: 10, ix: 4 },
-                    nm: "Rectangle"
-                  },
-                  {
-                    ty: "fl",
-                    c: { a: 0, k: [0, 0.314, 0.376, 1], ix: 4 },
-                    o: { a: 0, k: 100, ix: 5 },
-                    nm: "Fill"
-                  },
-                  {
-                    ty: "tr",
-                    p: { a: 0, k: [0, 0], ix: 2 },
-                    a: { a: 0, k: [0, 0], ix: 1 },
-                    s: { a: 0, k: [100, 100], ix: 3 },
-                    r: { a: 0, k: 0, ix: 6 },
-                    o: { a: 0, k: 100, ix: 7 }
-                  }
-                ],
-                nm: "Rectangle Group"
-              }
-            ],
-            ip: 0,
-            op: 90,
-            st: 0,
-            bm: 0
-          }
-        ],
-        markers: []
-      };
+      // Generate the specific Lottie animation
+      const lottieData = generateLottieAnimation(animationName);
 
       // Simulate processing time
       await new Promise(resolve => setTimeout(resolve, 1000));
