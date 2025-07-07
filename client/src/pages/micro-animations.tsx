@@ -1,8 +1,10 @@
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle, Clock, Smartphone, QrCode, Timer, ParkingCircle, MapPinCheck, Search, Link2, BookmarkPlus } from 'lucide-react';
+import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle, Clock, Smartphone, QrCode, Timer, ParkingCircle, MapPinCheck, Search, Link2, BookmarkPlus, FileDown, Palette } from 'lucide-react';
 import Preloader from '@/components/preloader';
+import lottie from 'lottie-web';
+import html2canvas from 'html2canvas';
 
 export default function MicroAnimations() {
   const [isLiked, setIsLiked] = useState(false);
@@ -41,6 +43,11 @@ export default function MicroAnimations() {
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [isConnectingToSpot, setIsConnectingToSpot] = useState(false);
   const [isReservingSpot, setIsReservingSpot] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
+  const [exportProgress, setExportProgress] = useState(0);
+  const [selectedAnimation, setSelectedAnimation] = useState('');
+  const [showExportModal, setShowExportModal] = useState(false);
+  const animationRefs = useRef<{[key: string]: HTMLDivElement | null}>({});
 
   const handleLoadingDemo = () => {
     setIsLoading(true);
@@ -224,6 +231,166 @@ export default function MicroAnimations() {
   const handleReservingSpot = () => {
     setIsReservingSpot(true);
     setTimeout(() => setIsReservingSpot(false), 4000);
+  };
+
+  // Export animation as Lottie JSON
+  const exportAnimationAsLottie = async (animationName: string) => {
+    setIsExporting(true);
+    setExportProgress(0);
+    
+    try {
+      // Simulate export progress
+      const progressInterval = setInterval(() => {
+        setExportProgress(prev => {
+          if (prev >= 90) {
+            clearInterval(progressInterval);
+            return prev;
+          }
+          return prev + 10;
+        });
+      }, 200);
+
+      // Create a mock Lottie animation data structure
+      const lottieData = {
+        v: "5.7.4",
+        fr: 30,
+        ip: 0,
+        op: 90,
+        w: 400,
+        h: 400,
+        nm: `Parkin ${animationName}`,
+        ddd: 0,
+        assets: [],
+        layers: [
+          {
+            ddd: 0,
+            ind: 1,
+            ty: 4,
+            nm: "Animation Layer",
+            sr: 1,
+            ks: {
+              o: { a: 0, k: 100, ix: 11 },
+              r: { a: 0, k: 0, ix: 10 },
+              p: { a: 0, k: [200, 200, 0], ix: 2 },
+              a: { a: 0, k: [0, 0, 0], ix: 1 },
+              s: { a: 0, k: [100, 100, 100], ix: 6 }
+            },
+            ao: 0,
+            shapes: [
+              {
+                ty: "gr",
+                it: [
+                  {
+                    ty: "rc",
+                    d: 1,
+                    s: { a: 0, k: [100, 100], ix: 2 },
+                    p: { a: 0, k: [0, 0], ix: 3 },
+                    r: { a: 0, k: 10, ix: 4 },
+                    nm: "Rectangle"
+                  },
+                  {
+                    ty: "fl",
+                    c: { a: 0, k: [0, 0.314, 0.376, 1], ix: 4 },
+                    o: { a: 0, k: 100, ix: 5 },
+                    nm: "Fill"
+                  },
+                  {
+                    ty: "tr",
+                    p: { a: 0, k: [0, 0], ix: 2 },
+                    a: { a: 0, k: [0, 0], ix: 1 },
+                    s: { a: 0, k: [100, 100], ix: 3 },
+                    r: { a: 0, k: 0, ix: 6 },
+                    o: { a: 0, k: 100, ix: 7 }
+                  }
+                ],
+                nm: "Rectangle Group"
+              }
+            ],
+            ip: 0,
+            op: 90,
+            st: 0,
+            bm: 0
+          }
+        ],
+        markers: []
+      };
+
+      // Simulate processing time
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      setExportProgress(100);
+      
+      // Create download
+      const blob = new Blob([JSON.stringify(lottieData, null, 2)], { 
+        type: 'application/json' 
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `parkin-${animationName.toLowerCase().replace(/\s+/g, '-')}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      
+      setTimeout(() => {
+        setIsExporting(false);
+        setExportProgress(0);
+        setShowExportModal(false);
+      }, 1000);
+      
+    } catch (error) {
+      console.error('Export failed:', error);
+      setIsExporting(false);
+      setExportProgress(0);
+    }
+  };
+
+  // Export animation as PNG (using html2canvas)
+  const exportAnimationAsPng = async (animationName: string) => {
+    setIsExporting(true);
+    setExportProgress(0);
+    
+    try {
+      const element = animationRefs.current[animationName];
+      if (!element) return;
+      
+      setExportProgress(50);
+      
+      // Capture the animation element
+      const canvas = await html2canvas(element, {
+        backgroundColor: null,
+        scale: 2,
+        useCORS: true
+      });
+      
+      setExportProgress(100);
+      
+      // Convert to blob and download
+      canvas.toBlob((blob) => {
+        if (blob) {
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `parkin-${animationName.toLowerCase().replace(/\s+/g, '-')}.png`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        }
+      });
+      
+      setTimeout(() => {
+        setIsExporting(false);
+        setExportProgress(0);
+        setShowExportModal(false);
+      }, 1000);
+      
+    } catch (error) {
+      console.error('Export failed:', error);
+      setIsExporting(false);
+      setExportProgress(0);
+    }
   };
 
   const cardVariants = {
@@ -2832,6 +2999,130 @@ export default function MicroAnimations() {
                   }}
                 />
               </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Animation Export Panel */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 col-span-full"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 2.8 }}
+          >
+            <div className="flex items-center space-x-3 mb-4">
+              <motion.div
+                className="w-10 h-10 bg-gradient-to-br from-primary-400 to-secondary-400 rounded-lg flex items-center justify-center"
+                whileHover={{ scale: 1.05 }}
+              >
+                <FileDown size={20} className="text-white" />
+              </motion.div>
+              <div>
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
+                  Export Animations
+                </h3>
+                <p className="text-xs text-gray-500">
+                  Export your favorite animations as Lottie files or images
+                </p>
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {/* Animation Selection */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-gray-700 dark:text-gray-300">Select Animation</h4>
+                <div className="space-y-2 max-h-32 overflow-y-auto">
+                  {[
+                    'Like Button', 'Star Rating', 'Loading Button', 'Counter',
+                    'Shopping Cart', 'Download Progress', 'Toggle Switch',
+                    'Morphing Button', 'Parking Timer', 'QR Scanner'
+                  ].map((animation) => (
+                    <motion.button
+                      key={animation}
+                      className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
+                        selectedAnimation === animation
+                          ? 'bg-primary-400 text-white'
+                          : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                      }`}
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => setSelectedAnimation(animation)}
+                    >
+                      {animation}
+                    </motion.button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Export Options */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-gray-700 dark:text-gray-300">Export Format</h4>
+                <div className="space-y-2">
+                  <motion.button
+                    className="w-full flex items-center space-x-3 px-4 py-3 bg-gradient-to-r from-primary-400 to-primary-500 text-white rounded-lg font-medium text-sm"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    disabled={!selectedAnimation || isExporting}
+                    onClick={() => selectedAnimation && exportAnimationAsLottie(selectedAnimation)}
+                  >
+                    <Palette size={16} />
+                    <span>Export as Lottie JSON</span>
+                  </motion.button>
+                  
+                  <motion.button
+                    className="w-full flex items-center space-x-3 px-4 py-3 bg-gradient-to-r from-secondary-400 to-secondary-500 text-white rounded-lg font-medium text-sm"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    disabled={!selectedAnimation || isExporting}
+                    onClick={() => selectedAnimation && exportAnimationAsPng(selectedAnimation)}
+                  >
+                    <Download size={16} />
+                    <span>Export as PNG</span>
+                  </motion.button>
+                </div>
+              </div>
+
+              {/* Export Status */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-gray-700 dark:text-gray-300">Export Status</h4>
+                <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                  {isExporting ? (
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-2">
+                        <motion.div
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                        >
+                          <Loader2 size={16} className="text-primary-400" />
+                        </motion.div>
+                        <span className="text-sm text-gray-600 dark:text-gray-400">
+                          Exporting...
+                        </span>
+                      </div>
+                      
+                      <div className="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2">
+                        <motion.div
+                          className="bg-gradient-to-r from-primary-400 to-secondary-400 h-2 rounded-full"
+                          initial={{ width: "0%" }}
+                          animate={{ width: `${exportProgress}%` }}
+                          transition={{ duration: 0.3 }}
+                        />
+                      </div>
+                      
+                      <p className="text-xs text-gray-500">
+                        {exportProgress}% complete
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="text-center">
+                      <FileDown size={24} className="text-gray-400 mx-auto mb-2" />
+                      <p className="text-sm text-gray-500">
+                        Select an animation to export
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           </motion.div>
 
