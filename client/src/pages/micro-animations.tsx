@@ -1355,10 +1355,12 @@ export default function MicroAnimations() {
                 className="px-8 py-3 bg-primary-400 text-white rounded-full font-bold text-sm transition-all duration-300 shadow-sm"
                 whileHover={{ 
                   scale: 1.02,
-                  backgroundColor: "#004A5C"
+                  backgroundColor: "#004A5C",
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.15)"
                 }}
                 whileTap={{ 
-                  scale: 0.98
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.1)"
                 }}
                 onClick={handlePreloaderDemo}
               >
