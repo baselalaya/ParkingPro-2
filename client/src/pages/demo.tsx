@@ -1022,12 +1022,6 @@ export default function AutoAnimationDemo() {
                 Loading Animation
               </h3>
               <div className="flex-1 flex flex-col justify-center items-center space-y-4">
-                {/* Static Parkin Logo */}
-                <img 
-                  src={parkinLogo} 
-                  alt="Parkin Logo" 
-                  className="h-8 w-auto mb-2"
-                />
                 {/* Logo with bouncing balls */}
                 <div className="flex items-center space-x-3">
                   {/* LogoPdot.svg */}
