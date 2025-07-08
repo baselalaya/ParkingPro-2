@@ -1018,28 +1018,18 @@ export default function AutoAnimationDemo() {
               transition={{ duration: 0.3, delay: 0.5 }}
             >
               <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
-                Bouncing Logo
+                Loading Animation
               </h3>
               <div className="flex-1 flex flex-col justify-center items-center space-y-4">
-                <div className="flex items-center space-x-2">
-                  {/* Animated Parkin Logo */}
-                  <motion.img 
-                    src={parkinLogo} 
-                    alt="Parkin Logo" 
-                    className="h-6 w-auto"
-                    animate={{
-                      y: [0, -20, 0],
-                      scale: [1, 0.9, 1]
-                    }}
-                    transition={{
-                      duration: 1.2,
-                      repeat: Infinity,
-                      delay: 0,
-                      ease: "easeInOut"
-                    }}
-                  />
-                  {/* Bouncing balls around logo */}
-                  {[0, 1, 2].map((i) => (
+                {/* Static Parkin Logo */}
+                <img 
+                  src={parkinLogo} 
+                  alt="Parkin Logo" 
+                  className="h-8 w-auto mb-2"
+                />
+                {/* Bouncing balls below logo */}
+                <div className="flex space-x-1">
+                  {[0, 1, 2, 3].map((i) => (
                     <motion.div
                       key={i}
                       className="w-3 h-3 rounded-full"
@@ -1053,14 +1043,14 @@ export default function AutoAnimationDemo() {
                       transition={{
                         duration: 0.8,
                         repeat: Infinity,
-                        delay: (i + 1) * 0.15,
+                        delay: i * 0.1,
                         ease: "easeInOut"
                       }}
                     />
                   ))}
                 </div>
                 <p className="text-xs text-gray-500 text-center">
-                  Logo with brand color accents
+                  Brand logo with animated loading dots
                 </p>
               </div>
             </motion.div>
