@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
 import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark, Car, Scan, Timer, Activity, CheckCircle, Target, MapPin, Check, FileText, Search, Scale, AlertTriangle, Clock, DollarSign, TrendingUp, BarChart3, PieChart, Users, Calendar, Wallet, CreditCard as CreditCardIcon, Camera } from 'lucide-react';
+import parkinLogo from '@assets/parkin-logo.svg';
 
 export default function AutoAnimationDemo() {
   // Core animation states
@@ -1016,6 +1017,18 @@ export default function AutoAnimationDemo() {
               animate="visible"
               transition={{ duration: 0.3, delay: 0.5 }}
             >
+              {/* Official Parkin Logo */}
+              <div className="flex justify-center mb-3">
+                <motion.img 
+                  src={parkinLogo} 
+                  alt="Parkin Logo" 
+                  className="h-8 w-auto"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.6 }}
+                  whileHover={{ scale: 1.05 }}
+                />
+              </div>
               <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
                 Bouncing Balls
               </h3>
