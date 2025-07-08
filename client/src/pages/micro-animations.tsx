@@ -1416,6 +1416,46 @@ export default function MicroAnimations() {
             </div>
           </motion.div>
 
+          {/* Outline Button Demo */}
+          <motion.div
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            transition={{ duration: 0.3, delay: 0.75 }}
+          >
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+              Outline Button
+            </h3>
+            <div className="text-center">
+              <motion.button
+                className="px-8 py-3 bg-transparent text-primary-400 rounded-full font-bold text-sm transition-all duration-300 border-2 border-primary-400"
+                whileHover={{ 
+                  scale: 1.02,
+                  backgroundColor: "#005060",
+                  color: "#FFFFFF",
+                  borderColor: "#005060",
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.15)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.1)"
+                }}
+              >
+                <motion.div 
+                  className="flex items-center justify-center space-x-2"
+                  whileHover={{ x: 2 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <span>Outline button</span>
+                </motion.div>
+              </motion.button>
+              <p className="text-xs text-gray-500 mt-2">
+                Brand outline button with fill transition
+              </p>
+            </div>
+          </motion.div>
+
           {/* Shopping Cart Animation */}
           <motion.div
             className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
