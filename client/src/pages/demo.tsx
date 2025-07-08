@@ -1023,7 +1023,7 @@ export default function AutoAnimationDemo() {
               </h3>
               <div className="flex-1 flex flex-col justify-center items-center space-y-4">
                 {/* Logo with bouncing balls */}
-                <div className="flex items-end space-x-2">
+                <div className="flex items-end space-x-1">
                   {/* LogoPdot.svg */}
                   <img 
                     src={logoPdot} 
