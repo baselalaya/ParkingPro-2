@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
 import { ArrowLeft, Heart, Star, Loader2, ShoppingCart, Download, ChevronDown, Zap, Bell, X, Settings, Wifi, CreditCard, Bookmark, Car, Scan, Timer, Activity, CheckCircle, Target, MapPin, Check, FileText, Search, Scale, AlertTriangle, Clock, DollarSign, TrendingUp, BarChart3, PieChart, Users, Calendar, Wallet, CreditCard as CreditCardIcon, Camera } from 'lucide-react';
 import parkinLogo from '@assets/parkin-logo.svg';
+import logoPdot from '@assets/logoPdot.svg';
 
 export default function AutoAnimationDemo() {
   // Core animation states
@@ -1027,30 +1028,39 @@ export default function AutoAnimationDemo() {
                   alt="Parkin Logo" 
                   className="h-8 w-auto mb-2"
                 />
-                {/* Bouncing balls below logo */}
-                <div className="flex space-x-1">
-                  {[0, 1, 2, 3].map((i) => (
-                    <motion.div
-                      key={i}
-                      className="w-3 h-3 rounded-full"
-                      style={{
-                        backgroundColor: i % 2 === 0 ? "#005060" : "#00DCB5"
-                      }}
-                      animate={{
-                        y: [0, -15, 0],
-                        scale: [1, 0.8, 1]
-                      }}
-                      transition={{
-                        duration: 0.8,
-                        repeat: Infinity,
-                        delay: i * 0.1,
-                        ease: "easeInOut"
-                      }}
-                    />
-                  ))}
+                {/* Logo with bouncing balls */}
+                <div className="flex items-center space-x-3">
+                  {/* LogoPdot.svg */}
+                  <img 
+                    src={logoPdot} 
+                    alt="Parkin P Logo" 
+                    className="h-6 w-auto"
+                  />
+                  {/* Bouncing balls next to logo */}
+                  <div className="flex space-x-1">
+                    {[0, 1, 2, 3].map((i) => (
+                      <motion.div
+                        key={i}
+                        className="w-3 h-3 rounded-full"
+                        style={{
+                          backgroundColor: i % 2 === 0 ? "#005060" : "#00DCB5"
+                        }}
+                        animate={{
+                          y: [0, -15, 0],
+                          scale: [1, 0.8, 1]
+                        }}
+                        transition={{
+                          duration: 0.8,
+                          repeat: Infinity,
+                          delay: i * 0.1,
+                          ease: "easeInOut"
+                        }}
+                      />
+                    ))}
+                  </div>
                 </div>
                 <p className="text-xs text-gray-500 text-center">
-                  Brand logo with animated loading dots
+                  Parkin P logo with animated loading dots
                 </p>
               </div>
             </motion.div>
