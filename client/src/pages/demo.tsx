@@ -1028,7 +1028,7 @@ export default function AutoAnimationDemo() {
                   <img 
                     src={logoPdot} 
                     alt="Parkin P Logo" 
-                    className="h-6 w-auto"
+                    className="h-10 w-auto"
                   />
                   {/* Bouncing balls next to logo */}
                   <div className="flex space-x-1">
