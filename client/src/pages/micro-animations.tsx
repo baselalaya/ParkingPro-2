@@ -1432,9 +1432,6 @@ export default function MicroAnimations() {
                 className="px-8 py-3 bg-transparent text-primary-400 rounded-full font-bold text-sm transition-all duration-300 border-2 border-primary-400"
                 whileHover={{ 
                   scale: 1.02,
-                  backgroundColor: "#005060",
-                  color: "#FFFFFF",
-                  borderColor: "#005060",
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.15)"
                 }}
                 whileTap={{ 
@@ -1451,7 +1448,7 @@ export default function MicroAnimations() {
                 </motion.div>
               </motion.button>
               <p className="text-xs text-gray-500 mt-2">
-                Brand outline button with fill transition
+                Brand outline button with shadow and scale effects
               </p>
             </div>
           </motion.div>
