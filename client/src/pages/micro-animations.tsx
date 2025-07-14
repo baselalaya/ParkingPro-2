@@ -2,6 +2,8 @@ import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-mo
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'wouter';
 import { ArrowLeft, Heart, Star, Zap, Sparkles, Loader2, Play, ShoppingCart, Bell, Check, X, ArrowRight, RotateCcw, Download, Share2, CreditCard, Lock, Shield, Wallet, Mouse, Move3D, Volume2, Wifi, Fingerprint, Sparkle, Car, MapPin, AlertCircle, Clock, Smartphone, QrCode, Timer, ParkingCircle, MapPinCheck, Search, Link2, BookmarkPlus, FileDown, Palette } from 'lucide-react';
+import parkinLogo from "@assets/parkin-logo.svg";
+import logoPdot from "@assets/logoPdot.svg";
 import Preloader from '@/components/preloader';
 import lottie from 'lottie-web';
 import html2canvas from 'html2canvas';
@@ -3733,6 +3735,327 @@ export default function MicroAnimations() {
             </div>
           </motion.div>
 
+        </div>
+
+        {/* LOADING ANIMATIONS Section */}
+        <div className="mb-12">
+          <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-6">
+            Loading Animations - Parkin.ae Branded
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Bouncing Balls Preloader */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.5 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Loading Animation
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                {/* Logo with bouncing balls */}
+                <div className="flex items-end space-x-1">
+                  {/* LogoPdot.svg */}
+                  <img
+                    src={logoPdot}
+                    alt="Parkin P Logo"
+                    className="h-12 w-auto"
+                  />
+                  {/* Bouncing balls next to logo */}
+                  <div className="flex space-x-1">
+                    {[0, 1, 2, 3].map((i) => (
+                      <motion.div
+                        key={i}
+                        className="w-3 h-3 rounded-full"
+                        style={{
+                          backgroundColor: i % 2 === 0 ? "#005060" : "#00DCB5",
+                        }}
+                        animate={{
+                          y: [0, -15, 0],
+                          scale: [1, 0.8, 1],
+                        }}
+                        transition={{
+                          duration: 0.8,
+                          repeat: Infinity,
+                          delay: i * 0.1,
+                          ease: "easeInOut",
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                  Parkin P logo with animated loading dots
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Pulse Loading Animation */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.6 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Pulse Loading
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                {/* Static Parkin Logo */}
+                <img
+                  src={parkinLogo}
+                  alt="Parkin Logo"
+                  className="h-8 w-auto mb-2"
+                />
+                {/* Pulse rings below logo */}
+                <div className="relative w-16 h-16 flex items-center justify-center">
+                  {[0, 1, 2].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="absolute w-full h-full rounded-full border-2 border-primary-400"
+                      initial={{ scale: 0, opacity: 1 }}
+                      animate={{
+                        scale: [0, 1.5, 2],
+                        opacity: [1, 0.6, 0],
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        delay: i * 0.6,
+                        ease: "easeOut",
+                      }}
+                    />
+                  ))}
+                  {/* Center dot */}
+                  <motion.div
+                    className="w-3 h-3 rounded-full bg-secondary-400"
+                    animate={{
+                      scale: [1, 1.2, 1],
+                      opacity: [0.8, 1, 0.8],
+                    }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  />
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                  Pulse wave scanning effect
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Progressive Loading Animation */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.7 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Progressive Loading
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                {/* Static Parkin Logo */}
+                <img
+                  src={parkinLogo}
+                  alt="Parkin Logo"
+                  className="h-8 w-auto mb-2"
+                />
+                {/* Progressive loading bars */}
+                <div className="w-20 space-y-1">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="h-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"
+                    >
+                      <motion.div
+                        className="h-full rounded-full"
+                        style={{
+                          background:
+                            i % 2 === 0
+                              ? "linear-gradient(90deg, #005060, #003A47)"
+                              : "linear-gradient(90deg, #00DCB5, #00B8A0)",
+                        }}
+                        initial={{ width: "0%" }}
+                        animate={{ width: ["0%", "100%", "0%"] }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          delay: i * 0.2,
+                          ease: "easeInOut",
+                        }}
+                      />
+                    </motion.div>
+                  ))}
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                  Progressive bar animation
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Loading States */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.8 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Loading States
+              </h3>
+              <div className="text-center flex-1 flex flex-col justify-center">
+                <motion.button
+                  className={`px-8 py-3 rounded-full font-bold text-sm transition-all duration-300 shadow-sm ${
+                    isLoading
+                      ? "bg-gray-200 dark:bg-gray-700 text-gray-500 cursor-not-allowed"
+                      : "bg-primary-400 text-white"
+                  }`}
+                  whileHover={
+                    !isLoading
+                      ? {
+                          scale: 1.02,
+                          backgroundColor: "#004A5C",
+                        }
+                      : {}
+                  }
+                  whileTap={
+                    !isLoading
+                      ? {
+                          scale: 0.98,
+                        }
+                      : {}
+                  }
+                  onClick={handleLoadingDemo}
+                  disabled={isLoading}
+                >
+                  <motion.div
+                    className="flex items-center justify-center space-x-2"
+                    whileHover={!isLoading ? { x: 2 } : {}}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {isLoading && (
+                      <motion.div
+                        animate={{ rotate: 360 }}
+                        transition={{
+                          duration: 1,
+                          repeat: Infinity,
+                          ease: "linear",
+                        }}
+                      >
+                        <Loader2 size={16} />
+                      </motion.div>
+                    )}
+                    <span>{isLoading ? "Loading..." : "Start Loading"}</span>
+                  </motion.div>
+                </motion.button>
+              </div>
+            </motion.div>
+
+            {/* Download Progress */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.1 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Download Progress
+              </h3>
+              <div className="text-center flex-1 flex flex-col justify-center">
+                <motion.button
+                  className="px-6 py-3 bg-primary-400 text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2 mx-auto"
+                  whileHover={{
+                    scale: 1.02,
+                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
+                  }}
+                  whileTap={{
+                    scale: 0.98,
+                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
+                  }}
+                  onClick={handleDownload}
+                  disabled={isDownloading}
+                >
+                  {isDownloading ? (
+                    <>
+                      <motion.div
+                        animate={{ rotate: 360 }}
+                        transition={{
+                          duration: 1,
+                          repeat: Infinity,
+                          ease: "linear",
+                        }}
+                      >
+                        <Loader2 size={18} />
+                      </motion.div>
+                      <span>Downloading...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Download size={18} />
+                      <span>Download</span>
+                    </>
+                  )}
+                </motion.button>
+              </div>
+            </motion.div>
+
+            {/* File Upload Progress */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.2 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                File Upload
+              </h3>
+              <div className="text-center space-y-4 flex-1 flex flex-col justify-center">
+                <motion.button
+                  className="px-6 py-3 bg-secondary-400 text-white rounded-full font-bold text-sm shadow-sm"
+                  whileHover={{
+                    scale: 1.02,
+                    boxShadow: "0 8px 25px rgba(0, 218, 178, 0.25)",
+                  }}
+                  whileTap={{
+                    scale: 0.98,
+                    boxShadow: "0 4px 15px rgba(0, 218, 178, 0.15)",
+                  }}
+                  onClick={handleUpload}
+                  disabled={isUploading}
+                >
+                  {isUploading
+                    ? `Uploading... ${uploadProgress}%`
+                    : "Upload File"}
+                </motion.button>
+
+                {isUploading && (
+                  <motion.div
+                    className="w-full bg-gray-200 rounded-full h-2"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <motion.div
+                      className="bg-secondary-400 h-2 rounded-full"
+                      initial={{ width: "0%" }}
+                      animate={{ width: `${uploadProgress}%` }}
+                      transition={{ duration: 0.3 }}
+                    />
+                  </motion.div>
+                )}
+              </div>
+            </motion.div>
+          </div>
         </div>
 
         {/* Success Notification */}
