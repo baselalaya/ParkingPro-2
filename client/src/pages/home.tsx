@@ -248,6 +248,9 @@ export default function Home() {
             <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
               How to Pay for Parking
             </h2>
+            <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto">
+              Explore simple and convenient ways to handle your parking payments, designed to fit your needs and ensure a seamless experience.
+            </p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
