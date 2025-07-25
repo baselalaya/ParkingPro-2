@@ -121,10 +121,10 @@ export default function Home() {
 
             {/* Navigation */}
             <nav className="hidden md:flex items-center space-x-8">
-              <a href="#" className="text-gray-700 hover:text-[var(--primary-blue)] font-medium transition-colors">Home</a>
-              <a href="#" className="text-gray-700 hover:text-[var(--primary-blue)] font-medium transition-colors">Features</a>
-              <a href="#" className="text-gray-700 hover:text-[var(--primary-blue)] font-medium transition-colors">How It Works</a>
-              <a href="#" className="text-gray-700 hover:text-[var(--primary-blue)] font-medium transition-colors">Contact</a>
+              <a href="#" className="text-gray-700 hover:text-[var(--parkin-primary-blue)] font-medium transition-colors">Home</a>
+              <a href="#" className="text-gray-700 hover:text-[var(--parkin-primary-blue)] font-medium transition-colors">Features</a>
+              <a href="#" className="text-gray-700 hover:text-[var(--parkin-primary-blue)] font-medium transition-colors">How It Works</a>
+              <a href="#" className="text-gray-700 hover:text-[var(--parkin-primary-blue)] font-medium transition-colors">Contact</a>
               
               {/* Language Switcher */}
               <div className="flex items-center space-x-2">
@@ -144,21 +144,21 @@ export default function Home() {
       </motion.header>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--light-blue)] via-white to-[var(--light-blue)]">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--parkin-bg-green)] via-white to-[var(--parkin-bg-green)]">
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
           <motion.div
-            className="absolute top-20 left-10 w-3 h-3 bg-[var(--primary-blue)] rounded-full"
+            className="absolute top-20 left-10 w-3 h-3 bg-[var(--parkin-primary-blue)] rounded-full"
             animate={{ y: [0, -20, 0], opacity: [0.7, 1, 0.7] }}
             transition={{ duration: 3, repeat: Infinity }}
           />
           <motion.div
-            className="absolute top-40 right-20 w-2 h-2 bg-[var(--secondary-green)] rounded-full"
+            className="absolute top-40 right-20 w-2 h-2 bg-[var(--parkin-primary-green)] rounded-full"
             animate={{ y: [0, -15, 0], opacity: [0.5, 1, 0.5] }}
             transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
           />
           <motion.div
-            className="absolute bottom-40 left-20 w-4 h-4 bg-[var(--dark-blue)] rounded-full"
+            className="absolute bottom-40 left-20 w-4 h-4 bg-[var(--parkin-accent-blue)] rounded-full"
             animate={{ y: [0, -25, 0], opacity: [0.6, 1, 0.6] }}
             transition={{ duration: 4, repeat: Infinity, delay: 1 }}
           />
@@ -171,10 +171,10 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="mb-12"
           >
-            <h1 className="text-5xl md:text-7xl font-bold text-[var(--text-dark)] mb-6 leading-tight">
+            <h1 className="text-5xl md:text-7xl font-bold text-[var(--parkin-dark-gray)] mb-6 leading-tight">
               Smart Parking
               <br />
-              <span className="text-[var(--primary-blue)]">Made Simple</span>
+              <span className="text-[var(--parkin-primary-blue)]">Made Simple</span>
             </h1>
             <p className="text-xl md:text-2xl text-[var(--text-light)] mb-12 max-w-3xl mx-auto">
               Find, reserve, and pay for parking instantly across Dubai with our intelligent parking management system.
@@ -183,14 +183,14 @@ export default function Home() {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <motion.button
-                className="px-8 py-4 bg-[var(--primary-blue)] text-white font-bold rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                className="px-8 py-4 bg-[var(--parkin-primary-blue)] text-white font-bold rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.98 }}
               >
                 Get Started Now
               </motion.button>
               <motion.button
-                className="px-8 py-4 border-2 border-[var(--primary-blue)] text-[var(--primary-blue)] font-bold rounded-full text-lg hover:bg-[var(--primary-blue)] hover:text-white transition-all duration-300"
+                className="px-8 py-4 border-2 border-[var(--parkin-primary-blue)] text-[var(--parkin-primary-blue)] font-bold rounded-full text-lg hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -208,13 +208,13 @@ export default function Home() {
           >
             <div className="bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
               <div className="flex items-center space-x-4">
-                <Search className="w-6 h-6 text-[var(--primary-blue)]" />
+                <Search className="w-6 h-6 text-[var(--parkin-primary-blue)]" />
                 <input
                   type="text"
                   placeholder="Search for parking near you..."
                   className="flex-1 text-lg border-none outline-none placeholder-gray-400"
                 />
-                <button className="px-6 py-3 bg-[var(--primary-blue)] text-white font-bold rounded-xl hover:bg-[var(--dark-blue)] transition-colors">
+                <button className="px-6 py-3 bg-[var(--parkin-primary-blue)] text-white font-bold rounded-xl hover:bg-[var(--parkin-accent-blue)] transition-colors">
                   Search
                 </button>
               </div>
@@ -233,7 +233,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-[var(--text-dark)] mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
               Why Choose Parkin?
             </h2>
             <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto">
@@ -252,10 +252,10 @@ export default function Home() {
                 whileHover={{ y: -10, scale: 1.02 }}
                 className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100"
               >
-                <div className="w-16 h-16 bg-[var(--light-blue)] rounded-2xl flex items-center justify-center mb-6 text-[var(--primary-blue)]">
+                <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-2xl flex items-center justify-center mb-6 text-[var(--parkin-primary-blue)]">
                   {feature.icon}
                 </div>
-                <h3 className="text-2xl font-bold text-[var(--text-dark)] mb-4">
+                <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
                   {feature.title}
                 </h3>
                 <p className="text-[var(--text-light)] leading-relaxed">
@@ -268,10 +268,10 @@ export default function Home() {
       </section>
 
       {/* Interactive Map Section */}
-      <section className="py-20 bg-[var(--light-blue)]">
+      <section className="py-20 bg-[var(--parkin-bg-green)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-[var(--text-dark)] mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
               Real-Time Parking Map
             </h2>
             <p className="text-xl text-[var(--text-light)]">
@@ -280,38 +280,38 @@ export default function Home() {
           </div>
 
           <div className="relative bg-white rounded-2xl shadow-2xl overflow-hidden h-96">
-            <div className="absolute inset-0 bg-gradient-to-br from-[var(--light-blue)] to-white opacity-50"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-bg-green)] to-white opacity-50"></div>
             <div className="relative z-10 h-full flex items-center justify-center">
               {/* Animated Parking Pins */}
               <motion.div
-                className="absolute top-20 left-20 w-4 h-4 bg-[var(--secondary-green)] rounded-full"
+                className="absolute top-20 left-20 w-4 h-4 bg-[var(--parkin-primary-green)] rounded-full"
                 animate={{ scale: [1, 1.5, 1], opacity: [0.7, 1, 0.7] }}
                 transition={{ duration: 2, repeat: Infinity }}
               />
               <motion.div
-                className="absolute top-32 right-24 w-4 h-4 bg-[var(--primary-blue)] rounded-full"
+                className="absolute top-32 right-24 w-4 h-4 bg-[var(--parkin-primary-blue)] rounded-full"
                 animate={{ scale: [1, 1.5, 1], opacity: [0.7, 1, 0.7] }}
                 transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
               />
               <motion.div
-                className="absolute bottom-24 left-32 w-4 h-4 bg-[var(--secondary-green)] rounded-full"
+                className="absolute bottom-24 left-32 w-4 h-4 bg-[var(--parkin-primary-green)] rounded-full"
                 animate={{ scale: [1, 1.5, 1], opacity: [0.7, 1, 0.7] }}
                 transition={{ duration: 2, repeat: Infinity, delay: 1 }}
               />
               <motion.div
-                className="absolute bottom-32 right-20 w-4 h-4 bg-[var(--primary-blue)] rounded-full"
+                className="absolute bottom-32 right-20 w-4 h-4 bg-[var(--parkin-accent-blue)] rounded-full"
                 animate={{ scale: [1, 1.5, 1], opacity: [0.7, 1, 0.7] }}
                 transition={{ duration: 2, repeat: Infinity, delay: 1.5 }}
               />
               <motion.div
-                className="absolute top-40 left-1/2 w-4 h-4 bg-[var(--secondary-green)] rounded-full"
+                className="absolute top-40 left-1/2 w-4 h-4 bg-[var(--parkin-primary-green)] rounded-full"
                 animate={{ scale: [1, 1.5, 1], opacity: [0.7, 1, 0.7] }}
                 transition={{ duration: 2, repeat: Infinity, delay: 0.8 }}
               />
 
               <div className="text-center">
-                <MapPin className="w-16 h-16 text-[var(--primary-blue)] mx-auto mb-4" />
-                <p className="text-lg font-semibold text-[var(--text-dark)]">Interactive Map View</p>
+                <MapPin className="w-16 h-16 text-[var(--parkin-primary-blue)] mx-auto mb-4" />
+                <p className="text-lg font-semibold text-[var(--parkin-dark-gray)]">Interactive Map View</p>
                 <p className="text-[var(--text-light)]">5 available spots nearby</p>
               </div>
             </div>
@@ -329,7 +329,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-[var(--text-dark)] mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
               How It Works
             </h2>
             <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto">
@@ -348,14 +348,14 @@ export default function Home() {
                 className="text-center"
               >
                 <div className="relative mb-8">
-                  <div className="w-24 h-24 bg-[var(--primary-blue)] rounded-full flex items-center justify-center mx-auto text-white mb-4">
+                  <div className="w-24 h-24 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center mx-auto text-white mb-4">
                     {step.icon}
                   </div>
-                  <div className="absolute -top-2 -right-2 w-12 h-12 bg-[var(--secondary-green)] rounded-full flex items-center justify-center text-white font-bold text-lg">
+                  <div className="absolute -top-2 -right-2 w-12 h-12 bg-[var(--parkin-primary-green)] rounded-full flex items-center justify-center text-white font-bold text-lg">
                     {step.number}
                   </div>
                 </div>
-                <h3 className="text-2xl font-bold text-[var(--text-dark)] mb-4">
+                <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
                   {step.title}
                 </h3>
                 <p className="text-[var(--text-light)] leading-relaxed">
@@ -368,7 +368,7 @@ export default function Home() {
       </section>
 
       {/* App Download Section */}
-      <section className="py-20 bg-[var(--light-blue)]">
+      <section className="py-20 bg-[var(--parkin-bg-green)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -377,10 +377,10 @@ export default function Home() {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold text-[var(--text-dark)] mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
                 Download the
                 <br />
-                <span className="text-[var(--primary-blue)]">Parkin App</span>
+                <span className="text-[var(--parkin-primary-blue)]">Parkin App</span>
               </h2>
               <p className="text-xl text-[var(--text-light)] mb-8">
                 Get the full Parkin experience on your mobile device. Available for iOS and Android.
@@ -418,16 +418,16 @@ export default function Home() {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="w-80 h-96 bg-gradient-to-br from-[var(--primary-blue)] to-[var(--dark-blue)] rounded-3xl mx-auto shadow-2xl relative overflow-hidden">
+              <div className="w-80 h-96 bg-gradient-to-br from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] rounded-3xl mx-auto shadow-2xl relative overflow-hidden">
                 <div className="absolute inset-4 bg-white rounded-2xl p-6">
-                  <div className="w-full h-8 bg-[var(--light-blue)] rounded-lg mb-4"></div>
+                  <div className="w-full h-8 bg-[var(--parkin-bg-green)] rounded-lg mb-4"></div>
                   <div className="w-3/4 h-4 bg-gray-200 rounded mb-2"></div>
                   <div className="w-1/2 h-4 bg-gray-200 rounded mb-6"></div>
                   <div className="grid grid-cols-2 gap-2 mb-4">
-                    <div className="h-20 bg-[var(--light-blue)] rounded-lg"></div>
-                    <div className="h-20 bg-[var(--light-blue)] rounded-lg"></div>
+                    <div className="h-20 bg-[var(--parkin-bg-green)] rounded-lg"></div>
+                    <div className="h-20 bg-[var(--parkin-bg-green)] rounded-lg"></div>
                   </div>
-                  <div className="w-full h-32 bg-gradient-to-br from-[var(--primary-blue)]/20 to-[var(--secondary-green)]/20 rounded-lg"></div>
+                  <div className="w-full h-32 bg-gradient-to-br from-[var(--parkin-primary-blue)]/20 to-[var(--parkin-primary-green)]/20 rounded-lg"></div>
                 </div>
                 <Smartphone className="absolute bottom-4 right-4 w-8 h-8 text-white/30" />
               </div>
@@ -446,7 +446,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-[var(--text-dark)] mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
               Frequently Asked Questions
             </h2>
             <p className="text-xl text-[var(--text-light)]">
@@ -468,14 +468,14 @@ export default function Home() {
                   onClick={() => setOpenFAQ(openFAQ === index ? null : index)}
                   className="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
                 >
-                  <span className="text-lg font-semibold text-[var(--text-dark)]">
+                  <span className="text-lg font-semibold text-[var(--parkin-dark-gray)]">
                     {faq.question}
                   </span>
                   <motion.div
                     animate={{ rotate: openFAQ === index ? 45 : 0 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <Plus className="w-5 h-5 text-[var(--primary-blue)]" />
+                    <Plus className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
                   </motion.div>
                 </button>
                 
@@ -499,7 +499,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[var(--text-dark)] text-white py-16">
+      <footer className="bg-[var(--parkin-dark-gray)] text-white py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-8">
             <div className="col-span-2">
@@ -512,13 +512,13 @@ export default function Home() {
                 Revolutionizing urban parking with smart technology and seamless user experiences across Dubai.
               </p>
               <div className="flex space-x-4">
-                <div className="w-10 h-10 bg-[var(--primary-blue)] rounded-full flex items-center justify-center cursor-pointer hover:bg-[var(--dark-blue)] transition-colors">
+                <div className="w-10 h-10 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center cursor-pointer hover:bg-[var(--parkin-accent-blue)] transition-colors">
                   <span className="text-sm font-bold">f</span>
                 </div>
-                <div className="w-10 h-10 bg-[var(--primary-blue)] rounded-full flex items-center justify-center cursor-pointer hover:bg-[var(--dark-blue)] transition-colors">
+                <div className="w-10 h-10 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center cursor-pointer hover:bg-[var(--parkin-accent-blue)] transition-colors">
                   <span className="text-sm font-bold">t</span>
                 </div>
-                <div className="w-10 h-10 bg-[var(--primary-blue)] rounded-full flex items-center justify-center cursor-pointer hover:bg-[var(--dark-blue)] transition-colors">
+                <div className="w-10 h-10 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center cursor-pointer hover:bg-[var(--parkin-accent-blue)] transition-colors">
                   <span className="text-sm font-bold">in</span>
                 </div>
               </div>
