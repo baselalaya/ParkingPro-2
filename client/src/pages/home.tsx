@@ -469,7 +469,7 @@ export default function Home() {
               </motion.button>
             </motion.div>
             
-            {/* Right Content - 3D Visual Elements */}
+            {/* Right Content - Mobile Wireframe */}
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -477,33 +477,98 @@ export default function Home() {
               viewport={{ once: true }}
               className="relative flex items-center justify-center"
             >
-              {/* Modern 3D Elements matching reference */}
-              <div className="relative w-full h-64 flex items-center justify-center">
-                {/* Main Parkin Logo/Shape - Teal curved element */}
-                <motion.div
-                  className="relative w-48 h-32 rounded-3xl overflow-hidden"
-                  animate={{ 
-                    rotateY: [0, 5, 0],
-                    scale: [1, 1.02, 1]
-                  }}
-                  transition={{ 
-                    duration: 4, 
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                >
-                  {/* Main curved teal shape */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-green)] to-[var(--parkin-accent-blue)] rounded-3xl transform rotate-12"></div>
-                  <div className="absolute top-4 right-4 w-16 h-16 bg-white rounded-2xl opacity-90"></div>
-                  <div className="absolute bottom-2 left-6 w-12 h-12 bg-[var(--parkin-primary-blue)] rounded-xl opacity-80"></div>
-                </motion.div>
+              {/* Mobile Phone Wireframe */}
+              <div className="relative">
+                {/* Phone Frame */}
+                <div className="w-64 h-96 bg-gray-100 rounded-3xl border-8 border-gray-300 shadow-2xl relative overflow-hidden">
+                  {/* Screen Content */}
+                  <div className="absolute inset-2 bg-white rounded-2xl overflow-hidden">
+                    {/* Status Bar */}
+                    <div className="h-6 bg-gray-50 flex items-center justify-between px-4">
+                      <div className="flex gap-1">
+                        <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+                        <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+                        <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+                      </div>
+                      <div className="w-4 h-2 bg-gray-400 rounded-sm"></div>
+                    </div>
+                    
+                    {/* Header */}
+                    <div className="p-4 border-b border-gray-100">
+                      <div className="w-20 h-4 bg-[var(--parkin-primary-blue)] rounded-sm mb-2"></div>
+                      <div className="w-32 h-3 bg-gray-200 rounded-sm"></div>
+                    </div>
+                    
+                    {/* Dashboard Cards */}
+                    <div className="p-4 space-y-3">
+                      {/* Subscription Card */}
+                      <motion.div 
+                        className="bg-[var(--parkin-bg-green)] rounded-xl p-3 border border-[var(--parkin-primary-green)]/20"
+                        whileHover={{ scale: 1.02 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <div className="flex items-center gap-2 mb-2">
+                          <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
+                          <div className="w-20 h-2 bg-[var(--parkin-primary-green)] rounded-sm"></div>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="w-full h-2 bg-[var(--parkin-primary-green)]/30 rounded-sm"></div>
+                          <div className="w-3/4 h-2 bg-[var(--parkin-primary-green)]/30 rounded-sm"></div>
+                        </div>
+                      </motion.div>
+                      
+                      {/* Vehicle Details Card */}
+                      <motion.div 
+                        className="bg-gray-50 rounded-xl p-3 border border-gray-200"
+                        whileHover={{ scale: 1.02 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <div className="flex items-center gap-2 mb-2">
+                          <div className="w-3 h-3 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
+                          <div className="w-16 h-2 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="w-5/6 h-2 bg-gray-300 rounded-sm"></div>
+                          <div className="w-2/3 h-2 bg-gray-300 rounded-sm"></div>
+                        </div>
+                      </motion.div>
+                      
+                      {/* Payment Card */}
+                      <motion.div 
+                        className="bg-gray-50 rounded-xl p-3 border border-gray-200"
+                        whileHover={{ scale: 1.02 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <div className="flex items-center gap-2 mb-2">
+                          <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
+                          <div className="w-14 h-2 bg-gray-400 rounded-sm"></div>
+                        </div>
+                        <div className="space-y-1">
+                          <div className="w-4/5 h-2 bg-gray-300 rounded-sm"></div>
+                          <div className="w-1/2 h-2 bg-gray-300 rounded-sm"></div>
+                        </div>
+                      </motion.div>
+                    </div>
+                    
+                    {/* Bottom Navigation */}
+                    <div className="absolute bottom-0 left-0 right-0 h-12 bg-gray-50 border-t border-gray-200 flex items-center justify-around">
+                      <div className="w-4 h-4 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
+                      <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
+                      <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
+                      <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
+                    </div>
+                  </div>
+                  
+                  {/* Home Indicator */}
+                  <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gray-400 rounded-full"></div>
+                </div>
                 
-                {/* Floating accent elements */}
+                {/* Floating Stylized Elements */}
                 <motion.div
-                  className="absolute -top-8 -right-8 w-8 h-8 bg-[var(--parkin-primary-green)] rounded-full"
+                  className="absolute -top-4 -right-4 w-8 h-8 bg-[var(--parkin-primary-green)] rounded-lg rotate-12 shadow-lg"
                   animate={{ 
-                    y: [0, -10, 0],
-                    scale: [1, 1.1, 1]
+                    y: [0, -8, 0],
+                    rotate: [12, 24, 12]
                   }}
                   transition={{ 
                     duration: 3, 
@@ -513,33 +578,18 @@ export default function Home() {
                 />
                 
                 <motion.div
-                  className="absolute -bottom-6 -left-6 w-6 h-6 bg-[var(--parkin-accent-blue)] rounded-full"
+                  className="absolute -bottom-2 -left-4 w-6 h-6 bg-[var(--parkin-accent-blue)] rounded-full shadow-lg"
                   animate={{ 
-                    y: [0, 8, 0],
-                    opacity: [0.7, 1, 0.7]
+                    scale: [1, 1.1, 1],
+                    opacity: [0.8, 1, 0.8]
                   }}
                   transition={{ 
                     duration: 2.5, 
                     repeat: Infinity,
                     ease: "easeInOut",
-                    delay: 0.5
+                    delay: 1
                   }}
                 />
-                
-                {/* Question mark inspired element */}
-                <motion.div
-                  className="absolute top-0 right-0 w-20 h-20"
-                  animate={{ 
-                    rotate: [0, 10, 0]
-                  }}
-                  transition={{ 
-                    duration: 6, 
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                >
-                  <div className="w-full h-full bg-gradient-to-b from-[var(--parkin-primary-blue)] to-transparent rounded-t-full opacity-70"></div>
-                </motion.div>
               </div>
             </motion.div>
           </div>
