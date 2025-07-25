@@ -266,10 +266,10 @@ export default function Home() {
                 </div>
               </div>
               <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                Through Our Interactive Parking Map
+                Variable parking tariff
               </h3>
               <p className="text-[var(--text-light)] mb-6 leading-relaxed">
-                Find and pay for parking spots in real-time using our smart mapping technology
+                Check parking rates based on zone codes and peak hours to take advantage of variable tariffs so you can plan smarter and save more.
               </p>
               <motion.button
                 className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
@@ -298,10 +298,10 @@ export default function Home() {
                 </div>
               </div>
               <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                Paying from Smart Zones
+                Parking Zone Guide
               </h3>
               <p className="text-[var(--text-light)] mb-6 leading-relaxed">
-                Use your mobile device to pay for parking in designated smart zones
+                Discover zone-specific parking details, including fees and operational hours. Optimise your parking choices and stay informed to avoid fines.
               </p>
               <motion.button
                 className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
@@ -332,10 +332,10 @@ export default function Home() {
                 </div>
               </div>
               <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                Parking Machines
+                Parkin Machines
               </h3>
               <p className="text-[var(--text-light)] mb-6 leading-relaxed">
-                Traditional parking meters available across the city for convenient payment
+                Explore available options and familiarise yourself with how to operate offline parking machines, including the payment processes.
               </p>
               <motion.button
                 className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"

@@ -126,6 +126,7 @@ Changelog:
 - July 25, 2025. Updated all CTA buttons across homepage to match micro-animations page styling - consistent px-8 py-3 padding, font-bold text-sm typography, shadow-sm, and professional hover/tap effects with scale and boxShadow animations
 - July 25, 2025. Enhanced "New Feature" section with AI-powered smart parking theme - added predictive intelligence, navigation, and dynamic pricing features with advanced 3D animations, particle effects, gradient backgrounds, and dual CTA buttons
 - July 25, 2025. Converted "Popular Services" grid to responsive carousel using Embla - added navigation arrows, loop functionality, and 2 additional service cards (Mobile Payments, Digital Receipts) with mobile-first responsive design
+- July 25, 2025. Updated "How to Pay for Parking" section content to match reference design - changed titles to "Variable parking tariff", "Parking Zone Guide", and "Parkin Machines" with corresponding descriptions about zone codes, fees, and offline payment processes
 ```
 
 ## User Preferences
