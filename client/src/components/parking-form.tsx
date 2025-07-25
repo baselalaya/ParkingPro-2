@@ -83,42 +83,19 @@ export default function ParkingForm() {
 
       {/* Form Content */}
       <div className="px-5 pb-5">
-        {/* Desktop: Side-by-side Layout */}
-        <div className="hidden lg:flex lg:gap-6 lg:items-end mb-6">
-          {/* Parking Zone */}
-          <div className="flex-1">
-            <label className="block text-sm font-semibold text-gray-800 mb-3">
-              Parking Zone
-            </label>
-            <div className="relative">
-              <motion.input
-                type="text"
-                placeholder="Enter Your Zone Code"
-                value={zoneCode}
-                onChange={(e) => setZoneCode(e.target.value)}
-                className="w-full pl-4 pr-12 py-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 placeholder-gray-500 transition-all duration-300"
-                whileFocus={{ scale: 1.01 }}
-              />
-              <motion.div
-                className="absolute right-4 top-1/2 transform -translate-y-1/2"
-                whileHover={{ scale: 1.1 }}
-              >
-                <MapPin size={20} className="text-[#005060]" />
-              </motion.div>
-            </div>
-          </div>
-
-          {/* Duration Selection - Desktop */}
-          <div className="flex-1">
-            <label className="block text-sm font-semibold text-gray-800 mb-3">
+        {/* Desktop: Optimized Layout */}
+        <div className="hidden lg:block mb-6">
+          {/* Duration Selection First */}
+          <div className="mb-6">
+            <label className="block text-sm font-semibold text-gray-800 mb-3 text-right">
               Duration & Start Time
             </label>
-            <div className="grid grid-cols-2 gap-2 mb-3">
+            <div className="grid grid-cols-5 gap-2 mb-3">
               {durations.map((dur) => (
                 <motion.button
                   key={dur.value}
                   type="button"
-                  className={`px-2 py-2.5 rounded-lg text-xs font-medium transition-all duration-200 border ${
+                  className={`px-2 py-3 rounded-lg text-xs font-medium transition-all duration-200 border ${
                     duration === dur.value
                       ? 'bg-[#005060] text-white border-[#005060] shadow-sm'
                       : 'bg-white text-gray-700 border-gray-200 hover:border-[#005060]/30 hover:bg-gray-50'
@@ -134,9 +111,35 @@ export default function ParkingForm() {
                 </motion.button>
               ))}
             </div>
+          </div>
+          
+          {/* Parking Zone and Start Now Side by Side */}
+          <div className="flex gap-4 items-end">
+            <div className="flex-1">
+              <label className="block text-sm font-semibold text-gray-800 mb-3">
+                Parking Zone
+              </label>
+              <div className="relative">
+                <motion.input
+                  type="text"
+                  placeholder="Enter Your Zone Code"
+                  value={zoneCode}
+                  onChange={(e) => setZoneCode(e.target.value)}
+                  className="w-full pl-4 pr-12 py-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 placeholder-gray-500 transition-all duration-300"
+                  whileFocus={{ scale: 1.01 }}
+                />
+                <motion.div
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2"
+                  whileHover={{ scale: 1.1 }}
+                >
+                  <MapPin size={20} className="text-[#005060]" />
+                </motion.div>
+              </div>
+            </div>
+            
             <motion.button
               type="button"
-              className="w-full py-2.5 border-2 border-[#005060] text-[#005060] rounded-xl font-semibold hover:bg-[#005060] hover:text-white transition-all duration-300 flex items-center justify-center space-x-2 text-sm"
+              className="px-8 py-4 border-2 border-[#005060] text-[#005060] rounded-xl font-semibold hover:bg-[#005060] hover:text-white transition-all duration-300 flex items-center justify-center space-x-2 text-sm"
               whileHover={{ scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setShowNowOption(true)}
