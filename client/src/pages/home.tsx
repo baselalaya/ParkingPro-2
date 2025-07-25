@@ -609,12 +609,15 @@ export default function Home() {
                     Pay for your parking sessions quickly and securely through multiple convenient methods
                   </p>
                   <motion.button
-                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                     }}
-                    whileTap={{ scale: 0.98 }}
+                    whileTap={{ 
+                      scale: 0.98,
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                    }}
                   >
                     Pay Now
                   </motion.button>
@@ -645,12 +648,15 @@ export default function Home() {
                     Reserve and pay for parking spots in advance with our convenient booking system
                   </p>
                   <motion.button
-                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                     }}
-                    whileTap={{ scale: 0.98 }}
+                    whileTap={{ 
+                      scale: 0.98,
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                    }}
                   >
                     Book Spot
                   </motion.button>
@@ -681,12 +687,15 @@ export default function Home() {
                     Find available parking spaces near your destination with real-time availability updates
                   </p>
                   <motion.button
-                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                     }}
-                    whileTap={{ scale: 0.98 }}
+                    whileTap={{ 
+                      scale: 0.98,
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                    }}
                   >
                     Find Parking
                   </motion.button>
@@ -717,12 +726,15 @@ export default function Home() {
                     Extended parking solutions for long-term stays with competitive rates and flexible options
                   </p>
                   <motion.button
-                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                     }}
-                    whileTap={{ scale: 0.98 }}
+                    whileTap={{ 
+                      scale: 0.98,
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                    }}
                   >
                     Reserve Long Stay
                   </motion.button>
@@ -753,12 +765,15 @@ export default function Home() {
                     Quick and secure mobile payment solutions with digital receipts and transaction history
                   </p>
                   <motion.button
-                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                     }}
-                    whileTap={{ scale: 0.98 }}
+                    whileTap={{ 
+                      scale: 0.98,
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                    }}
                   >
                     Pay Mobile
                   </motion.button>
@@ -788,12 +803,15 @@ export default function Home() {
                     Automatically generated digital receipts with detailed parking session information and expenses
                   </p>
                   <motion.button
-                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                     }}
-                    whileTap={{ scale: 0.98 }}
+                    whileTap={{ 
+                      scale: 0.98,
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                    }}
                   >
                     View Receipts
                   </motion.button>
