@@ -276,10 +276,9 @@ export default function Home() {
                 Check parking rates based on zone codes and peak hours to take advantage of variable tariffs so you can plan smarter and save more.
               </p>
               <motion.button
-                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-colors"
                 whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  scale: 1.02
                 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -309,10 +308,9 @@ export default function Home() {
                 Discover zone-specific parking details, including fees and operational hours. Optimise your parking choices and stay informed to avoid fines.
               </p>
               <motion.button
-                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-colors"
                 whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  scale: 1.02
                 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -342,10 +340,9 @@ export default function Home() {
                 Explore available options and familiarise yourself with how to operate offline parking machines, including the payment processes.
               </p>
               <motion.button
-                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-colors"
                 whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  scale: 1.02
                 }}
                 whileTap={{ scale: 0.98 }}
               >
