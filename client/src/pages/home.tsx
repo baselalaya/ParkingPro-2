@@ -439,230 +439,112 @@ export default function Home() {
       </section>
 
       {/* New Feature Section */}
-      <section className="py-24 bg-[var(--parkin-dark-gray)] relative overflow-hidden">
-        {/* Background pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-20 left-10 w-32 h-32 border border-white rounded-full"></div>
-          <div className="absolute bottom-20 right-10 w-24 h-24 border border-white rounded-full"></div>
-          <div className="absolute top-1/2 left-1/4 w-16 h-16 border border-white rounded-full"></div>
-        </div>
-        
+      <section className="py-20 bg-gray-600 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left Content */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
+              className="space-y-8"
             >
-              <motion.div 
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-[var(--parkin-primary-green)] to-[var(--parkin-accent-blue)] text-white px-6 py-3 rounded-full text-sm font-bold mb-8 shadow-lg"
-                whileHover={{ scale: 1.05 }}
-                animate={{ 
-                  boxShadow: [
-                    "0 4px 20px rgba(0, 218, 178, 0.3)",
-                    "0 6px 25px rgba(0, 218, 178, 0.5)",
-                    "0 4px 20px rgba(0, 218, 178, 0.3)"
-                  ]
-                }}
-                transition={{ duration: 2, repeat: Infinity }}
-              >
-                <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+              <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
                 New Feature!
-              </motion.div>
-              
-              <h2 className="text-4xl md:text-6xl font-bold text-white mb-8 leading-tight">
-                <span className="bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-                  AI-Powered Smart Parking
-                </span>
-                <br />
-                <span className="text-[var(--parkin-primary-green)]">Revolution</span>
               </h2>
               
-              <div className="space-y-4 mb-10">
-                <motion.div 
-                  className="flex items-start gap-4"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  viewport={{ once: true }}
-                >
-                  <div className="w-8 h-8 bg-[var(--parkin-primary-green)] rounded-full flex items-center justify-center mt-1 flex-shrink-0">
-                    <div className="w-2 h-2 bg-white rounded-full"></div>
-                  </div>
-                  <div>
-                    <h3 className="text-white font-semibold text-lg mb-1">Predictive Parking Intelligence</h3>
-                    <p className="text-gray-300">AI algorithms predict parking availability 30 minutes in advance</p>
-                  </div>
-                </motion.div>
-                
-                <motion.div 
-                  className="flex items-start gap-4"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.4 }}
-                  viewport={{ once: true }}
-                >
-                  <div className="w-8 h-8 bg-[var(--parkin-primary-green)] rounded-full flex items-center justify-center mt-1 flex-shrink-0">
-                    <div className="w-2 h-2 bg-white rounded-full"></div>
-                  </div>
-                  <div>
-                    <h3 className="text-white font-semibold text-lg mb-1">Seamless Navigation</h3>
-                    <p className="text-gray-300">Turn-by-turn guidance directly to your reserved parking spot</p>
-                  </div>
-                </motion.div>
-                
-                <motion.div 
-                  className="flex items-start gap-4"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.6 }}
-                  viewport={{ once: true }}
-                >
-                  <div className="w-8 h-8 bg-[var(--parkin-primary-green)] rounded-full flex items-center justify-center mt-1 flex-shrink-0">
-                    <div className="w-2 h-2 bg-white rounded-full"></div>
-                  </div>
-                  <div>
-                    <h3 className="text-white font-semibold text-lg mb-1">Dynamic Pricing</h3>
-                    <p className="text-gray-300">Smart pricing based on demand, time, and location for optimal value</p>
-                  </div>
-                </motion.div>
-              </div>
+              <p className="text-white/90 text-lg leading-relaxed">
+                Take control and manage your subscription with ease from your Parkin dashboard. Renew your card, Update your vehicle details, or modify your subscription terms with just a few clicks.
+              </p>
               
-              <div className="flex flex-col sm:flex-row gap-4">
-                <motion.button
-                  className="px-8 py-3 bg-[var(--parkin-primary-green)] text-white rounded-full font-bold text-sm shadow-sm"
-                  whileHover={{ 
-                    scale: 1.02,
-                    boxShadow: "0 8px 25px rgba(0, 218, 178, 0.4)"
-                  }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  Experience Now
-                </motion.button>
-                <motion.button
-                  className="px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white/30 shadow-sm hover:border-white/60"
-                  whileHover={{ 
-                    scale: 1.02,
-                    backgroundColor: "rgba(255, 255, 255, 0.1)"
-                  }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  Watch Demo
-                </motion.button>
-              </div>
+              <motion.button
+                className="px-8 py-3 bg-transparent text-white border-2 border-white rounded-full font-bold text-sm shadow-sm transition-all duration-300"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(255, 255, 255, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(255, 255, 255, 0.15)"
+                }}
+              >
+                Check it Out
+              </motion.button>
             </motion.div>
             
+            {/* Right Content - 3D Visual Elements */}
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="relative"
+              className="relative flex items-center justify-center"
             >
-              {/* Enhanced 3D visualization */}
-              <div className="relative w-full h-[500px] bg-gradient-to-br from-[var(--parkin-primary-blue)] via-[var(--parkin-primary-blue)] to-[var(--parkin-primary-green)] rounded-3xl overflow-hidden shadow-2xl">
-                {/* Floating elements */}
+              {/* Modern 3D Elements matching reference */}
+              <div className="relative w-full h-64 flex items-center justify-center">
+                {/* Main Parkin Logo/Shape - Teal curved element */}
                 <motion.div
-                  className="absolute top-12 left-12 w-16 h-16 bg-white/20 rounded-2xl backdrop-blur-sm"
+                  className="relative w-48 h-32 rounded-3xl overflow-hidden"
                   animate={{ 
-                    rotate: [0, 360],
-                    scale: [1, 1.1, 1],
-                    y: [0, -10, 0]
-                  }}
-                  transition={{ 
-                    duration: 8, 
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-                
-                <motion.div
-                  className="absolute top-24 right-16 w-12 h-12 bg-[var(--parkin-primary-green)]/80 rounded-full shadow-lg"
-                  animate={{ 
-                    y: [0, -20, 0],
-                    scale: [1, 1.3, 1],
-                    opacity: [0.8, 1, 0.8]
+                    rotateY: [0, 5, 0],
+                    scale: [1, 1.02, 1]
                   }}
                   transition={{ 
                     duration: 4, 
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
+                >
+                  {/* Main curved teal shape */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-green)] to-[var(--parkin-accent-blue)] rounded-3xl transform rotate-12"></div>
+                  <div className="absolute top-4 right-4 w-16 h-16 bg-white rounded-2xl opacity-90"></div>
+                  <div className="absolute bottom-2 left-6 w-12 h-12 bg-[var(--parkin-primary-blue)] rounded-xl opacity-80"></div>
+                </motion.div>
+                
+                {/* Floating accent elements */}
+                <motion.div
+                  className="absolute -top-8 -right-8 w-8 h-8 bg-[var(--parkin-primary-green)] rounded-full"
+                  animate={{ 
+                    y: [0, -10, 0],
+                    scale: [1, 1.1, 1]
+                  }}
+                  transition={{ 
+                    duration: 3, 
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
                 />
                 
                 <motion.div
-                  className="absolute bottom-20 left-20 w-20 h-20 border-3 border-white/40 rounded-2xl backdrop-blur-sm"
+                  className="absolute -bottom-6 -left-6 w-6 h-6 bg-[var(--parkin-accent-blue)] rounded-full"
                   animate={{ 
-                    rotate: [0, -360],
-                    scale: [1, 0.8, 1]
+                    y: [0, 8, 0],
+                    opacity: [0.7, 1, 0.7]
                   }}
                   transition={{ 
-                    duration: 12, 
+                    duration: 2.5, 
                     repeat: Infinity,
-                    ease: "linear"
+                    ease: "easeInOut",
+                    delay: 0.5
                   }}
                 />
                 
-                {/* Central feature showcase */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <motion.div
-                    className="relative w-48 h-48 bg-white/10 rounded-3xl backdrop-blur-lg border border-white/20 shadow-2xl"
-                    animate={{ 
-                      rotateY: [0, 360],
-                      scale: [1, 1.05, 1]
-                    }}
-                    transition={{ 
-                      duration: 10, 
-                      repeat: Infinity,
-                      ease: "easeInOut"
-                    }}
-                  >
-                    <div className="absolute inset-4 bg-gradient-to-br from-white/20 to-transparent rounded-2xl flex items-center justify-center">
-                      <motion.div
-                        className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg"
-                        animate={{ 
-                          scale: [1, 1.2, 1],
-                          rotate: [0, 180, 360]
-                        }}
-                        transition={{ 
-                          duration: 6, 
-                          repeat: Infinity,
-                          ease: "easeInOut"
-                        }}
-                      >
-                        <div className="w-8 h-8 bg-[var(--parkin-primary-blue)] rounded-lg"></div>
-                      </motion.div>
-                    </div>
-                  </motion.div>
-                </div>
-                
-                {/* Particle effects */}
-                {[...Array(6)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute w-2 h-2 bg-white rounded-full"
-                    style={{
-                      left: `${20 + i * 15}%`,
-                      top: `${30 + (i % 3) * 20}%`,
-                    }}
-                    animate={{
-                      y: [0, -20, 0],
-                      opacity: [0.3, 1, 0.3],
-                      scale: [0.5, 1, 0.5]
-                    }}
-                    transition={{
-                      duration: 3 + i * 0.5,
-                      repeat: Infinity,
-                      delay: i * 0.2,
-                      ease: "easeInOut"
-                    }}
-                  />
-                ))}
+                {/* Question mark inspired element */}
+                <motion.div
+                  className="absolute top-0 right-0 w-20 h-20"
+                  animate={{ 
+                    rotate: [0, 10, 0]
+                  }}
+                  transition={{ 
+                    duration: 6, 
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                >
+                  <div className="w-full h-full bg-gradient-to-b from-[var(--parkin-primary-blue)] to-transparent rounded-t-full opacity-70"></div>
+                </motion.div>
               </div>
-              
-              {/* Glowing effect */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-[var(--parkin-primary-green)]/20 to-[var(--parkin-primary-blue)]/20 rounded-3xl blur-xl -z-10"></div>
             </motion.div>
           </div>
         </div>
