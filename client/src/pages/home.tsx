@@ -714,6 +714,9 @@ export default function Home() {
             <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
               Need Help?
             </h2>
+            <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto">
+              We're here for you! If you have any questions or need assistance, don't hesitate to reach out. Contact our support team for quick and friendly help.
+            </p>
           </motion.div>
 
           <div className="flex justify-center">
