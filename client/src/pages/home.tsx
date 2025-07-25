@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Search, MapPin, Clock, CreditCard, Shield, Bell, Smartphone, Car, Phone, MessageCircle, Users } from "lucide-react";
 import ParkingForm from "@/components/parking-form";
+import parkinLogo from "@assets/parkin-logo.svg";
 
 export default function Home() {
 
@@ -17,15 +18,11 @@ export default function Home() {
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <motion.div 
-                    className="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-dark rounded-xl flex items-center justify-center mr-3 shadow-lg group-hover:shadow-xl transition-all duration-300"
-                    whileHover={{ rotate: 5 }}
-                  >
-                    <div className="text-white font-black text-lg">P</div>
-                  </motion.div>
-                  <div className="text-2xl font-black text-gray-900" style={{ fontFamily: 'Effra, sans-serif' }}>
-                    parkin
-                  </div>
+                  <img 
+                    src={parkinLogo} 
+                    alt="Parkin Logo" 
+                    className="h-8 w-auto"
+                  />
                 </motion.div>
               </div>
               <nav className="hidden md:flex md:space-x-10">
