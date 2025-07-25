@@ -259,7 +259,7 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1 }}
               viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300"
+              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full"
             >
               {/* Variable Parking Tariff Image */}
               <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
@@ -272,7 +272,7 @@ export default function Home() {
               <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4">
                 Variable parking tariff
               </h3>
-              <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+              <p className="text-[var(--text-light)] mb-6 leading-relaxed flex-grow">
                 Check parking rates based on zone codes and peak hours to take advantage of variable tariffs so you can plan smarter and save more.
               </p>
               <motion.button
@@ -292,7 +292,7 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300"
+              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full"
             >
               {/* Parking Zone Guide Image */}
               <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
@@ -305,7 +305,7 @@ export default function Home() {
               <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4">
                 Parking Zone Guide
               </h3>
-              <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+              <p className="text-[var(--text-light)] mb-6 leading-relaxed flex-grow">
                 Discover zone-specific parking details, including fees and operational hours. Optimise your parking choices and stay informed to avoid fines.
               </p>
               <motion.button
@@ -325,7 +325,7 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
               viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300"
+              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full"
             >
               {/* Parkin Machines Image */}
               <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
@@ -338,7 +338,7 @@ export default function Home() {
               <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4">
                 Parkin Machines
               </h3>
-              <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+              <p className="text-[var(--text-light)] mb-6 leading-relaxed flex-grow">
                 Explore available options and familiarise yourself with how to operate offline parking machines, including the payment processes.
               </p>
               <motion.button
