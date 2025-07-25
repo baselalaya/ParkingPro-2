@@ -214,7 +214,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="max-w-md mx-auto"
+            className="w-full max-w-4xl mx-auto px-4"
           >
             <ParkingForm />
           </motion.div>
