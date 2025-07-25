@@ -11,6 +11,8 @@ export default function ParkingForm() {
   const [cost, setCost] = useState('--');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showNowOption, setShowNowOption] = useState(false);
+  const [showStartTimeDropdown, setShowStartTimeDropdown] = useState(false);
+  const [startTime, setStartTime] = useState('now');
   const { showLoading, hideLoading } = useLoading();
 
   const tabs = [
@@ -25,6 +27,14 @@ export default function ParkingForm() {
     { label: '2 hours', value: '2h', price: 'AED 10.00' },
     { label: '4 hours', value: '4h', price: 'AED 18.00' },
     { label: 'All day', value: 'allday', price: 'AED 35.00' }
+  ];
+
+  const startTimeOptions = [
+    { label: 'Start Now', value: 'now' },
+    { label: 'Start in 15 min', value: '15min' },
+    { label: 'Start in 30 min', value: '30min' },
+    { label: 'Start in 1 hour', value: '1hour' },
+    { label: 'Start in 2 hours', value: '2hours' }
   ];
 
   useEffect(() => {
@@ -53,6 +63,11 @@ export default function ParkingForm() {
   const handleDurationSelect = (selectedDuration: string) => {
     setDuration(selectedDuration);
     setShowDurationDropdown(false);
+  };
+
+  const handleStartTimeSelect = (selectedTime: string) => {
+    setStartTime(selectedTime);
+    setShowStartTimeDropdown(false);
   };
 
   return (
@@ -109,16 +124,35 @@ export default function ParkingForm() {
               </div>
             </div>
             
-            <motion.button
-              type="button"
-              className="px-8 py-4 border-2 border-[#005060] text-[#005060] rounded-xl font-semibold hover:bg-[#005060] hover:text-white transition-all duration-300 flex items-center justify-center space-x-2 text-sm"
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => setShowNowOption(true)}
-            >
-              <Clock size={16} />
-              <span>Start Now</span>
-            </motion.button>
+            <div className="relative">
+              <button
+                type="button"
+                className="px-8 py-4 border-2 border-[#005060] text-[#005060] rounded-xl font-semibold hover:bg-[#005060] hover:text-white transition-all duration-300 flex items-center justify-center space-x-2 text-sm min-w-[180px]"
+                onClick={() => setShowStartTimeDropdown(!showStartTimeDropdown)}
+              >
+                <Clock size={16} />
+                <span>{startTimeOptions.find(opt => opt.value === startTime)?.label || 'Start Now'}</span>
+                <div className={`transition-transform duration-200 ${showStartTimeDropdown ? 'rotate-180' : 'rotate-0'}`}>
+                  <ChevronDown size={16} />
+                </div>
+              </button>
+              
+              {/* Start Time Dropdown Menu */}
+              {showStartTimeDropdown && (
+                <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden">
+                  {startTimeOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                      onClick={() => handleStartTimeSelect(option.value)}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
           
           {/* Duration Selection */}
@@ -201,16 +235,35 @@ export default function ParkingForm() {
                 </motion.button>
               ))}
             </div>
-            <motion.button
-              type="button"
-              className="w-full py-3 border-2 border-[#005060] text-[#005060] rounded-xl font-semibold hover:bg-[#005060] hover:text-white transition-all duration-300 flex items-center justify-center space-x-2"
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => setShowNowOption(true)}
-            >
-              <Clock size={18} />
-              <span>Start Now</span>
-            </motion.button>
+            <div className="relative">
+              <button
+                type="button"
+                className="w-full py-3 border-2 border-[#005060] text-[#005060] rounded-xl font-semibold hover:bg-[#005060] hover:text-white transition-all duration-300 flex items-center justify-center space-x-2"
+                onClick={() => setShowStartTimeDropdown(!showStartTimeDropdown)}
+              >
+                <Clock size={18} />
+                <span>{startTimeOptions.find(opt => opt.value === startTime)?.label || 'Start Now'}</span>
+                <div className={`transition-transform duration-200 ${showStartTimeDropdown ? 'rotate-180' : 'rotate-0'}`}>
+                  <ChevronDown size={16} />
+                </div>
+              </button>
+              
+              {/* Start Time Dropdown Menu - Mobile */}
+              {showStartTimeDropdown && (
+                <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden">
+                  {startTimeOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200"
+                      onClick={() => handleStartTimeSelect(option.value)}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
