@@ -592,9 +592,6 @@ export default function Home() {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
-                      <span className="text-xs font-semibold text-[var(--parkin-primary-blue)]">PAYMENT</span>
-                    </div>
                   </div>
                   <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Pay Parking Fees
@@ -631,9 +628,6 @@ export default function Home() {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
-                      <span className="text-xs font-semibold text-[var(--parkin-primary-blue)]">PARKING</span>
-                    </div>
                   </div>
                   <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Pay for Parking
@@ -670,9 +664,6 @@ export default function Home() {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
-                      <span className="text-xs font-semibold text-[var(--parkin-primary-blue)]">SEARCH</span>
-                    </div>
                   </div>
                   <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Searching for Parking
@@ -709,9 +700,6 @@ export default function Home() {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
-                      <span className="text-xs font-semibold text-[var(--parkin-primary-blue)]">LONG STAY</span>
-                    </div>
                   </div>
                   <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Long Stay Parking
@@ -748,9 +736,6 @@ export default function Home() {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
-                      <span className="text-xs font-semibold text-[var(--parkin-primary-blue)]">MOBILE</span>
-                    </div>
                   </div>
                   <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Mobile Payments
@@ -786,9 +771,6 @@ export default function Home() {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
-                      <span className="text-xs font-semibold text-[var(--parkin-primary-blue)]">RECEIPTS</span>
-                    </div>
                   </div>
                   <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Digital Receipts
