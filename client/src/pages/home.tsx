@@ -1,20 +1,10 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Search, MapPin, Clock, CreditCard, Shield, Bell, Smartphone, Car, Phone, MessageCircle, Users } from "lucide-react";
-import Preloader from "../components/preloader";
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(true);
   const [selectedZone, setSelectedZone] = useState("");
   const [selectedDuration, setSelectedDuration] = useState("");
-
-  const handleComplete = () => {
-    setIsLoading(false);
-  };
-
-  if (isLoading) {
-    return <Preloader onComplete={handleComplete} />;
-  }
 
   return (
     <div className="min-h-screen bg-white">

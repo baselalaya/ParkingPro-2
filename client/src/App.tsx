@@ -1,10 +1,8 @@
-import { useState } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Preloader from "@/components/preloader";
 import Home from "@/pages/home";
 import MicroAnimations from "@/pages/micro-animations";
 import Demo from "@/pages/demo";
@@ -28,19 +26,12 @@ function Router() {
 }
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
-  const handlePreloaderComplete = () => {
-    setIsLoading(false);
-  };
-
   return (
     <QueryClientProvider client={queryClient}>
       <LoadingProvider>
         <TooltipProvider>
           <Toaster />
-          {isLoading && <Preloader onComplete={handlePreloaderComplete} />}
-          {!isLoading && <Router />}
+          <Router />
         </TooltipProvider>
       </LoadingProvider>
     </QueryClientProvider>
