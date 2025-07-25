@@ -138,6 +138,22 @@ export default function Home() {
                   <option value="AR">AR</option>
                 </select>
               </div>
+
+              {/* Download App Button */}
+              <motion.button
+                className="px-6 py-2 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm flex items-center space-x-2"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
+              >
+                <Download className="w-4 h-4" />
+                <span>Download App</span>
+              </motion.button>
             </nav>
           </div>
         </div>
