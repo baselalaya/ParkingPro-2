@@ -64,13 +64,13 @@ export default function ParkingForm() {
     >
       {/* Pill Tab Navigation */}
       <div className="p-4 pb-2">
-        <div className="bg-[var(--parkin-primary-blue)] rounded-full p-1 flex">
+        <div className="bg-[#005060] rounded-full p-1 flex">
           {tabs.map((tab) => (
             <motion.button
               key={tab.id}
               className={`flex-1 py-3 px-2 text-sm font-bold rounded-full transition-all duration-300 text-center ${
                 activeTab === tab.id
-                  ? 'bg-white text-[var(--parkin-primary-blue)] shadow-sm'
+                  ? 'bg-white text-[#005060] shadow-sm'
                   : 'text-white/90 hover:text-white hover:bg-white/10'
               }`}
               onClick={() => setActiveTab(tab.id)}
@@ -99,7 +99,7 @@ export default function ParkingForm() {
               placeholder="Enter Your Zone Code"
               value={zoneCode}
               onChange={(e) => setZoneCode(e.target.value)}
-              className="w-full pl-4 pr-12 py-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 text-gray-800 placeholder-gray-500 transition-all duration-300"
+              className="w-full pl-4 pr-12 py-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 placeholder-gray-500 transition-all duration-300"
               whileFocus={{ 
                 scale: 1.01
               }}
@@ -108,7 +108,7 @@ export default function ParkingForm() {
               className="absolute right-4 top-1/2 transform -translate-y-1/2"
               whileHover={{ scale: 1.1 }}
             >
-              <MapPin size={20} className="text-[var(--parkin-primary-blue)]" />
+              <MapPin size={20} className="text-[#005060]" />
             </motion.div>
           </div>
         </div>
@@ -123,7 +123,7 @@ export default function ParkingForm() {
             <div className="flex-1 relative">
               <motion.button
                 type="button"
-                className="w-full px-4 py-4 bg-gray-50 border-0 rounded-xl text-left text-gray-500 focus:bg-white focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 transition-all duration-300 flex items-center justify-between"
+                className="w-full px-4 py-4 bg-gray-50 border-0 rounded-xl text-left text-gray-500 focus:bg-white focus:ring-2 focus:ring-[#005060]/20 transition-all duration-300 flex items-center justify-between"
                 onClick={() => setShowDurationDropdown(!showDurationDropdown)}
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
@@ -155,7 +155,7 @@ export default function ParkingForm() {
                         whileHover={{ backgroundColor: "#F9FAFB" }}
                       >
                         <span className="text-gray-800">{dur.label}</span>
-                        <span className="text-[var(--parkin-primary-blue)] font-semibold">{dur.price}</span>
+                        <span className="text-[#005060] font-semibold">{dur.price}</span>
                       </motion.button>
                     ))}
                   </motion.div>
@@ -166,7 +166,7 @@ export default function ParkingForm() {
             {/* Now Button */}
             <motion.button
               type="button"
-              className="px-6 py-4 border-2 border-[var(--parkin-primary-blue)] text-[var(--parkin-primary-blue)] rounded-full font-semibold hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300 flex items-center space-x-2"
+              className="px-6 py-4 border-2 border-[#005060] text-[#005060] rounded-full font-semibold hover:bg-[#005060] hover:text-white transition-all duration-300 flex items-center space-x-2"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setShowNowOption(true)}
@@ -184,7 +184,7 @@ export default function ParkingForm() {
             type="submit"
             onClick={handleSubmit}
             disabled={!zoneCode || !duration || isSubmitting}
-            className="bg-[var(--parkin-primary-blue)] text-white px-8 py-3 rounded-full font-bold text-sm hover:bg-[var(--parkin-primary-blue)]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-sm"
+            className="bg-[#005060] text-white px-8 py-3 rounded-full font-bold text-sm hover:bg-[#005060]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-sm"
             whileHover={!isSubmitting && zoneCode && duration ? { 
               scale: 1.02,
               boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -209,7 +209,7 @@ export default function ParkingForm() {
           <div className="text-right">
             <div className="text-sm text-gray-500 mb-1">Total:</div>
             <motion.div 
-              className="text-2xl font-bold text-[var(--parkin-primary-blue)]"
+              className="text-2xl font-bold text-[#005060]"
               animate={cost !== '--' ? { scale: [1, 1.1, 1] } : {}}
               transition={{ duration: 0.3 }}
             >
