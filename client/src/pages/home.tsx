@@ -1,10 +1,8 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { Search, MapPin, Clock, CreditCard, Shield, Bell, Smartphone, Car, Phone, MessageCircle, Users } from "lucide-react";
+import ParkingForm from "@/components/parking-form";
 
 export default function Home() {
-  const [selectedZone, setSelectedZone] = useState("");
-  const [selectedDuration, setSelectedDuration] = useState("");
 
   return (
     <div className="min-h-screen bg-white">
@@ -147,61 +145,8 @@ export default function Home() {
                 Smart parking solutions that adapt to your needs. Find, book, and pay for parking seamlessly across Dubai.
               </motion.p>
 
-              {/* Parking Search Form */}
-              <motion.div 
-                className="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                whileHover={{ y: -2, boxShadow: "0 30px 60px rgba(0, 0, 0, 0.15)" }}
-              >
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                  <div className="relative">
-                    <MapPin className="absolute left-4 top-4 h-5 w-5 text-gray-400" />
-                    <select 
-                      value={selectedZone}
-                      onChange={(e) => setSelectedZone(e.target.value)}
-                      className="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 font-medium transition-all duration-200"
-                    >
-                      <option value="">Choose Location</option>
-                      <option value="dubai-mall">Dubai Mall</option>
-                      <option value="burj-khalifa">Burj Khalifa</option>
-                      <option value="marina">Dubai Marina</option>
-                      <option value="downtown">Downtown</option>
-                    </select>
-                  </div>
-                  <div className="relative">
-                    <Clock className="absolute left-4 top-4 h-5 w-5 text-gray-400" />
-                    <select 
-                      value={selectedDuration}
-                      onChange={(e) => setSelectedDuration(e.target.value)}
-                      className="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-400 focus:border-primary-400 font-medium transition-all duration-200"
-                    >
-                      <option value="">Duration</option>
-                      <option value="1h">1 Hour</option>
-                      <option value="2h">2 Hours</option>
-                      <option value="4h">4 Hours</option>
-                      <option value="8h">8 Hours</option>
-                    </select>
-                  </div>
-                  <motion.button
-                    whileHover={{ scale: 1.03, boxShadow: "0 15px 30px rgba(0, 80, 96, 0.4)" }}
-                    whileTap={{ scale: 0.97 }}
-                    className="bg-primary-400 text-white px-6 py-4 rounded-xl font-bold hover:bg-primary-500 flex items-center justify-center shadow-lg border border-primary-300 transition-all duration-200"
-                  >
-                    <Search className="h-5 w-5 mr-2" />
-                    Search
-                  </motion.button>
-                </div>
-                <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
-                  <div className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-1">
-                    Starting Price
-                  </div>
-                  <div className="text-lg font-black text-gray-900">
-                    From <span className="text-2xl text-primary-400">AED 5.0</span> per hour
-                  </div>
-                </div>
-              </motion.div>
+              {/* Enhanced Parking Widget */}
+              <ParkingForm />
             </motion.div>
 
             <motion.div
