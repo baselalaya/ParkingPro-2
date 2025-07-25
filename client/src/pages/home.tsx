@@ -165,7 +165,7 @@ export default function Home() {
                 </select>
               </div>
 
-              {/* Download App Button */}
+              {/* Login Button */}
               <motion.button
                 className="px-6 py-2 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
                 whileHover={{ 
@@ -177,7 +177,7 @@ export default function Home() {
                   boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
                 }}
               >
-                Download App
+                Login
               </motion.button>
             </nav>
           </div>
