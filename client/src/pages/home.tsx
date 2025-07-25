@@ -674,8 +674,8 @@ export default function Home() {
           </motion.div>
 
           {/* Embla Carousel */}
-          <div className="embla overflow-hidden mb-8" ref={emblaRef}>
-            <div className="embla__container flex">
+          <div className="embla overflow-x-hidden overflow-y-visible mb-8 py-4" ref={emblaRef}>
+            <div className="embla__container flex min-h-[420px] items-stretch">
               {/* Service Card 1 */}
               <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
                 <motion.div
