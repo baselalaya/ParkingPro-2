@@ -375,7 +375,7 @@ export default function Login() {
                 <img 
                   src={rtaLogo} 
                   alt="RTA Logo" 
-                  className="w-5 h-5 mr-3"
+                  className="w-8 h-8 mr-3"
                 />
                 Login with RTA ID
               </motion.button>
@@ -388,7 +388,7 @@ export default function Login() {
                 <img 
                   src={uaePassIcon} 
                   alt="UAE Pass Icon" 
-                  className="w-5 h-5 mr-3"
+                  className="w-8 h-8 mr-3"
                 />
                 Login with UAE Pass
               </motion.button>
