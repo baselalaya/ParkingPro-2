@@ -1192,14 +1192,14 @@ export default function Home() {
                     <img 
                       src={appStoreIcon} 
                       alt="Download on the App Store" 
-                      className="h-12 w-auto hover:opacity-80 transition-opacity"
+                      className="h-12 w-auto hover:opacity-80 transition-opacity filter brightness-0 invert"
                     />
                   </a>
                   <a href="#" className="inline-block">
                     <img 
                       src={googlePlayIcon} 
                       alt="Get it on Google Play" 
-                      className="h-12 w-auto hover:opacity-80 transition-opacity"
+                      className="h-12 w-auto hover:opacity-80 transition-opacity filter brightness-0 invert"
                     />
                   </a>
                 </div>
