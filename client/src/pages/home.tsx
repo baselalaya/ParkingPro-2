@@ -438,7 +438,7 @@ export default function Home() {
               </div>
               
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center">
+              <div className="relative z-10 min-h-screen flex items-center justify-center pb-40">
                 <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
@@ -479,16 +479,6 @@ export default function Home() {
                       </motion.button>
                     </div>
                   </motion.div>
-
-                  {/* Parking Widget - Exactly as before */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.3 }}
-                    className="w-full max-w-3xl mx-auto px-4"
-                  >
-                    <ParkingForm />
-                  </motion.div>
                 </div>
               </div>
             </div>
@@ -507,7 +497,7 @@ export default function Home() {
               </div>
               
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center">
+              <div className="relative z-10 min-h-screen flex items-center justify-center pb-40">
                 <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
@@ -548,16 +538,6 @@ export default function Home() {
                       </motion.button>
                     </div>
                   </motion.div>
-
-                  {/* Parking Widget - Exactly as before */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.3 }}
-                    className="w-full max-w-3xl mx-auto px-4"
-                  >
-                    <ParkingForm />
-                  </motion.div>
                 </div>
               </div>
             </div>
@@ -576,7 +556,7 @@ export default function Home() {
               </div>
               
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center">
+              <div className="relative z-10 min-h-screen flex items-center justify-center pb-40">
                 <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
@@ -617,24 +597,28 @@ export default function Home() {
                       </motion.button>
                     </div>
                   </motion.div>
-
-                  {/* Parking Widget - Exactly as before */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.3 }}
-                    className="w-full max-w-3xl mx-auto px-4"
-                  >
-                    <ParkingForm />
-                  </motion.div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
+        {/* Fixed Parking Widget - Independent of Slider */}
+        <div className="absolute bottom-0 left-0 right-0 z-30 pb-20">
+          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="w-full max-w-3xl mx-auto px-4"
+            >
+              <ParkingForm />
+            </motion.div>
+          </div>
+        </div>
+
         {/* Slider Navigation */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+        <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2 z-20">
           <div className="flex space-x-3">
             {[0, 1, 2].map((index) => (
               <button
