@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import useEmblaCarousel from 'embla-carousel-react';
 import parkinLogo from "@assets/parkin-logo.svg";
+import appStoreIcon from "@assets/appstore.svg";
+import googlePlayIcon from "@assets/google-play.svg";
 import ParkingForm from "@/components/parking-form";
 import parkingFinesApp from "@assets/en_1753430988008.jpg";
 import parkingSpacesAerial from "@assets/Pay for Parking-min_0_1753430988009.png";
@@ -1187,20 +1189,18 @@ export default function Home() {
                 <h4 className="text-white font-bold text-sm mb-4">Get the App</h4>
                 <div className="flex flex-col space-y-3">
                   <a href="#" className="inline-block">
-                    <div className="bg-black rounded-lg px-4 py-2 flex items-center space-x-2 hover:bg-gray-800 transition-colors">
-                      <div className="text-white">
-                        <div className="text-xs">Download on the</div>
-                        <div className="text-sm font-bold">App Store</div>
-                      </div>
-                    </div>
+                    <img 
+                      src={appStoreIcon} 
+                      alt="Download on the App Store" 
+                      className="h-12 w-auto hover:opacity-80 transition-opacity"
+                    />
                   </a>
                   <a href="#" className="inline-block">
-                    <div className="bg-black rounded-lg px-4 py-2 flex items-center space-x-2 hover:bg-gray-800 transition-colors">
-                      <div className="text-white">
-                        <div className="text-xs">GET IT ON</div>
-                        <div className="text-sm font-bold">Google Play</div>
-                      </div>
-                    </div>
+                    <img 
+                      src={googlePlayIcon} 
+                      alt="Get it on Google Play" 
+                      className="h-12 w-auto hover:opacity-80 transition-opacity"
+                    />
                   </a>
                 </div>
               </div>
