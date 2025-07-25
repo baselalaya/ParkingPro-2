@@ -183,16 +183,28 @@ export default function Home() {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <motion.button
-                className="px-8 py-4 bg-[var(--parkin-primary-blue)] text-white font-bold rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.98 }}
+                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                }}
               >
                 Get Started Now
               </motion.button>
               <motion.button
-                className="px-8 py-4 border-2 border-[var(--parkin-primary-blue)] text-[var(--parkin-primary-blue)] font-bold rounded-full text-lg hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.98 }}
+                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300 border-2 border-[var(--parkin-primary-blue)]"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.15)"
+                }}
+                whileTap={{ 
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.1)"
+                }}
               >
                 Watch Demo
               </motion.button>
@@ -214,9 +226,19 @@ export default function Home() {
                   placeholder="Search for parking near you..."
                   className="flex-1 text-lg border-none outline-none placeholder-gray-400"
                 />
-                <button className="px-6 py-3 bg-[var(--parkin-primary-blue)] text-white font-bold rounded-xl hover:bg-[var(--parkin-accent-blue)] transition-colors">
+                <motion.button 
+                  className="px-6 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                  whileHover={{ 
+                    scale: 1.02,
+                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  }}
+                  whileTap={{ 
+                    scale: 0.98,
+                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                  }}
+                >
                   Search
-                </button>
+                </motion.button>
               </div>
             </div>
           </motion.div>
@@ -388,24 +410,38 @@ export default function Home() {
               
               <div className="flex flex-col sm:flex-row gap-4">
                 <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="flex items-center space-x-3 bg-black text-white px-6 py-3 rounded-xl cursor-pointer"
+                  className="flex items-center space-x-3 bg-black text-white px-6 py-3 rounded-full cursor-pointer shadow-sm"
+                  whileHover={{ 
+                    scale: 1.02,
+                    boxShadow: "0 8px 25px rgba(0, 0, 0, 0.25)"
+                  }}
+                  whileTap={{ 
+                    scale: 0.98,
+                    boxShadow: "0 4px 15px rgba(0, 0, 0, 0.15)"
+                  }}
                 >
                   <Download className="w-6 h-6" />
                   <div>
                     <p className="text-xs">Download on the</p>
-                    <p className="font-bold">App Store</p>
+                    <p className="font-bold text-sm">App Store</p>
                   </div>
                 </motion.div>
                 
                 <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="flex items-center space-x-3 bg-black text-white px-6 py-3 rounded-xl cursor-pointer"
+                  className="flex items-center space-x-3 bg-black text-white px-6 py-3 rounded-full cursor-pointer shadow-sm"
+                  whileHover={{ 
+                    scale: 1.02,
+                    boxShadow: "0 8px 25px rgba(0, 0, 0, 0.25)"
+                  }}
+                  whileTap={{ 
+                    scale: 0.98,
+                    boxShadow: "0 4px 15px rgba(0, 0, 0, 0.15)"
+                  }}
                 >
                   <Download className="w-6 h-6" />
                   <div>
                     <p className="text-xs">Get it on</p>
-                    <p className="font-bold">Google Play</p>
+                    <p className="font-bold text-sm">Google Play</p>
                   </div>
                 </motion.div>
               </div>
