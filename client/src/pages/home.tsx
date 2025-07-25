@@ -673,31 +673,8 @@ export default function Home() {
             </p>
           </motion.div>
 
-          {/* Carousel Navigation */}
-          <div className="flex justify-center items-center gap-4 mb-8">
-            <motion.button
-              onClick={scrollPrev}
-              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </motion.button>
-            <div className="text-sm text-[var(--text-light)] font-medium">
-              Swipe or use arrows to explore services
-            </div>
-            <motion.button
-              onClick={scrollNext}
-              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <ChevronRight className="w-6 h-6" />
-            </motion.button>
-          </div>
-
           {/* Embla Carousel */}
-          <div className="embla overflow-hidden" ref={emblaRef}>
+          <div className="embla overflow-hidden mb-8" ref={emblaRef}>
             <div className="embla__container flex">
               {/* Service Card 1 */}
               <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
@@ -902,6 +879,29 @@ export default function Home() {
                 </motion.div>
               </div>
             </div>
+          </div>
+
+          {/* Carousel Navigation */}
+          <div className="flex justify-center items-center gap-4 mt-8">
+            <motion.button
+              onClick={scrollPrev}
+              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </motion.button>
+            <div className="text-sm text-[var(--text-light)] font-medium">
+              Swipe or use arrows to explore services
+            </div>
+            <motion.button
+              onClick={scrollNext}
+              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <ChevronRight className="w-6 h-6" />
+            </motion.button>
           </div>
         </div>
       </section>
