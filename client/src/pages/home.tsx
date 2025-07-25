@@ -186,23 +186,17 @@ export default function Home() {
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                 }}
-                whileTap={{ 
-                  scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                }}
+                whileTap={{ scale: 0.98 }}
               >
                 Get Started Now
               </motion.button>
               <motion.button
-                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300 border-2 border-[var(--parkin-primary-blue)]"
+                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm border-2 border-[var(--parkin-primary-blue)] shadow-sm"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.15)"
                 }}
-                whileTap={{ 
-                  scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.1)"
-                }}
+                whileTap={{ scale: 0.98 }}
               >
                 Watch Demo
               </motion.button>
@@ -258,8 +252,11 @@ export default function Home() {
                 Find and pay for parking spots in real-time using our smart mapping technology
               </p>
               <motion.button
-                className="px-6 py-2 bg-[var(--parkin-primary-blue)] text-white rounded-full font-semibold text-sm"
-                whileHover={{ scale: 1.02 }}
+                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
                 whileTap={{ scale: 0.98 }}
               >
                 Learn More
@@ -287,8 +284,11 @@ export default function Home() {
                 Use your mobile device to pay for parking in designated smart zones
               </p>
               <motion.button
-                className="px-6 py-2 bg-[var(--parkin-primary-blue)] text-white rounded-full font-semibold text-sm"
-                whileHover={{ scale: 1.02 }}
+                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
                 whileTap={{ scale: 0.98 }}
               >
                 Learn More
@@ -318,8 +318,11 @@ export default function Home() {
                 Traditional parking meters available across the city for convenient payment
               </p>
               <motion.button
-                className="px-6 py-2 bg-[var(--parkin-primary-blue)] text-white rounded-full font-semibold text-sm"
-                whileHover={{ scale: 1.02 }}
+                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
                 whileTap={{ scale: 0.98 }}
               >
                 Learn More
@@ -524,8 +527,11 @@ export default function Home() {
                 Pay for your parking sessions quickly and securely through multiple convenient methods
               </p>
               <motion.button
-                className="px-6 py-2 bg-[var(--parkin-primary-blue)] text-white rounded-full font-semibold text-sm"
-                whileHover={{ scale: 1.02 }}
+                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
                 whileTap={{ scale: 0.98 }}
               >
                 Learn More
@@ -552,8 +558,11 @@ export default function Home() {
                 Reserve and pay for parking spots in advance with our convenient booking system
               </p>
               <motion.button
-                className="px-6 py-2 bg-[var(--parkin-primary-blue)] text-white rounded-full font-semibold text-sm"
-                whileHover={{ scale: 1.02 }}
+                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
                 whileTap={{ scale: 0.98 }}
               >
                 Learn More
@@ -580,8 +589,11 @@ export default function Home() {
                 Find available parking spaces near your destination with real-time availability updates
               </p>
               <motion.button
-                className="px-6 py-2 bg-[var(--parkin-primary-blue)] text-white rounded-full font-semibold text-sm"
-                whileHover={{ scale: 1.02 }}
+                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
                 whileTap={{ scale: 0.98 }}
               >
                 Learn More
@@ -608,8 +620,11 @@ export default function Home() {
                 Extended parking solutions for long-term stays with competitive rates and flexible options
               </p>
               <motion.button
-                className="px-6 py-2 bg-[var(--parkin-primary-blue)] text-white rounded-full font-semibold text-sm"
-                whileHover={{ scale: 1.02 }}
+                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                }}
                 whileTap={{ scale: 0.98 }}
               >
                 Learn More
