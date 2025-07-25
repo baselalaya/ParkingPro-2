@@ -389,60 +389,250 @@ export default function Home() {
           </div>
         </div>
       </motion.header>
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--parkin-bg-green)] via-white to-[var(--parkin-bg-green)]">
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-12"
-          >
-            <h1 className="text-5xl md:text-7xl font-bold text-[var(--parkin-dark-gray)] mb-6 leading-tight">
-              Smart Parking
-              <br />
-              <span className="text-[var(--parkin-primary-blue)]">Made Simple</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-[var(--text-light)] mb-12 max-w-3xl mx-auto">
-              Find, reserve, and pay for parking instantly across Dubai with our intelligent parking management system.
-            </p>
+      {/* Hero Slider Section */}
+      <section className="relative min-h-screen overflow-hidden">
+        <div className="embla-hero overflow-hidden min-h-screen" ref={emblaHeroRef}>
+          <div className="embla__container-hero flex min-h-screen">
             
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <motion.button
-                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
-                whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+            {/* Slide 1 - Smart Parking */}
+            <div className="embla__slide-hero flex-[0_0_100%] relative min-h-screen">
+              {/* Background Image */}
+              <div 
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                style={{
+                  backgroundImage: `url(https://cms.parkin.ae/sites/default/files/2024-12/hero-parking-dubai.jpg)`
                 }}
-                whileTap={{ scale: 0.98 }}
               >
-                Get Started Now
-              </motion.button>
-              <motion.button
-                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm border-2 border-[var(--parkin-primary-blue)] shadow-sm"
-                whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.15)"
-                }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Watch Demo
-              </motion.button>
-            </div>
-          </motion.div>
+                <div className="absolute inset-0 bg-black/40"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-blue)]/20 via-transparent to-[var(--parkin-bg-green)]/20"></div>
+              </div>
+              
+              {/* Content */}
+              <div className="relative z-10 min-h-screen flex items-center justify-center">
+                <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+                  <motion.div
+                    initial={{ opacity: 0, y: 50 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8 }}
+                    className="mb-12"
+                  >
+                    <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                      Smart Parking
+                      <br />
+                      <span className="text-[var(--parkin-accent-blue)]">Made Simple</span>
+                    </h1>
+                    <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto drop-shadow-md">
+                      Find, reserve, and pay for parking instantly across Dubai with our intelligent parking management system.
+                    </p>
+                    
+                    {/* CTA Buttons */}
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                      <motion.button
+                        className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg"
+                        whileHover={{ 
+                          scale: 1.02,
+                          boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
+                        }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        Get Started Now
+                      </motion.button>
+                      <motion.button
+                        className="px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-lg backdrop-blur-sm"
+                        whileHover={{ 
+                          scale: 1.02,
+                          boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
+                        }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        Watch Demo
+                      </motion.button>
+                    </div>
+                  </motion.div>
 
-          {/* Demo Search Bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="w-full max-w-3xl mx-auto px-4"
-          >
-            <ParkingForm />
-          </motion.div>
+                  {/* Parking Widget - Exactly as before */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.3 }}
+                    className="w-full max-w-3xl mx-auto px-4"
+                  >
+                    <ParkingForm />
+                  </motion.div>
+                </div>
+              </div>
+            </div>
+
+            {/* Slide 2 - Pay Fines */}
+            <div className="embla__slide-hero flex-[0_0_100%] relative min-h-screen">
+              {/* Background Image */}
+              <div 
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                style={{
+                  backgroundImage: `url(https://cms.parkin.ae/sites/default/files/2024-12/pay-fines-hero.jpg)`
+                }}
+              >
+                <div className="absolute inset-0 bg-black/40"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-blue)]/20 via-transparent to-[var(--parkin-bg-green)]/20"></div>
+              </div>
+              
+              {/* Content */}
+              <div className="relative z-10 min-h-screen flex items-center justify-center">
+                <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+                  <motion.div
+                    initial={{ opacity: 0, y: 50 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8 }}
+                    className="mb-12"
+                  >
+                    <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                      Pay Your Fines
+                      <br />
+                      <span className="text-[var(--parkin-accent-blue)]">Instantly</span>
+                    </h1>
+                    <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto drop-shadow-md">
+                      Quick and secure fine payments with multiple search options. Resolve your parking violations with ease.
+                    </p>
+                    
+                    {/* CTA Buttons */}
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                      <motion.button
+                        className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg"
+                        whileHover={{ 
+                          scale: 1.02,
+                          boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
+                        }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        Pay Fines Now
+                      </motion.button>
+                      <motion.button
+                        className="px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-lg backdrop-blur-sm"
+                        whileHover={{ 
+                          scale: 1.02,
+                          boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
+                        }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        Learn More
+                      </motion.button>
+                    </div>
+                  </motion.div>
+
+                  {/* Parking Widget - Exactly as before */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.3 }}
+                    className="w-full max-w-3xl mx-auto px-4"
+                  >
+                    <ParkingForm />
+                  </motion.div>
+                </div>
+              </div>
+            </div>
+
+            {/* Slide 3 - Subscription */}
+            <div className="embla__slide-hero flex-[0_0_100%] relative min-h-screen">
+              {/* Background Image */}
+              <div 
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                style={{
+                  backgroundImage: `url(https://cms.parkin.ae/sites/default/files/2024-12/subscription-hero.jpg)`
+                }}
+              >
+                <div className="absolute inset-0 bg-black/40"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-blue)]/20 via-transparent to-[var(--parkin-bg-green)]/20"></div>
+              </div>
+              
+              {/* Content */}
+              <div className="relative z-10 min-h-screen flex items-center justify-center">
+                <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+                  <motion.div
+                    initial={{ opacity: 0, y: 50 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8 }}
+                    className="mb-12"
+                  >
+                    <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                      Subscribe &
+                      <br />
+                      <span className="text-[var(--parkin-accent-blue)]">Save More</span>
+                    </h1>
+                    <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto drop-shadow-md">
+                      Get unlimited parking access with flexible subscription plans. Perfect for daily commuters and frequent visitors.
+                    </p>
+                    
+                    {/* CTA Buttons */}
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                      <motion.button
+                        className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg"
+                        whileHover={{ 
+                          scale: 1.02,
+                          boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
+                        }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        Subscribe Now
+                      </motion.button>
+                      <motion.button
+                        className="px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-lg backdrop-blur-sm"
+                        whileHover={{ 
+                          scale: 1.02,
+                          boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
+                        }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        View Plans
+                      </motion.button>
+                    </div>
+                  </motion.div>
+
+                  {/* Parking Widget - Exactly as before */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.3 }}
+                    className="w-full max-w-3xl mx-auto px-4"
+                  >
+                    <ParkingForm />
+                  </motion.div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        {/* Slider Navigation */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+          <div className="flex space-x-3">
+            {[0, 1, 2].map((index) => (
+              <button
+                key={index}
+                onClick={() => scrollToHero(index)}
+                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  selectedHeroIndex === index 
+                    ? 'bg-white shadow-lg' 
+                    : 'bg-white/50 hover:bg-white/70'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Navigation Arrows */}
+        <button
+          onClick={() => scrollPrevHero()}
+          className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button
+          onClick={() => scrollNextHero()}
+          className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
       </section>
       {/* How to Pay for Parking Section */}
       <section className="py-20 bg-gray-50">
