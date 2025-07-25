@@ -188,12 +188,7 @@ export default function ParkingForm() {
         {/* Pay Later Tab Content */}
         {activeTab === 'pay-later' && (
           <div className="space-y-6">
-            {/* Duration Indicator */}
-            <div className="text-center">
-              <span className="inline-block px-4 py-2 bg-gray-100 text-gray-600 rounded-full text-sm font-medium">
-                14 Hours
-              </span>
-            </div>
+            
 
             {/* Desktop Layout */}
             <div className="hidden lg:block">
