@@ -261,12 +261,13 @@ export default function Home() {
               viewport={{ once: true }}
               className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300"
             >
-              {/* Map placeholder */}
-              <div className="w-full h-48 bg-[#E8F4F8] rounded-xl mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-bg-green)] to-[var(--parkin-accent-blue)] opacity-30"></div>
-                <div className="relative z-10 h-full flex items-center justify-center">
-                  <MapPin className="w-12 h-12 text-[var(--parkin-primary-blue)]" />
-                </div>
+              {/* Variable Parking Tariff Image */}
+              <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
+                <img 
+                  src="https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_3.png"
+                  alt="Variable parking tariff"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4">
                 Variable parking tariff
@@ -293,12 +294,13 @@ export default function Home() {
               viewport={{ once: true }}
               className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300"
             >
-              {/* Phone placeholder */}
-              <div className="w-full h-48 bg-[#FFE4E1] rounded-xl mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-red-100 to-red-200 opacity-60"></div>
-                <div className="relative z-10 h-full flex items-center justify-center">
-                  <Smartphone className="w-12 h-12 text-red-500" />
-                </div>
+              {/* Parking Zone Guide Image */}
+              <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
+                <img 
+                  src="https://cms.parkin.ae/sites/default/files/2024-12/parking%20fees-min.png"
+                  alt="Parking Zone Guide"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4">
                 Parking Zone Guide
@@ -325,14 +327,13 @@ export default function Home() {
               viewport={{ once: true }}
               className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300"
             >
-              {/* Parking meter placeholder */}
-              <div className="w-full h-48 bg-[#E6F3FF] rounded-xl mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-blue-200 opacity-60"></div>
-                <div className="relative z-10 h-full flex items-center justify-center">
-                  <div className="w-12 h-12 bg-gray-700 rounded-lg flex items-center justify-center">
-                    <div className="w-8 h-8 bg-blue-500 rounded"></div>
-                  </div>
-                </div>
+              {/* Parkin Machines Image */}
+              <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
+                <img 
+                  src="https://cms.parkin.ae/sites/default/files/2024-12/Offline%20Parkin%20Machine_0.png"
+                  alt="Parkin Machines"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4">
                 Parkin Machines
