@@ -146,11 +146,14 @@ export default function Home() {
             </motion.div>
 
             {/* Navigation */}
-            <nav className="hidden md:flex items-center space-x-8">
-              <a href="#" className="text-gray-700 hover:text-[var(--parkin-primary-blue)] font-medium transition-colors">Home</a>
-              <a href="#" className="text-gray-700 hover:text-[var(--parkin-primary-blue)] font-medium transition-colors">Features</a>
-              <a href="#" className="text-gray-700 hover:text-[var(--parkin-primary-blue)] font-medium transition-colors">How It Works</a>
-              <a href="#" className="text-gray-700 hover:text-[var(--parkin-primary-blue)] font-medium transition-colors">Contact</a>
+            <nav className="hidden md:flex items-center space-x-10">
+              <a href="#" className="text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-semibold text-lg transition-colors">Home</a>
+              <a href="#" className="text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-semibold text-lg transition-colors">Individuals</a>
+              <a href="#" className="text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-semibold text-lg transition-colors">Investors</a>
+              <a href="#" className="text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-semibold text-lg transition-colors relative">
+                More
+                <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[var(--parkin-accent-blue)]"></div>
+              </a>
               
               {/* Language Switcher */}
               <div className="flex items-center space-x-2">
