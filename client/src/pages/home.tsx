@@ -178,7 +178,6 @@ export default function Home() {
           </div>
         </div>
       </motion.header>
-
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--parkin-bg-green)] via-white to-[var(--parkin-bg-green)]">
 
@@ -234,7 +233,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
       {/* How to Pay for Parking Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -364,7 +362,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Discover the Key to Stress-Free Parking Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -437,9 +434,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* New Feature Section */}
-      <section className="py-20 bg-gray-600 relative overflow-hidden">
+      <section className="py-20 bg-gray-600 relative overflow-hidden text-[#005060]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left Content */}
@@ -549,7 +545,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Explore Our Most Popular Services Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -800,7 +795,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Personalized Features Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -882,7 +876,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Need Help Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -919,7 +912,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Footer */}
       <footer className="bg-[var(--parkin-dark-gray)] text-white py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
