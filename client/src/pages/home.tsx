@@ -449,7 +449,7 @@ export default function Home() {
                     <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
                       Smart Parking
                       <br />
-                      <span className="text-[var(--parkin-accent-blue)]">Made Simple</span>
+                      <span className="text-[var(--parkin-primary-green)]">Made Simple</span>
                     </h1>
                     <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto drop-shadow-md">
                       Find, reserve, and pay for parking instantly across Dubai with our intelligent parking management system.
@@ -508,7 +508,7 @@ export default function Home() {
                     <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
                       Pay Your Fines
                       <br />
-                      <span className="text-[var(--parkin-accent-blue)]">Instantly</span>
+                      <span className="text-[var(--parkin-primary-green)]">Instantly</span>
                     </h1>
                     <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto drop-shadow-md">
                       Quick and secure fine payments with multiple search options. Resolve your parking violations with ease.
@@ -567,7 +567,7 @@ export default function Home() {
                     <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
                       Subscribe &
                       <br />
-                      <span className="text-[var(--parkin-accent-blue)]">Save More</span>
+                      <span className="text-[var(--parkin-primary-green)]">Save More</span>
                     </h1>
                     <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto drop-shadow-md">
                       Get unlimited parking access with flexible subscription plans. Perfect for daily commuters and frequent visitors.
