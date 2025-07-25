@@ -616,7 +616,7 @@ export default function Home() {
                     }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    Learn More
+                    Pay Now
                   </motion.button>
                 </motion.div>
               </div>
@@ -652,7 +652,7 @@ export default function Home() {
                     }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    Learn More
+                    Book Spot
                   </motion.button>
                 </motion.div>
               </div>
@@ -688,7 +688,7 @@ export default function Home() {
                     }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    Learn More
+                    Find Parking
                   </motion.button>
                 </motion.div>
               </div>
@@ -724,7 +724,7 @@ export default function Home() {
                     }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    Learn More
+                    Reserve Long Stay
                   </motion.button>
                 </motion.div>
               </div>
@@ -760,7 +760,7 @@ export default function Home() {
                     }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    Learn More
+                    Pay Mobile
                   </motion.button>
                 </motion.div>
               </div>
@@ -795,7 +795,7 @@ export default function Home() {
                     }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    Learn More
+                    View Receipts
                   </motion.button>
                 </motion.div>
               </div>
