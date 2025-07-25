@@ -6,7 +6,6 @@ import parkinLogo from "@assets/parkin-logo.svg";
 import appStoreIcon from "@assets/get-app.12e87161_1753430988008.png";
 import rtaLogo from "@assets/rta-logo.svg";
 import uaePassIcon from "@assets/uae-pass-icon.svg";
-import loginBackgroundImage from "@assets/image_1753432549934.png";
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -301,7 +300,7 @@ export default function Login() {
           <div 
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
             style={{
-              backgroundImage: `url(${loginBackgroundImage})`
+              backgroundImage: `url(https://cms.parkin.ae/sites/default/files/2024-12/Notify.png)`
             }}
           >
             {/* Optional overlay for better contrast if needed */}
