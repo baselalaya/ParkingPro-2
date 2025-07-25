@@ -66,7 +66,7 @@ export default function ParkingForm() {
       <div className="p-4 pb-2">
         <div className="bg-[#005060] rounded-full p-1 flex">
           {tabs.map((tab) => (
-            <motion.button
+            <button
               key={tab.id}
               className={`flex-1 py-3 px-2 text-sm font-bold rounded-full transition-all duration-300 text-center ${
                 activeTab === tab.id
@@ -74,14 +74,9 @@ export default function ParkingForm() {
                   : 'text-white/90 hover:text-white hover:bg-white/10'
               }`}
               onClick={() => setActiveTab(tab.id)}
-              whileHover={activeTab !== tab.id ? { 
-                scale: 1.01, 
-                backgroundColor: "rgba(255, 255, 255, 0.1)" 
-              } : {}}
-              whileTap={{ scale: 0.98 }}
             >
               {tab.label}
-            </motion.button>
+            </button>
           ))}
         </div>
       </div>
