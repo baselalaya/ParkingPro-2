@@ -587,8 +587,8 @@ export default function Home() {
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
                     <img 
-                      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3"
-                      alt="Modern parking meter payment"
+                      src="/attached_assets/en_1753430988008.jpg"
+                      alt="Parkin app showing parking fines interface"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
@@ -623,8 +623,8 @@ export default function Home() {
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
                     <img 
-                      src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3"
-                      alt="Car parked in urban parking space"
+                      src="/attached_assets/Pay for Parking-min_0_1753430988009.png"
+                      alt="Aerial view of parking spaces with cars"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
@@ -659,8 +659,8 @@ export default function Home() {
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
                     <img 
-                      src="https://images.unsplash.com/photo-1572949645841-094f3906d2db?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3"
-                      alt="Person using smartphone to find parking"
+                      src="/attached_assets/get-app.12e87161_1753430988008.png"
+                      alt="Parkin app map showing parking zone detection"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
@@ -695,8 +695,8 @@ export default function Home() {
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
                     <img 
-                      src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3"
-                      alt="Long-term parking lot with multiple vehicles"
+                      src="/attached_assets/Subscribe to a Parking_0_1753430988009.png"
+                      alt="Underground parking garage with multiple vehicles"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
@@ -731,8 +731,8 @@ export default function Home() {
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
                     <img 
-                      src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3"
-                      alt="Mobile payment using smartphone"
+                      src="/attached_assets/en_1753430988008.jpg"
+                      alt="Mobile app interface for parking payments"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
@@ -766,8 +766,8 @@ export default function Home() {
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
                     <img 
-                      src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3"
-                      alt="Digital receipt on tablet device"
+                      src="/attached_assets/Get a Permit_0_1753430988008.png"
+                      alt="Dubai city parking area with permit system"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
