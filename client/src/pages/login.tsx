@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Eye, EyeOff, ChevronDown, Plus, Car, CreditCard, Phone, Mail, MapPin } from "lucide-react";
+import { Eye, EyeOff, ChevronDown, Plus, Car, CreditCard, Phone, Mail, MapPin, Globe } from "lucide-react";
 import { useLocation } from "wouter";
 import parkinLogo from "@assets/parkin-logo.svg";
 import appStoreIcon from "@assets/get-app.12e87161_1753430988008.png";
@@ -258,35 +258,36 @@ export default function Login() {
               </div>
             </nav>
 
-            {/* Right Side Actions */}
-            <div className="flex items-center space-x-6">
-              {/* Language Selector */}
-              <div className="relative">
+            <nav className="flex items-center space-x-6">
+              {/* Language Switcher with Modern Design */}
+              <div className="flex items-center space-x-2 bg-gray-50 rounded-full px-3 py-2">
+                <Globe className="w-4 h-4 text-[var(--parkin-primary-blue)]" />
                 <select 
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  className="appearance-none bg-transparent border border-gray-300 rounded-lg px-3 py-2 text-sm font-medium text-[var(--parkin-dark-gray)] focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]"
+                  className="bg-transparent border-none text-sm font-medium text-[var(--parkin-dark-gray)] focus:outline-none cursor-pointer"
                 >
                   <option value="EN">EN</option>
                   <option value="AR">AR</option>
                 </select>
               </div>
               
-              {/* Back Button for Login Page */}
+              {/* Login Button with Enhanced Design */}
               <motion.button
-                onClick={() => setLocation("/")}
-                className="px-8 py-3 border-2 border-[var(--parkin-primary-blue)] text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm hover:bg-[var(--parkin-bg-green)] transition-all duration-300"
+                onClick={() => window.location.href = '/login'}
+                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300"
                 whileHover={{ 
                   scale: 1.05,
-                  backgroundColor: "var(--parkin-bg-green)"
+                  boxShadow: "0 12px 30px rgba(0, 80, 96, 0.3)"
                 }}
                 whileTap={{ 
-                  scale: 0.95
+                  scale: 0.95,
+                  boxShadow: "0 6px 20px rgba(0, 80, 96, 0.2)"
                 }}
               >
-                Back to Home
+                Login
               </motion.button>
-            </div>
+            </nav>
           </div>
         </div>
       </motion.header>
