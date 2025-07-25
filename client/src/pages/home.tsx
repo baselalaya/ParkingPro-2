@@ -164,46 +164,47 @@ export default function Home() {
               {/* Individuals Mega Menu */}
               <div className="relative group">
                 <motion.button 
-                  className="flex items-center space-x-1 text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-all duration-300"
-                  whileHover={{ y: -2 }}
+                  className="flex items-center space-x-1 text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-colors duration-200"
+                  whileHover={{ y: -1 }}
+                  transition={{ duration: 0.15 }}
                 >
                   <span>Individuals</span>
-                  <ChevronDown className="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" />
+                  <ChevronDown className="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" />
                 </motion.button>
                 
-                {/* Mega Menu */}
-                <div className="absolute top-full left-0 mt-2 w-[600px] bg-white rounded-3xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
-                  <div className="p-8">
-                    <div className="grid grid-cols-2 gap-8">
+                {/* Mega Menu - Optimized */}
+                <div className="absolute top-full left-0 mt-1 w-[580px] bg-white rounded-2xl shadow-xl border border-gray-100/50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 z-50 backdrop-blur-sm">
+                  <div className="p-6">
+                    <div className="grid grid-cols-2 gap-6">
                       {/* Left Column - Services */}
                       <div>
-                        <h3 className="text-lg font-bold text-[var(--parkin-dark-gray)] mb-6">Services</h3>
-                        <div className="space-y-4">
-                          <a href="#" className="flex items-center p-4 rounded-2xl hover:bg-[var(--parkin-bg-green)] transition-all duration-200 group/item">
-                            <div className="w-12 h-12 bg-[var(--parkin-bg-green)] rounded-xl flex items-center justify-center mr-4 group-hover/item:scale-110 transition-transform duration-200">
-                              <Plus className="w-6 h-6 text-[var(--parkin-primary-blue)]" />
+                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Services</h3>
+                        <div className="space-y-2">
+                          <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
+                            <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                              <Plus className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
                             </div>
-                            <div>
-                              <div className="font-semibold text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)]">Subscribe</div>
-                              <div className="text-sm text-gray-500">Monthly parking plans</div>
-                            </div>
-                          </a>
-                          <a href="#" className="flex items-center p-4 rounded-2xl hover:bg-[var(--parkin-bg-green)] transition-all duration-200 group/item">
-                            <div className="w-12 h-12 bg-[var(--parkin-bg-green)] rounded-xl flex items-center justify-center mr-4 group-hover/item:scale-110 transition-transform duration-200">
-                              <Car className="w-6 h-6 text-[var(--parkin-primary-blue)]" />
-                            </div>
-                            <div>
-                              <div className="font-semibold text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)]">Pay For Parking</div>
-                              <div className="text-sm text-gray-500">Quick parking payments</div>
+                            <div className="min-w-0">
+                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)] text-sm">Subscribe</div>
+                              <div className="text-xs text-gray-500 truncate">Monthly parking plans</div>
                             </div>
                           </a>
-                          <a href="#" className="flex items-center p-4 rounded-2xl hover:bg-[var(--parkin-bg-green)] transition-all duration-200 group/item">
-                            <div className="w-12 h-12 bg-[var(--parkin-bg-green)] rounded-xl flex items-center justify-center mr-4 group-hover/item:scale-110 transition-transform duration-200">
-                              <CreditCard className="w-6 h-6 text-[var(--parkin-primary-blue)]" />
+                          <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
+                            <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                              <Car className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
                             </div>
-                            <div>
-                              <div className="font-semibold text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)]">Pay Fines</div>
-                              <div className="text-sm text-gray-500">Settle parking violations</div>
+                            <div className="min-w-0">
+                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)] text-sm">Pay For Parking</div>
+                              <div className="text-xs text-gray-500 truncate">Quick parking payments</div>
+                            </div>
+                          </a>
+                          <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
+                            <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                              <CreditCard className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)] text-sm">Pay Fines</div>
+                              <div className="text-xs text-gray-500 truncate">Settle parking violations</div>
                             </div>
                           </a>
                         </div>
@@ -211,20 +212,19 @@ export default function Home() {
                       
                       {/* Right Column - Quick Actions */}
                       <div>
-                        <h3 className="text-lg font-bold text-[var(--parkin-dark-gray)] mb-6">Quick Actions</h3>
-                        <div className="space-y-3">
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Find Parking Zones</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Check Parking Rates</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">View Payment History</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Download Receipts</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Manage Notifications</a>
+                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Quick Actions</h3>
+                        <div className="space-y-1 mb-4">
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Find Parking Zones</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Check Parking Rates</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">View Payment History</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Download Receipts</a>
                         </div>
                         
-                        {/* CTA Card */}
-                        <div className="mt-6 p-4 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] rounded-2xl text-white">
-                          <h4 className="font-bold mb-2">Get the App</h4>
-                          <p className="text-sm opacity-90 mb-3">Experience seamless parking with our mobile app</p>
-                          <button className="px-4 py-2 bg-white/20 rounded-lg text-sm font-medium hover:bg-white/30 transition-colors">Download Now</button>
+                        {/* CTA Card - Optimized */}
+                        <div className="p-4 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] rounded-xl text-white">
+                          <h4 className="font-semibold mb-1 text-sm">Get the App</h4>
+                          <p className="text-xs opacity-90 mb-3">Experience seamless parking</p>
+                          <button className="px-3 py-1.5 bg-white/20 rounded-lg text-xs font-medium hover:bg-white/30 transition-colors duration-150">Download</button>
                         </div>
                       </div>
                     </div>
@@ -235,54 +235,55 @@ export default function Home() {
               {/* Investors Mega Menu */}
               <div className="relative group">
                 <motion.button 
-                  className="flex items-center space-x-1 text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-all duration-300"
-                  whileHover={{ y: -2 }}
+                  className="flex items-center space-x-1 text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-colors duration-200"
+                  whileHover={{ y: -1 }}
+                  transition={{ duration: 0.15 }}
                 >
                   <span>Investors</span>
-                  <ChevronDown className="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" />
+                  <ChevronDown className="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" />
                 </motion.button>
                 
-                {/* Mega Menu */}
-                <div className="absolute top-full left-0 mt-2 w-[800px] bg-white rounded-3xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
-                  <div className="p-8">
-                    <div className="grid grid-cols-3 gap-8">
+                {/* Mega Menu - Optimized */}
+                <div className="absolute top-full left-0 mt-1 w-[720px] bg-white rounded-2xl shadow-xl border border-gray-100/50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 z-50 backdrop-blur-sm">
+                  <div className="p-6">
+                    <div className="grid grid-cols-3 gap-6">
                       {/* Column 1 - Company Info */}
                       <div>
-                        <h3 className="text-lg font-bold text-[var(--parkin-dark-gray)] mb-6">Company Information</h3>
-                        <div className="space-y-3">
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Company Overview</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Share Price Information</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Corporate Governance</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Sustainability</a>
+                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Company Information</h3>
+                        <div className="space-y-1">
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Company Overview</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Share Price Information</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Corporate Governance</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Sustainability</a>
                         </div>
                       </div>
                       
                       {/* Column 2 - Financial Reports */}
                       <div>
-                        <h3 className="text-lg font-bold text-[var(--parkin-dark-gray)] mb-6">Financial Reports</h3>
-                        <div className="space-y-3">
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">DFM Announcements</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Reports & Presentations</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Initial Public Offering (IPO)</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Investor Relations</a>
+                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Financial Reports</h3>
+                        <div className="space-y-1">
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">DFM Announcements</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Reports & Presentations</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Initial Public Offering (IPO)</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Investor Relations</a>
                         </div>
                       </div>
                       
                       {/* Column 3 - Quick Stats & Resources */}
                       <div>
-                        <h3 className="text-lg font-bold text-[var(--parkin-dark-gray)] mb-6">Resources</h3>
+                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Resources</h3>
                         
-                        {/* Stats Card */}
-                        <div className="bg-gradient-to-br from-[var(--parkin-bg-green)] to-white p-4 rounded-2xl mb-4">
-                          <div className="text-2xl font-bold text-[var(--parkin-primary-blue)] mb-1">AED 12.50</div>
-                          <div className="text-sm text-gray-600">Current Share Price</div>
-                          <div className="text-xs text-green-600 mt-1">+2.4% today</div>
+                        {/* Stats Card - Optimized */}
+                        <div className="bg-gradient-to-br from-[var(--parkin-bg-green)] to-white p-3 rounded-xl mb-3">
+                          <div className="text-xl font-bold text-[var(--parkin-primary-blue)] mb-0.5">AED 12.50</div>
+                          <div className="text-xs text-gray-600">Current Share Price</div>
+                          <div className="text-xs text-green-600 mt-0.5">+2.4% today</div>
                         </div>
                         
-                        <div className="space-y-3">
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Annual Reports</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Financial Calendar</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">ESG Reports</a>
+                        <div className="space-y-1">
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Annual Reports</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Financial Calendar</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">ESG Reports</a>
                         </div>
                       </div>
                     </div>
@@ -293,59 +294,60 @@ export default function Home() {
               {/* More Mega Menu */}
               <div className="relative group">
                 <motion.button 
-                  className="flex items-center space-x-1 text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-all duration-300"
-                  whileHover={{ y: -2 }}
+                  className="flex items-center space-x-1 text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-colors duration-200"
+                  whileHover={{ y: -1 }}
+                  transition={{ duration: 0.15 }}
                 >
                   <span>More</span>
-                  <ChevronDown className="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" />
+                  <ChevronDown className="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" />
                 </motion.button>
                 
-                {/* Mega Menu */}
-                <div className="absolute top-full left-0 mt-2 w-[700px] bg-white rounded-3xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
-                  <div className="p-8">
-                    <div className="grid grid-cols-3 gap-8">
+                {/* Mega Menu - Optimized */}
+                <div className="absolute top-full left-0 mt-1 w-[620px] bg-white rounded-2xl shadow-xl border border-gray-100/50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 z-50 backdrop-blur-sm">
+                  <div className="p-6">
+                    <div className="grid grid-cols-3 gap-6">
                       {/* Column 1 - Company */}
                       <div>
-                        <h3 className="text-lg font-bold text-[var(--parkin-dark-gray)] mb-6">Company</h3>
-                        <div className="space-y-3">
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">About Parkin</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Careers</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Partners</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">News Room</a>
+                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Company</h3>
+                        <div className="space-y-1">
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">About Parkin</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Careers</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Partners</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">News Room</a>
                         </div>
                       </div>
                       
                       {/* Column 2 - Support */}
                       <div>
-                        <h3 className="text-lg font-bold text-[var(--parkin-dark-gray)] mb-6">Support</h3>
-                        <div className="space-y-3">
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Contact Us</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Parkin FAQs</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Blog</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Privacy Policy</a>
-                          <a href="#" className="block p-3 rounded-xl text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-all duration-200">Terms & Conditions</a>
+                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Support</h3>
+                        <div className="space-y-1">
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Contact Us</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Parkin FAQs</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Blog</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Privacy Policy</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Terms & Conditions</a>
                         </div>
                       </div>
                       
                       {/* Column 3 - Contact Card */}
                       <div>
-                        <h3 className="text-lg font-bold text-[var(--parkin-dark-gray)] mb-6">Get in Touch</h3>
+                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Get in Touch</h3>
                         
-                        {/* Contact Card */}
-                        <div className="bg-gradient-to-br from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] p-6 rounded-2xl text-white">
-                          <h4 className="font-bold text-lg mb-2">Need Help?</h4>
-                          <p className="text-sm opacity-90 mb-4">Our support team is ready to assist you with any parking queries.</p>
-                          <div className="space-y-2 text-sm">
+                        {/* Contact Card - Optimized */}
+                        <div className="bg-gradient-to-br from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] p-4 rounded-xl text-white">
+                          <h4 className="font-semibold text-sm mb-1">Need Help?</h4>
+                          <p className="text-xs opacity-90 mb-3">Our support team is ready to assist you</p>
+                          <div className="space-y-1 text-xs mb-3">
                             <div className="flex items-center">
-                              <div className="w-2 h-2 rounded-full bg-white/60 mr-2"></div>
-                              Call: 800-PARKIN
+                              <div className="w-1.5 h-1.5 rounded-full bg-white/60 mr-2 flex-shrink-0"></div>
+                              <span className="truncate">Call: 800-PARKIN</span>
                             </div>
                             <div className="flex items-center">
-                              <div className="w-2 h-2 rounded-full bg-white/60 mr-2"></div>
-                              Email: support@parkin.ae
+                              <div className="w-1.5 h-1.5 rounded-full bg-white/60 mr-2 flex-shrink-0"></div>
+                              <span className="truncate">Email: support@parkin.ae</span>
                             </div>
                           </div>
-                          <button className="mt-4 px-4 py-2 bg-white/20 rounded-lg text-sm font-medium hover:bg-white/30 transition-colors">Contact Support</button>
+                          <button className="px-3 py-1.5 bg-white/20 rounded-lg text-xs font-medium hover:bg-white/30 transition-colors duration-150">Contact Support</button>
                         </div>
                       </div>
                     </div>
