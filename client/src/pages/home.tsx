@@ -29,6 +29,10 @@ import dubaiParkingPermit from "@assets/Get a Permit_0_1753430988008.png";
 import appNotifications from "@assets/Get a Permit_0_1753430988008.png";
 import appPayments from "@assets/Pay for Parking-min_0_1753430988009.png";
 import appSubscription from "@assets/Subscribe to a Parking_0_1753430988009.png";
+// Hero slider images
+import heroPayFines from "@assets/en_1753435150996.jpg";
+import heroSmartParking from "@assets/Pay for Parking-min_0_1753435150996.png";
+import heroSubscription from "@assets/Subscribe to a Parking_0_1753435150996.png";
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -430,7 +434,7 @@ export default function Home() {
               <div 
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                 style={{
-                  backgroundImage: `url(https://cms.parkin.ae/sites/default/files/2024-12/hero-parking-dubai.jpg)`
+                  backgroundImage: `url(${heroSmartParking})`
                 }}
               >
                 <div className="absolute inset-0 bg-black/40"></div>
@@ -489,7 +493,7 @@ export default function Home() {
               <div 
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                 style={{
-                  backgroundImage: `url(https://cms.parkin.ae/sites/default/files/2024-12/pay-fines-hero.jpg)`
+                  backgroundImage: `url(${heroPayFines})`
                 }}
               >
                 <div className="absolute inset-0 bg-black/40"></div>
@@ -548,7 +552,7 @@ export default function Home() {
               <div 
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                 style={{
-                  backgroundImage: `url(https://cms.parkin.ae/sites/default/files/2024-12/subscription-hero.jpg)`
+                  backgroundImage: `url(${heroSubscription})`
                 }}
               >
                 <div className="absolute inset-0 bg-black/40"></div>
