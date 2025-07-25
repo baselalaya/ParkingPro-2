@@ -674,8 +674,8 @@ export default function Home() {
           </motion.div>
 
           {/* Embla Carousel */}
-          <div className="embla overflow-x-hidden overflow-y-visible mb-8 py-4" ref={emblaRef}>
-            <div className="embla__container flex min-h-[420px] items-stretch">
+          <div className="embla overflow-hidden mb-8 py-4" ref={emblaRef}>
+            <div className="embla__container flex min-h-[400px] items-stretch">
               {/* Service Card 1 */}
               <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
                 <motion.div
@@ -683,7 +683,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.1 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full"
+                  className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 mr-4 h-full"
                 >
                   <div className="w-full h-48 bg-[#E8F4F8] rounded-xl mb-6 relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-bg-green)] to-[var(--parkin-accent-blue)] opacity-30"></div>
@@ -717,7 +717,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full"
+                  className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 mr-4 h-full"
                 >
                   <div className="w-full h-48 bg-[#FFE4E1] rounded-xl mb-6 relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-br from-red-100 to-red-200 opacity-60"></div>
@@ -751,7 +751,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.3 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full"
+                  className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 mr-4 h-full"
                 >
                   <div className="w-full h-48 bg-[#E6F3FF] rounded-xl mb-6 relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-blue-200 opacity-60"></div>
@@ -785,7 +785,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.4 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full"
+                  className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 mr-4 h-full"
                 >
                   <div className="w-full h-48 bg-[#F0F8E8] rounded-xl mb-6 relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-br from-green-100 to-green-200 opacity-60"></div>
@@ -819,7 +819,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.5 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full"
+                  className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 mr-4 h-full"
                 >
                   <div className="w-full h-48 bg-[#F3E8FF] rounded-xl mb-6 relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-br from-purple-100 to-purple-200 opacity-60"></div>
@@ -852,7 +852,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.6 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full"
+                  className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 mr-4 h-full"
                 >
                   <div className="w-full h-48 bg-[#FFF4E6] rounded-xl mb-6 relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-br from-orange-100 to-orange-200 opacity-60"></div>
