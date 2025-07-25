@@ -4,6 +4,8 @@ import { Eye, EyeOff, ChevronDown, Plus, Car, CreditCard, Phone, Mail, MapPin, G
 import { useLocation } from "wouter";
 import parkinLogo from "@assets/parkin-logo.svg";
 import appStoreIcon from "@assets/get-app.12e87161_1753430988008.png";
+import rtaLogo from "@assets/rta-logo.svg";
+import uaePassIcon from "@assets/uae-pass-icon.svg";
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -370,9 +372,11 @@ export default function Login() {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <div className="w-5 h-5 mr-3 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-bold">ID</span>
-                </div>
+                <img 
+                  src={rtaLogo} 
+                  alt="RTA Logo" 
+                  className="w-5 h-5 mr-3"
+                />
                 Login with RTA ID
               </motion.button>
 
@@ -381,9 +385,11 @@ export default function Login() {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <div className="w-5 h-5 mr-3 bg-blue-600 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-bold">UAE</span>
-                </div>
+                <img 
+                  src={uaePassIcon} 
+                  alt="UAE Pass Icon" 
+                  className="w-5 h-5 mr-3"
+                />
                 Login with UAE Pass
               </motion.button>
             </div>
