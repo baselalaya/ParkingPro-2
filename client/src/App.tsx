@@ -14,7 +14,7 @@ import { LoadingProvider } from "@/contexts/LoadingContext";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={MicroAnimations} />
+      <Route path="/" component={Home} />
       <Route path="/home" component={Home} />
       <Route path="/micro-animations" component={MicroAnimations} />
       <Route path="/demo" component={Demo} />

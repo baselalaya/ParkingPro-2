@@ -118,6 +118,9 @@ Changelog:
 - July 02, 2025. Enhanced demo page with brand-compliant interactive elements: toggle switches, progress sliders, selection cards, and auto-hover button states - all following exact micro-animations design patterns without gradients
 - July 07, 2025. Enhanced Interactive Micro-Animations page with Lottie export functionality - users can now export animations as Lottie JSON files or PNG images
 - July 14, 2025. Added professional README.md with comprehensive deployment steps, project structure, and development guidelines
+- July 25, 2025. Enhanced parking widget in hero section with modern tabbed design matching reference screenshot - includes zone code input, duration dropdown with pricing, and "Now" button
+- July 25, 2025. Disabled preloader from main application and home page for immediate loading
+- July 25, 2025. Changed routing to make home page the main landing page at root path ("/")
 ```
 
 ## User Preferences
