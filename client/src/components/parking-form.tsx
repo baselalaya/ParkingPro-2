@@ -84,9 +84,9 @@ export default function ParkingForm() {
       {/* Form Content */}
       <div className="px-6 pb-6">
         {/* Desktop: Horizontal Layout, Mobile: Vertical Layout */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:space-x-4 space-y-4 lg:space-y-0">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:gap-4 space-y-4 lg:space-y-0">
           {/* Parking Zone */}
-          <div className="flex-1">
+          <div className="lg:w-80">
             <label className="block text-sm font-semibold text-gray-800 mb-3">
               Parking Zone
             </label>
@@ -110,12 +110,12 @@ export default function ParkingForm() {
             </div>
           </div>
 
-          {/* Duration */}
-          <div className="flex-1">
+          {/* Duration & Now Button */}
+          <div className="lg:w-72">
             <label className="block text-sm font-semibold text-gray-800 mb-3">
               Duration
             </label>
-            <div className="flex space-x-3">
+            <div className="flex gap-3">
               {/* Duration Dropdown */}
               <div className="flex-1 relative">
                 <motion.button
@@ -125,10 +125,11 @@ export default function ParkingForm() {
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.99 }}
                 >
-                  <span className="text-gray-800">{duration ? durations.find(d => d.value === duration)?.label : 'Select duration'}</span>
+                  <span className="text-gray-800 truncate">{duration ? durations.find(d => d.value === duration)?.label : 'Select duration'}</span>
                   <motion.div
                     animate={{ rotate: showDurationDropdown ? 180 : 0 }}
                     transition={{ duration: 0.2 }}
+                    className="ml-2 flex-shrink-0"
                   >
                     <ChevronDown size={20} className="text-gray-400" />
                   </motion.div>
@@ -163,24 +164,24 @@ export default function ParkingForm() {
               {/* Now Button */}
               <motion.button
                 type="button"
-                className="px-4 lg:px-6 py-4 border-2 border-[#005060] text-[#005060] rounded-full font-semibold hover:bg-[#005060] hover:text-white transition-all duration-300 flex items-center space-x-2"
+                className="flex-shrink-0 w-16 lg:w-auto lg:px-6 py-4 border-2 border-[#005060] text-[#005060] rounded-full font-semibold hover:bg-[#005060] hover:text-white transition-all duration-300 flex items-center justify-center lg:space-x-2"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setShowNowOption(true)}
               >
                 <Clock size={18} />
-                <span className="hidden lg:inline">Now</span>
+                <span className="hidden lg:inline ml-2">Now</span>
               </motion.button>
             </div>
           </div>
 
           {/* Continue Button & Total - Desktop */}
-          <div className="hidden lg:flex lg:items-center lg:space-x-6">
+          <div className="hidden lg:flex lg:items-end lg:gap-4 lg:ml-auto">
             <motion.button
               type="submit"
               onClick={handleSubmit}
               disabled={!zoneCode || !duration || isSubmitting}
-              className="bg-[#005060] text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-[#005060]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-sm"
+              className="bg-[#005060] text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-[#005060]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-sm whitespace-nowrap"
               whileHover={!isSubmitting && zoneCode && duration ? { 
                 scale: 1.02,
                 boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -202,10 +203,10 @@ export default function ParkingForm() {
             </motion.button>
 
             {/* Total Cost */}
-            <div className="text-right">
+            <div className="text-right flex-shrink-0">
               <div className="text-sm text-gray-500 mb-1">Total:</div>
               <motion.div 
-                className="text-2xl font-bold text-[#005060]"
+                className="text-2xl font-bold text-[#005060] whitespace-nowrap"
                 animate={cost !== '--' ? { scale: [1, 1.1, 1] } : {}}
                 transition={{ duration: 0.3 }}
               >
