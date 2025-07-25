@@ -293,7 +293,7 @@ export default function Login() {
       </motion.header>
 
       {/* Main Content */}
-      <div className="pt-20 flex">
+      <div className="pt-20 flex min-h-screen">
         {/* Left Side - Full Background Image */}
         <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
           {/* Full Background Image */}
