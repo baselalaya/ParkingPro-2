@@ -6,6 +6,7 @@ import parkinLogo from "@assets/parkin-logo.svg";
 import appStoreIcon from "@assets/get-app.12e87161_1753430988008.png";
 import rtaLogo from "@assets/rta-logo.svg";
 import uaePassIcon from "@assets/uae-pass-icon.svg";
+import loginBackgroundImage from "@assets/image_1753432549934.png";
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -294,52 +295,18 @@ export default function Login() {
 
       {/* Main Content */}
       <div className="pt-20 flex">
-        {/* Left Side - 3D Parkin Logo */}
-        <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-gray-100 to-gray-200 items-center justify-center relative overflow-hidden">
-          {/* Background geometric shapes */}
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-10 left-10 w-32 h-32 bg-[var(--parkin-primary-blue)] rounded-3xl transform rotate-12"></div>
-            <div className="absolute bottom-20 right-20 w-24 h-24 bg-[var(--parkin-accent-blue)] rounded-2xl transform -rotate-12"></div>
-            <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-[var(--parkin-bg-green)] rounded-xl transform rotate-45"></div>
-          </div>
-          
-          {/* Main 3D Logo Container */}
-          <motion.div 
-            className="relative"
-            initial={{ opacity: 0, scale: 0.8, rotateY: -30 }}
-            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-            transition={{ duration: 1, ease: "easeOut" }}
+        {/* Left Side - Full Background Image */}
+        <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+          {/* Full Background Image */}
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: `url(${loginBackgroundImage})`
+            }}
           >
-            {/* 3D Box Effect */}
-            <div className="relative w-80 h-80 perspective-1000">
-              {/* Front Face */}
-              <div className="absolute inset-0 bg-white rounded-3xl shadow-2xl border border-gray-200 flex items-center justify-center transform-gpu rotate-y-0">
-                <img 
-                  src={parkinLogo} 
-                  alt="Parkin Logo" 
-                  className="w-32 h-auto"
-                />
-              </div>
-              
-              {/* Right Face */}
-              <div className="absolute top-0 right-0 w-6 h-full bg-gradient-to-b from-gray-200 to-gray-300 transform-gpu rotate-y-90 origin-right rounded-r-3xl"></div>
-              
-              {/* Bottom Face */}
-              <div className="absolute bottom-0 left-0 w-full h-6 bg-gradient-to-r from-gray-200 to-gray-300 transform-gpu rotate-x-90 origin-bottom rounded-b-3xl"></div>
-            </div>
-          </motion.div>
-
-          {/* Floating Elements */}
-          <motion.div
-            className="absolute top-1/4 right-1/4 w-8 h-8 bg-[var(--parkin-accent-blue)] rounded-full"
-            animate={{ y: [-10, 10, -10] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <motion.div
-            className="absolute bottom-1/3 left-1/3 w-6 h-6 bg-[var(--parkin-bg-green)] rounded-lg"
-            animate={{ x: [-5, 5, -5], rotate: [0, 180, 360] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          />
+            {/* Optional overlay for better contrast if needed */}
+            <div className="absolute inset-0 bg-black/5"></div>
+          </div>
         </div>
 
         {/* Right Side - Login Form */}
