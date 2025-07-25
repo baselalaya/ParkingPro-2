@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -41,24 +43,18 @@
   --ring: hsl(20, 14.3%, 4.1%);
   --radius: 0.5rem;
   
-  /* Parkin brand colors - Updated to match brand guidelines */
-  --primary-400: #005060;
-  --primary-dark: #133F4D;
-  --primary-light: #E6F7F6;
-  --secondary-400: #00DAB2;
-  --success: #34BA71;
-  --warning: #F0B066;
-  --error: #F34D41;
-  --info: #33BAF0;
-  --dark: #111827;
-  --gray: #6B7280;
-  --light-gray: #E5E7EB;
-  --background: #F7F8F9;
+  /* Updated Parkin Brand Colors 2025 */
+  --primary-blue: #29ABE2;
+  --secondary-green: #29E2AB;
+  --dark-blue: #2156A2;
+  --light-blue: #F0F8FF;
+  --text-dark: #1a1a1a;
+  --text-light: #666666;
   
-  /* Legacy teal colors mapped to new brand */
-  --teal-primary: #005060;
-  --teal-light: #00DAB2;
-  --teal-dark: #133F4D;
+  /* Legacy support */
+  --primary-400: #29ABE2;
+  --primary-dark: #2156A2;
+  --secondary-400: #29E2AB;
 }
 
 .dark {
