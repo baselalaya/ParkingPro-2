@@ -14,6 +14,7 @@ import {
   Globe
 } from "lucide-react";
 import parkinLogo from "@assets/parkin-logo.svg";
+import ParkingForm from "@/components/parking-form";
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -213,31 +214,9 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="max-w-2xl mx-auto"
+            className="max-w-md mx-auto"
           >
-            <div className="bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
-              <div className="flex items-center space-x-4">
-                <Search className="w-6 h-6 text-[var(--parkin-primary-blue)]" />
-                <input
-                  type="text"
-                  placeholder="Search for parking near you..."
-                  className="flex-1 text-lg border-none outline-none placeholder-gray-400"
-                />
-                <motion.button 
-                  className="px-6 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
-                  whileHover={{ 
-                    scale: 1.02,
-                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                  }}
-                  whileTap={{ 
-                    scale: 0.98,
-                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                  }}
-                >
-                  Search
-                </motion.button>
-              </div>
-            </div>
+            <ParkingForm />
           </motion.div>
         </div>
       </section>
