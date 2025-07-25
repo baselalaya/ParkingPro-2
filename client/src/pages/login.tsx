@@ -317,14 +317,7 @@ export default function Login() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            {/* Mobile Logo */}
-            <div className="lg:hidden flex justify-center mb-8">
-              <img 
-                src={parkinLogo} 
-                alt="Parkin Logo" 
-                className="h-12 w-auto"
-              />
-            </div>
+
 
             {/* Login Header */}
             <div className="mb-8">
