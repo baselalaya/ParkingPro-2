@@ -123,7 +123,7 @@ export default function ParkingForm() {
           
           {/* Duration Selection */}
           <div>
-            <label className="block text-sm font-semibold text-gray-800 mb-3 text-right">
+            <label className="block text-sm font-semibold text-gray-800 mb-3">
               Duration & Start Time
             </label>
             <div className="grid grid-cols-5 gap-2">
