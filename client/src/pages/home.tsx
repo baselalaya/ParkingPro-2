@@ -36,7 +36,7 @@ export default function Home() {
   const [language, setLanguage] = useState("EN");
   const { scrollY } = useScroll();
   
-  // Embla carousel setup
+  // Embla carousel setup for services
   const [emblaRef, emblaApi] = useEmblaCarousel({ 
     loop: true,
     slidesToScroll: 1,
@@ -52,6 +52,36 @@ export default function Home() {
   const scrollNext = useCallback(() => {
     if (emblaApi) emblaApi.scrollNext()
   }, [emblaApi]);
+
+  // Hero slider setup
+  const [emblaHeroRef, emblaHeroApi] = useEmblaCarousel({ 
+    loop: true,
+    slidesToScroll: 1
+  });
+  const [selectedHeroIndex, setSelectedHeroIndex] = useState(0);
+
+  const scrollPrevHero = useCallback(() => {
+    if (emblaHeroApi) emblaHeroApi.scrollPrev()
+  }, [emblaHeroApi]);
+
+  const scrollNextHero = useCallback(() => {
+    if (emblaHeroApi) emblaHeroApi.scrollNext()
+  }, [emblaHeroApi]);
+
+  const scrollToHero = useCallback((index: number) => {
+    if (emblaHeroApi) emblaHeroApi.scrollTo(index)
+  }, [emblaHeroApi]);
+
+  const onSelectHero = useCallback(() => {
+    if (!emblaHeroApi) return;
+    setSelectedHeroIndex(emblaHeroApi.selectedScrollSnap());
+  }, [emblaHeroApi, setSelectedHeroIndex]);
+
+  useEffect(() => {
+    if (!emblaHeroApi) return;
+    onSelectHero();
+    emblaHeroApi.on('select', onSelectHero);
+  }, [emblaHeroApi, onSelectHero]);
   
   const headerOpacity = useTransform(scrollY, [0, 100], [0.95, 1]);
   const headerShadow = useTransform(scrollY, [0, 100], [0, 1]);
