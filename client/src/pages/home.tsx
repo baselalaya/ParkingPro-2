@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { 
   MapPin, 
   Clock, 
@@ -9,10 +9,13 @@ import {
   Smartphone, 
   Download, 
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Plus,
   Minus,
   Globe
 } from "lucide-react";
+import useEmblaCarousel from 'embla-carousel-react';
 import parkinLogo from "@assets/parkin-logo.svg";
 import ParkingForm from "@/components/parking-form";
 
@@ -21,6 +24,23 @@ export default function Home() {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
   const [language, setLanguage] = useState("EN");
   const { scrollY } = useScroll();
+  
+  // Embla carousel setup
+  const [emblaRef, emblaApi] = useEmblaCarousel({ 
+    loop: true,
+    slidesToScroll: 1,
+    breakpoints: {
+      '(min-width: 768px)': { slidesToScroll: 2 }
+    }
+  });
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev()
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext()
+  }, [emblaApi]);
   
   const headerOpacity = useTransform(scrollY, [0, 100], [0.95, 1]);
   const headerShadow = useTransform(scrollY, [0, 100], [0, 1]);
@@ -653,130 +673,235 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300"
+          {/* Carousel Navigation */}
+          <div className="flex justify-center items-center gap-4 mb-8">
+            <motion.button
+              onClick={scrollPrev}
+              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
             >
-              <div className="w-full h-48 bg-[#E8F4F8] rounded-xl mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-bg-green)] to-[var(--parkin-accent-blue)] opacity-30"></div>
-                <div className="relative z-10 h-full flex items-center justify-center">
-                  <Car className="w-16 h-16 text-[var(--parkin-primary-blue)]" />
-                </div>
-              </div>
-              <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                Pay Parking Fees
-              </h3>
-              <p className="text-[var(--text-light)] mb-6 leading-relaxed">
-                Pay for your parking sessions quickly and securely through multiple convenient methods
-              </p>
-              <motion.button
-                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
-                whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Learn More
-              </motion.button>
-            </motion.div>
+              <ChevronLeft className="w-6 h-6" />
+            </motion.button>
+            <div className="text-sm text-[var(--text-light)] font-medium">
+              Swipe or use arrows to explore services
+            </div>
+            <motion.button
+              onClick={scrollNext}
+              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <ChevronRight className="w-6 h-6" />
+            </motion.button>
+          </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              <div className="w-full h-48 bg-[#FFE4E1] rounded-xl mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-red-100 to-red-200 opacity-60"></div>
-                <div className="relative z-10 h-full flex items-center justify-center">
-                  <CreditCard className="w-16 h-16 text-red-500" />
-                </div>
+          {/* Embla Carousel */}
+          <div className="embla overflow-hidden" ref={emblaRef}>
+            <div className="embla__container flex">
+              {/* Service Card 1 */}
+              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.1 }}
+                  viewport={{ once: true }}
+                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full"
+                >
+                  <div className="w-full h-48 bg-[#E8F4F8] rounded-xl mb-6 relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-bg-green)] to-[var(--parkin-accent-blue)] opacity-30"></div>
+                    <div className="relative z-10 h-full flex items-center justify-center">
+                      <Car className="w-16 h-16 text-[var(--parkin-primary-blue)]" />
+                    </div>
+                  </div>
+                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                    Pay Parking Fees
+                  </h3>
+                  <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+                    Pay for your parking sessions quickly and securely through multiple convenient methods
+                  </p>
+                  <motion.button
+                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                    whileHover={{ 
+                      scale: 1.02,
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Learn More
+                  </motion.button>
+                </motion.div>
               </div>
-              <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                Pay for Parking
-              </h3>
-              <p className="text-[var(--text-light)] mb-6 leading-relaxed">
-                Reserve and pay for parking spots in advance with our convenient booking system
-              </p>
-              <motion.button
-                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
-                whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Learn More
-              </motion.button>
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              <div className="w-full h-48 bg-[#E6F3FF] rounded-xl mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-blue-200 opacity-60"></div>
-                <div className="relative z-10 h-full flex items-center justify-center">
-                  <MapPin className="w-16 h-16 text-blue-500" />
-                </div>
+              {/* Service Card 2 */}
+              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.2 }}
+                  viewport={{ once: true }}
+                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full"
+                >
+                  <div className="w-full h-48 bg-[#FFE4E1] rounded-xl mb-6 relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-red-100 to-red-200 opacity-60"></div>
+                    <div className="relative z-10 h-full flex items-center justify-center">
+                      <CreditCard className="w-16 h-16 text-red-500" />
+                    </div>
+                  </div>
+                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                    Pay for Parking
+                  </h3>
+                  <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+                    Reserve and pay for parking spots in advance with our convenient booking system
+                  </p>
+                  <motion.button
+                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                    whileHover={{ 
+                      scale: 1.02,
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Learn More
+                  </motion.button>
+                </motion.div>
               </div>
-              <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                Searching for Parking
-              </h3>
-              <p className="text-[var(--text-light)] mb-6 leading-relaxed">
-                Find available parking spaces near your destination with real-time availability updates
-              </p>
-              <motion.button
-                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
-                whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Learn More
-              </motion.button>
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              <div className="w-full h-48 bg-[#F0F8E8] rounded-xl mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-green-100 to-green-200 opacity-60"></div>
-                <div className="relative z-10 h-full flex items-center justify-center">
-                  <Clock className="w-16 h-16 text-green-500" />
-                </div>
+              {/* Service Card 3 */}
+              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.3 }}
+                  viewport={{ once: true }}
+                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full"
+                >
+                  <div className="w-full h-48 bg-[#E6F3FF] rounded-xl mb-6 relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-blue-200 opacity-60"></div>
+                    <div className="relative z-10 h-full flex items-center justify-center">
+                      <MapPin className="w-16 h-16 text-blue-500" />
+                    </div>
+                  </div>
+                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                    Searching for Parking
+                  </h3>
+                  <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+                    Find available parking spaces near your destination with real-time availability updates
+                  </p>
+                  <motion.button
+                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                    whileHover={{ 
+                      scale: 1.02,
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Learn More
+                  </motion.button>
+                </motion.div>
               </div>
-              <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                Long Stay Parking
-              </h3>
-              <p className="text-[var(--text-light)] mb-6 leading-relaxed">
-                Extended parking solutions for long-term stays with competitive rates and flexible options
-              </p>
-              <motion.button
-                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
-                whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Learn More
-              </motion.button>
-            </motion.div>
+
+              {/* Service Card 4 */}
+              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.4 }}
+                  viewport={{ once: true }}
+                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full"
+                >
+                  <div className="w-full h-48 bg-[#F0F8E8] rounded-xl mb-6 relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-green-100 to-green-200 opacity-60"></div>
+                    <div className="relative z-10 h-full flex items-center justify-center">
+                      <Clock className="w-16 h-16 text-green-500" />
+                    </div>
+                  </div>
+                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                    Long Stay Parking
+                  </h3>
+                  <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+                    Extended parking solutions for long-term stays with competitive rates and flexible options
+                  </p>
+                  <motion.button
+                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                    whileHover={{ 
+                      scale: 1.02,
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Learn More
+                  </motion.button>
+                </motion.div>
+              </div>
+
+              {/* Add more service cards to demonstrate carousel functionality */}
+              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.5 }}
+                  viewport={{ once: true }}
+                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full"
+                >
+                  <div className="w-full h-48 bg-[#F3E8FF] rounded-xl mb-6 relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-purple-100 to-purple-200 opacity-60"></div>
+                    <div className="relative z-10 h-full flex items-center justify-center">
+                      <Smartphone className="w-16 h-16 text-purple-500" />
+                    </div>
+                  </div>
+                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                    Mobile Payments
+                  </h3>
+                  <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+                    Quick and secure mobile payment solutions with digital receipts and transaction history
+                  </p>
+                  <motion.button
+                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                    whileHover={{ 
+                      scale: 1.02,
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Learn More
+                  </motion.button>
+                </motion.div>
+              </div>
+
+              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.6 }}
+                  viewport={{ once: true }}
+                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full"
+                >
+                  <div className="w-full h-48 bg-[#FFF4E6] rounded-xl mb-6 relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-orange-100 to-orange-200 opacity-60"></div>
+                    <div className="relative z-10 h-full flex items-center justify-center">
+                      <Download className="w-16 h-16 text-orange-500" />
+                    </div>
+                  </div>
+                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                    Digital Receipts
+                  </h3>
+                  <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+                    Automatically generated digital receipts with detailed parking session information and expenses
+                  </p>
+                  <motion.button
+                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                    whileHover={{ 
+                      scale: 1.02,
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Learn More
+                  </motion.button>
+                </motion.div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
