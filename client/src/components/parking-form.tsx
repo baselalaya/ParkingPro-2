@@ -13,6 +13,16 @@ export default function ParkingForm() {
   const [showNowOption, setShowNowOption] = useState(false);
   const [showStartTimeDropdown, setShowStartTimeDropdown] = useState(false);
   const [startTime, setStartTime] = useState('now');
+  
+  // Pay Later tab state
+  const [country, setCountry] = useState('Dubai');
+  const [plateCategory, setPlateCategory] = useState('Private');
+  const [plateCode, setPlateCode] = useState('');
+  const [plateNumber, setPlateNumber] = useState('');
+  const [showCountryDropdown, setShowCountryDropdown] = useState(false);
+  const [showPlateCategoryDropdown, setShowPlateCategoryDropdown] = useState(false);
+  const [showPlateCodeDropdown, setShowPlateCodeDropdown] = useState(false);
+  
   const { showLoading, hideLoading } = useLoading();
 
   const tabs = [
@@ -35,6 +45,53 @@ export default function ParkingForm() {
     { label: 'Start in 30 min', value: '30min' },
     { label: 'Start in 1 hour', value: '1hour' },
     { label: 'Start in 2 hours', value: '2hours' }
+  ];
+
+  // Pay Later dropdown options
+  const countryOptions = [
+    { label: 'Dubai', value: 'Dubai' },
+    { label: 'Abu Dhabi', value: 'Abu Dhabi' },
+    { label: 'Sharjah', value: 'Sharjah' },
+    { label: 'Ajman', value: 'Ajman' },
+    { label: 'Ras Al Khaimah', value: 'Ras Al Khaimah' },
+    { label: 'Fujairah', value: 'Fujairah' },
+    { label: 'Umm Al Quwain', value: 'Umm Al Quwain' }
+  ];
+
+  const plateCategoryOptions = [
+    { label: 'Private', value: 'Private' },
+    { label: 'Commercial', value: 'Commercial' },
+    { label: 'Government', value: 'Government' },
+    { label: 'Taxi', value: 'Taxi' }
+  ];
+
+  const plateCodeOptions = [
+    { label: 'A', value: 'A' },
+    { label: 'B', value: 'B' },
+    { label: 'C', value: 'C' },
+    { label: 'D', value: 'D' },
+    { label: 'E', value: 'E' },
+    { label: 'F', value: 'F' },
+    { label: 'G', value: 'G' },
+    { label: 'H', value: 'H' },
+    { label: 'I', value: 'I' },
+    { label: 'J', value: 'J' },
+    { label: 'K', value: 'K' },
+    { label: 'L', value: 'L' },
+    { label: 'M', value: 'M' },
+    { label: 'N', value: 'N' },
+    { label: 'O', value: 'O' },
+    { label: 'P', value: 'P' },
+    { label: 'Q', value: 'Q' },
+    { label: 'R', value: 'R' },
+    { label: 'S', value: 'S' },
+    { label: 'T', value: 'T' },
+    { label: 'U', value: 'U' },
+    { label: 'V', value: 'V' },
+    { label: 'W', value: 'W' },
+    { label: 'X', value: 'X' },
+    { label: 'Y', value: 'Y' },
+    { label: 'Z', value: 'Z' }
   ];
 
   useEffect(() => {
@@ -70,6 +127,36 @@ export default function ParkingForm() {
     setShowStartTimeDropdown(false);
   };
 
+  // Pay Later handlers
+  const handleCountrySelect = (selectedCountry: string) => {
+    setCountry(selectedCountry);
+    setShowCountryDropdown(false);
+  };
+
+  const handlePlateCategorySelect = (selectedCategory: string) => {
+    setPlateCategory(selectedCategory);
+    setShowPlateCategoryDropdown(false);
+  };
+
+  const handlePlateCodeSelect = (selectedCode: string) => {
+    setPlateCode(selectedCode);
+    setShowPlateCodeDropdown(false);
+  };
+
+  const handlePayLaterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!country || !plateCategory || !plateCode || !plateNumber) return;
+    
+    setIsSubmitting(true);
+    showLoading('Searching for vehicle...');
+    
+    // Simulate processing
+    setTimeout(() => {
+      hideLoading();
+      setIsSubmitting(false);
+    }, 2500);
+  };
+
   return (
     <motion.div 
       className="bg-white/95 backdrop-blur-lg rounded-3xl shadow-2xl border border-gray-100 overflow-hidden w-full max-w-3xl mx-auto"
@@ -98,7 +185,282 @@ export default function ParkingForm() {
 
       {/* Form Content */}
       <div className="px-5 pb-5">
-        {/* Desktop: Optimized Layout */}
+        {/* Pay Later Tab Content */}
+        {activeTab === 'pay-later' && (
+          <div className="space-y-6">
+            {/* Duration Indicator */}
+            <div className="text-center">
+              <span className="inline-block px-4 py-2 bg-gray-100 text-gray-600 rounded-full text-sm font-medium">
+                14 Hours
+              </span>
+            </div>
+
+            {/* Desktop Layout */}
+            <div className="hidden lg:block">
+              <div className="grid grid-cols-2 gap-6 mb-6">
+                {/* Country/Emirate */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                    Country/Emirate
+                  </label>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                      onClick={() => setShowCountryDropdown(!showCountryDropdown)}
+                    >
+                      <span>{country}</span>
+                      <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showCountryDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                    </button>
+                    
+                    {showCountryDropdown && (
+                      <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                        {countryOptions.map((option) => (
+                          <button
+                            key={option.value}
+                            type="button"
+                            className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                            onClick={() => handleCountrySelect(option.value)}
+                          >
+                            {option.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Plate Category */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                    Plate Category
+                  </label>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                      onClick={() => setShowPlateCategoryDropdown(!showPlateCategoryDropdown)}
+                    >
+                      <span>{plateCategory}</span>
+                      <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showPlateCategoryDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                    </button>
+                    
+                    {showPlateCategoryDropdown && (
+                      <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                        {plateCategoryOptions.map((option) => (
+                          <button
+                            key={option.value}
+                            type="button"
+                            className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                            onClick={() => handlePlateCategorySelect(option.value)}
+                          >
+                            {option.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-6 mb-6">
+                {/* Plate Code */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                    Plate Code
+                  </label>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                      onClick={() => setShowPlateCodeDropdown(!showPlateCodeDropdown)}
+                    >
+                      <span className={plateCode ? 'text-gray-800' : 'text-gray-500'}>{plateCode || 'Select'}</span>
+                      <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showPlateCodeDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                    </button>
+                    
+                    {showPlateCodeDropdown && (
+                      <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                        {plateCodeOptions.map((option) => (
+                          <button
+                            key={option.value}
+                            type="button"
+                            className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                            onClick={() => handlePlateCodeSelect(option.value)}
+                          >
+                            {option.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Plate Number */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                    Plate Number
+                  </label>
+                  <motion.input
+                    type="text"
+                    placeholder="Enter plate number"
+                    value={plateNumber}
+                    onChange={(e) => setPlateNumber(e.target.value)}
+                    className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 placeholder-gray-500 transition-all duration-300"
+                    whileFocus={{ scale: 1.01 }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile Layout */}
+            <div className="lg:hidden space-y-5">
+              {/* Country/Emirate */}
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                  Country/Emirate
+                </label>
+                <div className="relative">
+                  <button
+                    type="button"
+                    className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                    onClick={() => setShowCountryDropdown(!showCountryDropdown)}
+                  >
+                    <span>{country}</span>
+                    <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showCountryDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                  </button>
+                  
+                  {showCountryDropdown && (
+                    <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                      {countryOptions.map((option) => (
+                        <button
+                          key={option.value}
+                          type="button"
+                          className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                          onClick={() => handleCountrySelect(option.value)}
+                        >
+                          {option.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Plate Category */}
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                  Plate Category
+                </label>
+                <div className="relative">
+                  <button
+                    type="button"
+                    className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                    onClick={() => setShowPlateCategoryDropdown(!showPlateCategoryDropdown)}
+                  >
+                    <span>{plateCategory}</span>
+                    <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showPlateCategoryDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                  </button>
+                  
+                  {showPlateCategoryDropdown && (
+                    <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                      {plateCategoryOptions.map((option) => (
+                        <button
+                          key={option.value}
+                          type="button"
+                          className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                          onClick={() => handlePlateCategorySelect(option.value)}
+                        >
+                          {option.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Plate Code */}
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                  Plate Code
+                </label>
+                <div className="relative">
+                  <button
+                    type="button"
+                    className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                    onClick={() => setShowPlateCodeDropdown(!showPlateCodeDropdown)}
+                  >
+                    <span className={plateCode ? 'text-gray-800' : 'text-gray-500'}>{plateCode || 'Select'}</span>
+                    <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showPlateCodeDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                  </button>
+                  
+                  {showPlateCodeDropdown && (
+                    <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                      {plateCodeOptions.map((option) => (
+                        <button
+                          key={option.value}
+                          type="button"
+                          className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                          onClick={() => handlePlateCodeSelect(option.value)}
+                        >
+                          {option.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Plate Number */}
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                  Plate Number
+                </label>
+                <motion.input
+                  type="text"
+                  placeholder="Enter plate number"
+                  value={plateNumber}
+                  onChange={(e) => setPlateNumber(e.target.value)}
+                  className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 placeholder-gray-500 transition-all duration-300"
+                  whileFocus={{ scale: 1.01 }}
+                />
+              </div>
+            </div>
+
+            {/* Search Button */}
+            <div className="flex justify-start pt-5 border-t border-gray-100">
+              <motion.button
+                type="button"
+                onClick={handlePayLaterSubmit}
+                disabled={!country || !plateCategory || !plateCode || !plateNumber || isSubmitting}
+                className="bg-[#005060] text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-[#005060]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-sm"
+                whileHover={!isSubmitting && country && plateCategory && plateCode && plateNumber ? { 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                } : {}}
+                whileTap={!isSubmitting && country && plateCategory && plateCode && plateNumber ? { scale: 0.98 } : {}}
+              >
+                {isSubmitting ? (
+                  <div className="flex items-center space-x-2">
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                      className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
+                    />
+                    <span>Searching...</span>
+                  </div>
+                ) : (
+                  'Search'
+                )}
+              </motion.button>
+            </div>
+          </div>
+        )}
+
+        {/* Pay for Parking Tab Content */}
+        {activeTab === 'pay-parking' && (
+          <div>
+            {/* Desktop: Optimized Layout */}
         <div className="hidden lg:block mb-6">
           {/* Parking Zone and Start Now Side by Side */}
           <div className="flex gap-4 items-end mb-6">
@@ -306,6 +668,8 @@ export default function ParkingForm() {
             </motion.div>
           </div>
         </div>
+          </div>
+        )}
       </div>
     </motion.div>
   );
