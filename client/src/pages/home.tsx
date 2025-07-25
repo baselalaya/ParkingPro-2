@@ -23,6 +23,10 @@ import parkingSpacesAerial from "@assets/Pay for Parking-min_0_1753430988009.png
 import parkingAppMap from "@assets/get-app.12e87161_1753430988008.png";
 import undergroundParking from "@assets/Subscribe to a Parking_0_1753430988009.png";
 import dubaiParkingPermit from "@assets/Get a Permit_0_1753430988008.png";
+// App features for personalized section
+import appNotifications from "@assets/Get a Permit_0_1753430988008.png";
+import appPayments from "@assets/Pay for Parking-min_0_1753430988009.png";
+import appSubscription from "@assets/Subscribe to a Parking_0_1753430988009.png";
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -845,11 +849,12 @@ export default function Home() {
               viewport={{ once: true }}
               className="text-center"
             >
-              <div className="w-full h-64 bg-[#E8F4F8] rounded-xl mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-bg-green)] to-[var(--parkin-accent-blue)] opacity-30"></div>
-                <div className="relative z-10 h-full flex items-center justify-center">
-                  <Smartphone className="w-20 h-20 text-[var(--parkin-primary-blue)]" />
-                </div>
+              <div className="w-full h-64 bg-white rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                <img 
+                  src={appNotifications} 
+                  alt="Parkin App Notifications" 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
                 Personalized Notifications
@@ -866,11 +871,12 @@ export default function Home() {
               viewport={{ once: true }}
               className="text-center"
             >
-              <div className="w-full h-64 bg-[#FFE4E1] rounded-xl mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-red-100 to-red-200 opacity-60"></div>
-                <div className="relative z-10 h-full flex items-center justify-center">
-                  <Clock className="w-20 h-20 text-red-500" />
-                </div>
+              <div className="w-full h-64 bg-white rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                <img 
+                  src={appPayments} 
+                  alt="Parkin App Payment Management" 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
                 Parking Session Management
@@ -887,11 +893,12 @@ export default function Home() {
               viewport={{ once: true }}
               className="text-center"
             >
-              <div className="w-full h-64 bg-[#E6F3FF] rounded-xl mb-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-blue-200 opacity-60"></div>
-                <div className="relative z-10 h-full flex items-center justify-center">
-                  <CreditCard className="w-20 h-20 text-blue-500" />
-                </div>
+              <div className="w-full h-64 bg-white rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                <img 
+                  src={appSubscription} 
+                  alt="Parkin App Subscription Features" 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
                 Integrated Payments
