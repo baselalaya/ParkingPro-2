@@ -64,25 +64,23 @@ export default function ParkingForm() {
     >
       {/* Pill Tab Navigation */}
       <div className="p-4 pb-2">
-        <div className="bg-[var(--parkin-primary-blue)] rounded-full p-1.5 flex space-x-1">
+        <div className="bg-[var(--parkin-primary-blue)] rounded-full p-1 flex">
           {tabs.map((tab) => (
             <motion.button
               key={tab.id}
-              className={`flex-1 py-3 px-3 text-xs sm:text-sm font-bold rounded-full transition-all duration-300 text-center min-w-0 ${
+              className={`flex-1 py-3 px-2 text-sm font-bold rounded-full transition-all duration-300 text-center ${
                 activeTab === tab.id
-                  ? 'bg-white text-[var(--parkin-primary-blue)] shadow-lg'
-                  : 'text-white/90 hover:text-white hover:bg-white/15'
+                  ? 'bg-white text-[var(--parkin-primary-blue)] shadow-sm'
+                  : 'text-white/90 hover:text-white hover:bg-white/10'
               }`}
               onClick={() => setActiveTab(tab.id)}
               whileHover={activeTab !== tab.id ? { 
-                scale: 1.02, 
-                backgroundColor: "rgba(255, 255, 255, 0.15)" 
+                scale: 1.01, 
+                backgroundColor: "rgba(255, 255, 255, 0.1)" 
               } : {}}
               whileTap={{ scale: 0.98 }}
             >
-              <span className="whitespace-nowrap overflow-hidden text-ellipsis">
-                {tab.label}
-              </span>
+              {tab.label}
             </motion.button>
           ))}
         </div>
