@@ -968,56 +968,107 @@ export default function Home() {
         </div>
       </section>
       {/* Footer */}
-      <footer className="bg-[var(--parkin-dark-gray)] text-white py-16">
+      <footer className="bg-[var(--parkin-primary-blue)] text-white py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8">
-            <div className="col-span-2">
+          <div className="grid md:grid-cols-4 gap-12">
+            {/* Logo and Tagline Section */}
+            <div className="md:col-span-1">
               <img 
                 src={parkinLogo} 
                 alt="Parkin Logo" 
-                className="h-10 w-auto mb-6 filter brightness-0 invert"
+                className="h-12 w-auto mb-4 filter brightness-0 invert"
               />
-              <p className="text-gray-400 mb-6 max-w-md">
-                Revolutionizing urban parking with smart technology and seamless user experiences across Dubai.
+              <p className="text-white text-sm mb-8 font-medium">
+                Easy Parking Effortless Living
               </p>
-              <div className="flex space-x-4">
-                <div className="w-10 h-10 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center cursor-pointer hover:bg-[var(--parkin-accent-blue)] transition-colors">
-                  <span className="text-sm font-bold">f</span>
-                </div>
-                <div className="w-10 h-10 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center cursor-pointer hover:bg-[var(--parkin-accent-blue)] transition-colors">
-                  <span className="text-sm font-bold">t</span>
-                </div>
-                <div className="w-10 h-10 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center cursor-pointer hover:bg-[var(--parkin-accent-blue)] transition-colors">
-                  <span className="text-sm font-bold">in</span>
+              
+              {/* Get the App Section */}
+              <div className="mb-6">
+                <h4 className="text-white font-bold text-sm mb-4">Get the App</h4>
+                <div className="flex flex-col space-y-3">
+                  <a href="#" className="inline-block">
+                    <div className="bg-black rounded-lg px-4 py-2 flex items-center space-x-2 hover:bg-gray-800 transition-colors">
+                      <div className="text-white">
+                        <div className="text-xs">Download on the</div>
+                        <div className="text-sm font-bold">App Store</div>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="#" className="inline-block">
+                    <div className="bg-black rounded-lg px-4 py-2 flex items-center space-x-2 hover:bg-gray-800 transition-colors">
+                      <div className="text-white">
+                        <div className="text-xs">GET IT ON</div>
+                        <div className="text-sm font-bold">Google Play</div>
+                      </div>
+                    </div>
+                  </a>
                 </div>
               </div>
             </div>
 
+            {/* Individuals Section */}
             <div>
-              <h3 className="text-lg font-bold mb-4">Quick Links</h3>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">Home</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Features</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">How It Works</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
+              <h3 className="text-white font-bold text-base mb-6">Individuals</h3>
+              <ul className="space-y-3 text-white text-sm">
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Subscribe</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Pay For Parking</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Pay Fines</a></li>
               </ul>
             </div>
 
+            {/* Investors Section */}
             <div>
-              <h3 className="text-lg font-bold mb-4">Support</h3>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">Help Center</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
+              <h3 className="text-white font-bold text-base mb-6">Investors</h3>
+              <ul className="space-y-3 text-white text-sm">
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Company Overview</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Share price information</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Dubai Financial Market (DFM) Announcements</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Results, Reports, and Presentations</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Corporate Governance</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Sustainability</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Initial Public Offering (IPO)</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Investor Relations (IR) / Media Enquiries</a></li>
+              </ul>
+            </div>
+
+            {/* More Section */}
+            <div>
+              <h3 className="text-white font-bold text-base mb-6">More</h3>
+              <ul className="space-y-3 text-white text-sm">
+                <li><a href="#" className="hover:text-gray-200 transition-colors">About Parkin</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Contact Us</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Parkin FAQs</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Blog</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Partners</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">News Room</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Careers</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Privacy Policy</a></li>
+                <li><a href="#" className="hover:text-gray-200 transition-colors">Terms & Conditions</a></li>
               </ul>
             </div>
           </div>
 
-          <div className="border-t border-gray-800 mt-12 pt-8 text-center">
-            <p className="text-gray-400">
-              © 2025 Parkin. All rights reserved. This is a demo website for showcase purposes.
+          {/* Bottom Section with Copyright and Social */}
+          <div className="border-t border-white/20 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p className="text-white text-sm mb-4 md:mb-0">
+              © 2025 Parkin All rights reserved.
             </p>
+            
+            {/* Social Media Icons */}
+            <div className="flex space-x-4">
+              <a href="#" className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors">
+                <span className="text-white text-sm font-bold">X</span>
+              </a>
+              <a href="#" className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors">
+                <span className="text-white text-sm font-bold">IG</span>
+              </a>
+              <a href="#" className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors">
+                <span className="text-white text-sm font-bold">FB</span>
+              </a>
+              <a href="#" className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors">
+                <span className="text-white text-sm font-bold">IN</span>
+              </a>
+            </div>
           </div>
         </div>
       </footer>
