@@ -502,11 +502,7 @@ export default function Home() {
                     {/* Dashboard Cards */}
                     <div className="p-4 space-y-3">
                       {/* Subscription Card */}
-                      <motion.div 
-                        className="bg-[var(--parkin-bg-green)] rounded-xl p-3 border border-[var(--parkin-primary-green)]/20"
-                        whileHover={{ scale: 1.02 }}
-                        transition={{ duration: 0.2 }}
-                      >
+                      <div className="bg-[var(--parkin-bg-green)] rounded-xl p-3 border border-[var(--parkin-primary-green)]/20">
                         <div className="flex items-center gap-2 mb-2">
                           <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
                           <div className="w-20 h-2 bg-[var(--parkin-primary-green)] rounded-sm"></div>
@@ -515,14 +511,10 @@ export default function Home() {
                           <div className="w-full h-2 bg-[var(--parkin-primary-green)]/30 rounded-sm"></div>
                           <div className="w-3/4 h-2 bg-[var(--parkin-primary-green)]/30 rounded-sm"></div>
                         </div>
-                      </motion.div>
+                      </div>
                       
                       {/* Vehicle Details Card */}
-                      <motion.div 
-                        className="bg-gray-50 rounded-xl p-3 border border-gray-200"
-                        whileHover={{ scale: 1.02 }}
-                        transition={{ duration: 0.2 }}
-                      >
+                      <div className="bg-gray-50 rounded-xl p-3 border border-gray-200">
                         <div className="flex items-center gap-2 mb-2">
                           <div className="w-3 h-3 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
                           <div className="w-16 h-2 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
@@ -531,14 +523,10 @@ export default function Home() {
                           <div className="w-5/6 h-2 bg-gray-300 rounded-sm"></div>
                           <div className="w-2/3 h-2 bg-gray-300 rounded-sm"></div>
                         </div>
-                      </motion.div>
+                      </div>
                       
                       {/* Payment Card */}
-                      <motion.div 
-                        className="bg-gray-50 rounded-xl p-3 border border-gray-200"
-                        whileHover={{ scale: 1.02 }}
-                        transition={{ duration: 0.2 }}
-                      >
+                      <div className="bg-gray-50 rounded-xl p-3 border border-gray-200">
                         <div className="flex items-center gap-2 mb-2">
                           <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
                           <div className="w-14 h-2 bg-gray-400 rounded-sm"></div>
@@ -547,7 +535,7 @@ export default function Home() {
                           <div className="w-4/5 h-2 bg-gray-300 rounded-sm"></div>
                           <div className="w-1/2 h-2 bg-gray-300 rounded-sm"></div>
                         </div>
-                      </motion.div>
+                      </div>
                     </div>
                     
                     {/* Bottom Navigation */}
@@ -562,34 +550,6 @@ export default function Home() {
                   {/* Home Indicator */}
                   <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gray-400 rounded-full"></div>
                 </div>
-                
-                {/* Floating Stylized Elements */}
-                <motion.div
-                  className="absolute -top-4 -right-4 w-8 h-8 bg-[var(--parkin-primary-green)] rounded-lg rotate-12 shadow-lg"
-                  animate={{ 
-                    y: [0, -8, 0],
-                    rotate: [12, 24, 12]
-                  }}
-                  transition={{ 
-                    duration: 3, 
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-                
-                <motion.div
-                  className="absolute -bottom-2 -left-4 w-6 h-6 bg-[var(--parkin-accent-blue)] rounded-full shadow-lg"
-                  animate={{ 
-                    scale: [1, 1.1, 1],
-                    opacity: [0.8, 1, 0.8]
-                  }}
-                  transition={{ 
-                    duration: 2.5, 
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 1
-                  }}
-                />
               </div>
             </motion.div>
           </div>
