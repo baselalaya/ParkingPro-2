@@ -10,7 +10,7 @@ export default function Home() {
       {/* Header */}
       <header className="bg-white/95 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-gray-200/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex justify-between items-center h-18">
+          <div className="flex justify-between items-center h-24">
             <div className="flex items-center">
               <div className="flex-shrink-0 mr-12">
                 <motion.div 
@@ -21,7 +21,7 @@ export default function Home() {
                   <img 
                     src={parkinLogo} 
                     alt="Parkin Logo" 
-                    className="h-8 w-auto"
+                    className="h-10 w-auto"
                   />
                 </motion.div>
               </div>
