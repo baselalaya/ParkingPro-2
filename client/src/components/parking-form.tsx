@@ -1,178 +1,225 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLoading } from '@/contexts/LoadingContext';
+import { MapPin, Clock, ChevronDown } from 'lucide-react';
 
 export default function ParkingForm() {
-  const [duration, setDuration] = useState('1 Hour');
-  const [cost, setCost] = useState('AED 5.00');
+  const [activeTab, setActiveTab] = useState('pay-parking');
+  const [zoneCode, setZoneCode] = useState('');
+  const [duration, setDuration] = useState('');
+  const [showDurationDropdown, setShowDurationDropdown] = useState(false);
+  const [cost, setCost] = useState('--');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showNowOption, setShowNowOption] = useState(false);
   const { showLoading, hideLoading } = useLoading();
 
-  const rates = {
-    '1 Hour': 'AED 5.00',
-    '2 Hours': 'AED 10.00',
-    '4 Hours': 'AED 18.00',
-    'All Day': 'AED 35.00'
-  };
+  const tabs = [
+    { id: 'pay-parking', label: 'Pay for Parking' },
+    { id: 'pay-later', label: 'Pay Later' },
+    { id: 'pay-fines', label: 'Pay Fines' }
+  ];
+
+  const durations = [
+    { label: '30 minutes', value: '30min', price: 'AED 3.00' },
+    { label: '1 hour', value: '1h', price: 'AED 5.00' },
+    { label: '2 hours', value: '2h', price: 'AED 10.00' },
+    { label: '4 hours', value: '4h', price: 'AED 18.00' },
+    { label: 'All day', value: 'allday', price: 'AED 35.00' }
+  ];
 
   useEffect(() => {
-    setCost(rates[duration as keyof typeof rates] || 'AED 5.00');
+    if (duration) {
+      const selectedDuration = durations.find(d => d.value === duration);
+      setCost(selectedDuration ? selectedDuration.price : '--');
+    } else {
+      setCost('--');
+    }
   }, [duration]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    showLoading('Finding parking spots...');
+    if (!zoneCode || !duration) return;
     
-    // Simulate search process
+    setIsSubmitting(true);
+    showLoading('Processing parking request...');
+    
+    // Simulate processing
     setTimeout(() => {
       hideLoading();
       setIsSubmitting(false);
-    }, 3000);
+    }, 2500);
+  };
+
+  const handleDurationSelect = (selectedDuration: string) => {
+    setDuration(selectedDuration);
+    setShowDurationDropdown(false);
   };
 
   return (
     <motion.div 
-      className="bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-gray-100"
+      className="bg-white/95 backdrop-blur-lg rounded-3xl shadow-2xl border border-gray-100 overflow-hidden max-w-md mx-auto"
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
     >
-      <motion.h3 
-        className="text-2xl font-bold text-gray-800 mb-6 text-center"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.8 }}
-      >
-        Find Your Parking Spot
-      </motion.h3>
-      
-      <form className="space-y-6" onSubmit={handleSubmit}>
-        {/* Location Input */}
-        <div className="relative">
-          <label className="block text-sm font-medium text-gray-700 mb-2">Location</label>
-          <div className="relative">
-            <motion.input 
-              type="text" 
-              placeholder="Enter destination or area"
-              className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-primary focus:border-transparent transition-all duration-300"
-              whileFocus={{ 
-                scale: 1.02,
-                boxShadow: "0 0 0 3px rgba(0, 173, 181, 0.1)"
+      {/* Tab Navigation */}
+      <div className="bg-primary-400 rounded-t-3xl overflow-hidden">
+        <div className="flex">
+          {tabs.map((tab, index) => (
+            <motion.button
+              key={tab.id}
+              className={`flex-1 py-4 px-4 text-sm font-bold transition-all duration-300 ${
+                activeTab === tab.id
+                  ? 'bg-white text-primary-400 rounded-tl-2xl rounded-tr-2xl'
+                  : 'text-white/80 hover:text-white hover:bg-primary-500'
+              }`}
+              onClick={() => setActiveTab(tab.id)}
+              whileHover={activeTab !== tab.id ? { scale: 1.02 } : {}}
+              whileTap={{ scale: 0.98 }}
+              style={{
+                borderTopLeftRadius: index === 0 && activeTab === tab.id ? '16px' : '0',
+                borderTopRightRadius: index === tabs.length - 1 && activeTab === tab.id ? '16px' : '0'
               }}
-              transition={{ duration: 0.2 }}
-            />
-            <motion.i 
-              className="fas fa-map-marker-alt absolute left-4 top-1/2 transform -translate-y-1/2 text-teal-primary"
-              animate={{ scale: [1, 1.1, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            />
-          </div>
+            >
+              {tab.label}
+            </motion.button>
+          ))}
         </div>
+      </div>
 
-        {/* Date/Time Inputs */}
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Date</label>
-            <input 
-              type="date" 
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-primary focus:border-transparent transition-all duration-300"
-              defaultValue={new Date().toISOString().split('T')[0]}
+      {/* Form Content */}
+      <div className="p-6 space-y-6">
+        {/* Parking Zone */}
+        <div>
+          <label className="block text-sm font-semibold text-gray-800 mb-3">
+            Parking Zone
+          </label>
+          <div className="relative">
+            <motion.input
+              type="text"
+              placeholder="Enter Your Zone Code"
+              value={zoneCode}
+              onChange={(e) => setZoneCode(e.target.value)}
+              className="w-full pl-4 pr-12 py-4 border-2 border-gray-200 rounded-xl focus:border-primary-400 focus:ring-0 text-gray-800 placeholder-gray-500 transition-all duration-300"
+              whileFocus={{ 
+                scale: 1.01,
+                borderColor: "#005060"
+              }}
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Time</label>
-            <input 
-              type="time" 
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-primary focus:border-transparent transition-all duration-300"
-              defaultValue={new Date().toTimeString().slice(0, 5)}
-            />
+            <motion.div
+              className="absolute right-4 top-1/2 transform -translate-y-1/2"
+              whileHover={{ scale: 1.1 }}
+            >
+              <MapPin size={20} className="text-primary-400" />
+            </motion.div>
           </div>
         </div>
 
         {/* Duration */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Parking Duration</label>
-          <select 
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-primary focus:border-transparent transition-all duration-300"
-            value={duration}
-            onChange={(e) => setDuration(e.target.value)}
-          >
-            <option>1 Hour</option>
-            <option>2 Hours</option>
-            <option>4 Hours</option>
-            <option>All Day</option>
-          </select>
+          <label className="block text-sm font-semibold text-gray-800 mb-3">
+            Duration
+          </label>
+          <div className="flex space-x-3">
+            {/* Duration Dropdown */}
+            <div className="flex-1 relative">
+              <motion.button
+                type="button"
+                className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl text-left text-gray-500 focus:border-primary-400 transition-all duration-300 flex items-center justify-between"
+                onClick={() => setShowDurationDropdown(!showDurationDropdown)}
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.99 }}
+              >
+                <span>{duration ? durations.find(d => d.value === duration)?.label : 'Select duration'}</span>
+                <motion.div
+                  animate={{ rotate: showDurationDropdown ? 180 : 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ChevronDown size={20} className="text-gray-400" />
+                </motion.div>
+              </motion.button>
+              
+              {/* Dropdown Menu */}
+              <AnimatePresence>
+                {showDurationDropdown && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden"
+                  >
+                    {durations.map((dur) => (
+                      <motion.button
+                        key={dur.value}
+                        type="button"
+                        className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 flex justify-between items-center"
+                        onClick={() => handleDurationSelect(dur.value)}
+                        whileHover={{ backgroundColor: "#F9FAFB" }}
+                      >
+                        <span className="text-gray-800">{dur.label}</span>
+                        <span className="text-primary-400 font-semibold">{dur.price}</span>
+                      </motion.button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Now Button */}
+            <motion.button
+              type="button"
+              className="px-6 py-4 border-2 border-primary-400 text-primary-400 rounded-xl font-semibold hover:bg-primary-400 hover:text-white transition-all duration-300 flex items-center space-x-2"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => setShowNowOption(true)}
+            >
+              <Clock size={18} />
+              <span>Now</span>
+            </motion.button>
+          </div>
         </div>
 
-        {/* Live Calculator */}
-        <motion.div 
-          className="bg-teal-50 rounded-lg p-4 border border-teal-100"
-          animate={{ scale: [1, 1.02, 1] }}
-          transition={{ duration: 0.5 }}
-          key={cost}
-        >
-          <div className="flex justify-between items-center">
-            <span className="text-gray-700 font-medium">Estimated Cost:</span>
-            <motion.span 
-              className="text-2xl font-bold text-teal-primary"
-              animate={{ scale: [1, 1.1, 1] }}
-              transition={{ duration: 0.3 }}
-            >
-              {cost}
-            </motion.span>
-          </div>
-        </motion.div>
-
-        {/* Search Button */}
-        <motion.button 
-          type="submit" 
-          className="w-full bg-primary-400 text-white py-4 rounded-full text-lg font-bold transform transition-all duration-300 group relative overflow-hidden shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
-          whileHover={!isSubmitting ? { 
-            scale: 1.02,
-            boxShadow: "0 12px 35px rgba(0, 80, 96, 0.3)"
-          } : {}}
-          whileTap={!isSubmitting ? { 
-            scale: 0.98,
-            boxShadow: "0 6px 20px rgba(0, 80, 96, 0.2)"
-          } : {}}
-          disabled={isSubmitting}
-        >
-          <AnimatePresence mode="wait">
+        {/* Bottom Section */}
+        <div className="flex items-center justify-between pt-4">
+          {/* Continue Button */}
+          <motion.button
+            type="submit"
+            onClick={handleSubmit}
+            disabled={!zoneCode || !duration || isSubmitting}
+            className="bg-primary-400 text-white px-8 py-3 rounded-xl font-bold text-sm hover:bg-primary-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+            whileHover={!isSubmitting && zoneCode && duration ? { 
+              scale: 1.02,
+              boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+            } : {}}
+            whileTap={!isSubmitting && zoneCode && duration ? { scale: 0.98 } : {}}
+          >
             {isSubmitting ? (
-              <motion.div
-                key="loading"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex items-center justify-center space-x-2"
-              >
+              <div className="flex items-center space-x-2">
                 <motion.div
                   animate={{ rotate: 360 }}
                   transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                  className="w-5 h-5 border-2 border-white border-t-transparent rounded-full"
+                  className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
                 />
-                <span>Searching...</span>
-              </motion.div>
+                <span>Processing...</span>
+              </div>
             ) : (
-              <motion.div
-                key="search"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex items-center justify-center space-x-2"
-              >
-                <motion.i 
-                  className="fas fa-search"
-                  animate={{ rotate: [0, 10, -10, 0] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-                <span>Find Parking Spots</span>
-              </motion.div>
+              'Continue'
             )}
-          </AnimatePresence>
-        </motion.button>
-      </form>
+          </motion.button>
+
+          {/* Total Cost */}
+          <div className="text-right">
+            <div className="text-sm text-gray-500 mb-1">Total:</div>
+            <motion.div 
+              className="text-2xl font-bold text-primary-400"
+              animate={cost !== '--' ? { scale: [1, 1.1, 1] } : {}}
+              transition={{ duration: 0.3 }}
+            >
+              AED {cost.replace('AED ', '')}
+            </motion.div>
+          </div>
+        </div>
+      </div>
     </motion.div>
   );
 }
