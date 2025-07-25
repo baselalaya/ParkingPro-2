@@ -85,36 +85,8 @@ export default function ParkingForm() {
       <div className="px-5 pb-5">
         {/* Desktop: Optimized Layout */}
         <div className="hidden lg:block mb-6">
-          {/* Duration Selection First */}
-          <div className="mb-6">
-            <label className="block text-sm font-semibold text-gray-800 mb-3 text-right">
-              Duration & Start Time
-            </label>
-            <div className="grid grid-cols-5 gap-2 mb-3">
-              {durations.map((dur) => (
-                <motion.button
-                  key={dur.value}
-                  type="button"
-                  className={`px-2 py-3 rounded-lg text-xs font-medium transition-all duration-200 border ${
-                    duration === dur.value
-                      ? 'bg-[#005060] text-white border-[#005060] shadow-sm'
-                      : 'bg-white text-gray-700 border-gray-200 hover:border-[#005060]/30 hover:bg-gray-50'
-                  }`}
-                  onClick={() => handleDurationSelect(dur.value)}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <div className="text-center">
-                    <div className="font-medium">{dur.label}</div>
-                    <div className="font-bold">{dur.price}</div>
-                  </div>
-                </motion.button>
-              ))}
-            </div>
-          </div>
-          
           {/* Parking Zone and Start Now Side by Side */}
-          <div className="flex gap-4 items-end">
+          <div className="flex gap-4 items-end mb-6">
             <div className="flex-1">
               <label className="block text-sm font-semibold text-gray-800 mb-3">
                 Parking Zone
@@ -147,6 +119,34 @@ export default function ParkingForm() {
               <Clock size={16} />
               <span>Start Now</span>
             </motion.button>
+          </div>
+          
+          {/* Duration Selection */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-800 mb-3 text-right">
+              Duration & Start Time
+            </label>
+            <div className="grid grid-cols-5 gap-2">
+              {durations.map((dur) => (
+                <motion.button
+                  key={dur.value}
+                  type="button"
+                  className={`px-2 py-3 rounded-lg text-xs font-medium transition-all duration-200 border ${
+                    duration === dur.value
+                      ? 'bg-[#005060] text-white border-[#005060] shadow-sm'
+                      : 'bg-white text-gray-700 border-gray-200 hover:border-[#005060]/30 hover:bg-gray-50'
+                  }`}
+                  onClick={() => handleDurationSelect(dur.value)}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <div className="text-center">
+                    <div className="font-medium">{dur.label}</div>
+                    <div className="font-bold">{dur.price}</div>
+                  </div>
+                </motion.button>
+              ))}
+            </div>
           </div>
         </div>
 
