@@ -794,22 +794,22 @@ export default function Home() {
           </div>
 
           {/* Carousel Navigation */}
-          <div className="flex justify-center items-center gap-6 mt-12">
+          <div className="flex justify-center items-center gap-4 mt-8">
             <motion.button
               onClick={scrollPrev}
-              className="w-14 h-14 bg-[var(--parkin-primary-blue)] rounded-full shadow-xl flex items-center justify-center text-white hover:bg-[var(--parkin-accent-blue)] transition-all duration-300"
-              whileHover={{ scale: 1.05 }}
+              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+              whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
               <ChevronLeft className="w-6 h-6" />
             </motion.button>
-            <div className="text-sm text-[var(--text-light)] font-medium px-4 text-center">
-              Swipe or use arrows to explore all services
+            <div className="text-sm text-[var(--text-light)] font-medium">
+              Swipe or use arrows to explore services
             </div>
             <motion.button
               onClick={scrollNext}
-              className="w-14 h-14 bg-[var(--parkin-primary-blue)] rounded-full shadow-xl flex items-center justify-center text-white hover:bg-[var(--parkin-accent-blue)] transition-all duration-300"
-              whileHover={{ scale: 1.05 }}
+              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+              whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
               <ChevronRight className="w-6 h-6" />
