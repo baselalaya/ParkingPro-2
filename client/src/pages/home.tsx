@@ -150,35 +150,126 @@ export default function Home() {
             </motion.div>
 
             {/* Navigation */}
-            <nav className="hidden md:flex items-center space-x-10">
-              <a href="#" className="text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-semibold text-lg transition-colors">Home</a>
-              <a href="#" className="text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-semibold text-lg transition-colors">Individuals</a>
-              <a href="#" className="text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-semibold text-lg transition-colors">Investors</a>
-              <a href="#" className="text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-semibold text-lg transition-colors">More</a>
+            <nav className="hidden lg:flex items-center space-x-8">
+              {/* Home Link */}
+              <motion.a 
+                href="#" 
+                className="relative text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-all duration-300 group"
+                whileHover={{ y: -2 }}
+              >
+                Home
+                <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--parkin-primary-blue)] transition-all duration-300 group-hover:w-full"></div>
+              </motion.a>
+
+              {/* Individuals Dropdown */}
+              <div className="relative group">
+                <motion.button 
+                  className="flex items-center space-x-1 text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-all duration-300"
+                  whileHover={{ y: -2 }}
+                >
+                  <span>Individuals</span>
+                  <ChevronDown className="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" />
+                </motion.button>
+                
+                {/* Dropdown Menu */}
+                <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
+                  <div className="p-2">
+                    <a href="#" className="flex items-center px-4 py-3 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">
+                      <div className="w-8 h-8 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3">
+                        <Plus className="w-4 h-4 text-[var(--parkin-primary-blue)]" />
+                      </div>
+                      Subscribe
+                    </a>
+                    <a href="#" className="flex items-center px-4 py-3 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">
+                      <div className="w-8 h-8 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3">
+                        <Car className="w-4 h-4 text-[var(--parkin-primary-blue)]" />
+                      </div>
+                      Pay For Parking
+                    </a>
+                    <a href="#" className="flex items-center px-4 py-3 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">
+                      <div className="w-8 h-8 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3">
+                        <CreditCard className="w-4 h-4 text-[var(--parkin-primary-blue)]" />
+                      </div>
+                      Pay Fines
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Investors Dropdown */}
+              <div className="relative group">
+                <motion.button 
+                  className="flex items-center space-x-1 text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-all duration-300"
+                  whileHover={{ y: -2 }}
+                >
+                  <span>Investors</span>
+                  <ChevronDown className="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" />
+                </motion.button>
+                
+                {/* Large Dropdown Menu */}
+                <div className="absolute top-full left-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
+                  <div className="p-2 max-h-96 overflow-y-auto">
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Company Overview</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Share Price Information</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">DFM Announcements</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Reports & Presentations</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Corporate Governance</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Sustainability</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Initial Public Offering (IPO)</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Investor Relations</a>
+                  </div>
+                </div>
+              </div>
+
+              {/* More Dropdown */}
+              <div className="relative group">
+                <motion.button 
+                  className="flex items-center space-x-1 text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-all duration-300"
+                  whileHover={{ y: -2 }}
+                >
+                  <span>More</span>
+                  <ChevronDown className="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" />
+                </motion.button>
+                
+                {/* Dropdown Menu */}
+                <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
+                  <div className="p-2 max-h-80 overflow-y-auto">
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">About Parkin</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Contact Us</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Parkin FAQs</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Blog</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Partners</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">News Room</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Careers</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Privacy Policy</a>
+                    <a href="#" className="block px-4 py-2 text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] rounded-xl transition-all duration-200">Terms & Conditions</a>
+                  </div>
+                </div>
+              </div>
               
-              {/* Language Switcher */}
-              <div className="flex items-center space-x-2">
-                <Globe className="w-4 h-4 text-gray-500" />
+              {/* Language Switcher with Modern Design */}
+              <div className="flex items-center space-x-2 bg-gray-50 rounded-full px-3 py-2">
+                <Globe className="w-4 h-4 text-[var(--parkin-primary-blue)]" />
                 <select 
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  className="bg-transparent border-none text-sm font-medium text-gray-700 focus:outline-none cursor-pointer"
+                  className="bg-transparent border-none text-sm font-medium text-[var(--parkin-dark-gray)] focus:outline-none cursor-pointer"
                 >
                   <option value="EN">EN</option>
                   <option value="AR">AR</option>
                 </select>
               </div>
-
-              {/* Login Button */}
+              
+              {/* Login Button with Enhanced Design */}
               <motion.button
-                className="px-6 py-2 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300"
                 whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  scale: 1.05,
+                  boxShadow: "0 12px 30px rgba(0, 80, 96, 0.3)"
                 }}
                 whileTap={{ 
-                  scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                  scale: 0.95,
+                  boxShadow: "0 6px 20px rgba(0, 80, 96, 0.2)"
                 }}
               >
                 Login
