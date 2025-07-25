@@ -839,6 +839,9 @@ export default function Home() {
             <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
               Personalized Features for the Ultimate Parking Convenience
             </h2>
+            <p className="text-xl text-[var(--text-light)] max-w-4xl mx-auto">
+              Seamlessly tailored to your needs, our innovative features redefine the parking experience, ensuring smooth transactions, streamlined management, and hassle-free payments
+            </p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
