@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
+import Login from "@/pages/login";
 import MicroAnimations from "@/pages/micro-animations";
 import Demo from "@/pages/demo";
 import DemoLight from "@/pages/demo-light";
@@ -16,6 +17,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/home" component={Home} />
+      <Route path="/login" component={Login} />
       <Route path="/micro-animations" component={MicroAnimations} />
       <Route path="/demo" component={Demo} />
       <Route path="/demo-light" component={DemoLight} />

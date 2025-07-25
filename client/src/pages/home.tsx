@@ -370,6 +370,7 @@ export default function Home() {
               
               {/* Login Button with Enhanced Design */}
               <motion.button
+                onClick={() => window.location.href = '/login'}
                 className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300"
                 whileHover={{ 
                   scale: 1.05,
