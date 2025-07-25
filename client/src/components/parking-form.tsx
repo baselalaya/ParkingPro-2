@@ -62,24 +62,20 @@ export default function ParkingForm() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
     >
-      {/* Tab Navigation */}
-      <div className="bg-primary-400 rounded-t-3xl overflow-hidden">
-        <div className="flex">
-          {tabs.map((tab, index) => (
+      {/* Pill Tab Navigation */}
+      <div className="bg-primary-400 rounded-t-3xl p-2">
+        <div className="bg-primary-400 rounded-full p-1 flex space-x-1">
+          {tabs.map((tab) => (
             <motion.button
               key={tab.id}
-              className={`flex-1 py-4 px-4 text-sm font-bold transition-all duration-300 ${
+              className={`flex-1 py-3 px-4 text-sm font-bold rounded-full transition-all duration-300 ${
                 activeTab === tab.id
-                  ? 'bg-white text-primary-400 rounded-tl-2xl rounded-tr-2xl'
-                  : 'text-white/80 hover:text-white hover:bg-primary-500'
+                  ? 'bg-white text-primary-400 shadow-sm'
+                  : 'text-white/80 hover:text-white hover:bg-white/10'
               }`}
               onClick={() => setActiveTab(tab.id)}
-              whileHover={activeTab !== tab.id ? { scale: 1.02 } : {}}
+              whileHover={activeTab !== tab.id ? { scale: 1.02, backgroundColor: "rgba(255, 255, 255, 0.1)" } : {}}
               whileTap={{ scale: 0.98 }}
-              style={{
-                borderTopLeftRadius: index === 0 && activeTab === tab.id ? '16px' : '0',
-                borderTopRightRadius: index === tabs.length - 1 && activeTab === tab.id ? '16px' : '0'
-              }}
             >
               {tab.label}
             </motion.button>
