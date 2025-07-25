@@ -575,7 +575,7 @@ export default function Home() {
 
           {/* Embla Carousel */}
           <div className="embla overflow-hidden mb-8 py-4" ref={emblaRef}>
-            <div className="embla__container flex min-h-[400px] items-stretch">
+            <div className="embla__container flex min-h-[480px] items-stretch">
               {/* Service Card 1 */}
               <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
                 <motion.div
@@ -583,18 +583,23 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.1 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 mr-4 h-full"
+                  className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
-                  <div className="w-full h-48 bg-[#E8F4F8] rounded-xl mb-6 relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-bg-green)] to-[var(--parkin-accent-blue)] opacity-30"></div>
-                    <div className="relative z-10 h-full flex items-center justify-center">
-                      <Car className="w-16 h-16 text-[var(--parkin-primary-blue)]" />
+                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                    <img 
+                      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3"
+                      alt="Modern parking meter payment"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
+                      <span className="text-xs font-semibold text-[var(--parkin-primary-blue)]">PAYMENT</span>
                     </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                  <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Pay Parking Fees
                   </h3>
-                  <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+                  <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
                     Pay for your parking sessions quickly and securely through multiple convenient methods
                   </p>
                   <motion.button
@@ -617,18 +622,23 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 mr-4 h-full"
+                  className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
-                  <div className="w-full h-48 bg-[#FFE4E1] rounded-xl mb-6 relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-red-100 to-red-200 opacity-60"></div>
-                    <div className="relative z-10 h-full flex items-center justify-center">
-                      <CreditCard className="w-16 h-16 text-red-500" />
+                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                    <img 
+                      src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3"
+                      alt="Car parked in urban parking space"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
+                      <span className="text-xs font-semibold text-[var(--parkin-primary-blue)]">PARKING</span>
                     </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                  <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Pay for Parking
                   </h3>
-                  <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+                  <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
                     Reserve and pay for parking spots in advance with our convenient booking system
                   </p>
                   <motion.button
@@ -651,18 +661,23 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.3 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 mr-4 h-full"
+                  className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
-                  <div className="w-full h-48 bg-[#E6F3FF] rounded-xl mb-6 relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-blue-200 opacity-60"></div>
-                    <div className="relative z-10 h-full flex items-center justify-center">
-                      <MapPin className="w-16 h-16 text-blue-500" />
+                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                    <img 
+                      src="https://images.unsplash.com/photo-1572949645841-094f3906d2db?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3"
+                      alt="Person using smartphone to find parking"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
+                      <span className="text-xs font-semibold text-[var(--parkin-primary-blue)]">SEARCH</span>
                     </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                  <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Searching for Parking
                   </h3>
-                  <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+                  <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
                     Find available parking spaces near your destination with real-time availability updates
                   </p>
                   <motion.button
@@ -685,18 +700,23 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.4 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 mr-4 h-full"
+                  className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
-                  <div className="w-full h-48 bg-[#F0F8E8] rounded-xl mb-6 relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-green-100 to-green-200 opacity-60"></div>
-                    <div className="relative z-10 h-full flex items-center justify-center">
-                      <Clock className="w-16 h-16 text-green-500" />
+                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                    <img 
+                      src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3"
+                      alt="Long-term parking lot with multiple vehicles"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
+                      <span className="text-xs font-semibold text-[var(--parkin-primary-blue)]">LONG STAY</span>
                     </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                  <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Long Stay Parking
                   </h3>
-                  <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+                  <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
                     Extended parking solutions for long-term stays with competitive rates and flexible options
                   </p>
                   <motion.button
@@ -719,18 +739,23 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.5 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 mr-4 h-full"
+                  className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
-                  <div className="w-full h-48 bg-[#F3E8FF] rounded-xl mb-6 relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-purple-100 to-purple-200 opacity-60"></div>
-                    <div className="relative z-10 h-full flex items-center justify-center">
-                      <Smartphone className="w-16 h-16 text-purple-500" />
+                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                    <img 
+                      src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3"
+                      alt="Mobile payment using smartphone"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
+                      <span className="text-xs font-semibold text-[var(--parkin-primary-blue)]">MOBILE</span>
                     </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                  <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Mobile Payments
                   </h3>
-                  <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+                  <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
                     Quick and secure mobile payment solutions with digital receipts and transaction history
                   </p>
                   <motion.button
@@ -752,18 +777,23 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.6 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 mr-4 h-full"
+                  className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
-                  <div className="w-full h-48 bg-[#FFF4E6] rounded-xl mb-6 relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-orange-100 to-orange-200 opacity-60"></div>
-                    <div className="relative z-10 h-full flex items-center justify-center">
-                      <Download className="w-16 h-16 text-orange-500" />
+                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                    <img 
+                      src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3"
+                      alt="Digital receipt on tablet device"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1">
+                      <span className="text-xs font-semibold text-[var(--parkin-primary-blue)]">RECEIPTS</span>
                     </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                  <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Digital Receipts
                   </h3>
-                  <p className="text-[var(--text-light)] mb-6 leading-relaxed">
+                  <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
                     Automatically generated digital receipts with detailed parking session information and expenses
                   </p>
                   <motion.button
@@ -782,22 +812,22 @@ export default function Home() {
           </div>
 
           {/* Carousel Navigation */}
-          <div className="flex justify-center items-center gap-4 mt-8">
+          <div className="flex justify-center items-center gap-6 mt-12">
             <motion.button
               onClick={scrollPrev}
-              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
-              whileHover={{ scale: 1.1 }}
+              className="w-14 h-14 bg-[var(--parkin-primary-blue)] rounded-full shadow-xl flex items-center justify-center text-white hover:bg-[var(--parkin-accent-blue)] transition-all duration-300"
+              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
               <ChevronLeft className="w-6 h-6" />
             </motion.button>
-            <div className="text-sm text-[var(--text-light)] font-medium">
-              Swipe or use arrows to explore services
+            <div className="text-sm text-[var(--text-light)] font-medium px-4 text-center">
+              Swipe or use arrows to explore all services
             </div>
             <motion.button
               onClick={scrollNext}
-              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
-              whileHover={{ scale: 1.1 }}
+              className="w-14 h-14 bg-[var(--parkin-primary-blue)] rounded-full shadow-xl flex items-center justify-center text-white hover:bg-[var(--parkin-accent-blue)] transition-all duration-300"
+              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
               <ChevronRight className="w-6 h-6" />
