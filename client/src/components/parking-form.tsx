@@ -118,47 +118,33 @@ export default function ParkingForm() {
             <div className="flex gap-3">
               {/* Duration Dropdown */}
               <div className="flex-1 relative">
-                <motion.button
+                <button
                   type="button"
-                  className="w-full px-4 py-4 bg-gray-50 border-0 rounded-xl text-left text-gray-500 focus:bg-white focus:ring-2 focus:ring-[#005060]/20 transition-all duration-300 flex items-center justify-between"
+                  className="w-full px-4 py-4 bg-gray-50 border-0 rounded-xl text-left focus:bg-white focus:ring-2 focus:ring-[#005060]/20 transition-all duration-300 flex items-center justify-between"
                   onClick={() => setShowDurationDropdown(!showDurationDropdown)}
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.99 }}
                 >
                   <span className="text-gray-800 truncate">{duration ? durations.find(d => d.value === duration)?.label : 'Select duration'}</span>
-                  <motion.div
-                    animate={{ rotate: showDurationDropdown ? 180 : 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="ml-2 flex-shrink-0"
-                  >
+                  <div className={`ml-2 flex-shrink-0 transition-transform duration-200 ${showDurationDropdown ? 'rotate-180' : 'rotate-0'}`}>
                     <ChevronDown size={20} className="text-gray-400" />
-                  </motion.div>
-                </motion.button>
+                  </div>
+                </button>
                 
                 {/* Dropdown Menu */}
-                <AnimatePresence>
-                  {showDurationDropdown && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden"
-                    >
-                      {durations.map((dur) => (
-                        <motion.button
-                          key={dur.value}
-                          type="button"
-                          className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 flex justify-between items-center"
-                          onClick={() => handleDurationSelect(dur.value)}
-                          whileHover={{ backgroundColor: "#F9FAFB" }}
-                        >
-                          <span className="text-gray-800">{dur.label}</span>
-                          <span className="text-[#005060] font-semibold">{dur.price}</span>
-                        </motion.button>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {showDurationDropdown && (
+                  <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden">
+                    {durations.map((dur) => (
+                      <button
+                        key={dur.value}
+                        type="button"
+                        className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 flex justify-between items-center"
+                        onClick={() => handleDurationSelect(dur.value)}
+                      >
+                        <span className="text-gray-800">{dur.label}</span>
+                        <span className="text-[#005060] font-semibold">{dur.price}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Now Button */}
