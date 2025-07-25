@@ -23,6 +23,20 @@ export default function ParkingForm() {
   const [showPlateCategoryDropdown, setShowPlateCategoryDropdown] = useState(false);
   const [showPlateCodeDropdown, setShowPlateCodeDropdown] = useState(false);
   
+  // Pay Fines tab state
+  const [fineType, setFineType] = useState('Plate Details');
+  const [fineCountry, setFineCountry] = useState('Dubai');
+  const [finePlateCategory, setFinePlateCategory] = useState('Consulate');
+  const [finePlateCode, setFinePlateCode] = useState('');
+  const [finePlateNumber, setFinePlateNumber] = useState('');
+  const [licenseNumber, setLicenseNumber] = useState('');
+  const [trafficCodeNumber, setTrafficCodeNumber] = useState('');
+  const [fineNumber, setFineNumber] = useState('');
+  const [showFineTypeDropdown, setShowFineTypeDropdown] = useState(false);
+  const [showFineCountryDropdown, setShowFineCountryDropdown] = useState(false);
+  const [showFinePlateCategoryDropdown, setShowFinePlateCategoryDropdown] = useState(false);
+  const [showFinePlateCodeDropdown, setShowFinePlateCodeDropdown] = useState(false);
+  
   const { showLoading, hideLoading } = useLoading();
 
   const tabs = [
@@ -63,6 +77,21 @@ export default function ParkingForm() {
     { label: 'Commercial', value: 'Commercial' },
     { label: 'Government', value: 'Government' },
     { label: 'Taxi', value: 'Taxi' }
+  ];
+
+  const finePlateCategoryOptions = [
+    { label: 'Consulate', value: 'Consulate' },
+    { label: 'Private', value: 'Private' },
+    { label: 'Commercial', value: 'Commercial' },
+    { label: 'Government', value: 'Government' },
+    { label: 'Taxi', value: 'Taxi' }
+  ];
+
+  const fineTypeOptions = [
+    { label: 'Plate Details', value: 'Plate Details' },
+    { label: 'License Number', value: 'License Number' },
+    { label: 'Traffic Code Number', value: 'Traffic Code Number' },
+    { label: 'Fine Number', value: 'Fine Number' }
   ];
 
   const plateCodeOptions = [
@@ -149,6 +178,61 @@ export default function ParkingForm() {
     
     setIsSubmitting(true);
     showLoading('Searching for vehicle...');
+    
+    // Simulate processing
+    setTimeout(() => {
+      hideLoading();
+      setIsSubmitting(false);
+    }, 2500);
+  };
+
+  // Pay Fines handlers
+  const handleFineTypeSelect = (selectedType: string) => {
+    setFineType(selectedType);
+    setShowFineTypeDropdown(false);
+    // Reset all fields when type changes
+    setFineCountry('Dubai');
+    setFinePlateCategory('Consulate');
+    setFinePlateCode('');
+    setFinePlateNumber('');
+    setLicenseNumber('');
+    setTrafficCodeNumber('');
+    setFineNumber('');
+  };
+
+  const handleFineCountrySelect = (selectedCountry: string) => {
+    setFineCountry(selectedCountry);
+    setShowFineCountryDropdown(false);
+  };
+
+  const handleFinePlateCategorySelect = (selectedCategory: string) => {
+    setFinePlateCategory(selectedCategory);
+    setShowFinePlateCategoryDropdown(false);
+  };
+
+  const handleFinePlateCodeSelect = (selectedCode: string) => {
+    setFinePlateCode(selectedCode);
+    setShowFinePlateCodeDropdown(false);
+  };
+
+  const handlePayFinesSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    let isValid = false;
+    if (fineType === 'Plate Details') {
+      isValid = !!(fineCountry && finePlateCategory && finePlateCode && finePlateNumber);
+    } else if (fineType === 'License Number') {
+      isValid = !!licenseNumber;
+    } else if (fineType === 'Traffic Code Number') {
+      isValid = !!trafficCodeNumber;
+    } else if (fineType === 'Fine Number') {
+      isValid = !!fineNumber;
+    }
+    
+    if (!isValid) return;
+    
+    setIsSubmitting(true);
+    showLoading('Searching for fines...');
     
     // Simulate processing
     setTimeout(() => {
@@ -448,6 +532,379 @@ export default function ParkingForm() {
                   'Search'
                 )}
               </motion.button>
+            </div>
+          </div>
+        )}
+
+        {/* Pay Fines Tab Content */}
+        {activeTab === 'pay-fines' && (
+          <div className="space-y-6">
+            {/* Fine Type Dropdown */}
+            <div>
+              <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                Search By
+              </label>
+              <div className="relative">
+                <button
+                  type="button"
+                  className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                  onClick={() => setShowFineTypeDropdown(!showFineTypeDropdown)}
+                >
+                  <span>{fineType}</span>
+                  <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showFineTypeDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                </button>
+                
+                {showFineTypeDropdown && (
+                  <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                    {fineTypeOptions.map((option) => (
+                      <button
+                        key={option.value}
+                        type="button"
+                        className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                        onClick={() => handleFineTypeSelect(option.value)}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Dynamic Content Based on Fine Type */}
+            {fineType === 'Plate Details' && (
+              <div>
+                {/* Desktop Layout */}
+                <div className="hidden lg:block">
+                  <div className="grid grid-cols-2 gap-6 mb-6">
+                    {/* Country/Emirate */}
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                        Country/Emirate
+                      </label>
+                      <div className="relative">
+                        <button
+                          type="button"
+                          className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                          onClick={() => setShowFineCountryDropdown(!showFineCountryDropdown)}
+                        >
+                          <span>{fineCountry}</span>
+                          <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showFineCountryDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                        </button>
+                        
+                        {showFineCountryDropdown && (
+                          <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                            {countryOptions.map((option) => (
+                              <button
+                                key={option.value}
+                                type="button"
+                                className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                                onClick={() => handleFineCountrySelect(option.value)}
+                              >
+                                {option.label}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Plate Category */}
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                        Plate Category
+                      </label>
+                      <div className="relative">
+                        <button
+                          type="button"
+                          className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                          onClick={() => setShowFinePlateCategoryDropdown(!showFinePlateCategoryDropdown)}
+                        >
+                          <span>{finePlateCategory}</span>
+                          <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showFinePlateCategoryDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                        </button>
+                        
+                        {showFinePlateCategoryDropdown && (
+                          <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                            {finePlateCategoryOptions.map((option) => (
+                              <button
+                                key={option.value}
+                                type="button"
+                                className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                                onClick={() => handleFinePlateCategorySelect(option.value)}
+                              >
+                                {option.label}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6 mb-6">
+                    {/* Plate Code */}
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                        Plate Code
+                      </label>
+                      <div className="relative">
+                        <button
+                          type="button"
+                          className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                          onClick={() => setShowFinePlateCodeDropdown(!showFinePlateCodeDropdown)}
+                        >
+                          <span className={finePlateCode ? 'text-gray-800' : 'text-gray-500'}>{finePlateCode || 'Select'}</span>
+                          <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showFinePlateCodeDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                        </button>
+                        
+                        {showFinePlateCodeDropdown && (
+                          <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                            {plateCodeOptions.map((option) => (
+                              <button
+                                key={option.value}
+                                type="button"
+                                className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                                onClick={() => handleFinePlateCodeSelect(option.value)}
+                              >
+                                {option.label}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Plate Number */}
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                        Plate Number
+                      </label>
+                      <motion.input
+                        type="text"
+                        placeholder="Enter plate number"
+                        value={finePlateNumber}
+                        onChange={(e) => setFinePlateNumber(e.target.value)}
+                        className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 placeholder-gray-500 transition-all duration-300"
+                        whileFocus={{ scale: 1.01 }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Mobile Layout */}
+                <div className="lg:hidden space-y-5">
+                  {/* Country/Emirate */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                      Country/Emirate
+                    </label>
+                    <div className="relative">
+                      <button
+                        type="button"
+                        className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                        onClick={() => setShowFineCountryDropdown(!showFineCountryDropdown)}
+                      >
+                        <span>{fineCountry}</span>
+                        <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showFineCountryDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                      </button>
+                      
+                      {showFineCountryDropdown && (
+                        <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                          {countryOptions.map((option) => (
+                            <button
+                              key={option.value}
+                              type="button"
+                              className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                              onClick={() => handleFineCountrySelect(option.value)}
+                            >
+                              {option.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Plate Category */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                      Plate Category
+                    </label>
+                    <div className="relative">
+                      <button
+                        type="button"
+                        className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                        onClick={() => setShowFinePlateCategoryDropdown(!showFinePlateCategoryDropdown)}
+                      >
+                        <span>{finePlateCategory}</span>
+                        <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showFinePlateCategoryDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                      </button>
+                      
+                      {showFinePlateCategoryDropdown && (
+                        <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                          {finePlateCategoryOptions.map((option) => (
+                            <button
+                              key={option.value}
+                              type="button"
+                              className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                              onClick={() => handleFinePlateCategorySelect(option.value)}
+                            >
+                              {option.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Plate Code */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                      Plate Code
+                    </label>
+                    <div className="relative">
+                      <button
+                        type="button"
+                        className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between"
+                        onClick={() => setShowFinePlateCodeDropdown(!showFinePlateCodeDropdown)}
+                      >
+                        <span className={finePlateCode ? 'text-gray-800' : 'text-gray-500'}>{finePlateCode || 'Select'}</span>
+                        <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showFinePlateCodeDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                      </button>
+                      
+                      {showFinePlateCodeDropdown && (
+                        <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto">
+                          {plateCodeOptions.map((option) => (
+                            <button
+                              key={option.value}
+                              type="button"
+                              className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 text-sm"
+                              onClick={() => handleFinePlateCodeSelect(option.value)}
+                            >
+                              {option.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Plate Number */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                      Plate Number
+                    </label>
+                    <motion.input
+                      type="text"
+                      placeholder="Enter plate number"
+                      value={finePlateNumber}
+                      onChange={(e) => setFinePlateNumber(e.target.value)}
+                      className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 placeholder-gray-500 transition-all duration-300"
+                      whileFocus={{ scale: 1.01 }}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* License Number Content */}
+            {fineType === 'License Number' && (
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                  License Number
+                </label>
+                <motion.input
+                  type="text"
+                  placeholder="Enter license number"
+                  value={licenseNumber}
+                  onChange={(e) => setLicenseNumber(e.target.value)}
+                  className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 placeholder-gray-500 transition-all duration-300"
+                  whileFocus={{ scale: 1.01 }}
+                />
+              </div>
+            )}
+
+            {/* Traffic Code Number Content */}
+            {fineType === 'Traffic Code Number' && (
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                  Traffic Code Number
+                </label>
+                <motion.input
+                  type="text"
+                  placeholder="Enter traffic code number"
+                  value={trafficCodeNumber}
+                  onChange={(e) => setTrafficCodeNumber(e.target.value)}
+                  className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 placeholder-gray-500 transition-all duration-300"
+                  whileFocus={{ scale: 1.01 }}
+                />
+              </div>
+            )}
+
+            {/* Fine Number Content */}
+            {fineType === 'Fine Number' && (
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
+                  Fine Number
+                </label>
+                <motion.input
+                  type="text"
+                  placeholder="Enter fine number"
+                  value={fineNumber}
+                  onChange={(e) => setFineNumber(e.target.value)}
+                  className="w-full p-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 placeholder-gray-500 transition-all duration-300"
+                  whileFocus={{ scale: 1.01 }}
+                />
+              </div>
+            )}
+
+            {/* Continue Button and View All Link */}
+            <div className="flex items-center justify-between pt-5 border-t border-gray-100">
+              <motion.button
+                type="button"
+                onClick={handlePayFinesSubmit}
+                disabled={
+                  (fineType === 'Plate Details' && (!fineCountry || !finePlateCategory || !finePlateCode || !finePlateNumber)) ||
+                  (fineType === 'License Number' && !licenseNumber) ||
+                  (fineType === 'Traffic Code Number' && !trafficCodeNumber) ||
+                  (fineType === 'Fine Number' && !fineNumber) ||
+                  isSubmitting
+                }
+                className="bg-[#005060] text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-[#005060]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-sm"
+                whileHover={!isSubmitting ? { 
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                } : {}}
+                whileTap={!isSubmitting ? { scale: 0.98 } : {}}
+              >
+                {isSubmitting ? (
+                  <div className="flex items-center space-x-2">
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                      className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
+                    />
+                    <span>Searching...</span>
+                  </div>
+                ) : (
+                  'Continue'
+                )}
+              </motion.button>
+
+              {/* View All Link */}
+              <div className="text-right">
+                <div className="text-sm text-gray-500 mb-1">To check all Fine's</div>
+                <button 
+                  type="button" 
+                  className="text-[#005060] font-semibold text-sm hover:text-[#005060]/80 transition-colors duration-200 flex items-center space-x-1"
+                >
+                  <span>View All</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-[#005060]">
+                    <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
         )}
