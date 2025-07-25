@@ -103,7 +103,7 @@ export default function ParkingForm() {
           {/* Parking Zone and Start Now Side by Side */}
           <div className="flex gap-4 items-end mb-6">
             <div className="flex-1">
-              <label className="block text-sm font-semibold text-gray-800 mb-3">
+              <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
                 Parking Zone
               </label>
               <div className="relative">
@@ -157,7 +157,7 @@ export default function ParkingForm() {
           
           {/* Duration Selection */}
           <div>
-            <label className="block text-sm font-semibold text-gray-800 mb-3">
+            <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
               Duration & Start Time
             </label>
             <div className="grid grid-cols-5 gap-2">
@@ -188,7 +188,7 @@ export default function ParkingForm() {
         <div className="lg:hidden space-y-5 mb-6">
           {/* Parking Zone */}
           <div>
-            <label className="block text-sm font-semibold text-gray-800 mb-3">
+            <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
               Parking Zone
             </label>
             <div className="relative">
@@ -211,7 +211,7 @@ export default function ParkingForm() {
 
           {/* Duration Selection - Mobile */}
           <div>
-            <label className="block text-sm font-semibold text-gray-800 mb-3">
+            <label className="block text-sm font-semibold text-gray-800 mb-3 text-left">
               Duration & Start Time
             </label>
             <div className="grid grid-cols-2 gap-2 mb-3">
