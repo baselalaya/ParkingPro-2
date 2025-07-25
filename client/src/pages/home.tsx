@@ -18,6 +18,11 @@ import {
 import useEmblaCarousel from 'embla-carousel-react';
 import parkinLogo from "@assets/parkin-logo.svg";
 import ParkingForm from "@/components/parking-form";
+import parkingFinesApp from "@assets/en_1753430988008.jpg";
+import parkingSpacesAerial from "@assets/Pay for Parking-min_0_1753430988009.png";
+import parkingAppMap from "@assets/get-app.12e87161_1753430988008.png";
+import undergroundParking from "@assets/Subscribe to a Parking_0_1753430988009.png";
+import dubaiParkingPermit from "@assets/Get a Permit_0_1753430988008.png";
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -587,7 +592,7 @@ export default function Home() {
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
                     <img 
-                      src="/attached_assets/en_1753430988008.jpg"
+                      src={parkingFinesApp}
                       alt="Parkin app showing parking fines interface"
                       className="w-full h-full object-cover"
                     />
@@ -623,7 +628,7 @@ export default function Home() {
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
                     <img 
-                      src="/attached_assets/Pay for Parking-min_0_1753430988009.png"
+                      src={parkingSpacesAerial}
                       alt="Aerial view of parking spaces with cars"
                       className="w-full h-full object-cover"
                     />
@@ -659,7 +664,7 @@ export default function Home() {
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
                     <img 
-                      src="/attached_assets/get-app.12e87161_1753430988008.png"
+                      src={parkingAppMap}
                       alt="Parkin app map showing parking zone detection"
                       className="w-full h-full object-cover"
                     />
@@ -695,7 +700,7 @@ export default function Home() {
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
                     <img 
-                      src="/attached_assets/Subscribe to a Parking_0_1753430988009.png"
+                      src={undergroundParking}
                       alt="Underground parking garage with multiple vehicles"
                       className="w-full h-full object-cover"
                     />
@@ -731,7 +736,7 @@ export default function Home() {
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
                     <img 
-                      src="/attached_assets/en_1753430988008.jpg"
+                      src={parkingFinesApp}
                       alt="Mobile app interface for parking payments"
                       className="w-full h-full object-cover"
                     />
@@ -766,7 +771,7 @@ export default function Home() {
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
                     <img 
-                      src="/attached_assets/Get a Permit_0_1753430988008.png"
+                      src={dubaiParkingPermit}
                       alt="Dubai city parking area with permit system"
                       className="w-full h-full object-cover"
                     />
