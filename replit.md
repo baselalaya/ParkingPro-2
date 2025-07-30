@@ -127,6 +127,9 @@ Changelog:
 - July 25, 2025. Enhanced "New Feature" section with AI-powered smart parking theme - added predictive intelligence, navigation, and dynamic pricing features with advanced 3D animations, particle effects, gradient backgrounds, and dual CTA buttons
 - July 25, 2025. Converted "Popular Services" grid to responsive carousel using Embla - added navigation arrows, loop functionality, and 2 additional service cards (Mobile Payments, Digital Receipts) with mobile-first responsive design
 - July 25, 2025. Updated "How to Pay for Parking" section content to match reference design - changed titles to "Variable parking tariff", "Parking Zone Guide", and "Parkin Machines" with corresponding descriptions about zone codes, fees, and offline payment processes
+- July 30, 2025. Made parking widget collapsed by default with smooth expand/collapse animation for cleaner hero section appearance
+- July 30, 2025. Added animated scroll down indicator with mouse wheel design and smooth scrolling functionality to hero section
+- July 30, 2025. Optimized hero section for mobile devices - responsive typography (text-3xl to lg:text-7xl), full-width CTA buttons on mobile, improved spacing and padding, smaller navigation arrows and indicators, optimized parking widget with mobile-friendly form elements and responsive grid layout
 ```
 
 ## User Preferences

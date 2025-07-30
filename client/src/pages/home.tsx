@@ -442,27 +442,27 @@ export default function Home() {
               </div>
               
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center pb-40">
-                <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+              <div className="relative z-10 min-h-screen flex items-center justify-center pb-32 sm:pb-40">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                     className="mb-12"
                   >
-                    <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-shadow-lg">
                       Smart Parking
                       <br />
                       <span className="text-[var(--parkin-primary-green)]">Made Simple</span>
                     </h1>
-                    <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto drop-shadow-md">
+                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop-shadow-md px-4 sm:px-0">
                       Find, reserve, and pay for parking instantly across Dubai with our intelligent parking management system.
                     </p>
                     
                     {/* CTA Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0">
                       <motion.button
-                        className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg"
                         whileHover={{ 
                           scale: 1.02,
                           boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
@@ -472,7 +472,7 @@ export default function Home() {
                         Get Started Now
                       </motion.button>
                       <motion.button
-                        className="px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-lg backdrop-blur-sm"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-lg backdrop-blur-sm"
                         whileHover={{ 
                           scale: 1.02,
                           boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
@@ -501,27 +501,27 @@ export default function Home() {
               </div>
               
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center pb-40">
-                <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+              <div className="relative z-10 min-h-screen flex items-center justify-center pb-32 sm:pb-40">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                     className="mb-12"
                   >
-                    <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-shadow-lg">
                       Pay Your Fines
                       <br />
                       <span className="text-[var(--parkin-primary-green)]">Instantly</span>
                     </h1>
-                    <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto drop-shadow-md">
+                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop-shadow-md px-4 sm:px-0">
                       Quick and secure fine payments with multiple search options. Resolve your parking violations with ease.
                     </p>
                     
                     {/* CTA Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0">
                       <motion.button
-                        className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg"
                         whileHover={{ 
                           scale: 1.02,
                           boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
@@ -531,7 +531,7 @@ export default function Home() {
                         Pay Fines Now
                       </motion.button>
                       <motion.button
-                        className="px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-lg backdrop-blur-sm"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-lg backdrop-blur-sm"
                         whileHover={{ 
                           scale: 1.02,
                           boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
@@ -560,27 +560,27 @@ export default function Home() {
               </div>
               
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center pb-40">
-                <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+              <div className="relative z-10 min-h-screen flex items-center justify-center pb-32 sm:pb-40">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                     className="mb-12"
                   >
-                    <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-shadow-lg">
                       Subscribe &
                       <br />
                       <span className="text-[var(--parkin-primary-green)]">Save More</span>
                     </h1>
-                    <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto drop-shadow-md">
+                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop-shadow-md px-4 sm:px-0">
                       Get unlimited parking access with flexible subscription plans. Perfect for daily commuters and frequent visitors.
                     </p>
                     
                     {/* CTA Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0">
                       <motion.button
-                        className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg"
                         whileHover={{ 
                           scale: 1.02,
                           boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
@@ -590,7 +590,7 @@ export default function Home() {
                         Subscribe Now
                       </motion.button>
                       <motion.button
-                        className="px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-lg backdrop-blur-sm"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-lg backdrop-blur-sm"
                         whileHover={{ 
                           scale: 1.02,
                           boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
@@ -608,13 +608,13 @@ export default function Home() {
         </div>
 
         {/* Fixed Parking Widget - Independent of Slider */}
-        <div className="absolute bottom-0 left-0 right-0 z-30 pb-20">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="absolute bottom-0 left-0 right-0 z-30 pb-16 sm:pb-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="w-full max-w-3xl mx-auto px-4"
+              className="w-full max-w-3xl mx-auto px-2 sm:px-4"
             >
               <ParkingForm />
             </motion.div>
@@ -622,13 +622,13 @@ export default function Home() {
         </div>
 
         {/* Slider Navigation */}
-        <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2 z-20">
-          <div className="flex space-x-3">
+        <div className="absolute bottom-28 sm:bottom-32 left-1/2 transform -translate-x-1/2 z-20">
+          <div className="flex space-x-2 sm:space-x-3">
             {[0, 1, 2].map((index) => (
               <button
                 key={index}
                 onClick={() => scrollToHero(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-all duration-300 ${
                   selectedHeroIndex === index 
                     ? 'bg-white shadow-lg' 
                     : 'bg-white/50 hover:bg-white/70'
@@ -641,20 +641,20 @@ export default function Home() {
         {/* Navigation Arrows */}
         <button
           onClick={() => scrollPrevHero()}
-          className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300"
+          className="absolute left-4 sm:left-6 top-1/2 transform -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
         <button
           onClick={() => scrollNextHero()}
-          className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300"
+          className="absolute right-4 sm:right-6 top-1/2 transform -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
 
         {/* Scroll Down Indicator */}
         <motion.div 
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer"
+          className="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1 }}
@@ -663,16 +663,16 @@ export default function Home() {
             nextSection?.scrollIntoView({ behavior: 'smooth' });
           }}
         >
-          <span className="text-white text-sm mb-2 font-medium">Scroll Down</span>
+          <span className="text-white text-xs sm:text-sm mb-1 sm:mb-2 font-medium">Scroll Down</span>
           <motion.div
-            animate={{ y: [0, 8, 0] }}
+            animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            className="w-6 h-10 border-2 border-white/60 rounded-full flex justify-center relative"
+            className="w-5 h-8 sm:w-6 sm:h-10 border-2 border-white/60 rounded-full flex justify-center relative"
           >
             <motion.div
-              animate={{ y: [0, 12, 0] }}
+              animate={{ y: [0, 10, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-              className="w-1 h-3 bg-white/80 rounded-full mt-2"
+              className="w-0.5 h-2 sm:w-1 sm:h-3 bg-white/80 rounded-full mt-1.5 sm:mt-2"
             />
           </motion.div>
         </motion.div>

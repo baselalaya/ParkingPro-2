@@ -72,19 +72,19 @@ export default function ParkingForm() {
       {/* Collapsed Header */}
       {!isExpanded && (
         <motion.div 
-          className="p-6 cursor-pointer"
+          className="p-4 sm:p-6 cursor-pointer"
           onClick={() => setIsExpanded(true)}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
         >
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center">
-                <MapPin className="w-5 h-5 text-white" />
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center">
+                <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-[var(--parkin-dark-gray)]">Quick Parking</h3>
-                <p className="text-sm text-[var(--text-light)]">Pay for parking, fines, or subscriptions</p>
+                <h3 className="text-base sm:text-lg font-bold text-[var(--parkin-dark-gray)]">Quick Parking</h3>
+                <p className="text-xs sm:text-sm text-[var(--text-light)]">Pay for parking, fines, or subscriptions</p>
               </div>
             </div>
             <motion.div
@@ -92,7 +92,7 @@ export default function ParkingForm() {
               whileHover={{ rotate: 90 }}
               transition={{ duration: 0.2 }}
             >
-              <ChevronDown className="w-6 h-6 text-[var(--parkin-primary-blue)]" />
+              <ChevronDown className="w-5 h-5 sm:w-6 sm:h-6 text-[var(--parkin-primary-blue)]" />
             </motion.div>
           </div>
         </motion.div>
@@ -108,23 +108,23 @@ export default function ParkingForm() {
             transition={{ duration: 0.3 }}
           >
             {/* Collapse Button */}
-            <div className="p-5 pb-0 flex justify-between items-center">
-              <h3 className="text-lg font-bold text-[var(--parkin-dark-gray)]">Quick Parking</h3>
+            <div className="p-4 sm:p-5 pb-0 flex justify-between items-center">
+              <h3 className="text-base sm:text-lg font-bold text-[var(--parkin-dark-gray)]">Quick Parking</h3>
               <button
                 onClick={() => setIsExpanded(false)}
-                className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors"
+                className="w-7 h-7 sm:w-8 sm:h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors"
               >
-                <ChevronDown className="w-4 h-4 text-gray-600 rotate-180" />
+                <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-600 rotate-180" />
               </button>
             </div>
 
             {/* Pill Tab Navigation */}
-            <div className="p-5 pb-0">
-              <div className="bg-[#005060] rounded-full p-1 flex mb-6">
+            <div className="p-4 sm:p-5 pb-0">
+              <div className="bg-[#005060] rounded-full p-1 flex mb-4 sm:mb-6">
                 {tabs.map((tab) => (
                   <button
                     key={tab.id}
-                    className={`flex-1 py-3 px-4 text-sm font-bold rounded-full transition-all duration-300 text-center ${
+                    className={`flex-1 py-2 sm:py-3 px-2 sm:px-4 text-xs sm:text-sm font-bold rounded-full transition-all duration-300 text-center ${
                       activeTab === tab.id
                         ? 'bg-white text-[#005060] shadow-sm'
                         : 'text-white/90 hover:text-white hover:bg-white/10'
@@ -138,45 +138,45 @@ export default function ParkingForm() {
             </div>
 
             {/* Form Content */}
-            <div className="px-5 pb-5">
+            <div className="px-4 sm:px-5 pb-4 sm:pb-5">
               {/* Pay for Parking Tab Content */}
               {activeTab === 'pay-parking' && (
-                <form className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
+                <form className="space-y-4 sm:space-y-6">
+                  <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                     {/* Zone Code */}
                     <div>
-                      <label className="block text-sm font-semibold text-gray-800 mb-3">
+                      <label className="block text-sm font-semibold text-gray-800 mb-2 sm:mb-3">
                         Zone Code
                       </label>
                       <div className="relative">
-                        <MapPin className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+                        <MapPin className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
                         <input
                           type="text"
                           placeholder="Enter zone code"
                           value={zoneCode}
                           onChange={(e) => setZoneCode(e.target.value.toUpperCase())}
                           maxLength={4}
-                          className="w-full pl-12 pr-4 py-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 placeholder-gray-500 transition-all duration-300"
+                          className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 placeholder-gray-500 transition-all duration-300 text-sm sm:text-base"
                         />
                       </div>
                     </div>
 
                     {/* Duration */}
                     <div>
-                      <label className="block text-sm font-semibold text-gray-800 mb-3">
+                      <label className="block text-sm font-semibold text-gray-800 mb-2 sm:mb-3">
                         Duration
                       </label>
                       <div className="relative">
                         <button
                           type="button"
-                          className="w-full pl-12 pr-4 py-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between text-left"
+                          className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4 bg-gray-50 border-0 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#005060]/20 text-gray-800 transition-all duration-300 flex items-center justify-between text-left text-sm sm:text-base"
                           onClick={() => setShowDurationDropdown(!showDurationDropdown)}
                         >
-                          <Clock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+                          <Clock className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
                           <span className={duration ? 'text-gray-800' : 'text-gray-500'}>
                             {duration ? durations.find(d => d.value === duration)?.label : 'Select duration'}
                           </span>
-                          <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showDurationDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                          <ChevronDown size={18} className={`text-gray-500 transition-transform duration-200 ${showDurationDropdown ? 'rotate-180' : 'rotate-0'}`} />
                         </button>
                         
                         {showDurationDropdown && (
@@ -203,11 +203,11 @@ export default function ParkingForm() {
                   </div>
 
                   {/* Submit Button and Cost */}
-                  <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-center justify-between">
                     <motion.button
                       type="submit"
                       disabled={!zoneCode || !duration || isSubmitting}
-                      className={`px-8 py-3 rounded-full font-bold text-sm shadow-sm transition-all duration-300 ${
+                      className={`w-full sm:w-auto px-6 sm:px-8 py-3 rounded-full font-bold text-sm shadow-sm transition-all duration-300 ${
                         zoneCode && duration && !isSubmitting
                           ? 'bg-[#005060] text-white hover:shadow-lg cursor-pointer'
                           : 'bg-gray-300 text-gray-500 cursor-not-allowed'
@@ -219,7 +219,7 @@ export default function ParkingForm() {
                       whileTap={!isSubmitting && zoneCode && duration ? { scale: 0.98 } : {}}
                     >
                       {isSubmitting ? (
-                        <div className="flex items-center space-x-2">
+                        <div className="flex items-center justify-center space-x-2">
                           <motion.div
                             animate={{ rotate: 360 }}
                             transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
@@ -233,10 +233,10 @@ export default function ParkingForm() {
                     </motion.button>
 
                     {/* Total Cost */}
-                    <div className="text-right">
-                      <div className="text-sm text-gray-500 mb-1">Total Cost:</div>
+                    <div className="text-center sm:text-right">
+                      <div className="text-xs sm:text-sm text-gray-500 mb-1">Total Cost:</div>
                       <motion.div 
-                        className="text-2xl font-bold text-[#005060]"
+                        className="text-xl sm:text-2xl font-bold text-[#005060]"
                         animate={cost !== '--' ? { scale: [1, 1.1, 1] } : {}}
                         transition={{ duration: 0.3 }}
                       >
