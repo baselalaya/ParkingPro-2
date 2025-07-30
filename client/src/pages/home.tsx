@@ -209,7 +209,7 @@ export default function Home() {
                 </motion.button>
                 
                 {/* Mega Menu - Optimized */}
-                <div className="absolute top-full left-0 mt-1 w-[580px] bg-white rounded-2xl shadow-xl border border-gray-100/50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 z-50 backdrop-blur-sm">
+                <div className="absolute top-full left-0 mt-1 w-[580px] bg-white rounded-2xl  border border-gray-100/50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 z-50 backdrop-blur-sm">
                   <div className="p-6">
                     <div className="grid grid-cols-2 gap-6">
                       {/* Left Column - Services */}
@@ -280,7 +280,7 @@ export default function Home() {
                 </motion.button>
                 
                 {/* Mega Menu - Optimized */}
-                <div className="absolute top-full left-0 mt-1 w-[720px] bg-white rounded-2xl shadow-xl border border-gray-100/50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 z-50 backdrop-blur-sm">
+                <div className="absolute top-full left-0 mt-1 w-[720px] bg-white rounded-2xl  border border-gray-100/50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 z-50 backdrop-blur-sm">
                   <div className="p-6">
                     <div className="grid grid-cols-3 gap-6">
                       {/* Column 1 - Company Info */}
@@ -339,7 +339,7 @@ export default function Home() {
                 </motion.button>
                 
                 {/* Mega Menu - Optimized */}
-                <div className="absolute top-full left-0 mt-1 w-[620px] bg-white rounded-2xl shadow-xl border border-gray-100/50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 z-50 backdrop-blur-sm">
+                <div className="absolute top-full left-0 mt-1 w-[620px] bg-white rounded-2xl  border border-gray-100/50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 z-50 backdrop-blur-sm">
                   <div className="p-6">
                     <div className="grid grid-cols-3 gap-6">
                       {/* Column 1 - Company */}
@@ -407,7 +407,7 @@ export default function Home() {
               {/* Login Button with Enhanced Design */}
               <motion.button
                 onClick={() => window.location.href = '/login'}
-                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300"
+                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm  hover: transition-all duration-300"
                 whileHover={{ 
                   scale: 1.05,
                   boxShadow: "0 12px 30px rgba(0, 80, 96, 0.3)"
@@ -450,19 +450,19 @@ export default function Home() {
                     transition={{ duration: 0.8 }}
                     className="mb-12"
                   >
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-shadow-lg">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-">
                       Smart Parking
                       <br />
                       <span className="text-[var(--parkin-primary-green)]">Made Simple</span>
                     </h1>
-                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop-shadow-md px-4 sm:px-0">
+                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop- px-4 sm:px-0">
                       Find, reserve, and pay for parking instantly across Dubai with our intelligent parking management system.
                     </p>
                     
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0">
                       <motion.button
-                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm "
                         whileHover={{ 
                           scale: 1.02,
                           boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
@@ -472,7 +472,7 @@ export default function Home() {
                         Get Started Now
                       </motion.button>
                       <motion.button
-                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-lg backdrop-blur-sm"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white  backdrop-blur-sm"
                         whileHover={{ 
                           scale: 1.02,
                           boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
@@ -509,19 +509,19 @@ export default function Home() {
                     transition={{ duration: 0.8 }}
                     className="mb-12"
                   >
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-shadow-lg">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-">
                       Pay Your Fines
                       <br />
                       <span className="text-[var(--parkin-primary-green)]">Instantly</span>
                     </h1>
-                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop-shadow-md px-4 sm:px-0">
+                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop- px-4 sm:px-0">
                       Quick and secure fine payments with multiple search options. Resolve your parking violations with ease.
                     </p>
                     
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0">
                       <motion.button
-                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm "
                         whileHover={{ 
                           scale: 1.02,
                           boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
@@ -531,7 +531,7 @@ export default function Home() {
                         Pay Fines Now
                       </motion.button>
                       <motion.button
-                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-lg backdrop-blur-sm"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white  backdrop-blur-sm"
                         whileHover={{ 
                           scale: 1.02,
                           boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
@@ -568,19 +568,19 @@ export default function Home() {
                     transition={{ duration: 0.8 }}
                     className="mb-12"
                   >
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-shadow-lg">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-">
                       Subscribe &
                       <br />
                       <span className="text-[var(--parkin-primary-green)]">Save More</span>
                     </h1>
-                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop-shadow-md px-4 sm:px-0">
+                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop- px-4 sm:px-0">
                       Get unlimited parking access with flexible subscription plans. Perfect for daily commuters and frequent visitors.
                     </p>
                     
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0">
                       <motion.button
-                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-lg"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm "
                         whileHover={{ 
                           scale: 1.02,
                           boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
@@ -590,7 +590,7 @@ export default function Home() {
                         Subscribe Now
                       </motion.button>
                       <motion.button
-                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-lg backdrop-blur-sm"
+                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white  backdrop-blur-sm"
                         whileHover={{ 
                           scale: 1.02,
                           boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
@@ -630,7 +630,7 @@ export default function Home() {
                 onClick={() => scrollToHero(index)}
                 className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-all duration-300 ${
                   selectedHeroIndex === index 
-                    ? 'bg-white shadow-lg' 
+                    ? 'bg-white ' 
                     : 'bg-white/50 hover:bg-white/70'
                 }`}
               />
@@ -701,7 +701,7 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1 }}
               viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full"
+              className="bg-white rounded-2xl p-8 transition-all duration-300 flex flex-col h-full"
             >
               {/* Variable Parking Tariff Image */}
               <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
@@ -718,7 +718,7 @@ export default function Home() {
                 Check parking rates based on zone codes and peak hours to take advantage of variable tariffs so you can plan smarter and save more.
               </p>
               <motion.button
-                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
+                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -737,7 +737,7 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full"
+              className="bg-white rounded-2xl p-8 transition-all duration-300 flex flex-col h-full"
             >
               {/* Parking Zone Guide Image */}
               <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
@@ -754,7 +754,7 @@ export default function Home() {
                 Discover zone-specific parking details, including fees and operational hours. Optimise your parking choices and stay informed to avoid fines.
               </p>
               <motion.button
-                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
+                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -773,7 +773,7 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
               viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full"
+              className="bg-white rounded-2xl p-8 transition-all duration-300 flex flex-col h-full"
             >
               {/* Parkin Machines Image */}
               <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
@@ -790,7 +790,7 @@ export default function Home() {
                 Explore available options and familiarise yourself with how to operate offline parking machines, including the payment processes.
               </p>
               <motion.button
-                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
+                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -899,7 +899,7 @@ export default function Home() {
               </p>
               
               <motion.button
-                className="px-8 py-3 bg-transparent text-white border-2 border-white rounded-full font-bold text-sm shadow-sm transition-all duration-300"
+                className="px-8 py-3 bg-transparent text-white border-2 border-white rounded-full font-bold text-sm  transition-all duration-300"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 8px 25px rgba(255, 255, 255, 0.25)"
@@ -924,7 +924,7 @@ export default function Home() {
               {/* Mobile Phone Wireframe */}
               <div className="relative">
                 {/* Phone Frame */}
-                <div className="w-64 h-96 bg-gray-100 rounded-3xl border-8 border-gray-300 shadow-2xl relative overflow-hidden">
+                <div className="w-64 h-96 bg-gray-100 rounded-3xl border-8 border-gray-300  relative overflow-hidden">
                   {/* Screen Content */}
                   <div className="absolute inset-2 bg-white rounded-2xl overflow-hidden">
                     {/* Status Bar */}
@@ -1027,9 +1027,9 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.1 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
+                  className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
-                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
                     <img 
                       src={parkingFinesApp}
                       alt="Parkin app showing parking fines interface"
@@ -1044,7 +1044,7 @@ export default function Home() {
                     Pay for your parking sessions quickly and securely through multiple convenient methods
                   </p>
                   <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -1066,9 +1066,9 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
+                  className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
-                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
                     <img 
                       src={parkingSpacesAerial}
                       alt="Aerial view of parking spaces with cars"
@@ -1083,7 +1083,7 @@ export default function Home() {
                     Reserve and pay for parking spots in advance with our convenient booking system
                   </p>
                   <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -1105,9 +1105,9 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.3 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
+                  className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
-                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
                     <img 
                       src={parkingAppMap}
                       alt="Parkin app map showing parking zone detection"
@@ -1122,7 +1122,7 @@ export default function Home() {
                     Find available parking spaces near your destination with real-time availability updates
                   </p>
                   <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -1144,9 +1144,9 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.4 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
+                  className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
-                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
                     <img 
                       src={undergroundParking}
                       alt="Underground parking garage with multiple vehicles"
@@ -1161,7 +1161,7 @@ export default function Home() {
                     Extended parking solutions for long-term stays with competitive rates and flexible options
                   </p>
                   <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -1183,9 +1183,9 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.5 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
+                  className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
-                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
                     <img 
                       src={parkingFinesApp}
                       alt="Mobile app interface for parking payments"
@@ -1200,7 +1200,7 @@ export default function Home() {
                     Quick and secure mobile payment solutions with digital receipts and transaction history
                   </p>
                   <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -1221,9 +1221,9 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.6 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
+                  className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
-                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden shadow-lg">
+                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
                     <img 
                       src={dubaiParkingPermit}
                       alt="Dubai city parking area with permit system"
@@ -1238,7 +1238,7 @@ export default function Home() {
                     Automatically generated digital receipts with detailed parking session information and expenses
                   </p>
                   <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm transition-all duration-300"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -1259,7 +1259,7 @@ export default function Home() {
           <div className="flex justify-center items-center gap-4 mt-8">
             <motion.button
               onClick={scrollPrev}
-              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+              className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -1270,7 +1270,7 @@ export default function Home() {
             </div>
             <motion.button
               onClick={scrollNext}
-              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+              className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -1305,7 +1305,7 @@ export default function Home() {
               viewport={{ once: true }}
               className="text-center"
             >
-              <div className="w-full h-64 bg-white rounded-xl mb-6 relative overflow-hidden shadow-lg">
+              <div className="w-full h-64 bg-white rounded-xl mb-6 relative overflow-hidden">
                 <img 
                   src={appNotifications} 
                   alt="Parkin App Notifications" 
@@ -1327,7 +1327,7 @@ export default function Home() {
               viewport={{ once: true }}
               className="text-center"
             >
-              <div className="w-full h-64 bg-white rounded-xl mb-6 relative overflow-hidden shadow-lg">
+              <div className="w-full h-64 bg-white rounded-xl mb-6 relative overflow-hidden">
                 <img 
                   src={appPayments} 
                   alt="Parkin App Payment Management" 
@@ -1349,7 +1349,7 @@ export default function Home() {
               viewport={{ once: true }}
               className="text-center"
             >
-              <div className="w-full h-64 bg-white rounded-xl mb-6 relative overflow-hidden shadow-lg">
+              <div className="w-full h-64 bg-white rounded-xl mb-6 relative overflow-hidden">
                 <img 
                   src={appSubscription} 
                   alt="Parkin App Subscription Features" 
@@ -1386,7 +1386,7 @@ export default function Home() {
 
           <div className="flex justify-center">
             <motion.button
-              className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
+              className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm "
               whileHover={{ 
                 scale: 1.02,
                 boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
