@@ -347,15 +347,15 @@ export default function Login() {
           >
 
 
-            {/* Tab Pills */}
+            {/* Tab Pills - Matching Home Page Widget Style */}
             <div className="mb-8">
-              <div className="flex bg-gray-100 rounded-xl p-1 mb-6">
+              <div className="bg-[#005060] rounded-full p-1 flex mb-6">
                 <motion.button
                   onClick={() => setActiveTab('login')}
-                  className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  className={`flex-1 py-3 px-4 text-sm font-bold rounded-full transition-all duration-300 text-center ${
                     activeTab === 'login'
-                      ? 'bg-white text-[var(--parkin-primary-blue)] '
-                      : 'text-gray-600 hover:text-[var(--parkin-primary-blue)]'
+                      ? 'bg-white text-[#005060]'
+                      : 'text-white/90 hover:text-white hover:bg-white/10'
                   }`}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
@@ -364,10 +364,10 @@ export default function Login() {
                 </motion.button>
                 <motion.button
                   onClick={() => setActiveTab('signup')}
-                  className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  className={`flex-1 py-3 px-4 text-sm font-bold rounded-full transition-all duration-300 text-center ${
                     activeTab === 'signup'
-                      ? 'bg-white text-[var(--parkin-primary-blue)] '
-                      : 'text-gray-600 hover:text-[var(--parkin-primary-blue)]'
+                      ? 'bg-white text-[#005060]'
+                      : 'text-white/90 hover:text-white hover:bg-white/10'
                   }`}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
