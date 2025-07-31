@@ -6,11 +6,7 @@ import { useLocation } from "wouter";
 // Import assets
 import parkinLogo from "@assets/parkin-logo.svg";
 
-interface HeaderProps {
-  showLoginButton?: boolean;
-}
-
-export default function Header({ showLoginButton = true }: HeaderProps) {
+export default function Header() {
   const [language, setLanguage] = useState("EN");
   const [, setLocation] = useLocation();
 
@@ -283,22 +279,20 @@ export default function Header({ showLoginButton = true }: HeaderProps) {
             </motion.button>
 
             {/* Login Button with Enhanced Design */}
-            {showLoginButton && (
-              <motion.button
-                onClick={() => setLocation('/login')}
-                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm hover: transition-all duration-300"
-                whileHover={{ 
-                  scale: 1.05,
-                  boxShadow: "0 12px 30px rgba(0, 80, 96, 0.3)"
-                }}
-                whileTap={{ 
-                  scale: 0.95,
-                  boxShadow: "0 6px 20px rgba(0, 80, 96, 0.2)"
-                }}
-              >
-                Login
-              </motion.button>
-            )}
+            <motion.button
+              onClick={() => setLocation('/login')}
+              className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm hover: transition-all duration-300"
+              whileHover={{ 
+                scale: 1.05,
+                boxShadow: "0 12px 30px rgba(0, 80, 96, 0.3)"
+              }}
+              whileTap={{ 
+                scale: 0.95,
+                boxShadow: "0 6px 20px rgba(0, 80, 96, 0.2)"
+              }}
+            >
+              Login
+            </motion.button>
           </div>
         </div>
       </div>

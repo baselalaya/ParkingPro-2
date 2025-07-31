@@ -64,7 +64,7 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header Component */}
-      <Header showLoginButton={false} />
+      <Header />
       
       {/* Main Content */}
       <div className="pt-20 flex min-h-screen">
