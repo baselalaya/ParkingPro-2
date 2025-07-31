@@ -49,7 +49,7 @@ export default function Investors() {
       <Header showLoginButton={true} />
 
       {/* Hero Section - Following home page design system */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0">
           <img 
