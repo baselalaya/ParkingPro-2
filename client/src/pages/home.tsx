@@ -351,7 +351,7 @@ export default function Home() {
         </div>
 
         {/* Fixed Parking Widget - Independent of Slider */}
-        <div className="absolute bottom-0 left-0 right-0 z-30 pb-16 sm:pb-20">
+        <div className="absolute bottom-20 sm:bottom-24 left-0 right-0 z-30 pb-4 sm:pb-6">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
