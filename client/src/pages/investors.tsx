@@ -63,26 +63,26 @@ export default function Investors() {
           <div className="absolute inset-0 bg-black/30"></div>
         </div>
         
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-          {/* Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-white"
+            className="mb-12"
           >
             <motion.h1 
-              className="text-3xl md:text-5xl lg:text-7xl font-bold mb-6 leading-tight"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              Unlock Growth Potential:<br />
+              Unlock Growth Potential:
+              <br />
               <span className="text-[var(--parkin-secondary-teal)]">Invest in Parkin's Future</span>
             </motion.h1>
             
             <motion.p 
-              className="text-xl md:text-2xl mb-8 text-white/90 max-w-2xl leading-relaxed"
+              className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed px-4 sm:px-0"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -90,12 +90,8 @@ export default function Investors() {
               Discover leading Smart and intelligent parking solutions that drive growth and create value for stakeholders.
             </motion.p>
 
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-            >
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0">
               <motion.button
                 className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm"
                 whileHover={{ 
@@ -116,19 +112,6 @@ export default function Investors() {
               >
                 Learn More
               </motion.button>
-            </motion.div>
-          </motion.div>
-
-          {/* Business Person Image Placeholder */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="relative"
-          >
-            <div className="relative h-96 lg:h-[500px] bg-gradient-to-br from-white/10 to-white/5 rounded-2xl backdrop-blur-sm border border-white/20 flex items-center justify-center">
-              <Users className="w-32 h-32 text-white/30" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--parkin-primary-blue)]/20 to-transparent rounded-2xl"></div>
             </div>
           </motion.div>
         </div>
