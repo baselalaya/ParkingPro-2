@@ -127,10 +127,10 @@ export default function Header() {
               </motion.button>
               
               {/* Full Width Mega Menu */}
-              <div className="absolute top-full left-0 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50 w-screen">
+              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50 w-screen">
                 <div className="bg-white/95 backdrop-blur-md border-b border-gray-200/20">
                   <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
-                    <div className="grid grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <div className="grid grid-cols-3 gap-8 max-w-5xl mx-auto">
                       {/* Column 1 - Company Info */}
                       <div>
                         <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Company Information</h3>
@@ -269,10 +269,10 @@ export default function Header() {
               </motion.button>
               
               {/* Full Width Mega Menu */}
-              <div className="absolute top-full left-0 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50 w-screen">
+              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50 w-screen">
                 <div className="bg-white/95 backdrop-blur-md border-b border-gray-200/20">
                   <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
-                    <div className="grid grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <div className="grid grid-cols-3 gap-8 max-w-5xl mx-auto">
                       {/* Column 1 - Company */}
                       <div>
                         <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Company</h3>
