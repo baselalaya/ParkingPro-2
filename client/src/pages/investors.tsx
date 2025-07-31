@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import Header from "@/components/Header";
 import { Building, TrendingUp, Users, DollarSign, Target, BarChart3, PieChart, Calculator, Banknote, FileText, Award } from "lucide-react";
+import investorBackground from "@assets/investors-card.15821df9_0_1753430988009.webp";
 
 export default function Investors() {
   const stats = [
@@ -48,10 +49,15 @@ export default function Investors() {
       <Header showLoginButton={true} />
 
       {/* Hero Section - Following home page design system */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--parkin-primary-blue)] via-[var(--parkin-secondary-teal)] to-[var(--parkin-primary-blue)]">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent"></div>
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <img 
+            src={investorBackground} 
+            alt="Business Investment Background" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-blue)]/90 via-[var(--parkin-primary-blue)]/80 to-[var(--parkin-secondary-teal)]/85"></div>
         </div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
