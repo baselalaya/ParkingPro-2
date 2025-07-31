@@ -358,7 +358,7 @@ export default function Home() {
 
 
         {/* Fixed Parking Widget - Stays visible across all slides */}
-        <div className="absolute bottom-40 sm:bottom-32 lg:bottom-40 xl:bottom-44 left-0 right-0 z-30">
+        <div className="absolute bottom-52 sm:bottom-32 lg:bottom-40 xl:bottom-44 left-0 right-0 z-30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
