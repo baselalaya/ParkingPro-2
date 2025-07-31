@@ -29,7 +29,7 @@ export default function FloatingPanel() {
             className="mb-3 bg-white rounded-3xl border border-gray-200/50 backdrop-blur-md overflow-hidden w-80"
           >
             {/* Panel Header */}
-            <div className="px-5 py-4 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] text-white relative">
+            <div className="px-5 py-4 bg-[var(--parkin-primary-blue)] text-white relative">
               <div className="flex justify-between items-center">
                 <div>
                   <h3 className="text-base font-bold">How can we help?</h3>
@@ -49,7 +49,7 @@ export default function FloatingPanel() {
               {/* AI Chatbot Button */}
               <motion.button
                 onClick={handleChatbotClick}
-                className="w-full flex items-center p-4 bg-gradient-to-r from-[var(--parkin-bg-green)] to-[var(--parkin-primary-green)]/20 hover:from-[var(--parkin-primary-green)] hover:to-[var(--parkin-primary-green)] rounded-2xl transition-all duration-300 group"
+                className="w-full flex items-center p-4 bg-[var(--parkin-bg-green)] hover:bg-[var(--parkin-primary-green)] rounded-2xl transition-all duration-300 group"
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -138,7 +138,7 @@ export default function FloatingPanel() {
       {/* Floating Toggle Button */}
       <motion.button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-16 h-16 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] rounded-full flex items-center justify-center text-white transition-all duration-300"
+        className="w-16 h-16 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center text-white transition-all duration-300"
         whileHover={{ 
           scale: 1.1,
           boxShadow: "0 12px 35px rgba(0, 80, 96, 0.3)"
