@@ -103,7 +103,7 @@ const ParkingFormCollapsed: React.FC = () => {
                     setActiveTab(tab.id);
                     setIsExpanded(true);
                   }}
-                  className={`flex items-center gap-1 sm:gap-1.5 px-2 py-1.5 sm:px-4 sm:py-2.5 rounded-full transition-all duration-300 font-medium ${
+                  className={`flex items-center gap-1 sm:gap-1.5 px-3 py-2 sm:px-5 sm:py-2.5 rounded-full transition-all duration-300 font-medium whitespace-nowrap ${
                     activeTab === tab.id 
                       ? 'bg-[var(--parkin-primary-blue)] text-white shadow-md' 
                       : 'bg-white/80 backdrop-blur-sm text-gray-700 hover:bg-white hover:shadow-sm border border-gray-200/50'
@@ -112,8 +112,8 @@ const ParkingFormCollapsed: React.FC = () => {
                   whileTap={{ scale: 0.98 }}
                 >
                   {tab.icon}
-                  <span className="text-xs font-semibold hidden md:inline">{tab.label}</span>
-                  <span className="text-xs font-semibold md:hidden">{tab.label.split(' ')[0]}</span>
+                  <span className="text-xs font-semibold hidden sm:inline">{tab.label}</span>
+                  <span className="text-xs font-semibold sm:hidden">{tab.label.split(' ')[0]}</span>
                 </motion.button>
                 {index < tabs.length - 1 && (
                   <div className="w-px h-4 bg-gray-300/50 hidden lg:block" />
