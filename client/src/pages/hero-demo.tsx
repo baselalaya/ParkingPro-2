@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ChevronDown, MousePointer2 } from "lucide-react";
 import Header from "@/components/Header";
 import { useState, useEffect } from "react";
-import subscriptionBg from "@assets/Pay for Parking-min_0_1753435150996.png";
+import subscriptionBg from "@assets/image_1753949894163.png";
 
 // Full Parking Widget Component
 const ParkingWidget = () => {
@@ -295,15 +295,26 @@ export default function HeroDemo() {
       
       {/* Hero Section with Horizontal Split */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Background Image */}
+        {/* Background with Pattern */}
         <div className="absolute inset-0">
-          <img
-            src={subscriptionBg}
-            alt="Parking Background"
-            className="w-full h-full object-cover"
-          />
+          {/* Gradient Background */}
+          <div className="absolute inset-0 bg-gradient-to-br from-gray-800 via-gray-700 to-gray-900"></div>
+          
+          {/* Parking Pattern Overlay */}
+          <div className="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%" className="w-full h-full">
+              <defs>
+                <pattern id="parking-grid" x="0" y="0" width="120" height="60" patternUnits="userSpaceOnUse">
+                  <rect x="10" y="10" width="100" height="40" fill="none" stroke="white" strokeWidth="2" rx="5"/>
+                  <rect x="20" y="20" width="80" height="20" fill="white" opacity="0.3" rx="3"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#parking-grid)"/>
+            </svg>
+          </div>
+          
+          {/* Main Overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-[var(--parkin-primary-blue)]/95 via-[var(--parkin-primary-blue)]/85 to-[var(--parkin-primary-blue)]/75"></div>
-          <div className="absolute inset-0 bg-black/20"></div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
