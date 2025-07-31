@@ -93,32 +93,36 @@ const ParkingFormCollapsed: React.FC = () => {
         transition={{ duration: 0.2 }}
       >
         <div className="flex items-center justify-between">
-          <div className="bg-[#005060] rounded-full p-1 flex flex-1 w-full sm:w-auto">
+          <div className="flex items-center gap-1 sm:gap-2 flex-1 w-full sm:w-auto">
             {tabs.map((tab, index) => (
-              <motion.button
-                key={tab.id}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setActiveTab(tab.id);
-                  setIsExpanded(true);
-                }}
-                className={`flex-1 sm:flex-none flex items-center justify-center gap-1 sm:gap-1.5 py-2 px-3 sm:px-4 text-xs sm:text-sm font-bold rounded-full transition-all duration-300 whitespace-nowrap ${
-                  activeTab === tab.id 
-                    ? 'bg-white text-[#005060]' 
-                    : 'text-white/90 hover:text-white hover:bg-white/10'
-                }`}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <span className="hidden sm:inline">{tab.icon}</span>
-                <span className="hidden sm:inline">{tab.label}</span>
-                <span className="sm:hidden">
-                  {tab.id === 'parking' && 'Parking'}
-                  {tab.id === 'later' && 'Later'}
-                  {tab.id === 'fines' && 'Fines'}
-                </span>
-              </motion.button>
+              <div key={tab.id} className="flex items-center gap-1 sm:gap-2 flex-1 sm:flex-none">
+                <motion.button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveTab(tab.id);
+                    setIsExpanded(true);
+                  }}
+                  className={`flex items-center justify-center gap-1 sm:gap-1.5 px-3 py-2 sm:px-5 sm:py-2.5 rounded-full transition-all duration-300 font-medium whitespace-nowrap w-full sm:w-auto ${
+                    activeTab === tab.id 
+                      ? 'bg-[var(--parkin-primary-blue)] text-white shadow-md' 
+                      : 'bg-white/80 backdrop-blur-sm text-gray-700 hover:bg-white hover:shadow-sm border border-gray-200/50'
+                  }`}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <span className="hidden sm:inline">{tab.icon}</span>
+                  <span className="text-xs font-semibold hidden sm:inline">{tab.label}</span>
+                  <span className="text-xs font-semibold sm:hidden">
+                    {tab.id === 'parking' && 'Parking'}
+                    {tab.id === 'later' && 'Later'}
+                    {tab.id === 'fines' && 'Fines'}
+                  </span>
+                </motion.button>
+                {index < tabs.length - 1 && (
+                  <div className="w-px h-4 bg-gray-300/50 hidden lg:block" />
+                )}
+              </div>
             ))}
           </div>
           <div className="hidden sm:flex items-center gap-2 sm:gap-3 ml-2 sm:ml-4">
