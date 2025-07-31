@@ -131,6 +131,7 @@ Changelog:
 - July 30, 2025. Added animated scroll down indicator with mouse wheel design and smooth scrolling functionality to hero section
 - July 30, 2025. Optimized hero section for mobile devices - responsive typography (text-3xl to lg:text-7xl), full-width CTA buttons on mobile, improved spacing and padding, smaller navigation arrows and indicators, optimized parking widget with mobile-friendly form elements and responsive grid layout
 - July 30, 2025. Removed all shadows from cards across the homepage for cleaner design aesthetic - removed shadow-lg, shadow-xl, shadow-sm, shadow-2xl, and drop-shadow classes from all cards, buttons, images, and navigation elements while maintaining clean borders and proper styling
+- July 31, 2025. Implemented pill tabs in login page to switch between login and signup forms - added professional tabbed interface with smooth animations, comprehensive signup form with fields for First Name, Last Name, Nationality, Username, Country+Mobile, Email, Password, Confirm Password, and Terms acceptance matching reference design
 ```
 
 ## User Preferences
