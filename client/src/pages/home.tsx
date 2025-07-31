@@ -366,22 +366,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Slider Navigation */}
-        <div className="absolute bottom-8 sm:bottom-20 lg:bottom-24 xl:bottom-28 left-1/2 transform -translate-x-1/2 z-20">
-          <div className="flex space-x-2 sm:space-x-3">
-            {[0, 1, 2].map((index) => (
-              <button
-                key={index}
-                onClick={() => scrollToHero(index)}
-                className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-all duration-300 ${
-                  selectedHeroIndex === index 
-                    ? 'bg-white ' 
-                    : 'bg-white/50 hover:bg-white/70'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
+
 
         {/* Navigation Arrows */}
         <button
