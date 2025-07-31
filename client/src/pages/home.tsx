@@ -353,7 +353,7 @@ export default function Home() {
         </div>
 
         {/* Fixed Parking Widget - Independent of Slider */}
-        <div className="absolute bottom-4 sm:bottom-6 lg:bottom-8 xl:bottom-12 left-0 right-0 z-30 pb-4 sm:pb-6">
+        <div className="absolute bottom-32 sm:bottom-36 lg:bottom-40 xl:bottom-44 left-0 right-0 z-30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -367,7 +367,7 @@ export default function Home() {
         </div>
 
         {/* Slider Navigation */}
-        <div className="absolute bottom-12 sm:bottom-14 lg:bottom-16 xl:bottom-20 left-1/2 transform -translate-x-1/2 z-20">
+        <div className="absolute bottom-20 sm:bottom-22 lg:bottom-24 xl:bottom-28 left-1/2 transform -translate-x-1/2 z-20">
           <div className="flex space-x-2 sm:space-x-3">
             {[0, 1, 2].map((index) => (
               <button
