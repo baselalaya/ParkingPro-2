@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import Header from "@/components/Header";
 import { Building, TrendingUp, Users, DollarSign, Target, BarChart3, PieChart, Calculator, Banknote, FileText, Award } from "lucide-react";
-import investorBackground from "@assets/investors-card.15821df9_0_1753430988009.webp";
+import investorBackground from "@assets/Subscribe to a Parking_0_1753435150996.png";
 
 export default function Investors() {
   const stats = [
@@ -57,7 +57,8 @@ export default function Investors() {
             alt="Business Investment Background" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-blue)]/90 via-[var(--parkin-primary-blue)]/80 to-[var(--parkin-secondary-teal)]/85"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-blue)]/95 via-[var(--parkin-primary-blue)]/90 to-[var(--parkin-secondary-teal)]/95"></div>
+          <div className="absolute inset-0 bg-black/30"></div>
         </div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
