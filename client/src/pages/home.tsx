@@ -361,7 +361,7 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="w-full max-w-2xl lg:max-w-3xl mx-auto px-2 sm:px-4"
             >
-              <ParkingWidgetModern />
+              <ParkingFormCompact />
             </motion.div>
           </div>
         </div>
