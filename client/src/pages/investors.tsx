@@ -1,9 +1,36 @@
 import { motion } from "framer-motion";
 import Header from "@/components/Header";
-import { Building, TrendingUp, Users, DollarSign, Target, BarChart3, PieChart, Calculator, Banknote, FileText, Award } from "lucide-react";
+import { Building, TrendingUp, Users, DollarSign, Target, BarChart3, PieChart, Calculator, Banknote, FileText, Award, Plus, Minus } from "lucide-react";
 import investorBackground from "@assets/Subscribe to a Parking_0_1753435150996.png";
+import { useState } from "react";
 
 export default function Investors() {
+  const [openFAQ, setOpenFAQ] = useState<number | null>(2); // Third item open by default
+
+  const faqData = [
+    {
+      question: "Parkin has a natural market leading position with the exclusive right to operate on-street paid public parking in Dubai where private cars are the preferred method of transport.",
+      answer: null
+    },
+    {
+      question: "Parkin benefits from well-invested core infrastructure assets and employs advanced digital capabilities that enable seamless operations and superior customer experience.",
+      answer: null
+    },
+    {
+      question: "Parkin benefits from a favourable regulatory framework with a well-defined Concession Agreement with the RTA.",
+      answer: [
+        "Parkin's 49-year Concession Agreement with the RTA gives the company exclusive rights to operate all the RTA's paid public on- and off-street parking and public multi-storey car parks in Dubai.",
+        "The company also has the exclusive right to operate and manage any new parking facilities built or acquired by the RTA.",
+        "Parkin will pay the RTA a quarterly concession fee equal to 20% of the company's revenue generated from paid public on- and off-street parking and public multi-storey car parks in Dubai, subject to inflation-linked adjustments.",
+        "The RTA will remain responsible for maintenance of the parking facilities and all costs in relation to any new parking facilities will be borne by the RTA."
+      ]
+    },
+    {
+      question: "Parkin has superior operating margins and a capex light business model that drives very high cash conversion.",
+      answer: null
+    }
+  ];
+
   const stats = [
     { value: "206.4k", label: "Total of parking transactions", icon: <Building className="w-8 h-8" /> },
     { value: "132.2m", label: "Total of parking occupancy", icon: <BarChart3 className="w-8 h-8" /> },
@@ -16,32 +43,7 @@ export default function Investors() {
     { value: "AED 0.16", label: "Dividends per share", icon: <Award className="w-8 h-8" /> }
   ];
 
-  const highlights = [
-    {
-      title: "Parkin has delivered strong performance with the shareholders right to become the largest and leading smart parking solution provider in Dubai.",
-      description: "Our expertise and track record of successful projects."
-    },
-    {
-      title: "Parkin transfers from and monetized core differentiated assets and created substantial digital capabilities that smart creates value for the public and private sectors in the region.",
-      description: "Digital transformation driving value creation."
-    },
-    {
-      title: "Parkin transfers from e-commerce regulatory framework which assist driving business Agreement with new UAE.",
-      description: "Regulatory compliance and business expansion."
-    },
-    {
-      title: "Parkin has regulatory streamlining analytics and a smart high business model that drives new high-tech innovation.",
-      description: "Innovation through analytics and technology."
-    },
-    {
-      title: "Parkin's commitment to supporting Dubai's e-mobility ecosystem and infrastructure plans and by providing a compliant growing solution.",
-      description: "Supporting Dubai's sustainable mobility vision."
-    },
-    {
-      title: "Parkin has a highly skilled framework and focus on ESG, aligned to the UAE and smart sustainability predictions.",
-      description: "ESG-focused sustainable business practices."
-    }
-  ];
+
 
   return (
     <div className="min-h-screen bg-white">
@@ -221,46 +223,79 @@ export default function Investors() {
         </div>
       </section>
 
-      {/* Investment Highlights Section */}
+      {/* Investment Highlights Section - FAQ Format */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
-              Investment Highlights
-            </h2>
-          </motion.div>
-
-          <div className="space-y-8">
-            {highlights.map((highlight, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 border-l-4 border-[var(--parkin-secondary-teal)]"
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
+            {/* Left Column - Header and Description */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl font-bold text-[var(--parkin-primary-blue)] mb-6">Investment Highlights</h2>
+              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                Explore the key reasons to invest in Parkin. Benefit from our strong financial performance, strategic growth, and commitment to innovation. Discover how we deliver value and lead the market with sustainable practices.
+              </p>
+              <motion.button
+                className="px-8 py-3 border-2 border-[var(--parkin-primary-blue)] text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 bg-[var(--parkin-secondary-teal)] rounded-full flex items-center justify-center text-white font-bold text-sm">
-                    {index + 1}
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-[var(--parkin-dark-gray)] mb-2">
-                      {highlight.title}
-                    </h3>
-                    <p className="text-gray-600">
-                      {highlight.description}
-                    </p>
-                  </div>
+                Browse all FAQs
+              </motion.button>
+            </motion.div>
+
+            {/* Right Column - FAQ Accordion */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="space-y-4"
+            >
+              {faqData.map((faq, index) => (
+                <div key={index} className="bg-white rounded-lg border border-gray-200">
+                  <button
+                    onClick={() => setOpenFAQ(openFAQ === index ? null : index)}
+                    className="w-full px-6 py-5 text-left flex justify-between items-start hover:bg-gray-50 transition-colors duration-200 rounded-lg"
+                  >
+                    <span className="text-[var(--parkin-primary-blue)] font-semibold text-base leading-relaxed pr-4">
+                      {faq.question}
+                    </span>
+                    <div className="flex-shrink-0 mt-1">
+                      {openFAQ === index ? (
+                        <Minus className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
+                      ) : (
+                        <Plus className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
+                      )}
+                    </div>
+                  </button>
+                  
+                  {openFAQ === index && faq.answer && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="px-6 pb-5"
+                    >
+                      <div className="space-y-3">
+                        {faq.answer.map((point, pointIndex) => (
+                          <div key={pointIndex} className="flex items-start space-x-3">
+                            <div className="w-2 h-2 bg-[var(--parkin-secondary-teal)] rounded-full mt-2 flex-shrink-0"></div>
+                            <p className="text-gray-700 leading-relaxed text-sm">
+                              {point}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
                 </div>
-              </motion.div>
-            ))}
+              ))}
+            </motion.div>
           </div>
         </div>
       </section>
