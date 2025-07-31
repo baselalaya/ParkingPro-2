@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ChevronDown, MousePointer2 } from "lucide-react";
 import Header from "@/components/Header";
 import { useState, useEffect } from "react";
-import subscriptionBg from "@assets/en_1753435150996.jpg";
+import subscriptionBg from "@assets/Pay for Parking-min_0_1753435150996.png";
 
 // Full Parking Widget Component
 const ParkingWidget = () => {
