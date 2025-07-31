@@ -267,6 +267,21 @@ export default function Header({ showLoginButton = true }: HeaderProps) {
               </select>
             </div>
             
+            {/* Download App Button */}
+            <motion.button
+              className="px-6 py-3 bg-[var(--parkin-bg-green)] text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm hover:bg-[var(--parkin-primary-green)] hover:text-white transition-all duration-300"
+              whileHover={{ 
+                scale: 1.05,
+                boxShadow: "0 8px 25px rgba(0, 220, 181, 0.2)"
+              }}
+              whileTap={{ 
+                scale: 0.95,
+                boxShadow: "0 4px 15px rgba(0, 220, 181, 0.15)"
+              }}
+            >
+              Download App
+            </motion.button>
+
             {/* Login Button with Enhanced Design */}
             {showLoginButton && (
               <motion.button
