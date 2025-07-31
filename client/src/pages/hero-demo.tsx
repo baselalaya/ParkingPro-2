@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ChevronDown, MousePointer2 } from "lucide-react";
 import Header from "@/components/Header";
 import { useState, useEffect } from "react";
-import subscriptionBg from "@assets/Subscribe to a Parking_0_1753435150996.png";
+import subscriptionBg from "@assets/en_1753435150996.jpg";
 
 // Full Parking Widget Component
 const ParkingWidget = () => {
@@ -302,7 +302,8 @@ export default function HeroDemo() {
             alt="Parking Background"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[var(--parkin-primary-blue)]/90 via-[var(--parkin-primary-blue)]/70 to-[var(--parkin-primary-blue)]/50"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[var(--parkin-primary-blue)]/95 via-[var(--parkin-primary-blue)]/85 to-[var(--parkin-primary-blue)]/75"></div>
+          <div className="absolute inset-0 bg-black/20"></div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
