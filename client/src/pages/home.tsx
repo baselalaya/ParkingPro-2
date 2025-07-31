@@ -20,6 +20,7 @@ import parkinLogo from "@assets/parkin-logo.svg";
 import appStoreIcon from "@assets/appstore.svg";
 import googlePlayIcon from "@assets/google-play.svg";
 import Header from "@/components/Header";
+import FloatingPanel from "@/components/FloatingPanel";
 import ParkingForm from "@/components/parking-form";
 import parkingFinesApp from "@assets/en_1753430988008.jpg";
 import parkingSpacesAerial from "@assets/Pay for Parking-min_0_1753430988009.png";
@@ -1247,6 +1248,9 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* Floating Help Panel */}
+      <FloatingPanel />
     </div>
   );
 }

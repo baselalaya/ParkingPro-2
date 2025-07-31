@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Eye, EyeOff, ChevronDown, Plus, Car, CreditCard, Phone, Mail, MapPin, Globe } from "lucide-react";
 import { useLocation } from "wouter";
 import Header from "@/components/Header";
+import FloatingPanel from "@/components/FloatingPanel";
 import parkinLogo from "@assets/parkin-logo.svg";
 import appStoreIcon from "@assets/appstore.svg";
 import googlePlayIcon from "@assets/google-play.svg";
@@ -588,6 +589,9 @@ export default function Login() {
           </div>
         </div>
       </footer>
+
+      {/* Floating Help Panel */}
+      <FloatingPanel />
     </div>
   );
 }
