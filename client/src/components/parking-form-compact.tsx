@@ -91,9 +91,9 @@ function ParkingFormCompact() {
               transition={{ duration: 0.3 }}
             >
               {/* Horizontal Form Layout */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 max-w-6xl mx-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 w-full">
                 {/* Zone Code Input */}
-                <div>
+                <div className="xl:col-span-1">
                   <label className="block text-sm font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Zone Code
                   </label>
@@ -104,19 +104,19 @@ function ParkingFormCompact() {
                       value={zoneCode}
                       onChange={(e) => setZoneCode(e.target.value.toUpperCase())}
                       placeholder="e.g. A001"
-                      className="w-full pl-12 pr-4 py-4 text-base border border-gray-200 rounded-2xl focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-300 bg-gray-50/50"
+                      className="w-full pl-12 pr-4 py-4 text-base border border-gray-200 rounded-2xl focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-300 bg-gray-50/50 min-w-[180px]"
                     />
                   </div>
                 </div>
 
                 {/* Duration Dropdown */}
-                <div className="relative">
+                <div className="relative xl:col-span-1">
                   <label className="block text-sm font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Duration
                   </label>
                   <button
                     type="button"
-                    className="w-full pl-12 pr-4 py-4 text-base border border-gray-200 rounded-2xl focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-300 flex items-center justify-between text-left bg-gray-50/50 relative"
+                    className="w-full pl-12 pr-4 py-4 text-base border border-gray-200 rounded-2xl focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-300 flex items-center justify-between text-left bg-gray-50/50 relative min-w-[200px]"
                     onClick={() => setShowDurationDropdown(!showDurationDropdown)}
                   >
                     <Clock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
@@ -148,13 +148,13 @@ function ParkingFormCompact() {
                 </div>
 
                 {/* Start Time */}
-                <div className="relative">
+                <div className="relative xl:col-span-1">
                   <label className="block text-sm font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Start Time
                   </label>
                   <button
                     type="button"
-                    className="w-full pl-12 pr-4 py-4 text-base border border-gray-200 rounded-2xl focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-300 flex items-center justify-between text-left bg-gray-50/50 relative"
+                    className="w-full pl-12 pr-4 py-4 text-base border border-gray-200 rounded-2xl focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-300 flex items-center justify-between text-left bg-gray-50/50 relative min-w-[180px]"
                     onClick={() => setShowStartTimeDropdown(!showStartTimeDropdown)}
                   >
                     <Clock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
@@ -184,11 +184,11 @@ function ParkingFormCompact() {
                 </div>
 
                 {/* Submit Button */}
-                <div className="flex items-end">
+                <div className="flex items-end xl:col-span-1">
                   <motion.button
                     type="submit"
                     disabled={!zoneCode || !duration || isSubmitting}
-                    className={`w-full px-6 py-4 rounded-2xl font-bold text-base transition-all duration-300 ${
+                    className={`w-full px-6 py-4 rounded-2xl font-bold text-base transition-all duration-300 min-w-[140px] ${
                       zoneCode && duration && !isSubmitting
                         ? 'bg-[var(--parkin-primary-blue)] text-white hover:bg-[var(--parkin-primary-blue)]/90 cursor-pointer'
                         : 'bg-gray-300 text-gray-500 cursor-not-allowed'
@@ -220,7 +220,7 @@ function ParkingFormCompact() {
 
                 {/* Total Cost Display */}
                 <div className="flex items-end xl:col-span-1">
-                  <div className="w-full text-center lg:text-right">
+                  <div className="w-full text-center lg:text-right min-w-[120px]">
                     <div className="text-sm text-gray-500 mb-3">Total Cost:</div>
                     <motion.div 
                       className="text-xl lg:text-2xl font-bold text-[var(--parkin-primary-blue)]"
