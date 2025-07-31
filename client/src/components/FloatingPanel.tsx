@@ -1,18 +1,20 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, MessageSquare, X, ChevronUp } from "lucide-react";
+import { MessageCircle, X, ChevronUp, Smile, Meh, Frown } from "lucide-react";
 
 export default function FloatingPanel() {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [selectedMood, setSelectedMood] = useState<'happy' | 'neutral' | 'sad' | null>(null);
 
   const handleChatbotClick = () => {
     // Placeholder for chatbot functionality
-    console.log("Opening chatbot...");
+    console.log("Opening AI chatbot...");
   };
 
-  const handleFeedbackClick = () => {
-    // Placeholder for feedback functionality
-    console.log("Opening feedback form...");
+  const handleMoodSelect = (mood: 'happy' | 'neutral' | 'sad') => {
+    setSelectedMood(mood);
+    console.log(`Mood selected: ${mood}`);
+    // Here you could send the mood feedback to your analytics
   };
 
   return (
@@ -24,15 +26,18 @@ export default function FloatingPanel() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.8 }}
             transition={{ duration: 0.2 }}
-            className="mb-3 bg-white rounded-2xl border border-gray-200/50 backdrop-blur-md overflow-hidden"
+            className="mb-3 bg-white rounded-3xl border border-gray-200/50 backdrop-blur-md overflow-hidden w-80"
           >
             {/* Panel Header */}
-            <div className="px-4 py-3 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] text-white">
+            <div className="px-5 py-4 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] text-white relative">
               <div className="flex justify-between items-center">
-                <h3 className="text-sm font-bold">Need Help?</h3>
+                <div>
+                  <h3 className="text-base font-bold">How can we help?</h3>
+                  <p className="text-xs text-white/80 mt-1">Choose an option below</p>
+                </div>
                 <button
                   onClick={() => setIsExpanded(false)}
-                  className="p-1 hover:bg-white/20 rounded-full transition-colors duration-150"
+                  className="p-2 hover:bg-white/20 rounded-full transition-colors duration-150"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -40,46 +45,91 @@ export default function FloatingPanel() {
             </div>
 
             {/* Panel Content */}
-            <div className="p-4 space-y-3">
-              {/* Chatbot Button */}
+            <div className="p-5 space-y-4">
+              {/* AI Chatbot Button */}
               <motion.button
                 onClick={handleChatbotClick}
-                className="w-full flex items-center p-3 bg-[var(--parkin-bg-green)] hover:bg-[var(--parkin-primary-green)] rounded-xl transition-all duration-300 group"
-                whileHover={{ scale: 1.02 }}
+                className="w-full flex items-center p-4 bg-gradient-to-r from-[var(--parkin-bg-green)] to-[var(--parkin-primary-green)]/20 hover:from-[var(--parkin-primary-green)] hover:to-[var(--parkin-primary-green)] rounded-2xl transition-all duration-300 group"
+                whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <div className="w-10 h-10 bg-[var(--parkin-primary-blue)] rounded-lg flex items-center justify-center mr-3 group-hover:bg-white transition-colors duration-300">
-                  <MessageCircle className="w-5 h-5 text-white group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300" />
+                <div className="w-12 h-12 bg-[var(--parkin-primary-blue)] rounded-2xl flex items-center justify-center mr-4 group-hover:bg-white transition-all duration-300">
+                  <MessageCircle className="w-6 h-6 text-white group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300" />
                 </div>
-                <div className="text-left">
+                <div className="text-left flex-1">
                   <div className="text-sm font-bold text-[var(--parkin-primary-blue)] group-hover:text-white transition-colors duration-300">
-                    Chat with AI Assistant
+                    AI Chatbot
                   </div>
                   <div className="text-xs text-gray-600 group-hover:text-white/80 transition-colors duration-300">
-                    Get instant help and answers
+                    Get instant help with AI assistance
                   </div>
                 </div>
+                <div className="w-2 h-2 bg-[var(--parkin-primary-blue)] rounded-full group-hover:bg-white transition-colors duration-300"></div>
               </motion.button>
 
-              {/* Feedback Button */}
-              <motion.button
-                onClick={handleFeedbackClick}
-                className="w-full flex items-center p-3 bg-gray-50 hover:bg-[var(--parkin-primary-blue)] rounded-xl transition-all duration-300 group"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <div className="w-10 h-10 bg-[var(--parkin-primary-green)] rounded-lg flex items-center justify-center mr-3 group-hover:bg-white transition-colors duration-300">
-                  <MessageSquare className="w-5 h-5 text-white group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300" />
+              {/* Happiness Meter Section */}
+              <div className="bg-gray-50 rounded-2xl p-4">
+                <h4 className="text-sm font-bold text-[var(--parkin-dark-gray)] mb-3 text-center">
+                  How's your experience?
+                </h4>
+                
+                {/* Mood Selector */}
+                <div className="flex justify-center space-x-4">
+                  <motion.button
+                    onClick={() => handleMoodSelect('happy')}
+                    className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                      selectedMood === 'happy' 
+                        ? 'bg-green-500 text-white scale-110' 
+                        : 'bg-white text-green-500 hover:bg-green-50 hover:scale-105'
+                    }`}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Smile className="w-6 h-6" />
+                  </motion.button>
+                  
+                  <motion.button
+                    onClick={() => handleMoodSelect('neutral')}
+                    className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                      selectedMood === 'neutral' 
+                        ? 'bg-yellow-500 text-white scale-110' 
+                        : 'bg-white text-yellow-500 hover:bg-yellow-50 hover:scale-105'
+                    }`}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Meh className="w-6 h-6" />
+                  </motion.button>
+                  
+                  <motion.button
+                    onClick={() => handleMoodSelect('sad')}
+                    className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                      selectedMood === 'sad' 
+                        ? 'bg-red-500 text-white scale-110' 
+                        : 'bg-white text-red-500 hover:bg-red-50 hover:scale-105'
+                    }`}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Frown className="w-6 h-6" />
+                  </motion.button>
                 </div>
-                <div className="text-left">
-                  <div className="text-sm font-bold text-[var(--parkin-dark-gray)] group-hover:text-white transition-colors duration-300">
-                    Send Feedback
-                  </div>
-                  <div className="text-xs text-gray-600 group-hover:text-white/80 transition-colors duration-300">
-                    Share your thoughts with us
-                  </div>
-                </div>
-              </motion.button>
+
+                {/* Feedback Message */}
+                {selectedMood && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="mt-3 text-center"
+                  >
+                    <p className="text-xs text-gray-600">
+                      {selectedMood === 'happy' && "Great! Thanks for the positive feedback!"}
+                      {selectedMood === 'neutral' && "Thanks for the feedback. How can we improve?"}
+                      {selectedMood === 'sad' && "Sorry to hear that. We'd love to help make it better!"}
+                    </p>
+                  </motion.div>
+                )}
+              </div>
             </div>
           </motion.div>
         )}
@@ -88,10 +138,10 @@ export default function FloatingPanel() {
       {/* Floating Toggle Button */}
       <motion.button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-14 h-14 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] rounded-full flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
+        className="w-16 h-16 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] rounded-full flex items-center justify-center text-white transition-all duration-300"
         whileHover={{ 
           scale: 1.1,
-          boxShadow: "0 10px 30px rgba(0, 80, 96, 0.3)"
+          boxShadow: "0 12px 35px rgba(0, 80, 96, 0.3)"
         }}
         whileTap={{ scale: 0.95 }}
         animate={{ 
@@ -100,9 +150,9 @@ export default function FloatingPanel() {
         transition={{ duration: 0.3 }}
       >
         {isExpanded ? (
-          <ChevronUp className="w-6 h-6" />
+          <ChevronUp className="w-7 h-7" />
         ) : (
-          <MessageCircle className="w-6 h-6" />
+          <MessageCircle className="w-7 h-7" />
         )}
       </motion.button>
     </div>
