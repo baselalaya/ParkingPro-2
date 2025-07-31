@@ -91,15 +91,15 @@ function ParkingFormCompact() {
         </div>
 
         {/* Compact Tab Navigation - Pill Style */}
-        <div className="flex bg-[var(--parkin-bg-green)] rounded-full p-1.5">
+        <div className="bg-[#005060] rounded-full p-1 flex">
           {tabs.map((tab) => (
             <motion.button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 px-4 py-3 text-sm font-bold rounded-full transition-all duration-300 relative ${
+              className={`flex-1 py-3 px-4 text-sm font-bold rounded-full transition-all duration-300 text-center ${
                 activeTab === tab.id
-                  ? 'bg-white text-[var(--parkin-primary-blue)]'
-                  : 'text-[var(--parkin-primary-blue)] hover:bg-white/50'
+                  ? 'bg-white text-[#005060]'
+                  : 'text-white/90 hover:text-white hover:bg-white/10'
               }`}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
