@@ -204,7 +204,7 @@ export default function Home() {
                     </p>
                     
                     {/* CTA Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0">
+                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0 mb-8">
                       <motion.button
                         className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm "
                         whileHover={{ 
@@ -226,6 +226,16 @@ export default function Home() {
                         Watch Demo
                       </motion.button>
                     </div>
+
+                    {/* Parking Widget - Below CTAs */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.8, delay: 0.5 }}
+                      className="w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto px-2 sm:px-4"
+                    >
+                      <ParkingFormCollapsed />
+                    </motion.div>
                   </motion.div>
                 </div>
               </div>
@@ -351,19 +361,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Fixed Parking Widget - Independent of Slider */}
-        <div className="absolute bottom-8 sm:bottom-32 lg:bottom-40 xl:bottom-44 left-0 right-0 z-30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="w-full max-w-md sm:max-w-2xl lg:max-w-3xl mx-auto px-2 sm:px-4"
-            >
-              <ParkingFormCollapsed />
-            </motion.div>
-          </div>
-        </div>
+
 
 
 
