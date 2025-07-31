@@ -387,7 +387,7 @@ export default function Home() {
 
         {/* Scroll Down Indicator */}
         <motion.div 
-          className="absolute bottom-2 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer"
+          className="absolute bottom-2 sm:bottom-6 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1 }}
