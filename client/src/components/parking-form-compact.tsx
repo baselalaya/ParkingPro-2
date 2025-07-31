@@ -186,7 +186,7 @@ function ParkingFormCompact() {
 
               {/* Compact Cost Summary */}
               <motion.div 
-                className="bg-gradient-to-r from-[var(--parkin-bg-green)] to-white/50 rounded-xl p-4 border border-[var(--parkin-primary-green)]/20 mt-4"
+                className="bg-gray-50/80 rounded-xl p-4 border border-gray-200 mt-4"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.1 }}
