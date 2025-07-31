@@ -84,18 +84,18 @@ const ParkingFormCollapsed: React.FC = () => {
     >
       {/* Collapsed Header - 3 Tabs */}
       <motion.div
-        className="p-4 cursor-pointer bg-gradient-to-r from-white/50 to-white/30"
+        className="p-3 sm:p-4 cursor-pointer bg-gradient-to-r from-white/50 to-white/30"
         onClick={() => setIsExpanded(!isExpanded)}
         whileHover={{ 
           backgroundColor: 'rgba(0, 80, 96, 0.03)',
-          scale: 1.01
+          scale: 1.005
         }}
         transition={{ duration: 0.2 }}
       >
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 flex-1">
+          <div className="flex items-center gap-1 sm:gap-2 flex-1">
             {tabs.map((tab, index) => (
-              <div key={tab.id} className="flex items-center gap-2">
+              <div key={tab.id} className="flex items-center gap-1 sm:gap-2">
                 <motion.button
                   type="button"
                   onClick={(e) => {
@@ -103,7 +103,7 @@ const ParkingFormCollapsed: React.FC = () => {
                     setActiveTab(tab.id);
                     setIsExpanded(true);
                   }}
-                  className={`flex items-center gap-1.5 px-4 py-2.5 rounded-full transition-all duration-300 font-medium ${
+                  className={`flex items-center gap-1 sm:gap-1.5 px-2 py-1.5 sm:px-4 sm:py-2.5 rounded-full transition-all duration-300 font-medium ${
                     activeTab === tab.id 
                       ? 'bg-[var(--parkin-primary-blue)] text-white shadow-md' 
                       : 'bg-white/80 backdrop-blur-sm text-gray-700 hover:bg-white hover:shadow-sm border border-gray-200/50'
@@ -112,8 +112,8 @@ const ParkingFormCollapsed: React.FC = () => {
                   whileTap={{ scale: 0.98 }}
                 >
                   {tab.icon}
-                  <span className="text-xs font-semibold hidden sm:inline">{tab.label}</span>
-                  <span className="text-xs font-semibold sm:hidden">{tab.label.split(' ').slice(0, 2).join(' ')}</span>
+                  <span className="text-xs font-semibold hidden md:inline">{tab.label}</span>
+                  <span className="text-xs font-semibold md:hidden">{tab.label.split(' ')[0]}</span>
                 </motion.button>
                 {index < tabs.length - 1 && (
                   <div className="w-px h-4 bg-gray-300/50 hidden lg:block" />
@@ -121,25 +121,25 @@ const ParkingFormCollapsed: React.FC = () => {
               </div>
             ))}
           </div>
-          <div className="flex items-center gap-3 ml-4">
+          <div className="flex items-center gap-2 sm:gap-3 ml-2 sm:ml-4">
             {zoneCode && duration && !isExpanded && (
               <motion.div 
-                className="text-right bg-white/60 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-gray-200/50"
+                className="text-right bg-white/60 backdrop-blur-sm px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg border border-gray-200/50"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3 }}
               >
                 <div className="text-xs text-gray-600 font-medium">Zone {zoneCode}</div>
-                <div className="font-bold text-sm text-[var(--parkin-primary-blue)]">AED {totalPrice}</div>
+                <div className="font-bold text-xs sm:text-sm text-[var(--parkin-primary-blue)]">AED {totalPrice}</div>
               </motion.div>
             )}
             <motion.div
               animate={{ rotate: isExpanded ? 180 : 0 }}
               transition={{ duration: 0.3 }}
-              className="bg-white/60 backdrop-blur-sm p-2 rounded-full border border-gray-200/50"
+              className="bg-white/60 backdrop-blur-sm p-1.5 sm:p-2 rounded-full border border-gray-200/50"
               whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.8)' }}
             >
-              <ChevronDown className="text-gray-500" size={16} />
+              <ChevronDown className="text-gray-500" size={14} />
             </motion.div>
           </div>
         </div>

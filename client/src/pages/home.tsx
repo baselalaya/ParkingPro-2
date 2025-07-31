@@ -352,13 +352,13 @@ export default function Home() {
         </div>
 
         {/* Fixed Parking Widget - Independent of Slider */}
-        <div className="absolute bottom-20 sm:bottom-32 lg:bottom-40 xl:bottom-44 left-0 right-0 z-30">
+        <div className="absolute bottom-16 sm:bottom-32 lg:bottom-40 xl:bottom-44 left-0 right-0 z-30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="w-full max-w-xl sm:max-w-2xl lg:max-w-3xl mx-auto px-2 sm:px-4"
+              className="w-full max-w-sm sm:max-w-2xl lg:max-w-3xl mx-auto px-2 sm:px-4"
             >
               <ParkingFormCollapsed />
             </motion.div>
