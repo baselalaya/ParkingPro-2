@@ -64,7 +64,7 @@ export default function ParkingForm() {
 
   return (
     <motion.div 
-      className="bg-white/95 backdrop-blur-lg rounded-3xl shadow-2xl border border-gray-100 overflow-hidden w-full max-w-3xl mx-auto"
+      className="bg-white/95 backdrop-blur-lg rounded-3xl shadow-2xl border border-gray-100 w-full max-w-3xl mx-auto"
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
@@ -180,12 +180,12 @@ export default function ParkingForm() {
                         </button>
                         
                         {showDurationDropdown && (
-                          <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-50">
+                          <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-[9999] max-h-60 overflow-y-auto">
                             {durations.map((dur) => (
                               <button
                                 key={dur.value}
                                 type="button"
-                                className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 flex justify-between items-center"
+                                className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 flex justify-between items-center first:rounded-t-xl last:rounded-b-xl"
                                 onClick={() => {
                                   setDuration(dur.value);
                                   setCost(dur.price);
