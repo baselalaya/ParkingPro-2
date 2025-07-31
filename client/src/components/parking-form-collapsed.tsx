@@ -113,7 +113,11 @@ const ParkingFormCollapsed: React.FC = () => {
                 >
                   {tab.icon}
                   <span className="text-xs font-semibold hidden sm:inline">{tab.label}</span>
-                  <span className="text-xs font-semibold sm:hidden">{tab.label.split(' ')[0]}</span>
+                  <span className="text-xs font-semibold sm:hidden">
+                    {tab.id === 'parking' && 'Parking'}
+                    {tab.id === 'later' && 'Later'}
+                    {tab.id === 'fines' && 'Fines'}
+                  </span>
                 </motion.button>
                 {index < tabs.length - 1 && (
                   <div className="w-px h-4 bg-gray-300/50 hidden lg:block" />
