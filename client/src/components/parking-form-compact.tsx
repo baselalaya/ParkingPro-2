@@ -49,31 +49,20 @@ function ParkingFormCompact() {
 
   return (
     <motion.div 
-      className="bg-white/95 backdrop-blur-lg rounded-3xl border border-gray-100 w-full max-w-7xl mx-auto"
+      className="bg-white/95 backdrop-blur-lg rounded-3xl border border-gray-100 w-full mx-auto"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
     >
-      {/* Horizontal Layout Container */}
-      <div className="flex flex-col lg:flex-row">
-        {/* Left Side - Header and Tabs */}
-        <div className="lg:w-1/3 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-gray-100">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-[var(--parkin-primary-blue)] rounded-2xl flex items-center justify-center">
-              <Car className="w-6 h-6 text-white" />
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-[var(--parkin-dark-gray)]">
-              Quick Parking
-            </h3>
-          </div>
-
-          {/* Horizontal Tab Navigation - Pill Style */}
-          <div className="bg-[#005060] rounded-full p-1 flex">
+      <div className="p-6 sm:p-8">
+        {/* First Row - Tab Navigation */}
+        <div className="mb-6">
+          <div className="bg-[#005060] rounded-full p-1 flex max-w-2xl mx-auto">
             {tabs.map((tab) => (
               <motion.button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 py-3 px-2 lg:px-4 text-xs lg:text-sm font-bold rounded-full transition-all duration-300 text-center ${
+                className={`flex-1 py-3 px-4 text-sm font-bold rounded-full transition-all duration-300 text-center ${
                   activeTab === tab.id
                     ? 'bg-white text-[#005060]'
                     : 'text-white/90 hover:text-white hover:bg-white/10'
@@ -87,9 +76,8 @@ function ParkingFormCompact() {
           </div>
         </div>
 
-        {/* Right Side - Dynamic Content Area */}
+        {/* Second Row - Dynamic Content Area */}
         <motion.div 
-          className="lg:w-2/3 p-6 sm:p-8"
           layout
           transition={{ duration: 0.3, ease: "easeInOut" }}
         >
@@ -103,7 +91,7 @@ function ParkingFormCompact() {
               transition={{ duration: 0.3 }}
             >
               {/* Horizontal Form Layout */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 max-w-6xl mx-auto">
                 {/* Zone Code Input */}
                 <div>
                   <label className="block text-sm font-bold text-[var(--parkin-dark-gray)] mb-3">
@@ -229,19 +217,19 @@ function ParkingFormCompact() {
                     )}
                   </motion.button>
                 </div>
-              </div>
 
-              {/* Total Cost - Bottom Right */}
-              <div className="flex justify-end mt-4">
-                <div className="text-right">
-                  <div className="text-sm text-gray-500 mb-2">Total Cost:</div>
-                  <motion.div 
-                    className="text-2xl sm:text-3xl font-bold text-[var(--parkin-primary-blue)]"
-                    animate={cost !== '--' ? { scale: [1, 1.1, 1] } : {}}
-                    transition={{ duration: 0.3 }}
-                  >
-                    AED {cost.replace('AED ', '')}
-                  </motion.div>
+                {/* Total Cost Display */}
+                <div className="flex items-end xl:col-span-1">
+                  <div className="w-full text-center lg:text-right">
+                    <div className="text-sm text-gray-500 mb-3">Total Cost:</div>
+                    <motion.div 
+                      className="text-xl lg:text-2xl font-bold text-[var(--parkin-primary-blue)]"
+                      animate={cost !== '--' ? { scale: [1, 1.1, 1] } : {}}
+                      transition={{ duration: 0.3 }}
+                    >
+                      AED {cost.replace('AED ', '')}
+                    </motion.div>
+                  </div>
                 </div>
               </div>
             </motion.form>
