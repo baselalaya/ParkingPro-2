@@ -39,13 +39,14 @@ const ParkingWidget = () => {
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] mb-2">
+                <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] dark:text-gray-300 mb-2">
                   Zone Code
                 </label>
-                <select
+                <motion.select
                   value={selectedZone}
                   onChange={(e) => setSelectedZone(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                  whileFocus={{ scale: 1.02 }}
                 >
                   <option value="">Select Zone</option>
                   {zoneOptions.map((zone) => (
@@ -53,17 +54,18 @@ const ParkingWidget = () => {
                       {zone.label}
                     </option>
                   ))}
-                </select>
+                </motion.select>
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] mb-2">
+                <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] dark:text-gray-300 mb-2">
                   Duration
                 </label>
-                <select
+                <motion.select
                   value={duration}
                   onChange={(e) => setDuration(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                  whileFocus={{ scale: 1.02 }}
                 >
                   <option value="">Select Duration</option>
                   {durationOptions.map((dur) => (
@@ -71,37 +73,38 @@ const ParkingWidget = () => {
                       {dur.label} - {dur.price}
                     </option>
                   ))}
-                </select>
+                </motion.select>
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] mb-2">
+              <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] dark:text-gray-300 mb-2">
                 Vehicle Plate Number
               </label>
-              <input
+              <motion.input
                 type="text"
                 placeholder="Enter plate number"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                whileFocus={{ scale: 1.02 }}
               />
             </div>
 
             <div className="flex gap-3">
               <motion.button
-                className="flex-1 px-6 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-xl font-bold text-sm transition-all duration-200"
+                className="flex-1 px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
                 whileHover={{ 
                   scale: 1.02,
-                  boxShadow: "0 12px 30px rgba(0, 80, 96, 0.3)"
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                 }}
                 whileTap={{ scale: 0.98 }}
               >
                 Pay Now
               </motion.button>
               <motion.button
-                className="px-6 py-3 bg-[var(--parkin-secondary-teal)] text-white rounded-xl font-bold text-sm transition-all duration-200"
+                className="px-8 py-3 bg-[var(--parkin-secondary-teal)] text-white rounded-full font-bold text-sm shadow-sm"
                 whileHover={{ 
                   scale: 1.02,
-                  boxShadow: "0 12px 30px rgba(0, 220, 181, 0.3)"
+                  boxShadow: "0 8px 25px rgba(0, 220, 181, 0.25)"
                 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -115,32 +118,34 @@ const ParkingWidget = () => {
         return (
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] mb-2">
+              <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] dark:text-gray-300 mb-2">
                 Vehicle Plate Number
               </label>
-              <input
+              <motion.input
                 type="text"
                 placeholder="Enter plate number"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                whileFocus={{ scale: 1.02 }}
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] mb-2">
+              <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] dark:text-gray-300 mb-2">
                 Mobile Number
               </label>
-              <input
+              <motion.input
                 type="tel"
                 placeholder="Enter mobile number"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                whileFocus={{ scale: 1.02 }}
               />
             </div>
 
             <motion.button
-              className="w-full px-6 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-xl font-bold text-sm transition-all duration-200"
+              className="w-full px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
               whileHover={{ 
                 scale: 1.02,
-                boxShadow: "0 12px 30px rgba(0, 80, 96, 0.3)"
+                boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
               }}
               whileTap={{ scale: 0.98 }}
             >
@@ -153,38 +158,40 @@ const ParkingWidget = () => {
         return (
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] mb-2">
+              <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] dark:text-gray-300 mb-2">
                 Search By
               </label>
-              <select
+              <motion.select
                 value={selectedSearchBy}
                 onChange={(e) => setSelectedSearchBy(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                whileFocus={{ scale: 1.02 }}
               >
                 {searchByOptions.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
                   </option>
                 ))}
-              </select>
+              </motion.select>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] mb-2">
+              <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] dark:text-gray-300 mb-2">
                 {searchByOptions.find(opt => opt.value === selectedSearchBy)?.label}
               </label>
-              <input
+              <motion.input
                 type="text"
                 placeholder={`Enter ${searchByOptions.find(opt => opt.value === selectedSearchBy)?.label.toLowerCase()}`}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-200"
+                whileFocus={{ scale: 1.02 }}
               />
             </div>
 
             <motion.button
-              className="w-full px-6 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-xl font-bold text-sm transition-all duration-200"
+              className="w-full px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm shadow-sm"
               whileHover={{ 
                 scale: 1.02,
-                boxShadow: "0 12px 30px rgba(0, 80, 96, 0.3)"
+                boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
               }}
               whileTap={{ scale: 0.98 }}
             >
@@ -200,29 +207,32 @@ const ParkingWidget = () => {
 
   return (
     <motion.div
-      className="bg-white/95 backdrop-blur-md rounded-2xl p-8 border border-white/20"
+      className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.3 }}
+      whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
     >
       {/* Tab Navigation */}
-      <div className="flex bg-gray-100 rounded-full p-1 mb-8">
+      <div className="flex bg-gray-100 dark:bg-gray-700 rounded-full p-1 mb-8">
         {[
           { id: "pay-parking", label: "Pay for Parking" },
           { id: "pay-later", label: "Pay Later" },
           { id: "pay-fines", label: "Pay Fines" }
         ].map((tab) => (
-          <button
+          <motion.button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`flex-1 px-4 py-3 rounded-full text-sm font-medium transition-all duration-200 ${
               activeTab === tab.id
-                ? "bg-[var(--parkin-primary-blue)] text-white"
-                : "text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)]"
+                ? "bg-[var(--parkin-primary-blue)] text-white shadow-lg"
+                : "text-[var(--parkin-dark-gray)] dark:text-gray-300 hover:text-[var(--parkin-primary-blue)]"
             }`}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
           >
             {tab.label}
-          </button>
+          </motion.button>
         ))}
       </div>
 
@@ -277,7 +287,7 @@ export default function HeroDemo() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
       {/* Header */}
       <Header />
       
@@ -329,22 +339,23 @@ export default function HeroDemo() {
                 transition={{ duration: 0.8, delay: 0.6 }}
               >
                 <motion.button
-                  className="px-8 py-4 bg-[var(--parkin-secondary-teal)] text-[var(--parkin-primary-blue)] rounded-full font-bold text-lg"
+                  className="px-8 py-3 bg-[var(--parkin-secondary-teal)] text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm shadow-sm"
                   whileHover={{ 
-                    scale: 1.05,
-                    boxShadow: "0 15px 35px rgba(0, 220, 181, 0.3)"
+                    scale: 1.02,
+                    boxShadow: "0 8px 25px rgba(0, 220, 181, 0.25)"
                   }}
-                  whileTap={{ scale: 0.95 }}
+                  whileTap={{ scale: 0.98 }}
                 >
                   Download App
                 </motion.button>
                 <motion.button
-                  className="px-8 py-4 bg-transparent text-white rounded-full font-bold text-lg border-2 border-white"
+                  className="px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-sm"
                   whileHover={{ 
-                    scale: 1.05,
-                    backgroundColor: "rgba(255, 255, 255, 0.1)"
+                    scale: 1.02,
+                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                    boxShadow: "0 8px 25px rgba(255, 255, 255, 0.15)"
                   }}
-                  whileTap={{ scale: 0.95 }}
+                  whileTap={{ scale: 0.98 }}
                 >
                   Learn More
                 </motion.button>
@@ -370,7 +381,7 @@ export default function HeroDemo() {
       </section>
 
       {/* Demo Info Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white dark:bg-gray-900">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -378,39 +389,69 @@ export default function HeroDemo() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl lg:text-4xl font-bold text-[var(--parkin-dark-gray)] mb-6">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 dark:text-white mb-6">
               Hero Section Demo - Horizontal Split Layout
             </h2>
-            <p className="text-lg text-gray-600 mb-8">
+            <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
               This demonstrates an alternative hero section layout with horizontal split design. 
               The left side contains marketing content while the right side features the full parking widget 
               with complete functionality and pill-style tab navigation.
             </p>
             
             <div className="grid md:grid-cols-3 gap-8 mt-12">
-              <div className="text-center">
-                <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-full flex items-center justify-center mx-auto mb-4">
+              <motion.div 
+                className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 text-center"
+                whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
+              >
+                <motion.div 
+                  className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-full flex items-center justify-center mx-auto mb-4"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                >
                   <div className="w-8 h-8 bg-[var(--parkin-primary-blue)] rounded-full"></div>
-                </div>
-                <h3 className="font-semibold text-[var(--parkin-dark-gray)] mb-2">Split Layout</h3>
-                <p className="text-gray-600 text-sm">Content and widget side by side for balanced presentation</p>
-              </div>
+                </motion.div>
+                <h3 className="font-semibold text-gray-800 dark:text-white mb-2">Split Layout</h3>
+                <p className="text-gray-600 dark:text-gray-300 text-sm">Content and widget side by side for balanced presentation</p>
+              </motion.div>
               
-              <div className="text-center">
-                <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-full flex items-center justify-center mx-auto mb-4">
+              <motion.div 
+                className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 text-center"
+                whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                viewport={{ once: true }}
+              >
+                <motion.div 
+                  className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-full flex items-center justify-center mx-auto mb-4"
+                  whileHover={{ scale: 1.1, rotate: -5 }}
+                >
                   <div className="w-8 h-8 bg-[var(--parkin-secondary-teal)] rounded-full"></div>
-                </div>
-                <h3 className="font-semibold text-[var(--parkin-dark-gray)] mb-2">Full Widget</h3>
-                <p className="text-gray-600 text-sm">Complete parking widget with all functionality visible</p>
-              </div>
+                </motion.div>
+                <h3 className="font-semibold text-gray-800 dark:text-white mb-2">Full Widget</h3>
+                <p className="text-gray-600 dark:text-gray-300 text-sm">Complete parking widget with all functionality visible</p>
+              </motion.div>
               
-              <div className="text-center">
-                <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-full flex items-center justify-center mx-auto mb-4">
+              <motion.div 
+                className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 text-center"
+                whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                viewport={{ once: true }}
+              >
+                <motion.div 
+                  className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-full flex items-center justify-center mx-auto mb-4"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                >
                   <div className="w-8 h-8 bg-[var(--parkin-primary-blue)] rounded-full"></div>
-                </div>
-                <h3 className="font-semibold text-[var(--parkin-dark-gray)] mb-2">Same Features</h3>
-                <p className="text-gray-600 text-sm">All original functionality maintained with enhanced UX</p>
-              </div>
+                </motion.div>
+                <h3 className="font-semibold text-gray-800 dark:text-white mb-2">Same Features</h3>
+                <p className="text-gray-600 dark:text-gray-300 text-sm">All original functionality maintained with enhanced UX</p>
+              </motion.div>
             </div>
           </motion.div>
         </div>

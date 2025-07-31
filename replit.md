@@ -140,6 +140,7 @@ Changelog:
 - July 31, 2025. Fixed all mega menu positioning (Individuals, Investors, More) to use proper fixed positioning with left-0 right-0 for true full-width coverage and proper centering without alignment issues
 - July 31, 2025. Created new standalone hero demo page (/hero-demo) with horizontal split layout featuring full parking widget alongside content - preserves original home page design while offering alternative layout variant with complete widget functionality and pill-style tabs
 - July 31, 2025. Added footer link to hero demo page for easy access to the alternative horizontal split layout variant
+- July 31, 2025. Updated hero demo page UI to match micro-animations page styling - applied consistent card designs with shadow-xl borders, rounded-2xl corners, dark mode support, micro-interaction animations (hover scale, focus effects), and professional button styling with proper shadow and animation patterns following brand design system
 ```
 
 ## User Preferences
