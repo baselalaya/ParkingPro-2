@@ -54,7 +54,7 @@ export default function Header() {
               </motion.button>
               
               {/* Full Width Mega Menu */}
-              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50 w-screen">
+              <div className="fixed top-full left-0 right-0 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50">
                 <div className="bg-white/95 backdrop-blur-md border-b border-gray-200/20">
                   <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
                     <div className="grid grid-cols-2 gap-8 max-w-4xl mx-auto">
