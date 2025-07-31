@@ -397,7 +397,7 @@ export default function Home() {
 
         {/* Scroll Down Indicator */}
         <motion.div 
-          className="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer"
+          className="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center justify-center cursor-pointer w-full"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1 }}
@@ -406,11 +406,11 @@ export default function Home() {
             nextSection?.scrollIntoView({ behavior: 'smooth' });
           }}
         >
-          <span className="text-white text-xs sm:text-sm mb-1 sm:mb-2 font-medium">Scroll Down</span>
+          <span className="text-white text-xs sm:text-sm mb-1 sm:mb-2 font-medium text-center">Scroll Down</span>
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            className="w-5 h-8 sm:w-6 sm:h-10 border-2 border-white/60 rounded-full flex justify-center relative"
+            className="w-5 h-8 sm:w-6 sm:h-10 border-2 border-white/60 rounded-full flex justify-center items-start relative mx-auto"
           >
             <motion.div
               animate={{ y: [0, 10, 0] }}
