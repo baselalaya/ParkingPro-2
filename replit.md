@@ -134,6 +134,7 @@ Changelog:
 - July 31, 2025. Implemented pill tabs in login page to switch between login and signup forms - added professional tabbed interface with smooth animations, comprehensive signup form with fields for First Name, Last Name, Nationality, Username, Country+Mobile, Email, Password, Confirm Password, and Terms acceptance matching reference design
 - July 31, 2025. Optimized navigation mega menu layout for full width, boxed, and centered design - converted fixed-width absolute positioning to full-screen width with centered content containers, updated all three mega menus (Individuals, Investors, More) with consistent styling, enhanced spacing and typography in mega menu cards, and applied same optimizations to both home page and login page
 - July 31, 2025. Extracted header into reusable Header component (client/src/components/Header.tsx) with configurable showLoginButton prop - updated both home.tsx and login.tsx to use the centralized Header component, eliminating code duplication and enabling consistent navigation across all pages with easier maintenance
+- July 31, 2025. Created compact parking widget variant (ParkingFormCompact) with dynamic height, always-expanded design, pill-style tabs matching login page, proper brand color compliance, and optimized positioning for laptop screens to prevent content overlap
 ```
 
 ## User Preferences
