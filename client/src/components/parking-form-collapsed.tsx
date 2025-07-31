@@ -93,15 +93,24 @@ const ParkingFormCollapsed: React.FC = () => {
           <div className="flex items-center gap-2 flex-1">
             {tabs.map((tab, index) => (
               <div key={tab.id} className="flex items-center gap-2">
-                <div className={`flex items-center gap-1.5 px-3 py-2 rounded-full transition-all duration-300 ${
-                  activeTab === tab.id 
-                    ? 'bg-[var(--parkin-primary-blue)] text-white' 
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                }`}>
+                <motion.button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveTab(tab.id);
+                  }}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-full transition-all duration-300 ${
+                    activeTab === tab.id 
+                      ? 'bg-[var(--parkin-primary-blue)] text-white' 
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  }`}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
                   {tab.icon}
                   <span className="text-xs font-medium hidden sm:inline">{tab.label.split(' ')[0]}</span>
                   <span className="text-xs font-medium sm:hidden">{tab.label.split(' ')[0]}</span>
-                </div>
+                </motion.button>
                 {index < tabs.length - 1 && (
                   <div className="w-px h-4 bg-gray-300 hidden lg:block" />
                 )}
@@ -137,29 +146,6 @@ const ParkingFormCollapsed: React.FC = () => {
           >
             <div className="px-4 pb-4 border-t border-gray-100">
               <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Tab Navigation */}
-                <div className="pt-4">
-                  <div className="bg-[#005060] rounded-full p-0.5 flex">
-                    {tabs.map((tab) => (
-                      <motion.button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setActiveTab(tab.id)}
-                        className={`flex-1 py-2 px-3 text-xs font-bold rounded-full transition-all duration-300 text-center flex items-center justify-center gap-2 ${
-                          activeTab === tab.id
-                            ? 'bg-white text-[#005060]'
-                            : 'text-white/90 hover:text-white hover:bg-white/10'
-                        }`}
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        {tab.icon}
-                        <span className="hidden sm:inline">{tab.label}</span>
-                        <span className="sm:hidden">{tab.label.split(' ')[0]}</span>
-                      </motion.button>
-                    ))}
-                  </div>
-                </div>
 
                 {/* Parking Tab Content */}
                 {activeTab === 'parking' && (
