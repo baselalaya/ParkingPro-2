@@ -248,21 +248,8 @@ export default function Header() {
             </div>
           </nav>
               
-          {/* Language Switcher and Login Section */}
+          {/* CTA Buttons and Language Switcher Section */}
           <div className="flex items-center space-x-4">
-            {/* Language Switcher with Modern Design */}
-            <div className="flex items-center space-x-2 bg-gray-50 rounded-full px-3 py-2">
-              <Globe className="w-4 h-4 text-[var(--parkin-primary-blue)]" />
-              <select 
-                value={language}
-                onChange={(e) => setLanguage(e.target.value)}
-                className="bg-transparent border-none text-sm font-medium text-[var(--parkin-dark-gray)] focus:outline-none cursor-pointer"
-              >
-                <option value="EN">EN</option>
-                <option value="AR">AR</option>
-              </select>
-            </div>
-            
             {/* Download App Button */}
             <motion.button
               className="px-6 py-3 bg-[var(--parkin-bg-green)] text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm hover:bg-[var(--parkin-primary-green)] hover:text-white transition-all duration-300"
@@ -293,6 +280,19 @@ export default function Header() {
             >
               Login
             </motion.button>
+
+            {/* Language Switcher with Modern Design */}
+            <div className="flex items-center space-x-2 bg-gray-50 rounded-full px-3 py-2">
+              <Globe className="w-4 h-4 text-[var(--parkin-primary-blue)]" />
+              <select 
+                value={language}
+                onChange={(e) => setLanguage(e.target.value)}
+                className="bg-transparent border-none text-sm font-medium text-[var(--parkin-dark-gray)] focus:outline-none cursor-pointer"
+              >
+                <option value="EN">EN</option>
+                <option value="AR">AR</option>
+              </select>
+            </div>
           </div>
         </div>
       </div>
