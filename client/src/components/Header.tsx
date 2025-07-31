@@ -177,6 +177,82 @@ export default function Header() {
                       </div>
                     </div>
                   </div>
+                  
+                  {/* Live Market Prices Marquee */}
+                  <div className="bg-[var(--parkin-primary-blue)] text-white py-2 overflow-hidden">
+                    <div className="whitespace-nowrap flex items-center text-sm animate-marquee">
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2">LAST:</span>
+                        <span className="text-[var(--parkin-secondary-teal)] font-bold mr-1">6.19</span>
+                        <span className="text-gray-300">AED</span>
+                      </span>
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2">CHANGE:</span>
+                        <span className="text-green-400 font-bold mr-1">+0.04</span>
+                        <span className="text-green-400 mr-1">/</span>
+                        <span className="text-green-400">+0.65%</span>
+                      </span>
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2">OPEN:</span>
+                        <span className="text-white font-bold mr-1">6.20</span>
+                        <span className="text-gray-300">AED</span>
+                      </span>
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2">HIGH:</span>
+                        <span className="text-white font-bold mr-1">6.22</span>
+                        <span className="text-gray-300">AED</span>
+                      </span>
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2">LOW:</span>
+                        <span className="text-white font-bold mr-1">6.16</span>
+                        <span className="text-gray-300">AED</span>
+                      </span>
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2">VOLUME:</span>
+                        <span className="text-white font-bold">1,200,622</span>
+                      </span>
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2 text-[var(--parkin-secondary-teal)]">PARKIN</span>
+                        <span className="text-gray-300 text-xs">31/07/2025 10:18</span>
+                      </span>
+                      
+                      {/* Duplicate for seamless loop */}
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2">LAST:</span>
+                        <span className="text-[var(--parkin-secondary-teal)] font-bold mr-1">6.19</span>
+                        <span className="text-gray-300">AED</span>
+                      </span>
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2">CHANGE:</span>
+                        <span className="text-green-400 font-bold mr-1">+0.04</span>
+                        <span className="text-green-400 mr-1">/</span>
+                        <span className="text-green-400">+0.65%</span>
+                      </span>
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2">OPEN:</span>
+                        <span className="text-white font-bold mr-1">6.20</span>
+                        <span className="text-gray-300">AED</span>
+                      </span>
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2">HIGH:</span>
+                        <span className="text-white font-bold mr-1">6.22</span>
+                        <span className="text-gray-300">AED</span>
+                      </span>
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2">LOW:</span>
+                        <span className="text-white font-bold mr-1">6.16</span>
+                        <span className="text-gray-300">AED</span>
+                      </span>
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2">VOLUME:</span>
+                        <span className="text-white font-bold">1,200,622</span>
+                      </span>
+                      <span className="mx-8 flex items-center">
+                        <span className="font-semibold mr-2 text-[var(--parkin-secondary-teal)]">PARKIN</span>
+                        <span className="text-gray-300 text-xs">31/07/2025 10:18</span>
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

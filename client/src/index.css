@@ -323,6 +323,20 @@
   transform: rotateX(90deg);
 }
 
+/* Marquee Animation for Stock Ticker */
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
 .origin-right {
   transform-origin: right;
 }
