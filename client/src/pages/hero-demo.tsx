@@ -346,9 +346,18 @@ export default function HeroDemo() {
                     scale: 1.02,
                     boxShadow: "0 8px 25px rgba(0, 220, 181, 0.25)"
                   }}
-                  whileTap={{ scale: 0.98 }}
+                  whileTap={{ 
+                    scale: 0.98,
+                    boxShadow: "0 4px 15px rgba(0, 220, 181, 0.15)"
+                  }}
                 >
-                  Download App
+                  <motion.div 
+                    className="flex items-center justify-center space-x-2"
+                    whileHover={{ x: 2 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <span>Download App</span>
+                  </motion.div>
                 </motion.button>
                 <motion.button
                   className="px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white shadow-sm"
@@ -357,9 +366,18 @@ export default function HeroDemo() {
                     backgroundColor: "rgba(255, 255, 255, 0.1)",
                     boxShadow: "0 8px 25px rgba(255, 255, 255, 0.15)"
                   }}
-                  whileTap={{ scale: 0.98 }}
+                  whileTap={{ 
+                    scale: 0.98,
+                    boxShadow: "0 4px 15px rgba(255, 255, 255, 0.1)"
+                  }}
                 >
-                  Learn More
+                  <motion.div 
+                    className="flex items-center justify-center space-x-2"
+                    whileHover={{ x: 2 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <span>Learn More</span>
+                  </motion.div>
                 </motion.button>
               </motion.div>
             </motion.div>
