@@ -82,37 +82,13 @@ export default function Investors() {
             </motion.h1>
             
             <motion.p 
-              className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed px-4 sm:px-0"
+              className="text-lg sm:text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed px-4 sm:px-0"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
               Discover leading Smart and intelligent parking solutions that drive growth and create value for stakeholders.
             </motion.p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0">
-              <motion.button
-                className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm"
-                whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
-                }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Download App
-              </motion.button>
-              <motion.button
-                className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white backdrop-blur-sm"
-                whileHover={{ 
-                  scale: 1.02,
-                  boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
-                }}
-                whileTap={{ scale: 0.98 }}
-              >
-                Learn More
-              </motion.button>
-            </div>
           </motion.div>
         </div>
       </section>
