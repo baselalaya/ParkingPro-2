@@ -353,13 +353,13 @@ export default function Home() {
         </div>
 
         {/* Fixed Parking Widget - Independent of Slider */}
-        <div className="absolute bottom-32 sm:bottom-36 lg:bottom-40 xl:bottom-44 left-0 right-0 z-30">
+        <div className="absolute bottom-20 sm:bottom-32 lg:bottom-40 xl:bottom-44 left-0 right-0 z-30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="w-full max-w-2xl lg:max-w-3xl mx-auto px-2 sm:px-4"
+              className="w-full max-w-xl sm:max-w-2xl lg:max-w-3xl mx-auto px-2 sm:px-4"
             >
               <ParkingFormCompact />
             </motion.div>
@@ -367,7 +367,7 @@ export default function Home() {
         </div>
 
         {/* Slider Navigation */}
-        <div className="absolute bottom-20 sm:bottom-22 lg:bottom-24 xl:bottom-28 left-1/2 transform -translate-x-1/2 z-20">
+        <div className="absolute bottom-8 sm:bottom-20 lg:bottom-24 xl:bottom-28 left-1/2 transform -translate-x-1/2 z-20">
           <div className="flex space-x-2 sm:space-x-3">
             {[0, 1, 2].map((index) => (
               <button
@@ -399,7 +399,7 @@ export default function Home() {
 
         {/* Scroll Down Indicator */}
         <motion.div 
-          className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer"
+          className="absolute bottom-2 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1 }}
