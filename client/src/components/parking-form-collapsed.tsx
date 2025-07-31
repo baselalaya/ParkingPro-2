@@ -103,7 +103,7 @@ const ParkingFormCollapsed: React.FC = () => {
                     setActiveTab(tab.id);
                     setIsExpanded(true);
                   }}
-                  className={`flex items-center justify-center gap-1 sm:gap-1.5 px-3 py-2 sm:px-5 sm:py-2.5 rounded-full transition-all duration-300 font-medium whitespace-nowrap w-full sm:w-auto ${
+                  className={`flex items-center justify-center px-3 py-2 sm:px-5 sm:py-2.5 rounded-full transition-all duration-300 font-medium whitespace-nowrap w-full ${
                     activeTab === tab.id 
                       ? 'bg-[var(--parkin-primary-blue)] text-white shadow-md' 
                       : 'bg-white/80 backdrop-blur-sm text-gray-700 hover:bg-white hover:shadow-sm border border-gray-200/50'
@@ -111,9 +111,7 @@ const ParkingFormCollapsed: React.FC = () => {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  <span className="hidden sm:inline">{tab.icon}</span>
-                  <span className="text-xs font-semibold hidden sm:inline">{tab.label}</span>
-                  <span className="text-xs font-semibold sm:hidden">
+                  <span className="text-xs font-semibold sm:text-sm">
                     {tab.id === 'parking' && 'Parking'}
                     {tab.id === 'later' && 'Later'}
                     {tab.id === 'fines' && 'Fines'}
