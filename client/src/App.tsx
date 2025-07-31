@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import Login from "@/pages/login";
 import Investors from "@/pages/investors";
+import HeroDemo from "@/pages/hero-demo";
 import MicroAnimations from "@/pages/micro-animations";
 import Demo from "@/pages/demo";
 import DemoLight from "@/pages/demo-light";
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/home" component={Home} />
       <Route path="/login" component={Login} />
       <Route path="/investors" component={Investors} />
+      <Route path="/hero-demo" component={HeroDemo} />
       <Route path="/micro-animations" component={MicroAnimations} />
       <Route path="/demo" component={Demo} />
       <Route path="/demo-light" component={DemoLight} />

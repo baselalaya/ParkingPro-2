@@ -1205,6 +1205,7 @@ export default function Home() {
                 <li><a href="#" className="hover:text-gray-200 transition-colors">Contact Us</a></li>
                 <li><a href="#" className="hover:text-gray-200 transition-colors">Parkin FAQs</a></li>
                 <li><a href="#" className="hover:text-gray-200 transition-colors">Blog</a></li>
+                <li><a href="/hero-demo" className="hover:text-gray-200 transition-colors">Hero Demo</a></li>
                 <li><a href="#" className="hover:text-gray-200 transition-colors">Partners</a></li>
                 <li><a href="#" className="hover:text-gray-200 transition-colors">News Room</a></li>
                 <li><a href="#" className="hover:text-gray-200 transition-colors">Careers</a></li>
