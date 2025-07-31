@@ -90,10 +90,10 @@ function ParkingFormCompact() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.3 }}
             >
-              {/* Horizontal Form Layout */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 w-full">
+              {/* Second Row - Input Fields */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full mb-6">
                 {/* Zone Code Input */}
-                <div className="xl:col-span-1">
+                <div>
                   <label className="block text-sm font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Zone Code
                   </label>
@@ -110,7 +110,7 @@ function ParkingFormCompact() {
                 </div>
 
                 {/* Duration Dropdown */}
-                <div className="relative xl:col-span-1">
+                <div className="relative">
                   <label className="block text-sm font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Duration
                   </label>
@@ -148,7 +148,7 @@ function ParkingFormCompact() {
                 </div>
 
                 {/* Start Time */}
-                <div className="relative xl:col-span-1">
+                <div className="relative">
                   <label className="block text-sm font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Start Time
                   </label>
@@ -182,18 +182,32 @@ function ParkingFormCompact() {
                     </div>
                   )}
                 </div>
+              </div>
+
+              {/* Third Row - CTA and Cost */}
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-gray-100">
+                {/* Total Cost Display */}
+                <div className="text-center sm:text-left">
+                  <div className="text-sm text-gray-500 mb-2">Total Cost:</div>
+                  <motion.div 
+                    className="text-2xl sm:text-3xl font-bold text-[var(--parkin-primary-blue)]"
+                    animate={cost !== '--' ? { scale: [1, 1.1, 1] } : {}}
+                    transition={{ duration: 0.3 }}
+                  >
+                    AED {cost.replace('AED ', '')}
+                  </motion.div>
+                </div>
 
                 {/* Submit Button */}
-                <div className="flex items-end xl:col-span-1">
+                <div className="w-full sm:w-auto">
                   <motion.button
                     type="submit"
                     disabled={!zoneCode || !duration || isSubmitting}
-                    className={`w-full px-6 py-4 rounded-2xl font-bold text-base transition-all duration-300 min-w-[140px] ${
+                    className={`w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-base transition-all duration-300 min-w-[180px] ${
                       zoneCode && duration && !isSubmitting
                         ? 'bg-[var(--parkin-primary-blue)] text-white hover:bg-[var(--parkin-primary-blue)]/90 cursor-pointer'
                         : 'bg-gray-300 text-gray-500 cursor-not-allowed'
                     }`}
-                    style={{ marginTop: '28px' }}
                     whileHover={!isSubmitting && zoneCode && duration ? { 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -216,20 +230,6 @@ function ParkingFormCompact() {
                       'Continue'
                     )}
                   </motion.button>
-                </div>
-
-                {/* Total Cost Display */}
-                <div className="flex items-end xl:col-span-1">
-                  <div className="w-full text-center lg:text-right min-w-[120px]">
-                    <div className="text-sm text-gray-500 mb-3">Total Cost:</div>
-                    <motion.div 
-                      className="text-xl lg:text-2xl font-bold text-[var(--parkin-primary-blue)]"
-                      animate={cost !== '--' ? { scale: [1, 1.1, 1] } : {}}
-                      transition={{ duration: 0.3 }}
-                    >
-                      AED {cost.replace('AED ', '')}
-                    </motion.div>
-                  </div>
                 </div>
               </div>
             </motion.form>
