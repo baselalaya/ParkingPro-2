@@ -213,27 +213,29 @@ const ParkingWidget = () => {
       transition={{ duration: 0.6, delay: 0.3 }}
       whileHover={{ y: -3, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.2)" }}
     >
-      {/* Tab Navigation */}
-      <div className="flex bg-gray-100 dark:bg-gray-700 rounded-full p-1 mb-8">
-        {[
-          { id: "pay-parking", label: "Pay for Parking" },
-          { id: "pay-later", label: "Pay Later" },
-          { id: "pay-fines", label: "Pay Fines" }
-        ].map((tab) => (
-          <motion.button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`flex-1 px-4 py-3 rounded-full text-sm font-medium transition-all duration-200 ${
-              activeTab === tab.id
-                ? "bg-[var(--parkin-primary-blue)] text-white shadow-lg"
-                : "text-[var(--parkin-dark-gray)] dark:text-gray-300 hover:text-[var(--parkin-primary-blue)]"
-            }`}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            {tab.label}
-          </motion.button>
-        ))}
+      {/* Tab Navigation - Matching Login Page Style */}
+      <div className="mb-8">
+        <div className="bg-[#005060] rounded-full p-1 flex">
+          {[
+            { id: "pay-parking", label: "Pay for Parking" },
+            { id: "pay-later", label: "Pay Later" },
+            { id: "pay-fines", label: "Pay Fines" }
+          ].map((tab) => (
+            <motion.button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex-1 py-3 px-4 text-sm font-bold rounded-full transition-all duration-300 text-center ${
+                activeTab === tab.id
+                  ? 'bg-white text-[#005060] shadow-sm'
+                  : 'text-white/90 hover:text-white hover:bg-white/10'
+              }`}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              {tab.label}
+            </motion.button>
+          ))}
+        </div>
       </div>
 
       {/* Tab Content */}
