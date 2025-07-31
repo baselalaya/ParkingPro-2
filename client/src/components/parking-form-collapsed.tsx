@@ -112,9 +112,9 @@ const ParkingFormCollapsed: React.FC = () => {
                   whileTap={{ scale: 0.98 }}
                 >
                   <span className="text-xs font-semibold sm:text-sm">
-                    {tab.id === 'parking' && 'Parking'}
-                    {tab.id === 'later' && 'Later'}
-                    {tab.id === 'fines' && 'Fines'}
+                    {tab.id === 'parking' && 'Pay for Parking'}
+                    {tab.id === 'later' && 'Pay Later'}
+                    {tab.id === 'fines' && 'Pay Fines'}
                   </span>
                 </motion.button>
                 {index < tabs.length - 1 && (
