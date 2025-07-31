@@ -77,16 +77,19 @@ const ParkingFormCollapsed: React.FC = () => {
 
   return (
     <motion.div
-      className="bg-white/95 backdrop-blur-md rounded-2xl border border-white/20 overflow-hidden"
+      className="bg-white/95 backdrop-blur-md rounded-2xl border border-white/30 overflow-hidden shadow-lg"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
     >
       {/* Collapsed Header - 3 Tabs */}
       <motion.div
-        className="p-3 cursor-pointer"
+        className="p-4 cursor-pointer bg-gradient-to-r from-white/50 to-white/30"
         onClick={() => setIsExpanded(!isExpanded)}
-        whileHover={{ backgroundColor: 'rgba(0, 80, 96, 0.02)' }}
+        whileHover={{ 
+          backgroundColor: 'rgba(0, 80, 96, 0.03)',
+          scale: 1.01
+        }}
         transition={{ duration: 0.2 }}
       >
         <div className="flex items-center justify-between">
@@ -100,36 +103,43 @@ const ParkingFormCollapsed: React.FC = () => {
                     setActiveTab(tab.id);
                     setIsExpanded(true);
                   }}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-full transition-all duration-300 ${
+                  className={`flex items-center gap-1.5 px-4 py-2.5 rounded-full transition-all duration-300 font-medium ${
                     activeTab === tab.id 
-                      ? 'bg-[var(--parkin-primary-blue)] text-white' 
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      ? 'bg-[var(--parkin-primary-blue)] text-white shadow-md' 
+                      : 'bg-white/80 backdrop-blur-sm text-gray-700 hover:bg-white hover:shadow-sm border border-gray-200/50'
                   }`}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
                   {tab.icon}
-                  <span className="text-xs font-medium hidden sm:inline">{tab.label.split(' ')[0]}</span>
-                  <span className="text-xs font-medium sm:hidden">{tab.label.split(' ')[0]}</span>
+                  <span className="text-xs font-semibold hidden sm:inline">{tab.label.split(' ')[0]}</span>
+                  <span className="text-xs font-semibold sm:hidden">{tab.label.split(' ')[0]}</span>
                 </motion.button>
                 {index < tabs.length - 1 && (
-                  <div className="w-px h-4 bg-gray-300 hidden lg:block" />
+                  <div className="w-px h-4 bg-gray-300/50 hidden lg:block" />
                 )}
               </div>
             ))}
           </div>
-          <div className="flex items-center gap-2 ml-3">
+          <div className="flex items-center gap-3 ml-4">
             {zoneCode && duration && !isExpanded && (
-              <div className="text-right">
-                <div className="text-xs text-gray-500">Zone {zoneCode}</div>
+              <motion.div 
+                className="text-right bg-white/60 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-gray-200/50"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="text-xs text-gray-600 font-medium">Zone {zoneCode}</div>
                 <div className="font-bold text-sm text-[var(--parkin-primary-blue)]">AED {totalPrice}</div>
-              </div>
+              </motion.div>
             )}
             <motion.div
               animate={{ rotate: isExpanded ? 180 : 0 }}
               transition={{ duration: 0.3 }}
+              className="bg-white/60 backdrop-blur-sm p-2 rounded-full border border-gray-200/50"
+              whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.8)' }}
             >
-              <ChevronDown className="text-gray-400" size={18} />
+              <ChevronDown className="text-gray-500" size={16} />
             </motion.div>
           </div>
         </div>
@@ -145,7 +155,7 @@ const ParkingFormCollapsed: React.FC = () => {
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="px-4 pb-4 border-t border-gray-100">
+            <div className="px-4 pb-4 border-t border-gray-200/50 bg-white/20 backdrop-blur-sm">
               <form onSubmit={handleSubmit} className="space-y-4">
 
                 {/* Parking Tab Content */}
