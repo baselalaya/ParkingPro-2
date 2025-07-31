@@ -98,6 +98,7 @@ const ParkingFormCollapsed: React.FC = () => {
                   onClick={(e) => {
                     e.stopPropagation();
                     setActiveTab(tab.id);
+                    setIsExpanded(true);
                   }}
                   className={`flex items-center gap-1.5 px-3 py-2 rounded-full transition-all duration-300 ${
                     activeTab === tab.id 
