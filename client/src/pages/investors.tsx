@@ -95,17 +95,17 @@ export default function Investors() {
               transition={{ duration: 0.8, delay: 0.6 }}
             >
               <motion.button
-                className="px-8 py-3 bg-[var(--parkin-secondary-teal)] text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
+                className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm"
                 whileHover={{ 
                   scale: 1.02,
-                  boxShadow: "0 12px 30px rgba(0, 218, 178, 0.3)"
+                  boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
                 }}
                 whileTap={{ scale: 0.98 }}
               >
                 Download App
               </motion.button>
               <motion.button
-                className="px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white backdrop-blur-sm transition-all duration-300"
+                className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white backdrop-blur-sm"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
