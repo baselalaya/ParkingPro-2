@@ -184,53 +184,118 @@ function ParkingFormCompact() {
                 </div>
               </div>
 
-              {/* Third Row - CTA and Cost */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-gray-100">
-                {/* Total Cost Display */}
-                <div className="text-center sm:text-left">
-                  <div className="text-sm text-gray-500 mb-2">Total Cost:</div>
-                  <motion.div 
-                    className="text-2xl sm:text-3xl font-bold text-[var(--parkin-primary-blue)]"
-                    animate={cost !== '--' ? { scale: [1, 1.1, 1] } : {}}
-                    transition={{ duration: 0.3 }}
-                  >
-                    AED {cost.replace('AED ', '')}
-                  </motion.div>
-                </div>
-
-                {/* Submit Button */}
-                <div className="w-full sm:w-auto">
-                  <motion.button
-                    type="submit"
-                    disabled={!zoneCode || !duration || isSubmitting}
-                    className={`w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-base transition-all duration-300 min-w-[180px] ${
-                      zoneCode && duration && !isSubmitting
-                        ? 'bg-[var(--parkin-primary-blue)] text-white hover:bg-[var(--parkin-primary-blue)]/90 cursor-pointer'
-                        : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                    }`}
-                    whileHover={!isSubmitting && zoneCode && duration ? { 
-                      scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                    } : {}}
-                    whileTap={!isSubmitting && zoneCode && duration ? { 
-                      scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                    } : {}}
-                  >
-                    {isSubmitting ? (
-                      <div className="flex items-center justify-center space-x-2">
-                        <motion.div
-                          animate={{ rotate: 360 }}
-                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                          className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
-                        />
-                        <span>Processing...</span>
+              {/* Live Estimate Card */}
+              <motion.div 
+                className="bg-gradient-to-r from-[var(--parkin-bg-green)] to-white/50 rounded-2xl p-6 border border-[var(--parkin-primary-green)]/20 mt-6"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-2 h-2 bg-[var(--parkin-primary-green)] rounded-full animate-pulse"></div>
+                      <span className="text-sm font-medium text-[var(--parkin-dark-gray)]">Live Estimate</span>
+                    </div>
+                    
+                    {/* Cost Breakdown */}
+                    <div className="space-y-2">
+                      {zoneCode && duration && (
+                        <motion.div 
+                          className="flex justify-between items-center text-sm"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          <span className="text-gray-600">Zone {zoneCode} • {durations.find(d => d.value === duration)?.label}</span>
+                          <span className="font-bold text-[var(--parkin-primary-blue)]">{cost}</span>
+                        </motion.div>
+                      )}
+                      
+                      <div className="flex justify-between items-center text-sm">
+                        <span className="text-gray-600">Service Fee</span>
+                        <span className="font-medium text-gray-700">Free</span>
                       </div>
-                    ) : (
-                      'Continue'
+                      
+                      <div className="h-px bg-gray-200 my-3"></div>
+                      
+                      <div className="flex justify-between items-center">
+                        <span className="text-base font-bold text-[var(--parkin-dark-gray)]">Total Cost</span>
+                        <motion.div 
+                          className="text-2xl font-bold text-[var(--parkin-primary-blue)]"
+                          animate={cost !== '--' ? { scale: [1, 1.05, 1] } : {}}
+                          transition={{ duration: 0.4 }}
+                        >
+                          AED {cost !== '--' ? cost.replace('AED ', '') : '--'}
+                        </motion.div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Visual Indicator */}
+                  <div className="ml-6 flex flex-col items-center">
+                    <motion.div 
+                      className="w-12 h-12 bg-[var(--parkin-primary-green)] rounded-full flex items-center justify-center mb-2"
+                      animate={cost !== '--' ? { 
+                        boxShadow: ["0 0 0 0 rgba(0, 220, 181, 0.7)", "0 0 0 10px rgba(0, 220, 181, 0)"]
+                      } : {}}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      <span className="text-white font-bold text-lg">AED</span>
+                    </motion.div>
+                    {cost !== '--' && (
+                      <motion.div
+                        className="text-xs text-[var(--parkin-primary-green)] font-medium"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.3, delay: 0.2 }}
+                      >
+                        Calculated
+                      </motion.div>
                     )}
-                  </motion.button>
+                  </div>
                 </div>
+              </motion.div>
+
+              {/* Submit Button */}
+              <div className="mt-6">
+                <motion.button
+                  type="submit"
+                  disabled={!zoneCode || !duration || isSubmitting}
+                  className={`w-full px-8 py-4 rounded-2xl font-bold text-base transition-all duration-300 ${
+                    zoneCode && duration && !isSubmitting
+                      ? 'bg-[var(--parkin-primary-blue)] text-white hover:bg-[var(--parkin-primary-blue)]/90 cursor-pointer'
+                      : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                  }`}
+                  whileHover={!isSubmitting && zoneCode && duration ? { 
+                    scale: 1.02,
+                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  } : {}}
+                  whileTap={!isSubmitting && zoneCode && duration ? { 
+                    scale: 0.98,
+                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                  } : {}}
+                >
+                  {isSubmitting ? (
+                    <div className="flex items-center justify-center space-x-2">
+                      <motion.div
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                        className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
+                      />
+                      <span>Processing Payment...</span>
+                    </div>
+                  ) : (
+                    <span className="flex items-center justify-center gap-2">
+                      <span>Continue to Payment</span>
+                      {cost !== '--' && (
+                        <span className="bg-white/20 px-2 py-1 rounded-lg text-sm">
+                          {cost}
+                        </span>
+                      )}
+                    </span>
+                  )}
+                </motion.button>
               </div>
             </motion.form>
           )}
