@@ -23,6 +23,7 @@ import Header from "@/components/Header";
 import FloatingPanel from "@/components/FloatingPanel";
 import ParkingForm from "@/components/parking-form";
 import ParkingFormCompact from "@/components/parking-form-compact";
+import ParkingWidgetModern from "@/components/parking-widget-modern";
 import parkingFinesApp from "@assets/en_1753430988008.jpg";
 import parkingSpacesAerial from "@assets/Pay for Parking-min_0_1753430988009.png";
 import parkingAppMap from "@assets/get-app.12e87161_1753430988008.png";
@@ -360,7 +361,7 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="w-full max-w-2xl lg:max-w-3xl mx-auto px-2 sm:px-4"
             >
-              <ParkingFormCompact />
+              <ParkingWidgetModern />
             </motion.div>
           </div>
         </div>
