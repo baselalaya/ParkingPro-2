@@ -136,7 +136,7 @@ const ParkingFormCollapsed: React.FC = () => {
               </motion.div>
             )}
             <motion.div
-              animate={{ rotate: isExpanded ? 180 : 0 }}
+              animate={{ rotate: isExpanded ? 0 : 180 }}
               transition={{ duration: 0.3 }}
               className="bg-white/60 backdrop-blur-sm p-1.5 sm:p-2 rounded-full border border-gray-200/50"
               whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.8)' }}
