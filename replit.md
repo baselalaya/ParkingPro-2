@@ -135,6 +135,7 @@ Changelog:
 - July 31, 2025. Optimized navigation mega menu layout for full width, boxed, and centered design - converted fixed-width absolute positioning to full-screen width with centered content containers, updated all three mega menus (Individuals, Investors, More) with consistent styling, enhanced spacing and typography in mega menu cards, and applied same optimizations to both home page and login page
 - July 31, 2025. Extracted header into reusable Header component (client/src/components/Header.tsx) with configurable showLoginButton prop - updated both home.tsx and login.tsx to use the centralized Header component, eliminating code duplication and enabling consistent navigation across all pages with easier maintenance
 - July 31, 2025. Created compact parking widget variant (ParkingFormCompact) with dynamic height, always-expanded design, pill-style tabs matching login page, proper brand color compliance, and optimized positioning for laptop screens to prevent content overlap
+- July 31, 2025. Created comprehensive Investors page (/investors) following home page design system - includes hero section with "Unlock Growth Potential: Invest in Parkin's Future" title, financial statistics grid (9 key metrics like 206.4k transactions, AED 925.2m revenue), investment highlights section, and complete footer matching brand standards
 ```
 
 ## User Preferences

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Header } from "@/components/Header";
+import Header from "@/components/Header";
 import { Building, TrendingUp, Users, DollarSign, Target, BarChart3, PieChart, Calculator, Banknote, FileText, Award } from "lucide-react";
 
 export default function Investors() {
@@ -47,10 +47,12 @@ export default function Investors() {
       {/* Header */}
       <Header showLoginButton={true} />
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--parkin-primary-blue)] via-[var(--parkin-primary-blue)]/90 to-[var(--parkin-secondary-teal)]">
+      {/* Hero Section - Following home page design system */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--parkin-primary-blue)] via-[var(--parkin-secondary-teal)] to-[var(--parkin-primary-blue)]">
         {/* Background Pattern */}
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent"></div>
+        </div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
@@ -61,7 +63,7 @@ export default function Investors() {
             className="text-white"
           >
             <motion.h1 
-              className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
+              className="text-3xl md:text-5xl lg:text-7xl font-bold mb-6 leading-tight"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -86,7 +88,7 @@ export default function Investors() {
               transition={{ duration: 0.8, delay: 0.6 }}
             >
               <motion.button
-                className="px-8 py-3 bg-[var(--parkin-secondary-teal)] text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm hover:shadow-lg transition-all duration-300"
+                className="px-8 py-3 bg-[var(--parkin-secondary-teal)] text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 12px 30px rgba(0, 218, 178, 0.3)"
@@ -96,7 +98,7 @@ export default function Investors() {
                 Download App
               </motion.button>
               <motion.button
-                className="px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white backdrop-blur-sm hover:bg-white/10 transition-all duration-300"
+                className="px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white backdrop-blur-sm transition-all duration-300"
                 whileHover={{ 
                   scale: 1.02,
                   boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
@@ -146,7 +148,7 @@ export default function Investors() {
             className="max-w-4xl mx-auto text-gray-700 space-y-6 text-lg leading-relaxed"
           >
             <p>
-              With a unique blend of operational excellence, technological know-how and operational capability spanning almost three decades, Parkin' Company PJSC is the 
+              With a unique blend of operational excellence, technological know-how and operational capability spanning almost three decades, Parkin Company PJSC is the 
               subsidiary arms of established parking facilities and operates the Dubai Municipality's Department of approximately 46% park parking spaces in the emirate.
             </p>
             
@@ -195,7 +197,7 @@ export default function Investors() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-lg transition-all duration-300"
+                className="bg-gray-50 rounded-2xl p-8 text-center hover:bg-white transition-all duration-300 border border-gray-100"
               >
                 <div className="flex justify-center mb-4 text-[var(--parkin-primary-blue)]">
                   {stat.icon}
@@ -256,7 +258,7 @@ export default function Investors() {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* Footer - Following home page design system */}
       <footer className="bg-[var(--parkin-primary-blue)] text-white py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-12">
