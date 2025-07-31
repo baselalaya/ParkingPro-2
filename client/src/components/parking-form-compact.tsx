@@ -11,6 +11,11 @@ function ParkingFormCompact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showStartTimeDropdown, setShowStartTimeDropdown] = useState(false);
   const [startTime, setStartTime] = useState('now');
+  const [showTimeInput, setShowTimeInput] = useState(false);
+  
+  // Zones that support scheduling (example zones - in real app this would come from API)
+  const schedulingZones = ['A001', 'A002', 'A005', 'B001', 'B003', 'C002'];
+  const supportsScheduling = zoneCode && schedulingZones.includes(zoneCode);
 
   const tabs = [
     { id: 'pay-parking', label: 'Pay for Parking' },
@@ -147,38 +152,62 @@ function ParkingFormCompact() {
                   )}
                 </div>
 
-                {/* Start Time */}
+                {/* Start Time - Conditional */}
                 <div className="relative">
                   <label className="block text-sm font-bold text-[var(--parkin-dark-gray)] mb-3">
                     Start Time
                   </label>
-                  <button
-                    type="button"
-                    className="w-full pl-12 pr-4 py-4 text-base border border-gray-200 rounded-2xl focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-300 flex items-center justify-between text-left bg-gray-50/50 relative min-w-[180px]"
-                    onClick={() => setShowStartTimeDropdown(!showStartTimeDropdown)}
-                  >
-                    <Clock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
-                    <span className="text-gray-800">
-                      {startTimeOptions.find(option => option.value === startTime)?.label}
-                    </span>
-                    <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showStartTimeDropdown ? 'rotate-180' : 'rotate-0'}`} />
-                  </button>
                   
-                  {showStartTimeDropdown && (
-                    <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-2xl shadow-xl z-[9999] max-h-60 overflow-y-auto">
-                      {startTimeOptions.map((option) => (
-                        <button
-                          key={option.value}
-                          type="button"
-                          className="w-full px-4 py-4 text-left hover:bg-[var(--parkin-bg-green)] transition-colors duration-200 text-base first:rounded-t-2xl last:rounded-b-2xl"
-                          onClick={() => {
-                            setStartTime(option.value);
-                            setShowStartTimeDropdown(false);
-                          }}
+                  {!supportsScheduling ? (
+                    // Minimized version for zones that don't support scheduling
+                    <div className="w-full pl-12 pr-4 py-4 text-base border border-gray-200 rounded-2xl bg-gray-50/50 relative min-w-[180px] flex items-center">
+                      <Clock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+                      <span className="text-gray-800">Start Now</span>
+                      <span className="ml-auto text-xs text-gray-500 bg-gray-200 px-2 py-1 rounded-full">Default</span>
+                    </div>
+                  ) : (
+                    // Expandable version for zones that support scheduling
+                    <div>
+                      <button
+                        type="button"
+                        className="w-full pl-12 pr-4 py-4 text-base border border-gray-200 rounded-2xl focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-300 flex items-center justify-between text-left bg-gray-50/50 relative min-w-[180px]"
+                        onClick={() => setShowStartTimeDropdown(!showStartTimeDropdown)}
+                      >
+                        <Clock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+                        <span className="text-gray-800">
+                          {startTimeOptions.find(option => option.value === startTime)?.label}
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-[var(--parkin-primary-green)] bg-[var(--parkin-bg-green)] px-2 py-1 rounded-full">Scheduling Available</span>
+                          <ChevronDown size={20} className={`text-gray-500 transition-transform duration-200 ${showStartTimeDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                        </div>
+                      </button>
+                      
+                      {showStartTimeDropdown && (
+                        <motion.div 
+                          className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-2xl shadow-xl z-[9999] max-h-60 overflow-y-auto"
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.2 }}
                         >
-                          {option.label}
-                        </button>
-                      ))}
+                          {startTimeOptions.map((option) => (
+                            <button
+                              key={option.value}
+                              type="button"
+                              className="w-full px-4 py-4 text-left hover:bg-[var(--parkin-bg-green)] transition-colors duration-200 text-base first:rounded-t-2xl last:rounded-b-2xl flex items-center justify-between"
+                              onClick={() => {
+                                setStartTime(option.value);
+                                setShowStartTimeDropdown(false);
+                              }}
+                            >
+                              <span>{option.label}</span>
+                              {option.value === 'now' && (
+                                <span className="text-xs text-[var(--parkin-primary-blue)] bg-blue-50 px-2 py-1 rounded-full">Recommended</span>
+                              )}
+                            </button>
+                          ))}
+                        </motion.div>
+                      )}
                     </div>
                   )}
                 </div>
