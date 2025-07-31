@@ -20,8 +20,8 @@ const ParkingFormCollapsed: React.FC = () => {
 
   const tabs: Tab[] = [
     { id: 'parking', label: 'Pay for Parking', icon: <Car size={16} /> },
-    { id: 'fines', label: 'Pay Fines', icon: <MapPin size={16} /> },
-    { id: 'permits', label: 'Get Permits', icon: <Clock size={16} /> }
+    { id: 'later', label: 'Pay Later', icon: <Clock size={16} /> },
+    { id: 'fines', label: 'Pay Fines', icon: <MapPin size={16} /> }
   ];
 
   const durations = [
@@ -112,8 +112,8 @@ const ParkingFormCollapsed: React.FC = () => {
                   whileTap={{ scale: 0.98 }}
                 >
                   {tab.icon}
-                  <span className="text-xs font-semibold hidden sm:inline">{tab.label.split(' ')[0]}</span>
-                  <span className="text-xs font-semibold sm:hidden">{tab.label.split(' ')[0]}</span>
+                  <span className="text-xs font-semibold hidden sm:inline">{tab.label}</span>
+                  <span className="text-xs font-semibold sm:hidden">{tab.label.split(' ').slice(0, 2).join(' ')}</span>
                 </motion.button>
                 {index < tabs.length - 1 && (
                   <div className="w-px h-4 bg-gray-300/50 hidden lg:block" />
@@ -377,8 +377,8 @@ const ParkingFormCollapsed: React.FC = () => {
                   </motion.div>
                 )}
 
-                {/* Permits Tab Content */}
-                {activeTab === 'permits' && (
+                {/* Pay Later Tab Content */}
+                {activeTab === 'later' && (
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -387,8 +387,8 @@ const ParkingFormCollapsed: React.FC = () => {
                   >
                     <div className="text-center py-8">
                       <Clock className="mx-auto mb-3 text-gray-400" size={32} />
-                      <p className="text-sm text-gray-500">Get Permits functionality</p>
-                      <p className="text-xs text-gray-400 mt-1">Coming soon...</p>
+                      <p className="text-sm text-gray-500">Pay Later functionality</p>
+                      <p className="text-xs text-gray-400 mt-1">Schedule payments for future parking...</p>
                     </div>
                   </motion.div>
                 )}
