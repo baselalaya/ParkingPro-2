@@ -20,7 +20,8 @@ const ParkingFormCollapsed: React.FC = () => {
 
   const tabs: Tab[] = [
     { id: 'parking', label: 'Pay for Parking', icon: <Car size={16} /> },
-    { id: 'fines', label: 'Pay Fines', icon: <MapPin size={16} /> }
+    { id: 'fines', label: 'Pay Fines', icon: <MapPin size={16} /> },
+    { id: 'permits', label: 'Get Permits', icon: <Clock size={16} /> }
   ];
 
   const durations = [
@@ -81,24 +82,33 @@ const ParkingFormCollapsed: React.FC = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
     >
-      {/* Collapsed Header */}
+      {/* Collapsed Header - 3 Tabs */}
       <motion.div
-        className="p-4 cursor-pointer"
+        className="p-3 cursor-pointer"
         onClick={() => setIsExpanded(!isExpanded)}
         whileHover={{ backgroundColor: 'rgba(0, 80, 96, 0.02)' }}
         transition={{ duration: 0.2 }}
       >
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center">
-              <Car className="text-white" size={20} />
-            </div>
-            <div>
-              <h3 className="font-bold text-[var(--parkin-dark-gray)] text-sm">Quick Parking</h3>
-              <p className="text-xs text-gray-500">Pay for parking instantly</p>
-            </div>
+          <div className="flex items-center gap-2 flex-1">
+            {tabs.map((tab, index) => (
+              <div key={tab.id} className="flex items-center gap-2">
+                <div className={`flex items-center gap-1.5 px-3 py-2 rounded-full transition-all duration-300 ${
+                  activeTab === tab.id 
+                    ? 'bg-[var(--parkin-primary-blue)] text-white' 
+                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}>
+                  {tab.icon}
+                  <span className="text-xs font-medium hidden sm:inline">{tab.label.split(' ')[0]}</span>
+                  <span className="text-xs font-medium sm:hidden">{tab.label.split(' ')[0]}</span>
+                </div>
+                {index < tabs.length - 1 && (
+                  <div className="w-px h-4 bg-gray-300 hidden lg:block" />
+                )}
+              </div>
+            ))}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 ml-3">
             {zoneCode && duration && !isExpanded && (
               <div className="text-right">
                 <div className="text-xs text-gray-500">Zone {zoneCode}</div>
@@ -109,7 +119,7 @@ const ParkingFormCollapsed: React.FC = () => {
               animate={{ rotate: isExpanded ? 180 : 0 }}
               transition={{ duration: 0.3 }}
             >
-              <ChevronDown className="text-gray-400" size={20} />
+              <ChevronDown className="text-gray-400" size={18} />
             </motion.div>
           </div>
         </div>
@@ -365,6 +375,22 @@ const ParkingFormCollapsed: React.FC = () => {
                     <div className="text-center py-8">
                       <MapPin className="mx-auto mb-3 text-gray-400" size={32} />
                       <p className="text-sm text-gray-500">Pay Fines functionality</p>
+                      <p className="text-xs text-gray-400 mt-1">Coming soon...</p>
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* Permits Tab Content */}
+                {activeTab === 'permits' && (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.3 }}
+                    className="space-y-4 pt-4"
+                  >
+                    <div className="text-center py-8">
+                      <Clock className="mx-auto mb-3 text-gray-400" size={32} />
+                      <p className="text-sm text-gray-500">Get Permits functionality</p>
                       <p className="text-xs text-gray-400 mt-1">Coming soon...</p>
                     </div>
                   </motion.div>
