@@ -539,6 +539,240 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Modern 2025 Variant: Payment Methods Section */}
+      <section className="py-24 bg-gradient-to-br from-slate-50 via-white to-blue-50/30 relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-[0.02]">
+          <svg className="w-full h-full" viewBox="0 0 100 100">
+            <defs>
+              <pattern id="payment-grid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="10" r="1" fill="currentColor"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#payment-grid)"/>
+          </svg>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
+          {/* Modern Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            viewport={{ once: true }}
+            className="text-center mb-20"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--parkin-primary-blue)]/10 rounded-full text-[var(--parkin-primary-blue)] font-semibold text-sm mb-6">
+              <div className="w-2 h-2 bg-[var(--parkin-primary-blue)] rounded-full animate-pulse"></div>
+              Payment Solutions 2025
+            </div>
+            <h2 className="text-5xl md:text-6xl font-bold text-[var(--parkin-dark-gray)] mb-6 tracking-tight">
+              Smart Payment
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-primary-green)]">
+                Experience
+              </span>
+            </h2>
+            <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              Revolutionary payment methods designed for the future of urban mobility and seamless transactions.
+            </p>
+          </motion.div>
+
+          {/* Modern Cards Grid */}
+          <div className="grid lg:grid-cols-3 gap-8">
+            {/* Card 1: AI-Powered Rates */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+              viewport={{ once: true }}
+              className="group relative"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-blue)]/5 to-transparent rounded-3xl transform rotate-1 group-hover:rotate-0 transition-transform duration-500"></div>
+              <div className="relative bg-white/80 backdrop-blur-sm border border-white/50 rounded-3xl p-8 h-full transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-[var(--parkin-primary-blue)]/10">
+                {/* Modern Icon */}
+                <div className="relative mb-8">
+                  <div className="w-16 h-16 bg-gradient-to-br from-[var(--parkin-primary-blue)] to-[var(--parkin-primary-blue)]/80 rounded-2xl flex items-center justify-center rotate-3 group-hover:rotate-0 transition-transform duration-500">
+                    <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-[var(--parkin-primary-green)] rounded-full flex items-center justify-center">
+                    <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                </div>
+
+                <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
+                  AI-Dynamic Pricing
+                </h3>
+                <p className="text-slate-600 mb-8 leading-relaxed">
+                  Machine learning algorithms analyze real-time demand patterns, traffic flow, and peak hours to provide optimal pricing strategies that save you money.
+                </p>
+                
+                {/* Progress Indicator */}
+                <div className="mb-6">
+                  <div className="flex justify-between text-sm text-slate-500 mb-2">
+                    <span>Smart Savings</span>
+                    <span>85%</span>
+                  </div>
+                  <div className="w-full bg-slate-100 rounded-full h-2">
+                    <motion.div 
+                      className="h-2 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-primary-green)] rounded-full"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: "85%" }}
+                      transition={{ duration: 1.5, delay: 0.5 }}
+                      viewport={{ once: true }}
+                    ></motion.div>
+                  </div>
+                </div>
+
+                <motion.button
+                  className="w-full px-6 py-4 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-primary-blue)]/90 text-white rounded-2xl font-semibold text-sm transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[var(--parkin-primary-blue)]/25"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  Explore AI Rates
+                </motion.button>
+              </div>
+            </motion.div>
+
+            {/* Card 2: Zone Intelligence */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+              viewport={{ once: true }}
+              className="group relative"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-green)]/5 to-transparent rounded-3xl transform -rotate-1 group-hover:rotate-0 transition-transform duration-500"></div>
+              <div className="relative bg-white/80 backdrop-blur-sm border border-white/50 rounded-3xl p-8 h-full transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-[var(--parkin-primary-green)]/10">
+                {/* Modern Icon */}
+                <div className="relative mb-8">
+                  <div className="w-16 h-16 bg-gradient-to-br from-[var(--parkin-primary-green)] to-[var(--parkin-primary-green)]/80 rounded-2xl flex items-center justify-center -rotate-3 group-hover:rotate-0 transition-transform duration-500">
+                    <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                    </svg>
+                  </div>
+                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center">
+                    <span className="text-white text-xs font-bold">3D</span>
+                  </div>
+                </div>
+
+                <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4 group-hover:text-[var(--parkin-primary-green)] transition-colors duration-300">
+                  3D Zone Mapping
+                </h3>
+                <p className="text-slate-600 mb-8 leading-relaxed">
+                  Interactive 3D maps with augmented reality overlays show real-time parking availability, pricing tiers, and optimal routes to your destination.
+                </p>
+
+                {/* Feature Pills */}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  <span className="px-3 py-1 bg-[var(--parkin-primary-green)]/10 text-[var(--parkin-primary-green)] rounded-full text-xs font-medium">
+                    AR Enabled
+                  </span>
+                  <span className="px-3 py-1 bg-[var(--parkin-primary-green)]/10 text-[var(--parkin-primary-green)] rounded-full text-xs font-medium">
+                    Real-time
+                  </span>
+                  <span className="px-3 py-1 bg-[var(--parkin-primary-green)]/10 text-[var(--parkin-primary-green)] rounded-full text-xs font-medium">
+                    GPS Guided
+                  </span>
+                </div>
+
+                <motion.button
+                  className="w-full px-6 py-4 bg-gradient-to-r from-[var(--parkin-primary-green)] to-[var(--parkin-primary-green)]/90 text-white rounded-2xl font-semibold text-sm transition-all duration-300 group-hover:shadow-lg group-hover:shadow-[var(--parkin-primary-green)]/25"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  View 3D Map
+                </motion.button>
+              </div>
+            </motion.div>
+
+            {/* Card 3: Quantum Payments */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
+              viewport={{ once: true }}
+              className="group relative"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent rounded-3xl transform rotate-1 group-hover:rotate-0 transition-transform duration-500"></div>
+              <div className="relative bg-white/80 backdrop-blur-sm border border-white/50 rounded-3xl p-8 h-full transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-purple-500/10">
+                {/* Modern Icon */}
+                <div className="relative mb-8">
+                  <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center rotate-3 group-hover:rotate-0 transition-transform duration-500">
+                    <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                  </div>
+                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
+                    <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                </div>
+
+                <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4 group-hover:text-purple-500 transition-colors duration-300">
+                  Quantum Security
+                </h3>
+                <p className="text-slate-600 mb-8 leading-relaxed">
+                  Next-generation contactless payments with quantum encryption, biometric verification, and instant settlement for maximum security and speed.
+                </p>
+
+                {/* Security Indicators */}
+                <div className="space-y-3 mb-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span className="text-sm text-slate-600">Quantum Encrypted</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span className="text-sm text-slate-600">Biometric Verified</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span className="text-sm text-slate-600">Instant Settlement</span>
+                  </div>
+                </div>
+
+                <motion.button
+                  className="w-full px-6 py-4 bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-2xl font-semibold text-sm transition-all duration-300 group-hover:shadow-lg group-hover:shadow-purple-500/25"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  Secure Payment
+                </motion.button>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Bottom CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            viewport={{ once: true }}
+            className="text-center mt-16"
+          >
+            <motion.button
+              className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-[var(--parkin-primary-blue)] via-[var(--parkin-primary-blue)] to-[var(--parkin-primary-green)] text-white rounded-2xl font-semibold text-sm transition-all duration-300 shadow-lg shadow-[var(--parkin-primary-blue)]/25"
+              whileHover={{ 
+                scale: 1.05,
+                boxShadow: "0 20px 40px rgba(0, 80, 96, 0.3)"
+              }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Experience All Payment Methods
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </motion.button>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Discover the Key to Stress-Free Parking Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
