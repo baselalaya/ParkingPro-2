@@ -563,8 +563,8 @@ export default function Home() {
             </p>
           </motion.div>
 
-          {/* Modern Cards Grid */}
-          <div className="grid lg:grid-cols-3 gap-8">
+          {/* Enhanced Modern Cards Grid */}
+          <div className="grid lg:grid-cols-3 gap-12">
             {/* Card 1: Variable parking tariff */}
             <motion.div
               initial={{ opacity: 0, y: 40 }}
@@ -573,36 +573,62 @@ export default function Home() {
               viewport={{ once: true }}
               className="group relative"
             >
-              <div className="relative bg-white border-2 border-gray-100 rounded-3xl p-8 h-full transition-all duration-500 group-hover:-translate-y-2 group-hover:border-[var(--parkin-primary-blue)]/20">
-                {/* Modern Image */}
-                <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
+              {/* Card Shadow */}
+              <div className="absolute inset-0 bg-[var(--parkin-primary-blue)]/5 rounded-3xl blur-xl transform group-hover:scale-105 transition-transform duration-700"></div>
+              
+              <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-primary-blue)]/30 group-hover:shadow-2xl">
+                {/* Modern Image with Overlay */}
+                <div className="relative h-80 bg-gray-50 overflow-hidden">
                   <img 
                     src="https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_3.png"
                     alt="Variable parking tariff"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
+                  <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>
+                  
+                  {/* Floating Badge */}
+                  <div className="absolute top-6 left-6 bg-[var(--parkin-primary-blue)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
+                    Smart Pricing
+                  </div>
                 </div>
 
-                <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
-                  Variable parking tariff
-                </h3>
-                <p className="text-[var(--text-light)] mb-8 leading-relaxed">
-                  Check parking rates based on zone codes and peak hours to take advantage of variable tariffs so you can plan smarter and save more.
-                </p>
+                {/* Enhanced Content */}
+                <div className="p-8 space-y-6">
+                  <div>
+                    <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
+                      Variable parking tariff
+                    </h3>
+                    <p className="text-[var(--text-light)] leading-relaxed text-lg">
+                      Check parking rates based on zone codes and peak hours to take advantage of variable tariffs so you can plan smarter and save more.
+                    </p>
+                  </div>
 
-                <motion.button
-                  className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
-                  whileHover={{ 
-                    scale: 1.02,
-                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                  }}
-                  whileTap={{ 
-                    scale: 0.98,
-                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                  }}
-                >
-                  Learn More
-                </motion.button>
+                  {/* Feature Indicators */}
+                  <div className="flex items-center gap-4 py-4 border-t border-gray-100">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
+                      <span className="text-sm font-medium text-gray-600">Zone Based</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
+                      <span className="text-sm font-medium text-gray-600">Real-time</span>
+                    </div>
+                  </div>
+
+                  <motion.button
+                    className="w-full px-8 py-4 bg-[var(--parkin-primary-blue)] text-white rounded-2xl font-bold text-sm transition-all duration-300 group-hover:bg-[var(--parkin-primary-blue)]/90"
+                    whileHover={{ 
+                      scale: 1.02,
+                      boxShadow: "0 12px 30px rgba(0, 80, 96, 0.3)"
+                    }}
+                    whileTap={{ 
+                      scale: 0.98,
+                      boxShadow: "0 6px 20px rgba(0, 80, 96, 0.2)"
+                    }}
+                  >
+                    Learn More
+                  </motion.button>
+                </div>
               </div>
             </motion.div>
 
@@ -614,36 +640,62 @@ export default function Home() {
               viewport={{ once: true }}
               className="group relative"
             >
-              <div className="relative bg-white border-2 border-gray-100 rounded-3xl p-8 h-full transition-all duration-500 group-hover:-translate-y-2 group-hover:border-[var(--parkin-primary-green)]/20">
-                {/* Modern Image */}
-                <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
+              {/* Card Shadow */}
+              <div className="absolute inset-0 bg-[var(--parkin-primary-green)]/5 rounded-3xl blur-xl transform group-hover:scale-105 transition-transform duration-700"></div>
+              
+              <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-primary-green)]/30 group-hover:shadow-2xl">
+                {/* Modern Image with Overlay */}
+                <div className="relative h-80 bg-gray-50 overflow-hidden">
                   <img 
                     src="https://cms.parkin.ae/sites/default/files/2024-12/parking%20fees-min.png"
                     alt="Parking Zone Guide"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
+                  <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>
+                  
+                  {/* Floating Badge */}
+                  <div className="absolute top-6 left-6 bg-[var(--parkin-primary-green)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
+                    Zone Guide
+                  </div>
                 </div>
 
-                <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4 group-hover:text-[var(--parkin-primary-green)] transition-colors duration-300">
-                  Parking Zone Guide
-                </h3>
-                <p className="text-[var(--text-light)] mb-8 leading-relaxed">
-                  Discover zone-specific parking details, including fees and operational hours. Optimise your parking choices and stay informed to avoid fines.
-                </p>
+                {/* Enhanced Content */}
+                <div className="p-8 space-y-6">
+                  <div>
+                    <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-green)] transition-colors duration-300">
+                      Parking Zone Guide
+                    </h3>
+                    <p className="text-[var(--text-light)] leading-relaxed text-lg">
+                      Discover zone-specific parking details, including fees and operational hours. Optimise your parking choices and stay informed to avoid fines.
+                    </p>
+                  </div>
 
-                <motion.button
-                  className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
-                  whileHover={{ 
-                    scale: 1.02,
-                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                  }}
-                  whileTap={{ 
-                    scale: 0.98,
-                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                  }}
-                >
-                  Learn More
-                </motion.button>
+                  {/* Feature Indicators */}
+                  <div className="flex items-center gap-4 py-4 border-t border-gray-100">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 bg-[var(--parkin-primary-blue)] rounded-full"></div>
+                      <span className="text-sm font-medium text-gray-600">Detailed Info</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 bg-[var(--parkin-primary-blue)] rounded-full"></div>
+                      <span className="text-sm font-medium text-gray-600">All Zones</span>
+                    </div>
+                  </div>
+
+                  <motion.button
+                    className="w-full px-8 py-4 bg-[var(--parkin-primary-green)] text-white rounded-2xl font-bold text-sm transition-all duration-300 group-hover:bg-[var(--parkin-primary-green)]/90"
+                    whileHover={{ 
+                      scale: 1.02,
+                      boxShadow: "0 12px 30px rgba(0, 218, 178, 0.3)"
+                    }}
+                    whileTap={{ 
+                      scale: 0.98,
+                      boxShadow: "0 6px 20px rgba(0, 218, 178, 0.2)"
+                    }}
+                  >
+                    Learn More
+                  </motion.button>
+                </div>
               </div>
             </motion.div>
 
@@ -655,36 +707,62 @@ export default function Home() {
               viewport={{ once: true }}
               className="group relative"
             >
-              <div className="relative bg-white border-2 border-gray-100 rounded-3xl p-8 h-full transition-all duration-500 group-hover:-translate-y-2 group-hover:border-[var(--parkin-primary-blue)]/20">
-                {/* Modern Image */}
-                <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
+              {/* Card Shadow */}
+              <div className="absolute inset-0 bg-[var(--parkin-dark-gray)]/5 rounded-3xl blur-xl transform group-hover:scale-105 transition-transform duration-700"></div>
+              
+              <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-dark-gray)]/20 group-hover:shadow-2xl">
+                {/* Modern Image with Overlay */}
+                <div className="relative h-80 bg-gray-50 overflow-hidden">
                   <img 
                     src="https://cms.parkin.ae/sites/default/files/2024-12/Offline%20Parkin%20Machine_0.png"
                     alt="Parkin Machines"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
+                  <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>
+                  
+                  {/* Floating Badge */}
+                  <div className="absolute top-6 left-6 bg-[var(--parkin-dark-gray)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
+                    Offline Access
+                  </div>
                 </div>
 
-                <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
-                  Parkin Machines
-                </h3>
-                <p className="text-[var(--text-light)] mb-8 leading-relaxed">
-                  Explore available options and familiarise yourself with how to operate offline parking machines, including the payment processes.
-                </p>
+                {/* Enhanced Content */}
+                <div className="p-8 space-y-6">
+                  <div>
+                    <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
+                      Parkin Machines
+                    </h3>
+                    <p className="text-[var(--text-light)] leading-relaxed text-lg">
+                      Explore available options and familiarise yourself with how to operate offline parking machines, including the payment processes.
+                    </p>
+                  </div>
 
-                <motion.button
-                  className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
-                  whileHover={{ 
-                    scale: 1.02,
-                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                  }}
-                  whileTap={{ 
-                    scale: 0.98,
-                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                  }}
-                >
-                  Learn More
-                </motion.button>
+                  {/* Feature Indicators */}
+                  <div className="flex items-center gap-4 py-4 border-t border-gray-100">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
+                      <span className="text-sm font-medium text-gray-600">Offline Mode</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
+                      <span className="text-sm font-medium text-gray-600">Easy to Use</span>
+                    </div>
+                  </div>
+
+                  <motion.button
+                    className="w-full px-8 py-4 bg-[var(--parkin-primary-blue)] text-white rounded-2xl font-bold text-sm transition-all duration-300 group-hover:bg-[var(--parkin-primary-blue)]/90"
+                    whileHover={{ 
+                      scale: 1.02,
+                      boxShadow: "0 12px 30px rgba(0, 80, 96, 0.3)"
+                    }}
+                    whileTap={{ 
+                      scale: 0.98,
+                      boxShadow: "0 6px 20px rgba(0, 80, 96, 0.2)"
+                    }}
+                  >
+                    Learn More
+                  </motion.button>
+                </div>
               </div>
             </motion.div>
           </div>
