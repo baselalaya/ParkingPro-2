@@ -55,10 +55,10 @@ export function NewsCard({
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay, ease: "easeOut" }}
       viewport={{ once: true }}
-      className="group bg-white border border-gray-200 rounded-2xl overflow-hidden h-full transition-all duration-300 hover:-translate-y-2 hover:shadow-lg"
+      className="group bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-lg flex flex-col h-full"
     >
       {/* News Image */}
-      <div className="relative h-48 bg-gray-100 overflow-hidden">
+      <div className="relative h-64 bg-gray-100 overflow-hidden flex-shrink-0">
         <img
           src={image}
           alt={title}
@@ -75,9 +75,9 @@ export function NewsCard({
       </div>
 
       {/* News Content */}
-      <div className="p-6 space-y-4 flex flex-col h-full">
+      <div className="p-6 flex flex-col flex-grow">
         {/* Date and Read Time */}
-        <div className="flex items-center justify-between text-sm text-[var(--text-light)]">
+        <div className="flex items-center justify-between text-sm text-[var(--text-light)] mb-4">
           <div className="flex items-center gap-1">
             <Calendar className="w-4 h-4" />
             <span>{formatDate(date)}</span>
@@ -86,18 +86,18 @@ export function NewsCard({
         </div>
 
         {/* Title */}
-        <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300 line-clamp-2">
+        <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300 line-clamp-2 mb-4 min-h-[3.5rem]">
           {title}
         </h3>
 
         {/* Excerpt */}
-        <p className="text-[var(--text-light)] leading-relaxed line-clamp-3 flex-grow">
+        <p className="text-[var(--text-light)] leading-relaxed line-clamp-3 flex-grow mb-6 min-h-[4.5rem]">
           {excerpt}
         </p>
 
         {/* Read More Button */}
         <motion.button
-          className="flex items-center gap-2 text-[var(--parkin-primary-blue)] font-semibold text-sm hover:gap-3 transition-all duration-300 mt-auto"
+          className="flex items-center gap-2 text-[var(--parkin-primary-blue)] font-semibold text-sm hover:gap-3 transition-all duration-300 mt-auto self-start"
           whileHover={{ x: 5 }}
         >
           <span>Read More</span>

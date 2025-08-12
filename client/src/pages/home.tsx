@@ -1222,9 +1222,9 @@ export default function Home() {
 
           {/* Embla Carousel for News */}
           <div className="embla overflow-hidden mb-8 py-4" ref={emblaNewsRef}>
-            <div className="embla__container flex min-h-[520px] items-stretch">
+            <div className="embla__container flex min-h-[580px] items-stretch">
               {newsArticles.map((article, index) => (
-                <div key={article.id} className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
+                <div key={article.id} className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4 h-full">
                   <NewsCard
                     id={article.id}
                     title={article.title}

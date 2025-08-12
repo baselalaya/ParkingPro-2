@@ -279,6 +279,7 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .line-clamp-3 {
@@ -286,6 +287,19 @@
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Ensure consistent card heights in carousels */
+.embla__slide {
+  display: flex;
+  flex-direction: column;
+}
+
+.embla__slide > * {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Pulse animation for scroll indicator */
