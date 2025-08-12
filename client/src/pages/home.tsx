@@ -561,10 +561,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-20"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--parkin-bg-green)] rounded-full text-[var(--parkin-primary-blue)] font-semibold text-sm mb-6">
-              <div className="w-2 h-2 bg-[var(--parkin-primary-blue)] rounded-full animate-pulse"></div>
-              Modern Payment Methods
-            </div>
+            
             <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6 tracking-tight">
               How to Pay for Parking
             </h2>
