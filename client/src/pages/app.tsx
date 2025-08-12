@@ -327,52 +327,80 @@ export default function AppLanding() {
             </p>
           </motion.div>
 
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="space-y-24">
             {appFeatures.map((feature, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
                 viewport={{ once: true }}
-                className="group bg-white rounded-3xl overflow-hidden border border-gray-200 hover:border-[var(--parkin-primary-blue)]/30 transition-all duration-500 hover:shadow-lg"
+                className={`flex ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} flex-col gap-16 items-center`}
               >
                 {/* Feature Screenshot */}
-                <div className="h-64 bg-gray-100 relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-blue)]/10 to-[var(--parkin-primary-green)]/10"></div>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-40 h-72 bg-gray-900 rounded-3xl border-4 border-gray-800 shadow-xl relative overflow-hidden">
-                      <div className="absolute inset-1 bg-white rounded-2xl">
-                        <div className="h-8 bg-[var(--parkin-primary-blue)] rounded-t-2xl"></div>
-                        <div className="p-4 space-y-3">
-                          <div className="w-12 h-12 bg-[var(--parkin-bg-green)] rounded-2xl flex items-center justify-center mx-auto">
-                            <feature.icon className="w-6 h-6 text-[var(--parkin-primary-blue)]" />
+                <div className="flex-1">
+                  <div className="relative max-w-md mx-auto">
+                    <div className="bg-white rounded-3xl p-8 border border-gray-200 hover:border-[var(--parkin-primary-blue)]/30 transition-all duration-500">
+                      <div className="w-72 h-96 bg-gray-900 rounded-3xl border-8 border-gray-800 relative overflow-hidden mx-auto">
+                        <div className="absolute inset-2 bg-white rounded-2xl">
+                          <div className="h-12 bg-[var(--parkin-primary-blue)] rounded-t-2xl flex items-center justify-center">
+                            <div className="w-16 h-1 bg-white/30 rounded-full"></div>
                           </div>
-                          <div className="space-y-2">
-                            <div className="h-2 bg-gray-200 rounded w-full"></div>
-                            <div className="h-2 bg-gray-200 rounded w-3/4"></div>
-                            <div className="h-2 bg-gray-200 rounded w-1/2"></div>
+                          <div className="p-6 space-y-4">
+                            <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-3xl flex items-center justify-center mx-auto">
+                              <feature.icon className="w-8 h-8 text-[var(--parkin-primary-blue)]" />
+                            </div>
+                            <div className="space-y-3 text-center">
+                              <div className="h-3 bg-gray-200 rounded w-3/4 mx-auto"></div>
+                              <div className="h-3 bg-gray-200 rounded w-1/2 mx-auto"></div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="h-2 bg-gray-200 rounded w-full"></div>
+                              <div className="h-2 bg-gray-200 rounded w-4/5"></div>
+                              <div className="h-2 bg-gray-200 rounded w-3/5"></div>
+                            </div>
+                            <div className="h-12 bg-[var(--parkin-primary-blue)] rounded-2xl flex items-center justify-center">
+                              <div className="h-2 bg-white/80 rounded w-16"></div>
+                            </div>
+                            <div className="grid grid-cols-3 gap-2">
+                              <div className="h-8 bg-gray-100 rounded-lg"></div>
+                              <div className="h-8 bg-[var(--parkin-bg-green)] rounded-lg"></div>
+                              <div className="h-8 bg-gray-100 rounded-lg"></div>
+                            </div>
                           </div>
-                          <div className="h-8 bg-[var(--parkin-primary-blue)] rounded-lg"></div>
                         </div>
+                        <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gray-600 rounded-full"></div>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 {/* Feature Content */}
-                <div className="p-8 space-y-4">
-                  <div className="w-12 h-12 bg-[var(--parkin-bg-green)] rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <feature.icon className="w-6 h-6 text-[var(--parkin-primary-blue)]" />
+                <div className="flex-1 space-y-8">
+                  <div className="space-y-6">
+                    <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-3xl flex items-center justify-center">
+                      <feature.icon className="w-8 h-8 text-[var(--parkin-primary-blue)]" />
+                    </div>
+
+                    <h3 className="text-3xl md:text-4xl font-bold text-[var(--parkin-dark-gray)]">
+                      {feature.title}
+                    </h3>
+
+                    <p className="text-xl text-[var(--text-light)] leading-relaxed">
+                      {feature.description}
+                    </p>
                   </div>
 
-                  <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
-                    {feature.title}
-                  </h3>
-
-                  <p className="text-[var(--text-light)] leading-relaxed">
-                    {feature.description}
-                  </p>
+                  <motion.button
+                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm transition-all duration-300"
+                    whileHover={{
+                      scale: 1.02,
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Learn More
+                  </motion.button>
                 </div>
               </motion.div>
             ))}
