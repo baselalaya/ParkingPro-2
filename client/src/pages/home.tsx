@@ -656,81 +656,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Discover the Key to Stress-Free Parking Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
-              Discover the Key to Stress-Free Parking
-            </h2>
-          </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="text-center"
-            >
-              <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-2xl flex items-center justify-center mb-6 text-[var(--parkin-primary-blue)] mx-auto">
-                <Search className="w-8 h-8" />
-              </div>
-              <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                Seamless Experience
-              </h3>
-              <p className="text-[var(--text-light)] leading-relaxed">
-                Find and reserve parking spots instantly with our user-friendly
-                interface designed for efficiency
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="text-center"
-            >
-              <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-2xl flex items-center justify-center mb-6 text-[var(--parkin-primary-blue)] mx-auto">
-                <Clock className="w-8 h-8" />
-              </div>
-              <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                Effortless Transactions
-              </h3>
-              <p className="text-[var(--text-light)] leading-relaxed">
-                Complete payments quickly and securely with multiple payment
-                options and instant confirmations
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="text-center"
-            >
-              <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-2xl flex items-center justify-center mb-6 text-[var(--parkin-primary-blue)] mx-auto">
-                <CreditCard className="w-8 h-8" />
-              </div>
-              <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                24/7 Customer Support
-              </h3>
-              <p className="text-[var(--text-light)] leading-relaxed">
-                Get assistance whenever you need it with our dedicated customer
-                support team available around the clock
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
       {/* New Feature Section */}
       <section className="py-20 bg-gray-600 relative overflow-hidden text-[#005060]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
@@ -1100,6 +1026,83 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Discover the Key to Stress-Free Parking Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
+              Discover the Key to Stress-Free Parking
+            </h2>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1 }}
+              viewport={{ once: true }}
+              className="text-center"
+            >
+              <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-2xl flex items-center justify-center mb-6 text-[var(--parkin-primary-blue)] mx-auto">
+                <Search className="w-8 h-8" />
+              </div>
+              <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                Seamless Experience
+              </h3>
+              <p className="text-[var(--text-light)] leading-relaxed">
+                Find and reserve parking spots instantly with our user-friendly
+                interface designed for efficiency
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="text-center"
+            >
+              <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-2xl flex items-center justify-center mb-6 text-[var(--parkin-primary-blue)] mx-auto">
+                <Clock className="w-8 h-8" />
+              </div>
+              <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                Effortless Transactions
+              </h3>
+              <p className="text-[var(--text-light)] leading-relaxed">
+                Complete payments quickly and securely with multiple payment
+                options and instant confirmations
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              viewport={{ once: true }}
+              className="text-center"
+            >
+              <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-2xl flex items-center justify-center mb-6 text-[var(--parkin-primary-blue)] mx-auto">
+                <CreditCard className="w-8 h-8" />
+              </div>
+              <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-4">
+                24/7 Customer Support
+              </h3>
+              <p className="text-[var(--text-light)] leading-relaxed">
+                Get assistance whenever you need it with our dedicated customer
+                support team available around the clock
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* Need Help Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
