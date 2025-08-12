@@ -16,25 +16,29 @@ export default function FloatingPanel() {
       <motion.button
         onClick={handleFeedbackClick}
         className="w-16 h-16 bg-[var(--parkin-primary-green)] rounded-full flex items-center justify-center text-white transition-all duration-300"
-        whileHover={{ 
+        whileHover={{
           scale: 1.1,
-          boxShadow: "0 12px 35px rgba(0, 220, 181, 0.3)"
+          boxShadow: "0 12px 35px rgba(0, 220, 181, 0.3)",
         }}
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, x: 100 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.3, delay: 0.1 }}
       >
-        <Smile className="w-7 h-7" />
+        <img
+          src="https://happinessportal.dubai.ae/images/SideIcon.png"
+          alt="Happiness Meter"
+          className="w-7 h-7"
+        />
       </motion.button>
 
       {/* AI Chatbot Button */}
       <motion.button
         onClick={handleChatbotClick}
         className="w-16 h-16 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center text-white transition-all duration-300"
-        whileHover={{ 
+        whileHover={{
           scale: 1.1,
-          boxShadow: "0 12px 35px rgba(0, 80, 96, 0.3)"
+          boxShadow: "0 12px 35px rgba(0, 80, 96, 0.3)",
         }}
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, x: 100 }}

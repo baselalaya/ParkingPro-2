@@ -64,7 +64,7 @@ export default function Home() {
   }, [emblaApi]);
 
   const toggleAutoplay = useCallback(() => {
-    setIsPlaying(prev => !prev);
+    setIsPlaying((prev) => !prev);
   }, []);
 
   // Autoplay functionality
@@ -454,142 +454,6 @@ export default function Home() {
         </motion.div>
       </section>
       {/* How to Pay for Parking Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
-              How to Pay for Parking
-            </h2>
-            <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto">
-              Explore simple and convenient ways to handle your parking
-              payments, designed to fit your needs and ensure a seamless
-              experience.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 transition-all duration-300 flex flex-col h-full"
-            >
-              {/* Variable Parking Tariff Image */}
-              <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
-                <img
-                  src="https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_3.png"
-                  alt="Variable parking tariff"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                Variable parking tariff
-              </h3>
-              <p className="text-[var(--text-light)] mb-6 leading-relaxed flex-grow">
-                Check parking rates based on zone codes and peak hours to take
-                advantage of variable tariffs so you can plan smarter and save
-                more.
-              </p>
-              <motion.button
-                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                whileHover={{
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
-                }}
-                whileTap={{
-                  scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
-                }}
-              >
-                Learn More
-              </motion.button>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 transition-all duration-300 flex flex-col h-full"
-            >
-              {/* Parking Zone Guide Image */}
-              <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
-                <img
-                  src="https://cms.parkin.ae/sites/default/files/2024-12/parking%20fees-min.png"
-                  alt="Parking Zone Guide"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                Parking Zone Guide
-              </h3>
-              <p className="text-[var(--text-light)] mb-6 leading-relaxed flex-grow">
-                Discover zone-specific parking details, including fees and
-                operational hours. Optimise your parking choices and stay
-                informed to avoid fines.
-              </p>
-              <motion.button
-                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                whileHover={{
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
-                }}
-                whileTap={{
-                  scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
-                }}
-              >
-                Learn More
-              </motion.button>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-2xl p-8 transition-all duration-300 flex flex-col h-full"
-            >
-              {/* Parkin Machines Image */}
-              <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
-                <img
-                  src="https://cms.parkin.ae/sites/default/files/2024-12/Offline%20Parkin%20Machine_0.png"
-                  alt="Parkin Machines"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-                Parkin Machines
-              </h3>
-              <p className="text-[var(--text-light)] mb-6 leading-relaxed flex-grow">
-                Explore available options and familiarise yourself with how to
-                operate offline parking machines, including the payment
-                processes.
-              </p>
-              <motion.button
-                className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                whileHover={{
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
-                }}
-                whileTap={{
-                  scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
-                }}
-              >
-                Learn More
-              </motion.button>
-            </motion.div>
-          </div>
-        </div>
-      </section>
 
       {/* Modern 2025 Variant: How to Pay for Parking Section */}
       <section className="py-24 bg-white relative overflow-hidden">
@@ -1108,25 +972,31 @@ export default function Home() {
             >
               <ChevronLeft className="w-6 h-6" />
             </motion.button>
-            
+
             {/* Play/Pause Button */}
             <motion.button
               onClick={toggleAutoplay}
               className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
-                isPlaying 
-                  ? 'bg-[var(--parkin-primary-blue)] text-white hover:bg-[var(--parkin-primary-blue)]/80' 
-                  : 'bg-white text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white'
+                isPlaying
+                  ? "bg-[var(--parkin-primary-blue)] text-white hover:bg-[var(--parkin-primary-blue)]/80"
+                  : "bg-white text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white"
               }`}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
-              {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
+              {isPlaying ? (
+                <Pause className="w-5 h-5" />
+              ) : (
+                <Play className="w-5 h-5" />
+              )}
             </motion.button>
-            
+
             <div className="text-sm text-[var(--text-light)] font-medium">
-              {isPlaying ? 'Auto-playing services' : 'Swipe or use arrows to explore services'}
+              {isPlaying
+                ? "Auto-playing services"
+                : "Swipe or use arrows to explore services"}
             </div>
-            
+
             <motion.button
               onClick={scrollNext}
               className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
