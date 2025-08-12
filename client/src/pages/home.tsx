@@ -603,17 +603,7 @@ export default function Home() {
                     </p>
                   </div>
 
-                  {/* Feature Indicators */}
-                  <div className="flex items-center gap-4 py-4 border-t border-gray-100">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
-                      <span className="text-sm font-medium text-gray-600">Zone Based</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
-                      <span className="text-sm font-medium text-gray-600">Real-time</span>
-                    </div>
-                  </div>
+
 
                   <motion.button
                     className="w-full px-8 py-4 bg-[var(--parkin-primary-blue)] text-white rounded-2xl font-bold text-sm transition-all duration-300 group-hover:bg-[var(--parkin-primary-blue)]/90"
@@ -670,17 +660,7 @@ export default function Home() {
                     </p>
                   </div>
 
-                  {/* Feature Indicators */}
-                  <div className="flex items-center gap-4 py-4 border-t border-gray-100">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 bg-[var(--parkin-primary-blue)] rounded-full"></div>
-                      <span className="text-sm font-medium text-gray-600">Detailed Info</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 bg-[var(--parkin-primary-blue)] rounded-full"></div>
-                      <span className="text-sm font-medium text-gray-600">All Zones</span>
-                    </div>
-                  </div>
+
 
                   <motion.button
                     className="w-full px-8 py-4 bg-[var(--parkin-primary-green)] text-white rounded-2xl font-bold text-sm transition-all duration-300 group-hover:bg-[var(--parkin-primary-green)]/90"
@@ -737,17 +717,7 @@ export default function Home() {
                     </p>
                   </div>
 
-                  {/* Feature Indicators */}
-                  <div className="flex items-center gap-4 py-4 border-t border-gray-100">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
-                      <span className="text-sm font-medium text-gray-600">Offline Mode</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
-                      <span className="text-sm font-medium text-gray-600">Easy to Use</span>
-                    </div>
-                  </div>
+
 
                   <motion.button
                     className="w-full px-8 py-4 bg-[var(--parkin-primary-blue)] text-white rounded-2xl font-bold text-sm transition-all duration-300 group-hover:bg-[var(--parkin-primary-blue)]/90"
