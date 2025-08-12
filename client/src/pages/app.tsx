@@ -97,7 +97,7 @@ export default function AppLanding() {
       <Header />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-[var(--parkin-primary-blue)] via-[var(--parkin-primary-blue)] to-[var(--parkin-primary-blue)]/90 text-white relative overflow-hidden">
+      <section className="pt-32 pb-20 bg-[var(--parkin-primary-blue)] text-white relative overflow-hidden">
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-20 w-32 h-32 border border-white/20 rounded-full"></div>
