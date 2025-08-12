@@ -16,6 +16,8 @@ import {
   Globe,
   Play,
   Pause,
+  Calendar,
+  ExternalLink,
 } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import parkinLogo from "@assets/parkin-logo.svg";
@@ -26,6 +28,7 @@ import FloatingPanel from "@/components/FloatingPanel";
 import ParkingForm from "@/components/parking-form";
 import ParkingFormCollapsed from "@/components/parking-form-collapsed";
 import { ServiceCard } from "@/components/ServiceCard";
+import { NewsCard } from "@/components/NewsCard";
 import parkingFinesApp from "@assets/en_1753430988008.jpg";
 import parkingSpacesAerial from "@assets/Pay for Parking-min_0_1753430988009.png";
 import parkingAppMap from "@assets/get-app.12e87161_1753430988008.png";
@@ -55,6 +58,16 @@ export default function Home() {
   });
   const [isPlaying, setIsPlaying] = useState(true);
 
+  // Embla carousel setup for news
+  const [emblaNewsRef, emblaNewsApi] = useEmblaCarousel({
+    loop: true,
+    slidesToScroll: 1,
+    breakpoints: {
+      "(min-width: 768px)": { slidesToScroll: 2 },
+    },
+  });
+  const [isNewsPlaying, setIsNewsPlaying] = useState(true);
+
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
   }, [emblaApi]);
@@ -67,7 +80,20 @@ export default function Home() {
     setIsPlaying((prev) => !prev);
   }, []);
 
-  // Autoplay functionality
+  // News carousel controls
+  const scrollNewsPrev = useCallback(() => {
+    if (emblaNewsApi) emblaNewsApi.scrollPrev();
+  }, [emblaNewsApi]);
+
+  const scrollNewsNext = useCallback(() => {
+    if (emblaNewsApi) emblaNewsApi.scrollNext();
+  }, [emblaNewsApi]);
+
+  const toggleNewsAutoplay = useCallback(() => {
+    setIsNewsPlaying((prev) => !prev);
+  }, []);
+
+  // Autoplay functionality for services
   useEffect(() => {
     if (!emblaApi || !isPlaying) return;
 
@@ -77,6 +103,17 @@ export default function Home() {
 
     return () => clearInterval(autoplay);
   }, [emblaApi, isPlaying]);
+
+  // Autoplay functionality for news
+  useEffect(() => {
+    if (!emblaNewsApi || !isNewsPlaying) return;
+
+    const newsAutoplay = setInterval(() => {
+      emblaNewsApi.scrollNext();
+    }, 5000); // 5 seconds for news
+
+    return () => clearInterval(newsAutoplay);
+  }, [emblaNewsApi, isNewsPlaying]);
 
   // Hero slider setup
   const [emblaHeroRef, emblaHeroApi] = useEmblaCarousel({
@@ -141,6 +178,64 @@ export default function Home() {
       description:
         "Secure, contactless payments with automatic receipts and parking history.",
     },
+  ];
+
+  // News data for carousel
+  const newsArticles = [
+    {
+      id: 1,
+      title: "Dubai Launches Smart Parking Initiative Across Key Districts",
+      excerpt: "Revolutionary AI-powered parking management system deployed in Downtown Dubai, DIFC, and Dubai Marina to optimize space utilization",
+      date: "2025-08-10",
+      category: "Smart Technology",
+      image: parkingAppMap,
+      readTime: "3 min read"
+    },
+    {
+      id: 2,
+      title: "Parkin Reports 30% Reduction in Traffic Congestion",
+      excerpt: "New data shows significant improvement in traffic flow following implementation of dynamic parking pricing and real-time availability updates",
+      date: "2025-08-08",
+      category: "Traffic Management",
+      image: parkingSpacesAerial,
+      readTime: "4 min read"
+    },
+    {
+      id: 3,
+      title: "Electric Vehicle Charging Stations Integrated into Parking Network",
+      excerpt: "500 new EV charging points added across Dubai's parking facilities, supporting the city's sustainable transportation goals",
+      date: "2025-08-05",
+      category: "Sustainability",
+      image: undergroundParking,
+      readTime: "2 min read"
+    },
+    {
+      id: 4,
+      title: "Mobile Payment Solutions Show 95% User Satisfaction Rate",
+      excerpt: "Latest survey reveals overwhelming positive feedback for contactless parking payments and digital receipt system",
+      date: "2025-08-03",
+      category: "Digital Innovation",
+      image: parkingFinesApp,
+      readTime: "3 min read"
+    },
+    {
+      id: 5,
+      title: "New Parking Zones Announced for Business Bay and JLT",
+      excerpt: "Strategic expansion of managed parking areas to accommodate growing business districts and residential developments",
+      date: "2025-08-01",
+      category: "Infrastructure",
+      image: dubaiParkingPermit,
+      readTime: "5 min read"
+    },
+    {
+      id: 6,
+      title: "AI Predictive Analytics Reduces Parking Search Time by 40%",
+      excerpt: "Machine learning algorithms now predict parking availability patterns, helping drivers find spaces faster during peak hours",
+      date: "2025-07-30",
+      category: "Innovation",
+      image: appNotifications,
+      readTime: "4 min read"
+    }
   ];
 
   const howItWorksSteps = [
@@ -1099,6 +1194,95 @@ export default function Home() {
                 support team available around the clock
               </p>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* News Room Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--parkin-bg-green)] rounded-full text-[var(--parkin-primary-blue)] font-semibold text-sm mb-6">
+              <div className="w-2 h-2 bg-[var(--parkin-primary-blue)] rounded-full animate-pulse"></div>
+              Latest Updates
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
+              News Room
+            </h2>
+            <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto">
+              Stay informed with the latest developments, innovations, and announcements from Parkin
+            </p>
+          </motion.div>
+
+          {/* Embla Carousel for News */}
+          <div className="embla overflow-hidden mb-8 py-4" ref={emblaNewsRef}>
+            <div className="embla__container flex min-h-[520px] items-stretch">
+              {newsArticles.map((article, index) => (
+                <div key={article.id} className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
+                  <NewsCard
+                    id={article.id}
+                    title={article.title}
+                    excerpt={article.excerpt}
+                    date={article.date}
+                    category={article.category}
+                    image={article.image}
+                    readTime={article.readTime}
+                    delay={index * 0.1}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* News Carousel Navigation */}
+          <div className="flex justify-center items-center gap-4 mt-8">
+            <motion.button
+              onClick={scrollNewsPrev}
+              className="w-12 h-12 bg-white border border-gray-200 rounded-full flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </motion.button>
+
+            {/* Play/Pause Button for News */}
+            <motion.button
+              onClick={toggleNewsAutoplay}
+              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+                isNewsPlaying
+                  ? "bg-[var(--parkin-primary-blue)] text-white hover:bg-[var(--parkin-primary-blue)]/80"
+                  : "bg-white border border-gray-200 text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white"
+              }`}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {isNewsPlaying ? (
+                <Pause className="w-5 h-5" />
+              ) : (
+                <Play className="w-5 h-5" />
+              )}
+            </motion.button>
+
+            <div className="text-sm text-[var(--text-light)] font-medium">
+              {isNewsPlaying
+                ? "Auto-scrolling news"
+                : "Swipe or use arrows to browse articles"}
+            </div>
+
+            <motion.button
+              onClick={scrollNewsNext}
+              className="w-12 h-12 bg-white border border-gray-200 rounded-full flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <ChevronRight className="w-6 h-6" />
+            </motion.button>
           </div>
         </div>
       </section>
