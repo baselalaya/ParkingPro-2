@@ -453,7 +453,7 @@ export default function Home() {
           </motion.div>
         </motion.div>
       </section>
-      {/* How to Pay for Parking Section */}
+
 
       {/* Modern 2025 Variant: How to Pay for Parking Section */}
       <section className="py-24 bg-white relative overflow-hidden">
