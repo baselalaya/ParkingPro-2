@@ -604,7 +604,7 @@ export default function Home() {
                   </div>
 
                   <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
+                    className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -659,7 +659,7 @@ export default function Home() {
                   </div>
 
                   <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
+                    className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
@@ -714,7 +714,7 @@ export default function Home() {
                   </div>
 
                   <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
+                    className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
