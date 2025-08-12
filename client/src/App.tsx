@@ -7,6 +7,7 @@ import Home from "@/pages/home";
 import Login from "@/pages/login";
 import Investors from "@/pages/investors";
 import HeroDemo from "@/pages/hero-demo";
+import AppLanding from "@/pages/app";
 import MicroAnimations from "@/pages/micro-animations";
 import Demo from "@/pages/demo";
 import DemoLight from "@/pages/demo-light";
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/investors" component={Investors} />
       <Route path="/hero-demo" component={HeroDemo} />
+      <Route path="/app" component={AppLanding} />
       <Route path="/micro-animations" component={MicroAnimations} />
       <Route path="/demo" component={Demo} />
       <Route path="/demo-light" component={DemoLight} />

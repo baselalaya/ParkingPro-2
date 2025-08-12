@@ -1456,6 +1456,14 @@ export default function Home() {
                 </li>
                 <li>
                   <a
+                    href="/app"
+                    className="hover:text-gray-200 transition-colors"
+                  >
+                    Mobile App
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="/hero-demo"
                     className="hover:text-gray-200 transition-colors"
                   >
