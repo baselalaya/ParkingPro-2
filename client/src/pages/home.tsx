@@ -1,21 +1,21 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useState, useEffect, useCallback } from "react";
-import { 
-  MapPin, 
-  Clock, 
-  CreditCard, 
-  Search, 
-  Car, 
-  Smartphone, 
-  Download, 
+import {
+  MapPin,
+  Clock,
+  CreditCard,
+  Search,
+  Car,
+  Smartphone,
+  Download,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   Plus,
   Minus,
-  Globe
+  Globe,
 } from "lucide-react";
-import useEmblaCarousel from 'embla-carousel-react';
+import useEmblaCarousel from "embla-carousel-react";
 import parkinLogo from "@assets/parkin-logo.svg";
 import appStoreIcon from "@assets/appstore.svg";
 import googlePlayIcon from "@assets/google-play.svg";
@@ -41,42 +41,45 @@ export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
   const { scrollY } = useScroll();
-  
+
   // Embla carousel setup for services
-  const [emblaRef, emblaApi] = useEmblaCarousel({ 
+  const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     slidesToScroll: 1,
     breakpoints: {
-      '(min-width: 768px)': { slidesToScroll: 2 }
-    }
+      "(min-width: 768px)": { slidesToScroll: 2 },
+    },
   });
 
   const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev()
+    if (emblaApi) emblaApi.scrollPrev();
   }, [emblaApi]);
 
   const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext()
+    if (emblaApi) emblaApi.scrollNext();
   }, [emblaApi]);
 
   // Hero slider setup
-  const [emblaHeroRef, emblaHeroApi] = useEmblaCarousel({ 
+  const [emblaHeroRef, emblaHeroApi] = useEmblaCarousel({
     loop: true,
-    slidesToScroll: 1
+    slidesToScroll: 1,
   });
   const [selectedHeroIndex, setSelectedHeroIndex] = useState(0);
 
   const scrollPrevHero = useCallback(() => {
-    if (emblaHeroApi) emblaHeroApi.scrollPrev()
+    if (emblaHeroApi) emblaHeroApi.scrollPrev();
   }, [emblaHeroApi]);
 
   const scrollNextHero = useCallback(() => {
-    if (emblaHeroApi) emblaHeroApi.scrollNext()
+    if (emblaHeroApi) emblaHeroApi.scrollNext();
   }, [emblaHeroApi]);
 
-  const scrollToHero = useCallback((index: number) => {
-    if (emblaHeroApi) emblaHeroApi.scrollTo(index)
-  }, [emblaHeroApi]);
+  const scrollToHero = useCallback(
+    (index: number) => {
+      if (emblaHeroApi) emblaHeroApi.scrollTo(index);
+    },
+    [emblaHeroApi],
+  );
 
   const onSelectHero = useCallback(() => {
     if (!emblaHeroApi) return;
@@ -86,9 +89,9 @@ export default function Home() {
   useEffect(() => {
     if (!emblaHeroApi) return;
     onSelectHero();
-    emblaHeroApi.on('select', onSelectHero);
+    emblaHeroApi.on("select", onSelectHero);
   }, [emblaHeroApi, onSelectHero]);
-  
+
   const headerOpacity = useTransform(scrollY, [0, 100], [0.95, 1]);
   const headerShadow = useTransform(scrollY, [0, 100], [0, 1]);
 
@@ -104,18 +107,21 @@ export default function Home() {
     {
       icon: <MapPin className="w-8 h-8" />,
       title: "Find Parking Instantly",
-      description: "Locate available parking spots in real-time across Dubai with our smart mapping technology."
+      description:
+        "Locate available parking spots in real-time across Dubai with our smart mapping technology.",
     },
     {
       icon: <Clock className="w-8 h-8" />,
       title: "Pay & Extend",
-      description: "Pay for parking and extend your time remotely without returning to your vehicle."
+      description:
+        "Pay for parking and extend your time remotely without returning to your vehicle.",
     },
     {
       icon: <CreditCard className="w-8 h-8" />,
       title: "Cashless Payments",
-      description: "Secure, contactless payments with automatic receipts and parking history."
-    }
+      description:
+        "Secure, contactless payments with automatic receipts and parking history.",
+    },
   ];
 
   const howItWorksSteps = [
@@ -123,68 +129,77 @@ export default function Home() {
       number: "01",
       icon: <Search className="w-12 h-12" />,
       title: "Find Parking",
-      description: "Use our app to locate available parking spaces near your destination"
+      description:
+        "Use our app to locate available parking spaces near your destination",
     },
     {
       number: "02",
       icon: <Car className="w-12 h-12" />,
       title: "Reserve & Park",
-      description: "Reserve your spot instantly and navigate directly to your parking space"
+      description:
+        "Reserve your spot instantly and navigate directly to your parking space",
     },
     {
       number: "03",
       icon: <CreditCard className="w-12 h-12" />,
       title: "Pay Seamlessly",
-      description: "Complete payment through the app and extend time as needed"
-    }
+      description: "Complete payment through the app and extend time as needed",
+    },
   ];
 
   const faqs = [
     {
       question: "How do I find available parking spots?",
-      answer: "Use our mobile app to view real-time availability on an interactive map. Simply enter your destination and we'll show you the nearest available spaces."
+      answer:
+        "Use our mobile app to view real-time availability on an interactive map. Simply enter your destination and we'll show you the nearest available spaces.",
     },
     {
       question: "Can I extend my parking time remotely?",
-      answer: "Yes! You can extend your parking session directly through the app without returning to your vehicle. You'll receive notifications before your time expires."
+      answer:
+        "Yes! You can extend your parking session directly through the app without returning to your vehicle. You'll receive notifications before your time expires.",
     },
     {
       question: "What payment methods are accepted?",
-      answer: "We accept all major credit cards, debit cards, and digital wallets including Apple Pay and Google Pay for seamless transactions."
+      answer:
+        "We accept all major credit cards, debit cards, and digital wallets including Apple Pay and Google Pay for seamless transactions.",
     },
     {
       question: "Is the service available 24/7?",
-      answer: "Yes, our parking service operates 24/7 across all participating locations in Dubai. Customer support is also available around the clock."
+      answer:
+        "Yes, our parking service operates 24/7 across all participating locations in Dubai. Customer support is also available around the clock.",
     },
     {
       question: "How do I get a refund for unused parking time?",
-      answer: "Unused parking time is automatically refunded to your original payment method within 2-3 business days when you end your session early."
-    }
+      answer:
+        "Unused parking time is automatically refunded to your original payment method within 2-3 business days when you end your session early.",
+    },
   ];
 
   return (
     <div className="min-h-screen bg-white font-['PT_Sans',sans-serif]">
       {/* Header Component */}
       <Header />
-      
+
       {/* Hero Slider Section */}
       <section className="relative min-h-screen overflow-hidden">
-        <div className="embla-hero overflow-hidden min-h-screen" ref={emblaHeroRef}>
+        <div
+          className="embla-hero overflow-hidden min-h-screen"
+          ref={emblaHeroRef}
+        >
           <div className="embla__container-hero flex min-h-screen">
-            
             {/* Slide 1 - Smart Parking */}
             <div className="embla__slide-hero flex-[0_0_100%] relative min-h-screen">
               {/* Background Image */}
-              <div 
+              <div
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                 style={{
-                  backgroundImage: `url(${heroSmartParking})`
+                  backgroundImage: `url(${heroSmartParking})`,
                 }}
               >
                 <div className="absolute inset-0 bg-black/40"></div>
                 <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-blue)]/20 via-transparent to-[var(--parkin-bg-green)]/20"></div>
               </div>
-              
+
               {/* Content */}
               <div className="relative z-10 min-h-screen flex items-center justify-center pb-32 sm:pb-40">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -197,19 +212,22 @@ export default function Home() {
                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-">
                       Smart Parking
                       <br />
-                      <span className="text-[var(--parkin-primary-green)]">Made Simple</span>
+                      <span className="text-[var(--parkin-primary-green)]">
+                        Made Simple
+                      </span>
                     </h1>
                     <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop- px-4 sm:px-0">
-                      Find, reserve, and pay for parking instantly across Dubai with our intelligent parking management system.
+                      Find, reserve, and pay for parking instantly across Dubai
+                      with our intelligent parking management system.
                     </p>
-                    
+
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0 mb-8">
                       <motion.button
                         className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm "
-                        whileHover={{ 
+                        whileHover={{
                           scale: 1.02,
-                          boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
+                          boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)",
                         }}
                         whileTap={{ scale: 0.98 }}
                       >
@@ -217,17 +235,15 @@ export default function Home() {
                       </motion.button>
                       <motion.button
                         className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white  backdrop-blur-sm"
-                        whileHover={{ 
+                        whileHover={{
                           scale: 1.02,
-                          boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
+                          boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)",
                         }}
                         whileTap={{ scale: 0.98 }}
                       >
                         Watch Demo
                       </motion.button>
                     </div>
-
-
                   </motion.div>
                 </div>
               </div>
@@ -236,16 +252,16 @@ export default function Home() {
             {/* Slide 2 - Pay Fines */}
             <div className="embla__slide-hero flex-[0_0_100%] relative min-h-screen">
               {/* Background Image */}
-              <div 
+              <div
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                 style={{
-                  backgroundImage: `url(${heroPayFines})`
+                  backgroundImage: `url(${heroPayFines})`,
                 }}
               >
                 <div className="absolute inset-0 bg-black/40"></div>
                 <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-blue)]/20 via-transparent to-[var(--parkin-bg-green)]/20"></div>
               </div>
-              
+
               {/* Content */}
               <div className="relative z-10 min-h-screen flex items-center justify-center pb-32 sm:pb-40">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -258,19 +274,22 @@ export default function Home() {
                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-">
                       Pay Your Fines
                       <br />
-                      <span className="text-[var(--parkin-primary-green)]">Instantly</span>
+                      <span className="text-[var(--parkin-primary-green)]">
+                        Instantly
+                      </span>
                     </h1>
                     <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop- px-4 sm:px-0">
-                      Quick and secure fine payments with multiple search options. Resolve your parking violations with ease.
+                      Quick and secure fine payments with multiple search
+                      options. Resolve your parking violations with ease.
                     </p>
-                    
+
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0">
                       <motion.button
                         className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm "
-                        whileHover={{ 
+                        whileHover={{
                           scale: 1.02,
-                          boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
+                          boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)",
                         }}
                         whileTap={{ scale: 0.98 }}
                       >
@@ -278,9 +297,9 @@ export default function Home() {
                       </motion.button>
                       <motion.button
                         className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white  backdrop-blur-sm"
-                        whileHover={{ 
+                        whileHover={{
                           scale: 1.02,
-                          boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
+                          boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)",
                         }}
                         whileTap={{ scale: 0.98 }}
                       >
@@ -295,16 +314,16 @@ export default function Home() {
             {/* Slide 3 - Subscription */}
             <div className="embla__slide-hero flex-[0_0_100%] relative min-h-screen">
               {/* Background Image */}
-              <div 
+              <div
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                 style={{
-                  backgroundImage: `url(${heroSubscription})`
+                  backgroundImage: `url(${heroSubscription})`,
                 }}
               >
                 <div className="absolute inset-0 bg-black/40"></div>
                 <div className="absolute inset-0 bg-gradient-to-br from-[var(--parkin-primary-blue)]/20 via-transparent to-[var(--parkin-bg-green)]/20"></div>
               </div>
-              
+
               {/* Content */}
               <div className="relative z-10 min-h-screen flex items-center justify-center pb-32 sm:pb-40">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -317,19 +336,22 @@ export default function Home() {
                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-">
                       Subscribe &
                       <br />
-                      <span className="text-[var(--parkin-primary-green)]">Save More</span>
+                      <span className="text-[var(--parkin-primary-green)]">
+                        Save More
+                      </span>
                     </h1>
                     <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop- px-4 sm:px-0">
-                      Get unlimited parking access with flexible subscription plans. Perfect for daily commuters and frequent visitors.
+                      Get unlimited parking access with flexible subscription
+                      plans. Perfect for daily commuters and frequent visitors.
                     </p>
-                    
+
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0">
                       <motion.button
                         className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm "
-                        whileHover={{ 
+                        whileHover={{
                           scale: 1.02,
-                          boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)"
+                          boxShadow: "0 12px 30px rgba(0, 80, 96, 0.4)",
                         }}
                         whileTap={{ scale: 0.98 }}
                       >
@@ -337,9 +359,9 @@ export default function Home() {
                       </motion.button>
                       <motion.button
                         className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white  backdrop-blur-sm"
-                        whileHover={{ 
+                        whileHover={{
                           scale: 1.02,
-                          boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)"
+                          boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)",
                         }}
                         whileTap={{ scale: 0.98 }}
                       >
@@ -352,10 +374,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-
-
-
-
 
         {/* Fixed Parking Widget - Stays visible across all slides */}
         <div className="absolute bottom-52 sm:bottom-32 lg:bottom-40 xl:bottom-44 left-0 right-0 z-30">
@@ -386,17 +404,19 @@ export default function Home() {
         </button>
 
         {/* Scroll Down Indicator */}
-        <motion.div 
+        <motion.div
           className="absolute bottom-2 sm:bottom-6 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1 }}
           onClick={() => {
-            const nextSection = document.querySelector('.py-20');
-            nextSection?.scrollIntoView({ behavior: 'smooth' });
+            const nextSection = document.querySelector(".py-20");
+            nextSection?.scrollIntoView({ behavior: "smooth" });
           }}
         >
-          <span className="text-white text-xs sm:text-sm mb-1 sm:mb-2 font-medium">Scroll Down</span>
+          <span className="text-white text-xs sm:text-sm mb-1 sm:mb-2 font-medium">
+            Scroll Down
+          </span>
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
@@ -404,7 +424,11 @@ export default function Home() {
           >
             <motion.div
               animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
               className="w-0.5 h-2 sm:w-1 sm:h-3 bg-white/80 rounded-full mt-1.5 sm:mt-2"
             />
           </motion.div>
@@ -424,7 +448,9 @@ export default function Home() {
               How to Pay for Parking
             </h2>
             <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto">
-              Explore simple and convenient ways to handle your parking payments, designed to fit your needs and ensure a seamless experience.
+              Explore simple and convenient ways to handle your parking
+              payments, designed to fit your needs and ensure a seamless
+              experience.
             </p>
           </motion.div>
 
@@ -438,7 +464,7 @@ export default function Home() {
             >
               {/* Variable Parking Tariff Image */}
               <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
-                <img 
+                <img
                   src="https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_3.png"
                   alt="Variable parking tariff"
                   className="w-full h-full object-cover"
@@ -448,17 +474,19 @@ export default function Home() {
                 Variable parking tariff
               </h3>
               <p className="text-[var(--text-light)] mb-6 leading-relaxed flex-grow">
-                Check parking rates based on zone codes and peak hours to take advantage of variable tariffs so you can plan smarter and save more.
+                Check parking rates based on zone codes and peak hours to take
+                advantage of variable tariffs so you can plan smarter and save
+                more.
               </p>
               <motion.button
                 className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                whileHover={{ 
+                whileHover={{
                   scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
                 }}
-                whileTap={{ 
+                whileTap={{
                   scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
                 }}
               >
                 Learn More
@@ -474,7 +502,7 @@ export default function Home() {
             >
               {/* Parking Zone Guide Image */}
               <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
-                <img 
+                <img
                   src="https://cms.parkin.ae/sites/default/files/2024-12/parking%20fees-min.png"
                   alt="Parking Zone Guide"
                   className="w-full h-full object-cover"
@@ -484,17 +512,19 @@ export default function Home() {
                 Parking Zone Guide
               </h3>
               <p className="text-[var(--text-light)] mb-6 leading-relaxed flex-grow">
-                Discover zone-specific parking details, including fees and operational hours. Optimise your parking choices and stay informed to avoid fines.
+                Discover zone-specific parking details, including fees and
+                operational hours. Optimise your parking choices and stay
+                informed to avoid fines.
               </p>
               <motion.button
                 className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                whileHover={{ 
+                whileHover={{
                   scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
                 }}
-                whileTap={{ 
+                whileTap={{
                   scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
                 }}
               >
                 Learn More
@@ -510,7 +540,7 @@ export default function Home() {
             >
               {/* Parkin Machines Image */}
               <div className="w-full aspect-square bg-gray-100 rounded-xl mb-6 relative overflow-hidden">
-                <img 
+                <img
                   src="https://cms.parkin.ae/sites/default/files/2024-12/Offline%20Parkin%20Machine_0.png"
                   alt="Parkin Machines"
                   className="w-full h-full object-cover"
@@ -520,17 +550,19 @@ export default function Home() {
                 Parkin Machines
               </h3>
               <p className="text-[var(--text-light)] mb-6 leading-relaxed flex-grow">
-                Explore available options and familiarise yourself with how to operate offline parking machines, including the payment processes.
+                Explore available options and familiarise yourself with how to
+                operate offline parking machines, including the payment
+                processes.
               </p>
               <motion.button
                 className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                whileHover={{ 
+                whileHover={{
                   scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                  boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
                 }}
-                whileTap={{ 
+                whileTap={{
                   scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                  boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
                 }}
               >
                 Learn More
@@ -559,7 +591,9 @@ export default function Home() {
               How to Pay for Parking
             </h2>
             <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto leading-relaxed">
-              Explore simple and convenient ways to handle your parking payments, designed to fit your needs and ensure a seamless experience.
+              Explore simple and convenient ways to handle your parking
+              payments, designed to fit your needs and ensure a seamless
+              experience.
             </p>
           </motion.div>
 
@@ -575,21 +609,21 @@ export default function Home() {
             >
               {/* Card Shadow */}
               <div className="absolute inset-0 bg-[var(--parkin-primary-blue)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
-              
+
               <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-primary-blue)]/30 group-hover:shadow-md">
                 {/* Modern Image with Overlay */}
                 <div className="relative h-80 bg-gray-50 overflow-hidden">
-                  <img 
+                  <img
                     src="https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_3.png"
                     alt="Variable parking tariff"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>
-                  
+
                   {/* Floating Badge */}
-                  <div className="absolute top-6 left-6 bg-[var(--parkin-primary-blue)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
+                  {/* <div className="absolute top-6 left-6 bg-[var(--parkin-primary-blue)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
                     Smart Pricing
-                  </div>
+                  </div> */}
                 </div>
 
                 {/* Enhanced Content */}
@@ -599,19 +633,21 @@ export default function Home() {
                       Variable parking tariff
                     </h3>
                     <p className="text-[var(--text-light)] leading-relaxed text-lg">
-                      Check parking rates based on zone codes and peak hours to take advantage of variable tariffs so you can plan smarter and save more.
+                      Check parking rates based on zone codes and peak hours to
+                      take advantage of variable tariffs so you can plan smarter
+                      and save more.
                     </p>
                   </div>
 
                   <motion.button
                     className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
-                    whileHover={{ 
+                    whileHover={{
                       scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
                     }}
-                    whileTap={{ 
+                    whileTap={{
                       scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
                     }}
                   >
                     Learn More
@@ -630,21 +666,21 @@ export default function Home() {
             >
               {/* Card Shadow */}
               <div className="absolute inset-0 bg-[var(--parkin-primary-green)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
-              
+
               <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-primary-green)]/30 group-hover:shadow-md">
                 {/* Modern Image with Overlay */}
                 <div className="relative h-80 bg-gray-50 overflow-hidden">
-                  <img 
+                  <img
                     src="https://cms.parkin.ae/sites/default/files/2024-12/parking%20fees-min.png"
                     alt="Parking Zone Guide"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>
-                  
+
                   {/* Floating Badge */}
-                  <div className="absolute top-6 left-6 bg-[var(--parkin-primary-green)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
+                  {/* <div className="absolute top-6 left-6 bg-[var(--parkin-primary-green)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
                     Zone Guide
-                  </div>
+                  </div> */}
                 </div>
 
                 {/* Enhanced Content */}
@@ -654,19 +690,21 @@ export default function Home() {
                       Parking Zone Guide
                     </h3>
                     <p className="text-[var(--text-light)] leading-relaxed text-lg">
-                      Discover zone-specific parking details, including fees and operational hours. Optimise your parking choices and stay informed to avoid fines.
+                      Discover zone-specific parking details, including fees and
+                      operational hours. Optimise your parking choices and stay
+                      informed to avoid fines.
                     </p>
                   </div>
 
                   <motion.button
                     className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
-                    whileHover={{ 
+                    whileHover={{
                       scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
                     }}
-                    whileTap={{ 
+                    whileTap={{
                       scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
                     }}
                   >
                     Learn More
@@ -685,21 +723,21 @@ export default function Home() {
             >
               {/* Card Shadow */}
               <div className="absolute inset-0 bg-[var(--parkin-dark-gray)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
-              
+
               <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-dark-gray)]/20 group-hover:shadow-md">
                 {/* Modern Image with Overlay */}
                 <div className="relative h-80 bg-gray-50 overflow-hidden">
-                  <img 
+                  <img
                     src="https://cms.parkin.ae/sites/default/files/2024-12/Offline%20Parkin%20Machine_0.png"
                     alt="Parkin Machines"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>
-                  
+
                   {/* Floating Badge */}
-                  <div className="absolute top-6 left-6 bg-[var(--parkin-dark-gray)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
+                  {/* <div className="absolute top-6 left-6 bg-[var(--parkin-dark-gray)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
                     Offline Access
-                  </div>
+                  </div> */}
                 </div>
 
                 {/* Enhanced Content */}
@@ -709,19 +747,21 @@ export default function Home() {
                       Parkin Machines
                     </h3>
                     <p className="text-[var(--text-light)] leading-relaxed text-lg">
-                      Explore available options and familiarise yourself with how to operate offline parking machines, including the payment processes.
+                      Explore available options and familiarise yourself with
+                      how to operate offline parking machines, including the
+                      payment processes.
                     </p>
                   </div>
 
                   <motion.button
                     className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
-                    whileHover={{ 
+                    whileHover={{
                       scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
                     }}
-                    whileTap={{ 
+                    whileTap={{
                       scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
                     }}
                   >
                     Learn More
@@ -763,7 +803,8 @@ export default function Home() {
                 Seamless Experience
               </h3>
               <p className="text-[var(--text-light)] leading-relaxed">
-                Find and reserve parking spots instantly with our user-friendly interface designed for efficiency
+                Find and reserve parking spots instantly with our user-friendly
+                interface designed for efficiency
               </p>
             </motion.div>
 
@@ -781,7 +822,8 @@ export default function Home() {
                 Effortless Transactions
               </h3>
               <p className="text-[var(--text-light)] leading-relaxed">
-                Complete payments quickly and securely with multiple payment options and instant confirmations
+                Complete payments quickly and securely with multiple payment
+                options and instant confirmations
               </p>
             </motion.div>
 
@@ -799,7 +841,8 @@ export default function Home() {
                 24/7 Customer Support
               </h3>
               <p className="text-[var(--text-light)] leading-relaxed">
-                Get assistance whenever you need it with our dedicated customer support team available around the clock
+                Get assistance whenever you need it with our dedicated customer
+                support team available around the clock
               </p>
             </motion.div>
           </div>
@@ -820,26 +863,28 @@ export default function Home() {
               <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
                 New Feature!
               </h2>
-              
+
               <p className="text-white/90 text-lg leading-relaxed">
-                Take control and manage your subscription with ease from your Parkin dashboard. Renew your card, Update your vehicle details, or modify your subscription terms with just a few clicks.
+                Take control and manage your subscription with ease from your
+                Parkin dashboard. Renew your card, Update your vehicle details,
+                or modify your subscription terms with just a few clicks.
               </p>
-              
+
               <motion.button
                 className="px-8 py-3 bg-transparent text-white border-2 border-white rounded-full font-bold text-sm  transition-all duration-300"
-                whileHover={{ 
+                whileHover={{
                   scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(255, 255, 255, 0.25)"
+                  boxShadow: "0 8px 25px rgba(255, 255, 255, 0.25)",
                 }}
-                whileTap={{ 
+                whileTap={{
                   scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(255, 255, 255, 0.15)"
+                  boxShadow: "0 4px 15px rgba(255, 255, 255, 0.15)",
                 }}
               >
                 Check it Out
               </motion.button>
             </motion.div>
-            
+
             {/* Right Content - Mobile Wireframe */}
             <motion.div
               initial={{ opacity: 0, x: 50 }}
@@ -863,13 +908,13 @@ export default function Home() {
                       </div>
                       <div className="w-4 h-2 bg-gray-400 rounded-sm"></div>
                     </div>
-                    
+
                     {/* Header */}
                     <div className="p-4 border-b border-gray-100">
                       <div className="w-20 h-4 bg-[var(--parkin-primary-blue)] rounded-sm mb-2"></div>
                       <div className="w-32 h-3 bg-gray-200 rounded-sm"></div>
                     </div>
-                    
+
                     {/* Dashboard Cards */}
                     <div className="p-4 space-y-3">
                       {/* Subscription Card */}
@@ -883,7 +928,7 @@ export default function Home() {
                           <div className="w-3/4 h-2 bg-[var(--parkin-primary-green)]/30 rounded-sm"></div>
                         </div>
                       </div>
-                      
+
                       {/* Vehicle Details Card */}
                       <div className="bg-gray-50 rounded-xl p-3 border border-gray-200">
                         <div className="flex items-center gap-2 mb-2">
@@ -895,7 +940,7 @@ export default function Home() {
                           <div className="w-2/3 h-2 bg-gray-300 rounded-sm"></div>
                         </div>
                       </div>
-                      
+
                       {/* Payment Card */}
                       <div className="bg-gray-50 rounded-xl p-3 border border-gray-200">
                         <div className="flex items-center gap-2 mb-2">
@@ -908,7 +953,7 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
-                    
+
                     {/* Bottom Navigation */}
                     <div className="absolute bottom-0 left-0 right-0 h-12 bg-gray-50 border-t border-gray-200 flex items-center justify-around">
                       <div className="w-4 h-4 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
@@ -917,7 +962,7 @@ export default function Home() {
                       <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
                     </div>
                   </div>
-                  
+
                   {/* Home Indicator */}
                   <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gray-400 rounded-full"></div>
                 </div>
@@ -940,7 +985,8 @@ export default function Home() {
               Explore Our Most Popular Services
             </h2>
             <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto">
-              Discover our comprehensive parking solutions designed for your convenience
+              Discover our comprehensive parking solutions designed for your
+              convenience
             </p>
           </motion.div>
 
@@ -954,35 +1000,53 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.1 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
+                  className="group relative mr-4 h-full"
                 >
-                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
-                    <img 
-                      src={parkingFinesApp}
-                      alt="Parkin app showing parking fines interface"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                  {/* Card Shadow */}
+                  <div className="absolute inset-0 bg-[var(--parkin-primary-blue)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
+                  
+                  <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-2 group-hover:border-[var(--parkin-primary-blue)]/30 group-hover:shadow-md flex flex-col">
+                    {/* Modern Image with Overlay */}
+                    <div className="relative h-64 bg-gray-50 overflow-hidden">
+                      <img
+                        src={parkingFinesApp}
+                        alt="Parkin app showing parking fines interface"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>
+                      
+                      {/* Floating Badge */}
+                      <div className="absolute top-6 left-6 bg-[var(--parkin-primary-blue)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
+                        Quick Pay
+                      </div>
+                    </div>
+
+                    {/* Enhanced Content */}
+                    <div className="p-6 space-y-4 flex-grow flex flex-col">
+                      <div className="flex-grow">
+                        <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
+                          Pay Parking Fees
+                        </h3>
+                        <p className="text-[var(--text-light)] leading-relaxed text-sm">
+                          Pay for your parking sessions quickly and securely through multiple convenient methods
+                        </p>
+                      </div>
+
+                      <motion.button
+                        className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
+                        whileHover={{
+                          scale: 1.02,
+                          boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
+                        }}
+                        whileTap={{
+                          scale: 0.98,
+                          boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
+                        }}
+                      >
+                        Pay Now
+                      </motion.button>
+                    </div>
                   </div>
-                  <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
-                    Pay Parking Fees
-                  </h3>
-                  <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
-                    Pay for your parking sessions quickly and securely through multiple convenient methods
-                  </p>
-                  <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                    whileHover={{ 
-                      scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                    }}
-                    whileTap={{ 
-                      scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                    }}
-                  >
-                    Pay Now
-                  </motion.button>
                 </motion.div>
               </div>
 
@@ -993,35 +1057,53 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
+                  className="group relative mr-4 h-full"
                 >
-                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
-                    <img 
-                      src={parkingSpacesAerial}
-                      alt="Aerial view of parking spaces with cars"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                  {/* Card Shadow */}
+                  <div className="absolute inset-0 bg-[var(--parkin-primary-green)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
+                  
+                  <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-2 group-hover:border-[var(--parkin-primary-green)]/30 group-hover:shadow-md flex flex-col">
+                    {/* Modern Image with Overlay */}
+                    <div className="relative h-64 bg-gray-50 overflow-hidden">
+                      <img
+                        src={parkingSpacesAerial}
+                        alt="Aerial view of parking spaces with cars"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>
+                      
+                      {/* Floating Badge */}
+                      <div className="absolute top-6 left-6 bg-[var(--parkin-primary-green)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
+                        Advance Booking
+                      </div>
+                    </div>
+
+                    {/* Enhanced Content */}
+                    <div className="p-6 space-y-4 flex-grow flex flex-col">
+                      <div className="flex-grow">
+                        <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
+                          Pay for Parking
+                        </h3>
+                        <p className="text-[var(--text-light)] leading-relaxed text-sm">
+                          Reserve and pay for parking spots in advance with our convenient booking system
+                        </p>
+                      </div>
+
+                      <motion.button
+                        className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
+                        whileHover={{
+                          scale: 1.02,
+                          boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
+                        }}
+                        whileTap={{
+                          scale: 0.98,
+                          boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
+                        }}
+                      >
+                        Book Spot
+                      </motion.button>
+                    </div>
                   </div>
-                  <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
-                    Pay for Parking
-                  </h3>
-                  <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
-                    Reserve and pay for parking spots in advance with our convenient booking system
-                  </p>
-                  <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                    whileHover={{ 
-                      scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                    }}
-                    whileTap={{ 
-                      scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                    }}
-                  >
-                    Book Spot
-                  </motion.button>
                 </motion.div>
               </div>
 
@@ -1032,35 +1114,53 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.3 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
+                  className="group relative mr-4 h-full"
                 >
-                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
-                    <img 
-                      src={parkingAppMap}
-                      alt="Parkin app map showing parking zone detection"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                  {/* Card Shadow */}
+                  <div className="absolute inset-0 bg-[var(--parkin-dark-gray)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
+                  
+                  <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-2 group-hover:border-[var(--parkin-dark-gray)]/20 group-hover:shadow-md flex flex-col">
+                    {/* Modern Image with Overlay */}
+                    <div className="relative h-64 bg-gray-50 overflow-hidden">
+                      <img
+                        src={parkingAppMap}
+                        alt="Parkin app map showing parking zone detection"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>
+                      
+                      {/* Floating Badge */}
+                      <div className="absolute top-6 left-6 bg-[var(--parkin-dark-gray)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
+                        Real-time Search
+                      </div>
+                    </div>
+
+                    {/* Enhanced Content */}
+                    <div className="p-6 space-y-4 flex-grow flex flex-col">
+                      <div className="flex-grow">
+                        <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
+                          Searching for Parking
+                        </h3>
+                        <p className="text-[var(--text-light)] leading-relaxed text-sm">
+                          Find available parking spaces near your destination with real-time availability updates
+                        </p>
+                      </div>
+
+                      <motion.button
+                        className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
+                        whileHover={{
+                          scale: 1.02,
+                          boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
+                        }}
+                        whileTap={{
+                          scale: 0.98,
+                          boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
+                        }}
+                      >
+                        Find Parking
+                      </motion.button>
+                    </div>
                   </div>
-                  <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
-                    Searching for Parking
-                  </h3>
-                  <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
-                    Find available parking spaces near your destination with real-time availability updates
-                  </p>
-                  <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                    whileHover={{ 
-                      scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
-                    }}
-                    whileTap={{ 
-                      scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                    }}
-                  >
-                    Find Parking
-                  </motion.button>
                 </motion.div>
               </div>
 
@@ -1074,7 +1174,7 @@ export default function Home() {
                   className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
-                    <img 
+                    <img
                       src={undergroundParking}
                       alt="Underground parking garage with multiple vehicles"
                       className="w-full h-full object-cover"
@@ -1085,17 +1185,18 @@ export default function Home() {
                     Long Stay Parking
                   </h3>
                   <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
-                    Extended parking solutions for long-term stays with competitive rates and flexible options
+                    Extended parking solutions for long-term stays with
+                    competitive rates and flexible options
                   </p>
                   <motion.button
                     className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                    whileHover={{ 
+                    whileHover={{
                       scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
                     }}
-                    whileTap={{ 
+                    whileTap={{
                       scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
                     }}
                   >
                     Reserve Long Stay
@@ -1113,7 +1214,7 @@ export default function Home() {
                   className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
-                    <img 
+                    <img
                       src={parkingFinesApp}
                       alt="Mobile app interface for parking payments"
                       className="w-full h-full object-cover"
@@ -1124,17 +1225,18 @@ export default function Home() {
                     Mobile Payments
                   </h3>
                   <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
-                    Quick and secure mobile payment solutions with digital receipts and transaction history
+                    Quick and secure mobile payment solutions with digital
+                    receipts and transaction history
                   </p>
                   <motion.button
                     className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                    whileHover={{ 
+                    whileHover={{
                       scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
                     }}
-                    whileTap={{ 
+                    whileTap={{
                       scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
                     }}
                   >
                     Pay Mobile
@@ -1151,7 +1253,7 @@ export default function Home() {
                   className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
                 >
                   <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
-                    <img 
+                    <img
                       src={dubaiParkingPermit}
                       alt="Dubai city parking area with permit system"
                       className="w-full h-full object-cover"
@@ -1162,17 +1264,18 @@ export default function Home() {
                     Digital Receipts
                   </h3>
                   <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
-                    Automatically generated digital receipts with detailed parking session information and expenses
+                    Automatically generated digital receipts with detailed
+                    parking session information and expenses
                   </p>
                   <motion.button
                     className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                    whileHover={{ 
+                    whileHover={{
                       scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
                     }}
-                    whileTap={{ 
+                    whileTap={{
                       scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
                     }}
                   >
                     View Receipts
@@ -1220,7 +1323,9 @@ export default function Home() {
               Personalized Features for the Ultimate Parking Convenience
             </h2>
             <p className="text-xl text-[var(--text-light)] max-w-4xl mx-auto">
-              Seamlessly tailored to your needs, our innovative features redefine the parking experience, ensuring smooth transactions, streamlined management, and hassle-free payments
+              Seamlessly tailored to your needs, our innovative features
+              redefine the parking experience, ensuring smooth transactions,
+              streamlined management, and hassle-free payments
             </p>
           </motion.div>
 
@@ -1233,9 +1338,9 @@ export default function Home() {
               className="text-center"
             >
               <div className="w-full h-64 bg-white rounded-xl mb-6 relative overflow-hidden">
-                <img 
-                  src={appNotifications} 
-                  alt="Parkin App Notifications" 
+                <img
+                  src={appNotifications}
+                  alt="Parkin App Notifications"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -1243,7 +1348,8 @@ export default function Home() {
                 Personalized Notifications
               </h3>
               <p className="text-[var(--text-light)] leading-relaxed">
-                Get customized alerts and reminders based on your parking habits and preferences
+                Get customized alerts and reminders based on your parking habits
+                and preferences
               </p>
             </motion.div>
 
@@ -1255,9 +1361,9 @@ export default function Home() {
               className="text-center"
             >
               <div className="w-full h-64 bg-white rounded-xl mb-6 relative overflow-hidden">
-                <img 
-                  src={appPayments} 
-                  alt="Parkin App Payment Management" 
+                <img
+                  src={appPayments}
+                  alt="Parkin App Payment Management"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -1265,7 +1371,8 @@ export default function Home() {
                 Parking Session Management
               </h3>
               <p className="text-[var(--text-light)] leading-relaxed">
-                Manage your active parking sessions, extend time, and track your parking history easily
+                Manage your active parking sessions, extend time, and track your
+                parking history easily
               </p>
             </motion.div>
 
@@ -1277,9 +1384,9 @@ export default function Home() {
               className="text-center"
             >
               <div className="w-full h-64 bg-white rounded-xl mb-6 relative overflow-hidden">
-                <img 
-                  src={appSubscription} 
-                  alt="Parkin App Subscription Features" 
+                <img
+                  src={appSubscription}
+                  alt="Parkin App Subscription Features"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -1287,7 +1394,8 @@ export default function Home() {
                 Integrated Payments
               </h3>
               <p className="text-[var(--text-light)] leading-relaxed">
-                Seamless payment integration with your preferred methods and automatic transaction history
+                Seamless payment integration with your preferred methods and
+                automatic transaction history
               </p>
             </motion.div>
           </div>
@@ -1307,16 +1415,18 @@ export default function Home() {
               Need Help?
             </h2>
             <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto">
-              We're here for you! If you have any questions or need assistance, don't hesitate to reach out. Contact our support team for quick and friendly help.
+              We're here for you! If you have any questions or need assistance,
+              don't hesitate to reach out. Contact our support team for quick
+              and friendly help.
             </p>
           </motion.div>
 
           <div className="flex justify-center">
             <motion.button
               className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm "
-              whileHover={{ 
+              whileHover={{
                 scale: 1.02,
-                boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
+                boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
               }}
               whileTap={{ scale: 0.98 }}
               initial={{ opacity: 0, y: 20 }}
@@ -1335,30 +1445,32 @@ export default function Home() {
           <div className="grid md:grid-cols-4 gap-12">
             {/* Logo and Tagline Section */}
             <div className="md:col-span-1">
-              <img 
-                src={parkinLogo} 
-                alt="Parkin Logo" 
+              <img
+                src={parkinLogo}
+                alt="Parkin Logo"
                 className="h-12 w-auto mb-4 filter brightness-0 invert"
               />
               <p className="text-white text-sm mb-8 font-medium">
                 Easy Parking Effortless Living
               </p>
-              
+
               {/* Get the App Section */}
               <div className="mb-6">
-                <h4 className="text-white font-bold text-sm mb-4">Get the App</h4>
+                <h4 className="text-white font-bold text-sm mb-4">
+                  Get the App
+                </h4>
                 <div className="flex flex-col space-y-3">
                   <a href="#" className="inline-block">
-                    <img 
-                      src={appStoreIcon} 
-                      alt="Download on the App Store" 
+                    <img
+                      src={appStoreIcon}
+                      alt="Download on the App Store"
                       className="h-12 w-auto hover:opacity-80 transition-opacity filter brightness-0 invert"
                     />
                   </a>
                   <a href="#" className="inline-block">
-                    <img 
-                      src={googlePlayIcon} 
-                      alt="Get it on Google Play" 
+                    <img
+                      src={googlePlayIcon}
+                      alt="Get it on Google Play"
                       className="h-12 w-auto hover:opacity-80 transition-opacity filter brightness-0 invert"
                     />
                   </a>
@@ -1368,11 +1480,25 @@ export default function Home() {
 
             {/* Individuals Section */}
             <div>
-              <h3 className="text-white font-bold text-base mb-6">Individuals</h3>
+              <h3 className="text-white font-bold text-base mb-6">
+                Individuals
+              </h3>
               <ul className="space-y-3 text-white text-sm">
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Subscribe</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Pay For Parking</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Pay Fines</a></li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Subscribe
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Pay For Parking
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Pay Fines
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -1380,14 +1506,46 @@ export default function Home() {
             <div>
               <h3 className="text-white font-bold text-base mb-6">Investors</h3>
               <ul className="space-y-3 text-white text-sm">
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Company Overview</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Share price information</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Dubai Financial Market (DFM) Announcements</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Results, Reports, and Presentations</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Corporate Governance</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Sustainability</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Initial Public Offering (IPO)</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Investor Relations (IR) / Media Enquiries</a></li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Company Overview
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Share price information
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Dubai Financial Market (DFM) Announcements
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Results, Reports, and Presentations
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Corporate Governance
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Sustainability
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Initial Public Offering (IPO)
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Investor Relations (IR) / Media Enquiries
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -1395,16 +1553,59 @@ export default function Home() {
             <div>
               <h3 className="text-white font-bold text-base mb-6">More</h3>
               <ul className="space-y-3 text-white text-sm">
-                <li><a href="#" className="hover:text-gray-200 transition-colors">About Parkin</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Contact Us</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Parkin FAQs</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Blog</a></li>
-                <li><a href="/hero-demo" className="hover:text-gray-200 transition-colors">Hero Demo</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Partners</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">News Room</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Careers</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-gray-200 transition-colors">Terms & Conditions</a></li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    About Parkin
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Contact Us
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Parkin FAQs
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Blog
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/hero-demo"
+                    className="hover:text-gray-200 transition-colors"
+                  >
+                    Hero Demo
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Partners
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    News Room
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Careers
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a href="#" className="hover:text-gray-200 transition-colors">
+                    Terms & Conditions
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
@@ -1414,19 +1615,31 @@ export default function Home() {
             <p className="text-white text-sm mb-4 md:mb-0">
               © 2025 Parkin All rights reserved.
             </p>
-            
+
             {/* Social Media Icons */}
             <div className="flex space-x-4">
-              <a href="#" className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors">
+              <a
+                href="#"
+                className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
+              >
                 <span className="text-white text-sm font-bold">X</span>
               </a>
-              <a href="#" className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors">
+              <a
+                href="#"
+                className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
+              >
                 <span className="text-white text-sm font-bold">IG</span>
               </a>
-              <a href="#" className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors">
+              <a
+                href="#"
+                className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
+              >
                 <span className="text-white text-sm font-bold">FB</span>
               </a>
-              <a href="#" className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors">
+              <a
+                href="#"
+                className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
+              >
                 <span className="text-white text-sm font-bold">IN</span>
               </a>
             </div>
