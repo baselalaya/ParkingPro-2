@@ -650,7 +650,7 @@ export default function Home() {
                 {/* Enhanced Content */}
                 <div className="p-8 space-y-6">
                   <div>
-                    <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-green)] transition-colors duration-300">
+                    <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
                       Parking Zone Guide
                     </h3>
                     <p className="text-[var(--text-light)] leading-relaxed text-lg">
