@@ -1029,8 +1029,98 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* Personalized Features Section */}
+
+      {/* News Room Section */}
       <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--parkin-bg-green)] rounded-full text-[var(--parkin-primary-blue)] font-semibold text-sm mb-6">
+              <div className="w-2 h-2 bg-[var(--parkin-primary-blue)] rounded-full animate-pulse"></div>
+              Latest Updates
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
+              News Room
+            </h2>
+            <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto">
+              Stay informed with the latest developments, innovations, and announcements from Parkin
+            </p>
+          </motion.div>
+
+          {/* Embla Carousel for News */}
+          <div className="embla overflow-hidden mb-8 py-4" ref={emblaNewsRef}>
+            <div className="embla__container flex min-h-[580px] items-stretch">
+              {newsArticles.map((article, index) => (
+                <div key={article.id} className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4 h-full">
+                  <NewsCard
+                    id={article.id}
+                    title={article.title}
+                    excerpt={article.excerpt}
+                    date={article.date}
+                    category={article.category}
+                    image={article.image}
+                    readTime={article.readTime}
+                    delay={index * 0.1}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* News Carousel Navigation */}
+          <div className="flex justify-center items-center gap-4 mt-8">
+            <motion.button
+              onClick={scrollNewsPrev}
+              className="w-12 h-12 bg-white border border-gray-200 rounded-full flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </motion.button>
+
+            {/* Play/Pause Button for News */}
+            <motion.button
+              onClick={toggleNewsAutoplay}
+              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+                isNewsPlaying
+                  ? "bg-[var(--parkin-primary-blue)] text-white hover:bg-[var(--parkin-primary-blue)]/80"
+                  : "bg-white border border-gray-200 text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white"
+              }`}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {isNewsPlaying ? (
+                <Pause className="w-5 h-5" />
+              ) : (
+                <Play className="w-5 h-5" />
+              )}
+            </motion.button>
+
+            <div className="text-sm text-[var(--text-light)] font-medium">
+              {isNewsPlaying
+                ? "Auto-scrolling news"
+                : "Swipe or use arrows to browse articles"}
+            </div>
+
+            <motion.button
+              onClick={scrollNewsNext}
+              className="w-12 h-12 bg-white border border-gray-200 rounded-full flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <ChevronRight className="w-6 h-6" />
+            </motion.button>
+          </div>
+        </div>
+      </section>
+
+      {/* Personalized Features Section */}
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -1194,95 +1284,6 @@ export default function Home() {
                 support team available around the clock
               </p>
             </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* News Room Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--parkin-bg-green)] rounded-full text-[var(--parkin-primary-blue)] font-semibold text-sm mb-6">
-              <div className="w-2 h-2 bg-[var(--parkin-primary-blue)] rounded-full animate-pulse"></div>
-              Latest Updates
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
-              News Room
-            </h2>
-            <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto">
-              Stay informed with the latest developments, innovations, and announcements from Parkin
-            </p>
-          </motion.div>
-
-          {/* Embla Carousel for News */}
-          <div className="embla overflow-hidden mb-8 py-4" ref={emblaNewsRef}>
-            <div className="embla__container flex min-h-[580px] items-stretch">
-              {newsArticles.map((article, index) => (
-                <div key={article.id} className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4 h-full">
-                  <NewsCard
-                    id={article.id}
-                    title={article.title}
-                    excerpt={article.excerpt}
-                    date={article.date}
-                    category={article.category}
-                    image={article.image}
-                    readTime={article.readTime}
-                    delay={index * 0.1}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* News Carousel Navigation */}
-          <div className="flex justify-center items-center gap-4 mt-8">
-            <motion.button
-              onClick={scrollNewsPrev}
-              className="w-12 h-12 bg-white border border-gray-200 rounded-full flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </motion.button>
-
-            {/* Play/Pause Button for News */}
-            <motion.button
-              onClick={toggleNewsAutoplay}
-              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
-                isNewsPlaying
-                  ? "bg-[var(--parkin-primary-blue)] text-white hover:bg-[var(--parkin-primary-blue)]/80"
-                  : "bg-white border border-gray-200 text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white"
-              }`}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {isNewsPlaying ? (
-                <Pause className="w-5 h-5" />
-              ) : (
-                <Play className="w-5 h-5" />
-              )}
-            </motion.button>
-
-            <div className="text-sm text-[var(--text-light)] font-medium">
-              {isNewsPlaying
-                ? "Auto-scrolling news"
-                : "Swipe or use arrows to browse articles"}
-            </div>
-
-            <motion.button
-              onClick={scrollNewsNext}
-              className="w-12 h-12 bg-white border border-gray-200 rounded-full flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <ChevronRight className="w-6 h-6" />
-            </motion.button>
           </div>
         </div>
       </section>
