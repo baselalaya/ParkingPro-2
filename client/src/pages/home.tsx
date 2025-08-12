@@ -604,14 +604,14 @@ export default function Home() {
                   </div>
 
                   <motion.button
-                    className="w-full px-8 py-4 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-2xl font-bold text-sm transition-all duration-300 hover:bg-[var(--parkin-primary-blue)] hover:text-white"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
-                      boxShadow: "0 12px 30px rgba(0, 80, 96, 0.25)"
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                     }}
                     whileTap={{ 
                       scale: 0.98,
-                      boxShadow: "0 6px 20px rgba(0, 80, 96, 0.15)"
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
                     }}
                   >
                     Learn More
@@ -659,14 +659,14 @@ export default function Home() {
                   </div>
 
                   <motion.button
-                    className="w-full px-8 py-4 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-2xl font-bold text-sm transition-all duration-300 hover:bg-[var(--parkin-primary-blue)] hover:text-white"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
-                      boxShadow: "0 12px 30px rgba(0, 80, 96, 0.25)"
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                     }}
                     whileTap={{ 
                       scale: 0.98,
-                      boxShadow: "0 6px 20px rgba(0, 80, 96, 0.15)"
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
                     }}
                   >
                     Learn More
@@ -714,14 +714,14 @@ export default function Home() {
                   </div>
 
                   <motion.button
-                    className="w-full px-8 py-4 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-2xl font-bold text-sm transition-all duration-300 hover:bg-[var(--parkin-primary-blue)] hover:text-white"
+                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
                     whileHover={{ 
                       scale: 1.02,
-                      boxShadow: "0 12px 30px rgba(0, 80, 96, 0.25)"
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)"
                     }}
                     whileTap={{ 
                       scale: 0.98,
-                      boxShadow: "0 6px 20px rgba(0, 80, 96, 0.15)"
+                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
                     }}
                   >
                     Learn More
