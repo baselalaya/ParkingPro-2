@@ -574,9 +574,9 @@ export default function Home() {
               className="group relative"
             >
               {/* Card Shadow */}
-              <div className="absolute inset-0 bg-[var(--parkin-primary-blue)]/5 rounded-3xl blur-lg transform group-hover:scale-105 transition-transform duration-700"></div>
+              <div className="absolute inset-0 bg-[var(--parkin-primary-blue)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
               
-              <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-primary-blue)]/30 group-hover:shadow-lg">
+              <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-primary-blue)]/30 group-hover:shadow-md">
                 {/* Modern Image with Overlay */}
                 <div className="relative h-80 bg-gray-50 overflow-hidden">
                   <img 
@@ -629,9 +629,9 @@ export default function Home() {
               className="group relative"
             >
               {/* Card Shadow */}
-              <div className="absolute inset-0 bg-[var(--parkin-primary-green)]/5 rounded-3xl blur-lg transform group-hover:scale-105 transition-transform duration-700"></div>
+              <div className="absolute inset-0 bg-[var(--parkin-primary-green)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
               
-              <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-primary-green)]/30 group-hover:shadow-lg">
+              <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-primary-green)]/30 group-hover:shadow-md">
                 {/* Modern Image with Overlay */}
                 <div className="relative h-80 bg-gray-50 overflow-hidden">
                   <img 
@@ -684,9 +684,9 @@ export default function Home() {
               className="group relative"
             >
               {/* Card Shadow */}
-              <div className="absolute inset-0 bg-[var(--parkin-dark-gray)]/5 rounded-3xl blur-lg transform group-hover:scale-105 transition-transform duration-700"></div>
+              <div className="absolute inset-0 bg-[var(--parkin-dark-gray)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
               
-              <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-dark-gray)]/20 group-hover:shadow-lg">
+              <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-dark-gray)]/20 group-hover:shadow-md">
                 {/* Modern Image with Overlay */}
                 <div className="relative h-80 bg-gray-50 overflow-hidden">
                   <img 
