@@ -14,6 +14,8 @@ import {
   Plus,
   Minus,
   Globe,
+  Play,
+  Pause,
 } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import parkinLogo from "@assets/parkin-logo.svg";
@@ -51,6 +53,7 @@ export default function Home() {
       "(min-width: 768px)": { slidesToScroll: 2 },
     },
   });
+  const [isPlaying, setIsPlaying] = useState(true);
 
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
@@ -59,6 +62,21 @@ export default function Home() {
   const scrollNext = useCallback(() => {
     if (emblaApi) emblaApi.scrollNext();
   }, [emblaApi]);
+
+  const toggleAutoplay = useCallback(() => {
+    setIsPlaying(prev => !prev);
+  }, []);
+
+  // Autoplay functionality
+  useEffect(() => {
+    if (!emblaApi || !isPlaying) return;
+
+    const autoplay = setInterval(() => {
+      emblaApi.scrollNext();
+    }, 4000); // Auto-advance every 4 seconds
+
+    return () => clearInterval(autoplay);
+  }, [emblaApi, isPlaying]);
 
   // Hero slider setup
   const [emblaHeroRef, emblaHeroApi] = useEmblaCarousel({
@@ -1090,9 +1108,25 @@ export default function Home() {
             >
               <ChevronLeft className="w-6 h-6" />
             </motion.button>
+            
+            {/* Play/Pause Button */}
+            <motion.button
+              onClick={toggleAutoplay}
+              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+                isPlaying 
+                  ? 'bg-[var(--parkin-primary-blue)] text-white hover:bg-[var(--parkin-primary-blue)]/80' 
+                  : 'bg-white text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white'
+              }`}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
+            </motion.button>
+            
             <div className="text-sm text-[var(--text-light)] font-medium">
-              Swipe or use arrows to explore services
+              {isPlaying ? 'Auto-playing services' : 'Swipe or use arrows to explore services'}
             </div>
+            
             <motion.button
               onClick={scrollNext}
               className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-primary-blue)] hover:text-white transition-all duration-300"
