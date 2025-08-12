@@ -994,7 +994,7 @@ export default function Home() {
           <div className="embla overflow-hidden mb-8 py-4" ref={emblaRef}>
             <div className="embla__container flex min-h-[480px] items-stretch">
               {/* Service Card 1 */}
-              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
+              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
                 <motion.div
                   initial={{ opacity: 0, y: 50 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -1051,7 +1051,7 @@ export default function Home() {
               </div>
 
               {/* Service Card 2 */}
-              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
+              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
                 <motion.div
                   initial={{ opacity: 0, y: 50 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -1108,7 +1108,7 @@ export default function Home() {
               </div>
 
               {/* Service Card 3 */}
-              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
+              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
                 <motion.div
                   initial={{ opacity: 0, y: 50 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -1165,7 +1165,7 @@ export default function Home() {
               </div>
 
               {/* Service Card 4 */}
-              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
+              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
                 <motion.div
                   initial={{ opacity: 0, y: 50 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -1205,7 +1205,7 @@ export default function Home() {
               </div>
 
               {/* Add more service cards to demonstrate carousel functionality */}
-              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
+              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
                 <motion.div
                   initial={{ opacity: 0, y: 50 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -1244,7 +1244,7 @@ export default function Home() {
                 </motion.div>
               </div>
 
-              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_50%] pl-4">
+              <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
                 <motion.div
                   initial={{ opacity: 0, y: 50 }}
                   whileInView={{ opacity: 1, y: 0 }}
