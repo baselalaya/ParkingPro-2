@@ -23,6 +23,7 @@ import Header from "@/components/Header";
 import FloatingPanel from "@/components/FloatingPanel";
 import ParkingForm from "@/components/parking-form";
 import ParkingFormCollapsed from "@/components/parking-form-collapsed";
+import { ServiceCard } from "@/components/ServiceCard";
 import parkingFinesApp from "@assets/en_1753430988008.jpg";
 import parkingSpacesAerial from "@assets/Pay for Parking-min_0_1753430988009.png";
 import parkingAppMap from "@assets/get-app.12e87161_1753430988008.png";
@@ -995,292 +996,86 @@ export default function Home() {
             <div className="embla__container flex min-h-[480px] items-stretch">
               {/* Service Card 1 */}
               <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.1 }}
-                  viewport={{ once: true }}
-                  className="group relative mr-4 h-full"
-                >
-                  {/* Card Shadow */}
-                  <div className="absolute inset-0 bg-[var(--parkin-primary-blue)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
-                  
-                  <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-2 group-hover:border-[var(--parkin-primary-blue)]/30 group-hover:shadow-md flex flex-col">
-                    {/* Modern Image with Overlay */}
-                    <div className="relative h-64 bg-gray-50 overflow-hidden">
-                      <img
-                        src={parkingFinesApp}
-                        alt="Parkin app showing parking fines interface"
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>
-                      
-                      {/* Floating Badge */}
-                      <div className="absolute top-6 left-6 bg-[var(--parkin-primary-blue)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
-                        Quick Pay
-                      </div>
-                    </div>
-
-                    {/* Enhanced Content */}
-                    <div className="p-6 space-y-4 flex-grow flex flex-col">
-                      <div className="flex-grow">
-                        <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
-                          Pay Parking Fees
-                        </h3>
-                        <p className="text-[var(--text-light)] leading-relaxed text-sm">
-                          Pay for your parking sessions quickly and securely through multiple convenient methods
-                        </p>
-                      </div>
-
-                      <motion.button
-                        className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
-                        whileHover={{
-                          scale: 1.02,
-                          boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
-                        }}
-                        whileTap={{
-                          scale: 0.98,
-                          boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
-                        }}
-                      >
-                        Pay Now
-                      </motion.button>
-                    </div>
-                  </div>
-                </motion.div>
+                <ServiceCard
+                  image={parkingFinesApp}
+                  alt="Parkin app showing parking fines interface"
+                  badge="Quick Pay"
+                  badgeColor="blue"
+                  title="Pay Parking Fees"
+                  description="Pay for your parking sessions quickly and securely through multiple convenient methods"
+                  buttonText="Pay Now"
+                  delay={0.1}
+                />
               </div>
 
               {/* Service Card 2 */}
               <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.2 }}
-                  viewport={{ once: true }}
-                  className="group relative mr-4 h-full"
-                >
-                  {/* Card Shadow */}
-                  <div className="absolute inset-0 bg-[var(--parkin-primary-green)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
-                  
-                  <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-2 group-hover:border-[var(--parkin-primary-green)]/30 group-hover:shadow-md flex flex-col">
-                    {/* Modern Image with Overlay */}
-                    <div className="relative h-64 bg-gray-50 overflow-hidden">
-                      <img
-                        src={parkingSpacesAerial}
-                        alt="Aerial view of parking spaces with cars"
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>
-                      
-                      {/* Floating Badge */}
-                      <div className="absolute top-6 left-6 bg-[var(--parkin-primary-green)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
-                        Advance Booking
-                      </div>
-                    </div>
-
-                    {/* Enhanced Content */}
-                    <div className="p-6 space-y-4 flex-grow flex flex-col">
-                      <div className="flex-grow">
-                        <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
-                          Pay for Parking
-                        </h3>
-                        <p className="text-[var(--text-light)] leading-relaxed text-sm">
-                          Reserve and pay for parking spots in advance with our convenient booking system
-                        </p>
-                      </div>
-
-                      <motion.button
-                        className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
-                        whileHover={{
-                          scale: 1.02,
-                          boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
-                        }}
-                        whileTap={{
-                          scale: 0.98,
-                          boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
-                        }}
-                      >
-                        Book Spot
-                      </motion.button>
-                    </div>
-                  </div>
-                </motion.div>
+                <ServiceCard
+                  image={parkingSpacesAerial}
+                  alt="Aerial view of parking spaces with cars"
+                  badge="Advance Booking"
+                  badgeColor="green"
+                  title="Pay for Parking"
+                  description="Reserve and pay for parking spots in advance with our convenient booking system"
+                  buttonText="Book Spot"
+                  delay={0.2}
+                />
               </div>
 
               {/* Service Card 3 */}
               <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.3 }}
-                  viewport={{ once: true }}
-                  className="group relative mr-4 h-full"
-                >
-                  {/* Card Shadow */}
-                  <div className="absolute inset-0 bg-[var(--parkin-dark-gray)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
-                  
-                  <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-2 group-hover:border-[var(--parkin-dark-gray)]/20 group-hover:shadow-md flex flex-col">
-                    {/* Modern Image with Overlay */}
-                    <div className="relative h-64 bg-gray-50 overflow-hidden">
-                      <img
-                        src={parkingAppMap}
-                        alt="Parkin app map showing parking zone detection"
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>
-                      
-                      {/* Floating Badge */}
-                      <div className="absolute top-6 left-6 bg-[var(--parkin-dark-gray)] text-white px-4 py-2 rounded-full text-xs font-bold transform group-hover:scale-105 transition-transform duration-300">
-                        Real-time Search
-                      </div>
-                    </div>
-
-                    {/* Enhanced Content */}
-                    <div className="p-6 space-y-4 flex-grow flex flex-col">
-                      <div className="flex-grow">
-                        <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
-                          Searching for Parking
-                        </h3>
-                        <p className="text-[var(--text-light)] leading-relaxed text-sm">
-                          Find available parking spaces near your destination with real-time availability updates
-                        </p>
-                      </div>
-
-                      <motion.button
-                        className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
-                        whileHover={{
-                          scale: 1.02,
-                          boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
-                        }}
-                        whileTap={{
-                          scale: 0.98,
-                          boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
-                        }}
-                      >
-                        Find Parking
-                      </motion.button>
-                    </div>
-                  </div>
-                </motion.div>
+                <ServiceCard
+                  image={parkingAppMap}
+                  alt="Parkin app map showing parking zone detection"
+                  badge="Real-time Search"
+                  badgeColor="gray"
+                  title="Searching for Parking"
+                  description="Find available parking spaces near your destination with real-time availability updates"
+                  buttonText="Find Parking"
+                  delay={0.3}
+                />
               </div>
 
               {/* Service Card 4 */}
               <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.4 }}
-                  viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
-                >
-                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
-                    <img
-                      src={undergroundParking}
-                      alt="Underground parking garage with multiple vehicles"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                  </div>
-                  <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
-                    Long Stay Parking
-                  </h3>
-                  <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
-                    Extended parking solutions for long-term stays with
-                    competitive rates and flexible options
-                  </p>
-                  <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                    whileHover={{
-                      scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
-                    }}
-                    whileTap={{
-                      scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
-                    }}
-                  >
-                    Reserve Long Stay
-                  </motion.button>
-                </motion.div>
+                <ServiceCard
+                  image={undergroundParking}
+                  alt="Underground parking garage with multiple vehicles"
+                  badge="Long-term"
+                  badgeColor="blue"
+                  title="Long Stay Parking"
+                  description="Extended parking solutions for long-term stays with competitive rates and flexible options"
+                  buttonText="Reserve Long Stay"
+                  delay={0.4}
+                />
               </div>
 
-              {/* Add more service cards to demonstrate carousel functionality */}
+              {/* Service Card 5 */}
               <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.5 }}
-                  viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
-                >
-                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
-                    <img
-                      src={parkingFinesApp}
-                      alt="Mobile app interface for parking payments"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                  </div>
-                  <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
-                    Mobile Payments
-                  </h3>
-                  <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
-                    Quick and secure mobile payment solutions with digital
-                    receipts and transaction history
-                  </p>
-                  <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                    whileHover={{
-                      scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
-                    }}
-                    whileTap={{
-                      scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
-                    }}
-                  >
-                    Pay Mobile
-                  </motion.button>
-                </motion.div>
+                <ServiceCard
+                  image={parkingFinesApp}
+                  alt="Mobile app interface for parking payments"
+                  badge="Mobile"
+                  badgeColor="green"
+                  title="Mobile Payments"
+                  description="Quick and secure mobile payment solutions with digital receipts and transaction history"
+                  buttonText="Pay Mobile"
+                  delay={0.5}
+                />
               </div>
 
+              {/* Service Card 6 */}
               <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.6 }}
-                  viewport={{ once: true }}
-                  className="bg-white rounded-3xl p-6 transition-all duration-300 mr-4 h-full border border-gray-100 flex flex-col"
-                >
-                  <div className="w-full h-56 rounded-xl mb-6 relative overflow-hidden ">
-                    <img
-                      src={dubaiParkingPermit}
-                      alt="Dubai city parking area with permit system"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                  </div>
-                  <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-3">
-                    Digital Receipts
-                  </h3>
-                  <p className="text-[var(--text-light)] mb-6 leading-relaxed text-sm flex-grow">
-                    Automatically generated digital receipts with detailed
-                    parking session information and expenses
-                  </p>
-                  <motion.button
-                    className="px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm  transition-all duration-300"
-                    whileHover={{
-                      scale: 1.02,
-                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
-                    }}
-                    whileTap={{
-                      scale: 0.98,
-                      boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)",
-                    }}
-                  >
-                    View Receipts
-                  </motion.button>
-                </motion.div>
+                <ServiceCard
+                  image={dubaiParkingPermit}
+                  alt="Dubai city parking area with permit system"
+                  badge="Digital"
+                  badgeColor="gray"
+                  title="Digital Receipts"
+                  description="Automatically generated digital receipts with detailed parking session information and expenses"
+                  buttonText="View Receipts"
+                  delay={0.6}
+                />
               </div>
             </div>
           </div>
