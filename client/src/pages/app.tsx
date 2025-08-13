@@ -20,6 +20,7 @@ import {
 import parkinLogo from '@assets/parkin-logo.svg';
 import appStoreIcon from '@assets/appstore.svg';
 import googlePlayIcon from '@assets/google-play.svg';
+import phoneImage from '@assets/1.jpg';
 
 export default function AppLanding() {
   const appFeatures = [
@@ -341,36 +342,13 @@ export default function AppLanding() {
                 <div className="flex-1">
                   <div className="relative max-w-md mx-auto">
                     <div className="bg-white rounded-3xl p-8 border border-gray-200 hover:border-[var(--parkin-primary-blue)]/30 transition-all duration-500">
-                      <div className="w-72 h-96 bg-gray-900 rounded-3xl border-8 border-gray-800 relative overflow-hidden mx-auto">
-                        <div className="absolute inset-2 bg-white rounded-2xl">
-                          <div className="h-12 bg-[var(--parkin-primary-blue)] rounded-t-2xl flex items-center justify-center">
-                            <div className="w-16 h-1 bg-white/30 rounded-full"></div>
-                          </div>
-                          <div className="p-6 space-y-4">
-                            <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-3xl flex items-center justify-center mx-auto">
-                              <feature.icon className="w-8 h-8 text-[var(--parkin-primary-blue)]" />
-                            </div>
-                            <div className="space-y-3 text-center">
-                              <div className="h-3 bg-gray-200 rounded w-3/4 mx-auto"></div>
-                              <div className="h-3 bg-gray-200 rounded w-1/2 mx-auto"></div>
-                            </div>
-                            <div className="space-y-2">
-                              <div className="h-2 bg-gray-200 rounded w-full"></div>
-                              <div className="h-2 bg-gray-200 rounded w-4/5"></div>
-                              <div className="h-2 bg-gray-200 rounded w-3/5"></div>
-                            </div>
-                            <div className="h-12 bg-[var(--parkin-primary-blue)] rounded-2xl flex items-center justify-center">
-                              <div className="h-2 bg-white/80 rounded w-16"></div>
-                            </div>
-                            <div className="grid grid-cols-3 gap-2">
-                              <div className="h-8 bg-gray-100 rounded-lg"></div>
-                              <div className="h-8 bg-[var(--parkin-bg-green)] rounded-lg"></div>
-                              <div className="h-8 bg-gray-100 rounded-lg"></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gray-600 rounded-full"></div>
-                      </div>
+                      <motion.img
+                        src={phoneImage}
+                        alt={`${feature.title} - Parkin App Screenshot`}
+                        className="w-full max-w-sm mx-auto rounded-3xl shadow-lg"
+                        whileHover={{ scale: 1.05 }}
+                        transition={{ duration: 0.3 }}
+                      />
                     </div>
                   </div>
                 </div>
