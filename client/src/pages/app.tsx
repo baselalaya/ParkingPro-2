@@ -72,7 +72,6 @@ export default function AppLanding() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
-
       {/* Hero Section */}
       <section className="pt-32 pb-20 bg-[var(--parkin-primary-blue)] text-white relative overflow-hidden">
         {/* Background Pattern */}
@@ -285,9 +284,8 @@ export default function AppLanding() {
           </div>
         </div>
       </section>
-
       {/* Features Section */}
-      <section className="py-24 bg-gray-50">
+      <section className="py-24 bg-[#ffffff]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -357,9 +355,6 @@ export default function AppLanding() {
           </div>
         </div>
       </section>
-
-
-
       {/* Download CTA Section */}
       <section className="py-24 bg-[var(--parkin-primary-blue)] text-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
@@ -408,7 +403,6 @@ export default function AppLanding() {
           </motion.div>
         </div>
       </section>
-
       {/* Footer */}
       <footer className="bg-[var(--parkin-primary-blue)] text-white py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
