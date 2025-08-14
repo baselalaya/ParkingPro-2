@@ -408,20 +408,7 @@ export default function AppLanding() {
               </motion.a>
             </div>
 
-            <div className="flex justify-center items-center gap-8 pt-8">
-              <div className="flex items-center gap-2 text-white/80">
-                <Smartphone className="w-5 h-5" />
-                <span className="text-sm">iOS 12+ & Android 7+</span>
-              </div>
-              <div className="flex items-center gap-2 text-white/80">
-                <Download className="w-5 h-5" />
-                <span className="text-sm">Free Download</span>
-              </div>
-              <div className="flex items-center gap-2 text-white/80">
-                <Shield className="w-5 h-5" />
-                <span className="text-sm">Secure & Safe</span>
-              </div>
-            </div>
+
           </motion.div>
         </div>
       </section>

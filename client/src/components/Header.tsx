@@ -96,7 +96,12 @@ export default function Header() {
                         <div className="p-6 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] rounded-2xl text-white">
                           <h4 className="font-semibold mb-2 text-base">Get the App</h4>
                           <p className="text-sm opacity-90 mb-4">Experience seamless parking</p>
-                          <button className="px-4 py-2 bg-white/20 rounded-lg text-sm font-medium hover:bg-white/30 transition-colors duration-150">Download</button>
+                          <button 
+                            onClick={() => setLocation('/app')}
+                            className="px-4 py-2 bg-white/20 rounded-lg text-sm font-medium hover:bg-white/30 transition-colors duration-150"
+                          >
+                            Download
+                          </button>
                         </div>
                       </div>
                     </div>
@@ -474,6 +479,7 @@ export default function Header() {
           <div className="flex items-center space-x-4">
             {/* Download App Button */}
             <motion.button
+              onClick={() => setLocation('/app')}
               className="px-6 py-3 bg-[var(--parkin-bg-green)] text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm hover:bg-[var(--parkin-primary-green)] hover:text-white transition-all duration-300"
               whileHover={{ 
                 scale: 1.05,
