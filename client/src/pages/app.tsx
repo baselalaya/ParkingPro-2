@@ -316,17 +316,13 @@ export default function AppLanding() {
               >
                 {/* Feature Screenshot */}
                 <div className="flex-1">
-                  <div className="relative max-w-md mx-auto">
-                    <div className="bg-white rounded-3xl p-8 border border-gray-200 hover:border-[var(--parkin-primary-blue)]/30 transition-all duration-500">
-                      <motion.img
-                        src={phoneImage}
-                        alt={`${feature.title} - Parkin App Screenshot`}
-                        className="w-full max-w-sm mx-auto rounded-3xl shadow-lg"
-                        whileHover={{ scale: 1.05 }}
-                        transition={{ duration: 0.3 }}
-                      />
-                    </div>
-                  </div>
+                  <motion.img
+                    src={phoneImage}
+                    alt={`${feature.title} - Parkin App Screenshot`}
+                    className="w-full h-auto object-contain"
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.3 }}
+                  />
                 </div>
 
                 {/* Feature Content */}
