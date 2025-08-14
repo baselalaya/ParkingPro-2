@@ -73,213 +73,51 @@ export default function AppLanding() {
     <div className="min-h-screen bg-white">
       <Header />
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-[var(--parkin-primary-blue)] text-white relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-20 w-32 h-32 border border-white/20 rounded-full"></div>
-          <div className="absolute top-40 right-32 w-24 h-24 border border-white/20 rounded-full"></div>
-          <div className="absolute bottom-40 left-1/4 w-16 h-16 border border-white/20 rounded-full"></div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left Content */}
+      <section className="pt-32 pb-20 bg-[var(--parkin-primary-blue)] text-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="text-center space-y-8">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="space-y-8"
+              className="space-y-6"
             >
-              <div className="space-y-6">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-white font-semibold text-sm backdrop-blur-sm"
-                >
-                  <Award className="w-4 h-4" />
-                  #1 Parking App in UAE
-                </motion.div>
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
+                Smart Parking
+                <span className="block text-[var(--parkin-primary-green)]">Made Simple</span>
+              </h1>
 
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
-                  Smart Parking
-                  <span className="block text-[var(--parkin-primary-green)]">Made Simple</span>
-                </h1>
-
-                <p className="text-xl text-white/90 leading-relaxed max-w-lg">
-                  Experience the future of parking with Dubai's most trusted app. Find, book, and pay for parking spots instantly with advanced technology and seamless user experience.
-                </p>
-              </div>
-
-              {/* Download Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4">
-                <motion.a
-                  href="#"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-[var(--parkin-primary-blue)] rounded-xl font-bold text-lg hover:bg-gray-50 transition-all duration-300"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <img src={appStoreIcon} alt="App Store" className="w-6 h-6" />
-                  Download for iOS
-                </motion.a>
-
-                <motion.a
-                  href="#"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-transparent border-2 border-white text-white rounded-xl font-bold text-lg hover:bg-white hover:text-[var(--parkin-primary-blue)] transition-all duration-300"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <img src={googlePlayIcon} alt="Google Play" className="w-6 h-6 filter brightness-0 invert" />
-                  Get on Android
-                </motion.a>
-              </div>
-
-              {/* App Stats */}
-              <div className="flex flex-wrap gap-8 pt-8">
-                {appStats.map((stat, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
-                    className="text-center"
-                  >
-                    <div className="text-3xl font-bold text-[var(--parkin-primary-green)]">
-                      {stat.value}
-                    </div>
-                    <div className="text-white/80 text-sm">
-                      {stat.label}
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+              <p className="text-xl text-white/90 leading-relaxed max-w-3xl mx-auto">
+                Experience the future of parking with Dubai's most trusted app. Find, book, and pay for parking spots instantly.
+              </p>
             </motion.div>
 
-            {/* Right Content - Phone Mockup */}
+            {/* Download Buttons */}
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative flex justify-center"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="flex flex-col sm:flex-row gap-6 justify-center"
             >
-              {/* Main Phone */}
-              <div className="relative">
-                <div className="w-80 h-[600px] bg-gray-900 rounded-[3rem] border-8 border-gray-800 shadow-2xl relative overflow-hidden">
-                  {/* Screen */}
-                  <div className="absolute inset-2 bg-white rounded-[2.5rem] overflow-hidden">
-                    {/* Status Bar */}
-                    <div className="h-12 bg-[var(--parkin-primary-blue)] flex items-center justify-between px-6 text-white text-sm">
-                      <span className="font-semibold">9:41</span>
-                      <div className="flex items-center gap-1">
-                        <div className="w-4 h-2 border border-white rounded-sm"></div>
-                        <div className="w-6 h-3 border border-white rounded-sm bg-white"></div>
-                      </div>
-                    </div>
-
-                    {/* App Content */}
-                    <div className="p-6 space-y-6">
-                      {/* Header */}
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <img src={parkinLogo} alt="Parkin" className="h-8 w-auto" />
-                          <p className="text-gray-600 text-sm mt-1">Welcome back, Ahmed</p>
-                        </div>
-                        <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-full flex items-center justify-center">
-                          <Bell className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
-                        </div>
-                      </div>
-
-                      {/* Quick Actions */}
-                      <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-[var(--parkin-primary-blue)] text-white p-4 rounded-2xl">
-                          <MapPin className="w-6 h-6 mb-2" />
-                          <p className="text-sm font-semibold">Find Parking</p>
-                        </div>
-                        <div className="bg-[var(--parkin-bg-green)] text-[var(--parkin-primary-blue)] p-4 rounded-2xl">
-                          <CreditCard className="w-6 h-6 mb-2" />
-                          <p className="text-sm font-semibold">Quick Pay</p>
-                        </div>
-                      </div>
-
-                      {/* Active Session */}
-                      <div className="bg-gray-50 p-4 rounded-2xl border border-gray-200">
-                        <div className="flex items-center justify-between mb-3">
-                          <p className="text-sm font-semibold text-gray-700">Active Session</p>
-                          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                        </div>
-                        <div className="space-y-2">
-                          <p className="text-xs text-gray-600">Zone: Business Bay - A1</p>
-                          <p className="text-xs text-gray-600">Duration: 2h 45m remaining</p>
-                          <div className="w-full bg-gray-200 rounded-full h-2">
-                            <div className="bg-[var(--parkin-primary-green)] h-2 rounded-full w-3/4"></div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Recent Activities */}
-                      <div className="space-y-3">
-                        <p className="text-sm font-semibold text-gray-700">Recent Activities</p>
-                        <div className="space-y-2">
-                          <div className="flex items-center gap-3 p-2 bg-gray-50 rounded-lg">
-                            <div className="w-8 h-8 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center">
-                              <CheckCircle className="w-4 h-4 text-white" />
-                            </div>
-                            <div className="flex-1">
-                              <p className="text-xs font-medium text-gray-700">Payment Successful</p>
-                              <p className="text-xs text-gray-500">JLT - Zone C2 • AED 15</p>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-3 p-2 bg-gray-50 rounded-lg">
-                            <div className="w-8 h-8 bg-[var(--parkin-primary-green)] rounded-full flex items-center justify-center">
-                              <Clock className="w-4 h-4 text-white" />
-                            </div>
-                            <div className="flex-1">
-                              <p className="text-xs font-medium text-gray-700">Session Extended</p>
-                              <p className="text-xs text-gray-500">Marina Mall • +1 hour</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Home Indicator */}
-                  <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-gray-600 rounded-full"></div>
-                </div>
-              </div>
-
-              {/* Floating UI Elements */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -top-4 -left-8 bg-white rounded-2xl p-4 shadow-xl"
+              <motion.a
+                href="#"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-[var(--parkin-primary-blue)] rounded-xl font-bold text-lg hover:bg-gray-50 transition-all duration-300"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                    <CheckCircle className="w-4 h-4 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-gray-700">Payment Success</p>
-                    <p className="text-xs text-gray-500">AED 12 • DIFC Zone A</p>
-                  </div>
-                </div>
-              </motion.div>
+                <img src={appStoreIcon} alt="App Store" className="w-6 h-6" />
+                Download for iOS
+              </motion.a>
 
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, delay: 1.5 }}
-                className="absolute -bottom-4 -right-8 bg-white rounded-2xl p-4 shadow-xl"
+              <motion.a
+                href="#"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-transparent border-2 border-white text-white rounded-xl font-bold text-lg hover:bg-white hover:text-[var(--parkin-primary-blue)] transition-all duration-300"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center">
-                    <MapPin className="w-4 h-4 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-gray-700">Spot Found</p>
-                    <p className="text-xs text-gray-500">3 spaces nearby</p>
-                  </div>
-                </div>
-              </motion.div>
+                <img src={googlePlayIcon} alt="Google Play" className="w-6 h-6 filter brightness-0 invert" />
+                Get on Android
+              </motion.a>
             </motion.div>
           </div>
         </div>
