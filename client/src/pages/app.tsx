@@ -101,22 +101,27 @@ export default function AppLanding() {
             >
               <motion.a
                 href="#"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-[var(--parkin-primary-blue)] rounded-xl font-bold text-lg hover:bg-gray-50 transition-all duration-300"
+                className="inline-block"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <img src={appStoreIcon} alt="App Store" className="w-6 h-6" />
-                Download for iOS
+                <img
+                  src={appStoreIcon}
+                  alt="Download on the App Store"
+                  className="h-16 w-auto hover:opacity-80 transition-opacity filter brightness-0 invert"
+                />
               </motion.a>
-
               <motion.a
                 href="#"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-transparent border-2 border-white text-white rounded-xl font-bold text-lg hover:bg-white hover:text-[var(--parkin-primary-blue)] transition-all duration-300"
+                className="inline-block"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <img src={googlePlayIcon} alt="Google Play" className="w-6 h-6 filter brightness-0 invert" />
-                Get on Android
+                <img
+                  src={googlePlayIcon}
+                  alt="Get it on Google Play"
+                  className="h-16 w-auto hover:opacity-80 transition-opacity filter brightness-0 invert"
+                />
               </motion.a>
             </motion.div>
           </div>
