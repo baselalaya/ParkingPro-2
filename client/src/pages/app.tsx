@@ -3,8 +3,6 @@ import { motion } from 'framer-motion';
 import Header from '@/components/Header';
 import {
   Download,
-  Star,
-  Users,
   Shield,
   Clock,
   CreditCard,
@@ -69,29 +67,7 @@ export default function AppLanding() {
     { value: '99.9%', label: 'Uptime' }
   ];
 
-  const testimonials = [
-    {
-      name: 'Ahmed Al-Rashid',
-      location: 'Dubai Marina',
-      rating: 5,
-      comment: 'The app makes parking so much easier. I can find and pay for spots without any hassle.',
-      avatar: '/api/placeholder/60/60'
-    },
-    {
-      name: 'Sarah Johnson',
-      location: 'Business Bay',
-      rating: 5,
-      comment: 'Love the notification system. Never have to worry about parking fines anymore!',
-      avatar: '/api/placeholder/60/60'
-    },
-    {
-      name: 'Mohamed Hassan',
-      location: 'JLT',
-      rating: 5,
-      comment: 'Quick payments and reliable service. This app is a game-changer for Dubai parking.',
-      avatar: '/api/placeholder/60/60'
-    }
-  ];
+
 
   return (
     <div className="min-h-screen bg-white">
@@ -386,62 +362,7 @@ export default function AppLanding() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-20"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6">
-              What Our Users Say
-            </h2>
-            <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto">
-              Join thousands of satisfied customers who trust Parkin for their daily parking needs
-            </p>
-          </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-gray-50 rounded-3xl p-8 border border-gray-200 hover:border-[var(--parkin-primary-blue)]/30 transition-all duration-300"
-              >
-                <div className="flex items-center gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-                  ))}
-                </div>
-
-                <p className="text-[var(--text-light)] mb-6 leading-relaxed">
-                  "{testimonial.comment}"
-                </p>
-
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-[var(--parkin-bg-green)] rounded-full flex items-center justify-center">
-                    <Users className="w-6 h-6 text-[var(--parkin-primary-blue)]" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-[var(--parkin-dark-gray)]">
-                      {testimonial.name}
-                    </p>
-                    <p className="text-sm text-[var(--text-light)]">
-                      {testimonial.location}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Download CTA Section */}
       <section className="py-24 bg-[var(--parkin-primary-blue)] text-white">
@@ -463,22 +384,27 @@ export default function AppLanding() {
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <motion.a
                 href="#"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-[var(--parkin-primary-blue)] rounded-xl font-bold text-lg hover:bg-gray-50 transition-all duration-300"
+                className="inline-block"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <img src={appStoreIcon} alt="App Store" className="w-6 h-6" />
-                Download for iOS
+                <img
+                  src={appStoreIcon}
+                  alt="Download on the App Store"
+                  className="h-16 w-auto hover:opacity-80 transition-opacity filter brightness-0 invert"
+                />
               </motion.a>
-
               <motion.a
                 href="#"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-transparent border-2 border-white text-white rounded-xl font-bold text-lg hover:bg-white hover:text-[var(--parkin-primary-blue)] transition-all duration-300"
+                className="inline-block"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <img src={googlePlayIcon} alt="Google Play" className="w-6 h-6 filter brightness-0 invert" />
-                Get on Android
+                <img
+                  src={googlePlayIcon}
+                  alt="Get it on Google Play"
+                  className="h-16 w-auto hover:opacity-80 transition-opacity filter brightness-0 invert"
+                />
               </motion.a>
             </div>
 
