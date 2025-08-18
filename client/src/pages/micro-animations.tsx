@@ -3903,18 +3903,19 @@ export default function MicroAnimations() {
                   </div>
                 </div>
                 
-                {/* Progressive messages with slider effect */}
+                {/* Progressive messages with smooth slider effect */}
                 <div className="relative text-center min-h-[3rem] flex flex-col justify-center overflow-hidden w-full">
                   <motion.div 
                     className="text-sm font-medium text-gray-700 dark:text-gray-300 absolute w-full"
                     animate={{ 
-                      x: ["0%", "0%", "-100%", "-100%", "-100%", "-100%", "-100%", "0%"]
+                      x: ["100%", "0%", "0%", "-100%", "-100%", "-100%"]
                     }}
                     transition={{ 
                       duration: 9, 
-                      times: [0, 0.3, 0.33, 0.6, 0.63, 0.9, 0.93, 1],
+                      times: [0, 0.1, 0.3, 0.4, 0.9, 1],
                       repeat: Infinity,
-                      ease: "easeInOut"
+                      ease: "easeInOut",
+                      repeatDelay: 0
                     }}
                   >
                     Processing payment...
@@ -3923,13 +3924,14 @@ export default function MicroAnimations() {
                   <motion.div
                     className="space-y-1 absolute w-full"
                     animate={{ 
-                      x: ["100%", "100%", "0%", "0%", "-100%", "-100%", "-100%", "100%"]
+                      x: ["100%", "100%", "100%", "0%", "0%", "-100%"]
                     }}
                     transition={{ 
                       duration: 9, 
-                      times: [0, 0.3, 0.33, 0.6, 0.63, 0.9, 0.93, 1],
+                      times: [0, 0.3, 0.4, 0.5, 0.7, 0.8],
                       repeat: Infinity,
-                      ease: "easeInOut"
+                      ease: "easeInOut",
+                      repeatDelay: 0
                     }}
                   >
                     <p className="text-sm font-medium text-[#005060] dark:text-[#00DCB5]">
@@ -3943,13 +3945,14 @@ export default function MicroAnimations() {
                   <motion.div
                     className="space-y-1 absolute w-full"
                     animate={{ 
-                      x: ["100%", "100%", "100%", "100%", "0%", "0%", "-100%", "100%"]
+                      x: ["100%", "100%", "100%", "100%", "100%", "0%"]
                     }}
                     transition={{ 
                       duration: 9, 
-                      times: [0, 0.3, 0.33, 0.6, 0.63, 0.9, 0.93, 1],
+                      times: [0, 0.5, 0.6, 0.7, 0.8, 0.9],
                       repeat: Infinity,
-                      ease: "easeInOut"
+                      ease: "easeInOut",
+                      repeatDelay: 0
                     }}
                   >
                     <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
