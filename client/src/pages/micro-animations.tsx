@@ -3872,23 +3872,36 @@ export default function MicroAnimations() {
                 Smart Loading
               </h3>
               <div className="flex-1 flex flex-col justify-center items-center space-y-3">
-                {/* Logo with pulsing effect */}
-                <motion.div 
-                  className="flex items-center space-x-2"
-                  animate={{ scale: [1, 1.05, 1] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                >
+                {/* Logo with bouncing balls */}
+                <div className="flex items-end space-x-1">
                   <img
                     src={logoPdot}
                     alt="Parkin P Logo"
                     className="h-10 w-auto"
                   />
-                  <motion.div
-                    className="w-2 h-2 rounded-full bg-[#00DCB5]"
-                    animate={{ opacity: [0.5, 1, 0.5] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                  />
-                </motion.div>
+                  {/* Bouncing balls next to logo */}
+                  <div className="flex space-x-1">
+                    {[0, 1, 2, 3].map((i) => (
+                      <motion.div
+                        key={i}
+                        className="w-2.5 h-2.5 rounded-full"
+                        style={{
+                          backgroundColor: i % 2 === 0 ? "#005060" : "#00DCB5",
+                        }}
+                        animate={{
+                          y: [0, -12, 0],
+                          scale: [1, 0.8, 1],
+                        }}
+                        transition={{
+                          duration: 0.8,
+                          repeat: Infinity,
+                          delay: i * 0.1,
+                          ease: "easeInOut",
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
                 
                 {/* Progressive messages with timing */}
                 <div className="text-center min-h-[3rem] flex flex-col justify-center">
