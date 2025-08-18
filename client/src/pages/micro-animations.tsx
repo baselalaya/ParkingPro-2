@@ -3904,12 +3904,11 @@ export default function MicroAnimations() {
                 </div>
                 
                 {/* Progressive messages with slider effect */}
-                <div className="text-center min-h-[3rem] flex flex-col justify-center overflow-hidden">
+                <div className="relative text-center min-h-[3rem] flex flex-col justify-center overflow-hidden w-full">
                   <motion.div 
-                    className="text-sm font-medium text-gray-700 dark:text-gray-300"
+                    className="text-sm font-medium text-gray-700 dark:text-gray-300 absolute w-full"
                     animate={{ 
-                      x: [0, 0, -200, -200, -200, -200, -400, -400],
-                      opacity: [1, 1, 0, 0, 0, 0, 0, 1]
+                      x: ["0%", "0%", "-100%", "-100%", "-100%", "-100%", "-100%", "0%"]
                     }}
                     transition={{ 
                       duration: 9, 
@@ -3922,10 +3921,9 @@ export default function MicroAnimations() {
                   </motion.div>
                   
                   <motion.div
-                    className="space-y-1 absolute"
+                    className="space-y-1 absolute w-full"
                     animate={{ 
-                      x: [200, 200, 0, 0, -200, -200, -200, 200],
-                      opacity: [0, 0, 1, 1, 0, 0, 0, 0]
+                      x: ["100%", "100%", "0%", "0%", "-100%", "-100%", "-100%", "100%"]
                     }}
                     transition={{ 
                       duration: 9, 
@@ -3943,10 +3941,9 @@ export default function MicroAnimations() {
                   </motion.div>
                   
                   <motion.div
-                    className="space-y-1 absolute"
+                    className="space-y-1 absolute w-full"
                     animate={{ 
-                      x: [200, 200, 200, 200, 0, 0, -200, 200],
-                      opacity: [0, 0, 0, 0, 1, 1, 0, 0]
+                      x: ["100%", "100%", "100%", "100%", "0%", "0%", "-100%", "100%"]
                     }}
                     transition={{ 
                       duration: 9, 
