@@ -3745,7 +3745,7 @@ export default function MicroAnimations() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Bouncing Balls Preloader */}
             <motion.div
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-60 flex flex-col"
               variants={cardVariants}
               initial="hidden"
               animate="visible"
@@ -3794,7 +3794,7 @@ export default function MicroAnimations() {
 
             {/* Extended Loading with Message */}
             <motion.div
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-60 flex flex-col"
               variants={cardVariants}
               initial="hidden"
               animate="visible"
@@ -3862,7 +3862,7 @@ export default function MicroAnimations() {
 
             {/* Smart Loading with Progressive Messages */}
             <motion.div
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-60 flex flex-col"
               variants={cardVariants}
               initial="hidden"
               animate="visible"
