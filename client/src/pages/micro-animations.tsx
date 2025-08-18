@@ -3895,8 +3895,13 @@ export default function MicroAnimations() {
                   <motion.p 
                     className="text-sm font-medium text-gray-700 dark:text-gray-300"
                     initial={{ opacity: 1 }}
-                    animate={{ opacity: [1, 1, 0] }}
-                    transition={{ duration: 3, times: [0, 0.8, 1] }}
+                    animate={{ opacity: [1, 1, 0, 0, 0, 0, 0, 0] }}
+                    transition={{ 
+                      duration: 10, 
+                      times: [0, 0.25, 0.3, 0.4, 0.5, 0.7, 0.8, 1],
+                      repeat: Infinity,
+                      repeatDelay: 0
+                    }}
                   >
                     Processing payment...
                   </motion.p>
@@ -3904,8 +3909,13 @@ export default function MicroAnimations() {
                   <motion.div
                     className="space-y-1"
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 0, 1, 1, 0] }}
-                    transition={{ duration: 6, times: [0, 0.5, 0.6, 0.9, 1] }}
+                    animate={{ opacity: [0, 0, 0, 1, 1, 0, 0, 0] }}
+                    transition={{ 
+                      duration: 10, 
+                      times: [0, 0.3, 0.35, 0.4, 0.65, 0.7, 0.8, 1],
+                      repeat: Infinity,
+                      repeatDelay: 0
+                    }}
                   >
                     <p className="text-sm font-medium text-[#005060] dark:text-[#00DCB5]">
                       Almost there...
@@ -3918,8 +3928,13 @@ export default function MicroAnimations() {
                   <motion.div
                     className="space-y-1"
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 0, 0, 1] }}
-                    transition={{ duration: 8, times: [0, 0.75, 0.8, 1] }}
+                    animate={{ opacity: [0, 0, 0, 0, 0, 0, 1, 1] }}
+                    transition={{ 
+                      duration: 10, 
+                      times: [0, 0.5, 0.6, 0.65, 0.7, 0.75, 0.8, 1],
+                      repeat: Infinity,
+                      repeatDelay: 0
+                    }}
                   >
                     <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                       Taking longer than usual?
