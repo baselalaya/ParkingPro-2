@@ -3792,6 +3792,74 @@ export default function MicroAnimations() {
               </div>
             </motion.div>
 
+            {/* Extended Loading with Message */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.55 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Extended Loading
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-4">
+                {/* Logo with bouncing balls */}
+                <div className="flex items-end space-x-1">
+                  <img
+                    src={logoPdot}
+                    alt="Parkin P Logo"
+                    className="h-12 w-auto"
+                  />
+                  <div className="flex space-x-1">
+                    {[0, 1, 2, 3].map((i) => (
+                      <motion.div
+                        key={i}
+                        className="w-3 h-3 rounded-full"
+                        style={{
+                          backgroundColor: i % 2 === 0 ? "#005060" : "#00DCB5",
+                        }}
+                        animate={{
+                          y: [0, -15, 0],
+                          scale: [1, 0.8, 1],
+                        }}
+                        transition={{
+                          duration: 0.8,
+                          repeat: Infinity,
+                          delay: i * 0.1,
+                          ease: "easeInOut",
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+                
+                {/* Extended loading message */}
+                <motion.div 
+                  className="text-center space-y-1"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: [0, 1, 0] }}
+                  transition={{ 
+                    duration: 2, 
+                    repeat: Infinity,
+                    delay: 3,
+                    ease: "easeInOut" 
+                  }}
+                >
+                  <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Please wait
+                  </p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                    We are processing your request
+                  </p>
+                </motion.div>
+                
+                <p className="text-xs text-gray-500 text-center">
+                  Extended loading with user message
+                </p>
+              </div>
+            </motion.div>
+
             {/* Pulse Loading Animation */}
             <motion.div
               className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
