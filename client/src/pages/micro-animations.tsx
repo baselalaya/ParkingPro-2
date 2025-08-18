@@ -3860,6 +3860,82 @@ export default function MicroAnimations() {
               </div>
             </motion.div>
 
+            {/* Smart Loading with Progressive Messages */}
+            <motion.div
+              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.6 }}
+            >
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                Smart Loading
+              </h3>
+              <div className="flex-1 flex flex-col justify-center items-center space-y-3">
+                {/* Logo with pulsing effect */}
+                <motion.div 
+                  className="flex items-center space-x-2"
+                  animate={{ scale: [1, 1.05, 1] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <img
+                    src={logoPdot}
+                    alt="Parkin P Logo"
+                    className="h-10 w-auto"
+                  />
+                  <motion.div
+                    className="w-2 h-2 rounded-full bg-[#00DCB5]"
+                    animate={{ opacity: [0.5, 1, 0.5] }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                  />
+                </motion.div>
+                
+                {/* Progressive messages with timing */}
+                <div className="text-center min-h-[3rem] flex flex-col justify-center">
+                  <motion.p 
+                    className="text-sm font-medium text-gray-700 dark:text-gray-300"
+                    initial={{ opacity: 1 }}
+                    animate={{ opacity: [1, 1, 0] }}
+                    transition={{ duration: 3, times: [0, 0.8, 1] }}
+                  >
+                    Processing payment...
+                  </motion.p>
+                  
+                  <motion.div
+                    className="space-y-1"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 0, 1, 1, 0] }}
+                    transition={{ duration: 6, times: [0, 0.5, 0.6, 0.9, 1] }}
+                  >
+                    <p className="text-sm font-medium text-[#005060] dark:text-[#00DCB5]">
+                      Almost there...
+                    </p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      Securing your transaction
+                    </p>
+                  </motion.div>
+                  
+                  <motion.div
+                    className="space-y-1"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 0, 0, 1] }}
+                    transition={{ duration: 8, times: [0, 0.75, 0.8, 1] }}
+                  >
+                    <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Taking longer than usual?
+                    </p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      Check your connection
+                    </p>
+                  </motion.div>
+                </div>
+                
+                <p className="text-xs text-gray-500 text-center">
+                  Progressive messaging with timing
+                </p>
+              </div>
+            </motion.div>
+
             {/* Pulse Loading Animation */}
             <motion.div
               className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 h-48 flex flex-col"
