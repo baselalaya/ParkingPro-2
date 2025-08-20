@@ -123,10 +123,10 @@ const ParkingFormCompact: React.FC = () => {
                 className="space-y-4"
               >
                 {/* Input Fields Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
                   
                   {/* Zone Code */}
-                  <div className="sm:col-span-1">
+                  <div className="sm:col-span-2">
                     <label className="block text-xs font-bold text-[var(--parkin-dark-gray)] mb-2">
                       Zone Code
                     </label>
@@ -143,7 +143,7 @@ const ParkingFormCompact: React.FC = () => {
                   </div>
 
                   {/* Duration */}
-                  <div className="relative sm:col-span-1">
+                  <div className="relative sm:col-span-2">
                     <label className="block text-xs font-bold text-[var(--parkin-dark-gray)] mb-2">
                       Duration
                     </label>
@@ -195,7 +195,7 @@ const ParkingFormCompact: React.FC = () => {
                   </div>
 
                   {/* Start Time - Conditional */}
-                  <div className="relative sm:col-span-1 lg:col-span-2">
+                  <div className="relative sm:col-span-1">
                     <label className="block text-xs font-bold text-[var(--parkin-dark-gray)] mb-2">
                       Start Time
                     </label>
