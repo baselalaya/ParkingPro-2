@@ -219,10 +219,7 @@ const ParkingFormCompact: React.FC = () => {
                           <span className="text-gray-800">
                             {startTimeOptions.find(option => option.value === startTime)?.label}
                           </span>
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs text-[var(--parkin-primary-green)] bg-[var(--parkin-bg-green)] px-2 py-0.5 rounded-full">Available</span>
-                            <ChevronDown size={16} className={`text-gray-500 transition-transform duration-200 ${showStartTimeDropdown ? 'rotate-180' : 'rotate-0'}`} />
-                          </div>
+                          <ChevronDown size={16} className={`text-gray-500 transition-transform duration-200 ${showStartTimeDropdown ? 'rotate-180' : 'rotate-0'}`} />
                         </button>
 
                         {/* Start Time Dropdown */}
