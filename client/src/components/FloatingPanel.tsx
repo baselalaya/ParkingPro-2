@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MessageCircle, Smile } from "lucide-react";
+import { MessageCircle, Smile, Accessibility } from "lucide-react";
 
 export default function FloatingPanel() {
   const handleChatbotClick = () => {
@@ -8,6 +8,10 @@ export default function FloatingPanel() {
 
   const handleFeedbackClick = () => {
     console.log("Opening feedback form...");
+  };
+
+  const handleAccessibilityClick = () => {
+    console.log("Opening accessibility options...");
   };
 
   return (
@@ -46,6 +50,22 @@ export default function FloatingPanel() {
         transition={{ duration: 0.3 }}
       >
         <MessageCircle className="w-7 h-7" />
+      </motion.button>
+
+      {/* Accessibility Button */}
+      <motion.button
+        onClick={handleAccessibilityClick}
+        className="w-16 h-16 bg-gray-700 hover:bg-gray-600 rounded-full flex items-center justify-center text-white transition-all duration-300"
+        whileHover={{
+          scale: 1.1,
+          boxShadow: "0 12px 35px rgba(55, 65, 81, 0.3)",
+        }}
+        whileTap={{ scale: 0.95 }}
+        initial={{ opacity: 0, x: 100 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.3, delay: 0.2 }}
+      >
+        <Accessibility className="w-7 h-7" />
       </motion.button>
     </div>
   );
