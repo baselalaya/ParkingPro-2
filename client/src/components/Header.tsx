@@ -259,7 +259,7 @@ export default function Header() {
                 whileHover={{ y: -1 }}
                 transition={{ duration: 0.15 }}
               >
-                <span>Business</span>
+                <span>Business and Institution</span>
                 <ChevronDown className="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" />
               </motion.button>
               
@@ -330,83 +330,7 @@ export default function Header() {
               </div>
             </div>
 
-            {/* Government Mega Menu */}
-            <div className="relative group">
-              <motion.button 
-                className="flex items-center space-x-1 text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-colors duration-200"
-                whileHover={{ y: -1 }}
-                transition={{ duration: 0.15 }}
-              >
-                <span>Government</span>
-                <ChevronDown className="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" />
-              </motion.button>
-              
-              {/* Full Width Mega Menu */}
-              <div className="fixed top-full left-0 right-0 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50">
-                <div className="bg-white/95 backdrop-blur-md border-b border-gray-200/20">
-                  <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
-                    <div className="grid grid-cols-3 gap-8 max-w-5xl mx-auto">
-                      {/* Column 1 - Government Solutions */}
-                      <div>
-                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Government Solutions</h3>
-                        <div className="space-y-2">
-                          <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
-                            <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
-                              <MapPin className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)] text-sm">Smart City Integration</div>
-                              <div className="text-xs text-gray-500 truncate">Urban mobility solutions</div>
-                            </div>
-                          </a>
-                          <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
-                            <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
-                              <BarChart3 className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)] text-sm">Traffic Analytics</div>
-                              <div className="text-xs text-gray-500 truncate">Real-time traffic insights</div>
-                            </div>
-                          </a>
-                        </div>
-                      </div>
-                      
-                      {/* Column 2 - Public Services */}
-                      <div>
-                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Public Services</h3>
-                        <div className="space-y-1">
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Municipality Integration</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Revenue Management</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Compliance Monitoring</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Policy Implementation</a>
-                        </div>
-                      </div>
-                      
-                      {/* Column 3 - Government Card */}
-                      <div>
-                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Government Relations</h3>
-                        
-                        <div className="bg-gradient-to-br from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] p-6 rounded-2xl text-white">
-                          <h4 className="font-semibold text-base mb-2">Public Sector</h4>
-                          <p className="text-sm opacity-90 mb-4">Transform urban parking infrastructure</p>
-                          <div className="space-y-2 text-sm mb-4">
-                            <div className="flex items-center">
-                              <div className="w-2 h-2 rounded-full bg-white/60 mr-3 flex-shrink-0"></div>
-                              <span className="truncate">Smart city partnerships</span>
-                            </div>
-                            <div className="flex items-center">
-                              <div className="w-2 h-2 rounded-full bg-white/60 mr-3 flex-shrink-0"></div>
-                              <span className="truncate">Government consultation</span>
-                            </div>
-                          </div>
-                          <button className="px-4 py-2 bg-white/20 rounded-lg text-sm font-medium hover:bg-white/30 transition-colors duration-150">Contact Government Relations</button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+
 
             {/* More Mega Menu */}
             <div className="relative group">
