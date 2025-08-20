@@ -299,6 +299,13 @@ export default function Header() {
                               <div className="text-xs text-gray-500 truncate">Exclusive reserved parking spaces</div>
                             </div>
                           </a>
+                        </div>
+                      </div>
+                      
+                      {/* Right Column - Additional Services */}
+                      <div>
+                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Additional Services</h3>
+                        <div className="space-y-2">
                           <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
                             <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
                               <CreditCard className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
@@ -317,27 +324,6 @@ export default function Header() {
                               <div className="text-xs text-gray-500 truncate">FREE permits for priority groups</div>
                             </div>
                           </a>
-                        </div>
-                      </div>
-                      
-                      {/* Right Column - Enterprise Solutions */}
-                      <div>
-                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Enterprise Solutions</h3>
-                        <div className="space-y-1 mb-4">
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Fleet Management</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Bulk Payment Solutions</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">API Integration</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Analytics Dashboard</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Custom Reports</a>
-                        </div>
-                        
-                        {/* CTA Card - Business Focus */}
-                        <div className="p-6 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] rounded-2xl text-white">
-                          <h4 className="font-semibold mb-2 text-base">Enterprise Solutions</h4>
-                          <p className="text-sm opacity-90 mb-4">Streamline your business parking</p>
-                          <button className="px-4 py-2 bg-white/20 rounded-lg text-sm font-medium hover:bg-white/30 transition-colors duration-150">
-                            Contact Sales
-                          </button>
                         </div>
                       </div>
                     </div>
