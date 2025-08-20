@@ -37,22 +37,6 @@ export default function FloatingPanel() {
         />
       </motion.button>
 
-      {/* AI Chatbot Button */}
-      <motion.button
-        onClick={handleChatbotClick}
-        className="w-16 h-16 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center text-white transition-all duration-300"
-        whileHover={{
-          scale: 1.1,
-          boxShadow: "0 12px 35px rgba(0, 80, 96, 0.3)",
-        }}
-        whileTap={{ scale: 0.95 }}
-        initial={{ opacity: 0, x: 100 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        <MessageCircle className="w-7 h-7" />
-      </motion.button>
-
       {/* Web Accessibility Button */}
       <motion.button
         onClick={handleAccessibilityClick}
@@ -64,13 +48,29 @@ export default function FloatingPanel() {
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, x: 100 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.3, delay: 0.2 }}
+        transition={{ duration: 0.3 }}
       >
         <img
           src={manIcon}
           alt="Accessibility"
           className="w-10 h-10"
         />
+      </motion.button>
+
+      {/* AI Chatbot Button */}
+      <motion.button
+        onClick={handleChatbotClick}
+        className="w-16 h-16 bg-[var(--parkin-primary-blue)] rounded-full flex items-center justify-center text-white transition-all duration-300"
+        whileHover={{
+          scale: 1.1,
+          boxShadow: "0 12px 35px rgba(0, 80, 96, 0.3)",
+        }}
+        whileTap={{ scale: 0.95 }}
+        initial={{ opacity: 0, x: 100 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.3, delay: 0.2 }}
+      >
+        <MessageCircle className="w-7 h-7" />
       </motion.button>
     </div>
   );
