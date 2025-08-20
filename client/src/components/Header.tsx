@@ -302,9 +302,8 @@ export default function Header() {
                         </div>
                       </div>
                       
-                      {/* Right Column - Additional Services */}
+                      {/* Right Column - Services */}
                       <div>
-                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Additional Services</h3>
                         <div className="space-y-2">
                           <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
                             <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
