@@ -82,7 +82,7 @@ const ParkingFormCompact: React.FC = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
     >
-      <div className="bg-white/95 backdrop-blur-md rounded-2xl border border-white/30 overflow-hidden shadow-lg">
+      <div className="bg-white/95 backdrop-blur-md rounded-2xl border border-white/30 shadow-lg">
         {/* Pill-Style Tab Navigation - Matching Login Page */}
         <div className="p-4 border-b border-gray-200/50">
           <div className="bg-[var(--parkin-primary-blue)] rounded-full p-1 flex mb-4">
@@ -111,8 +111,8 @@ const ParkingFormCompact: React.FC = () => {
         </div>
 
         {/* Form Content */}
-        <div className="p-4">
-          <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="p-4 overflow-visible">
+          <form onSubmit={handleSubmit} className="space-y-4 overflow-visible">
 
             {/* Parking Tab Content */}
             {activeTab === 'parking' && (
@@ -143,7 +143,7 @@ const ParkingFormCompact: React.FC = () => {
                   </div>
 
                   {/* Duration */}
-                  <div className="relative sm:col-span-2">
+                  <div className="relative sm:col-span-2 overflow-visible">
                     <label className="block text-xs font-bold text-[var(--parkin-dark-gray)] mb-2">
                       Duration
                     </label>
@@ -195,7 +195,7 @@ const ParkingFormCompact: React.FC = () => {
                   </div>
 
                   {/* Start Time - Conditional */}
-                  <div className="relative sm:col-span-1">
+                  <div className="relative sm:col-span-1 overflow-visible">
                     <label className="block text-xs font-bold text-[var(--parkin-dark-gray)] mb-2">
                       Start Time
                     </label>
