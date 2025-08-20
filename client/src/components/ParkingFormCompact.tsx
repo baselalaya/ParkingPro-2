@@ -201,25 +201,25 @@ const ParkingFormCompact: React.FC = () => {
                     </label>
                     
                     {!supportsScheduling ? (
-                      // Minimized version
-                      <div className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-xl bg-gray-50/50 flex items-center">
-                        <span className="text-gray-800">Start Now</span>
+                      // Minimized version - Muted when not available
+                      <div className="w-full px-3 py-2.5 text-sm border border-gray-300 rounded-xl bg-gray-100/70 flex items-center opacity-60">
+                        <span className="text-gray-500">Start Now</span>
                       </div>
                     ) : (
-                      // Expandable version
+                      // Expandable version - Teal outline when available
                       <div>
                         <button
                           type="button"
-                          className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-300 flex items-center justify-between text-left bg-gray-50/50"
+                          className="w-full px-3 py-2.5 text-sm border-2 border-[var(--parkin-secondary-teal)] rounded-xl focus:ring-2 focus:ring-[var(--parkin-secondary-teal)]/20 focus:border-[var(--parkin-secondary-teal)] transition-all duration-300 flex items-center justify-between text-left bg-[var(--parkin-bg-green)]/30 hover:bg-[var(--parkin-bg-green)]/50"
                           onClick={(e) => {
                             e.stopPropagation();
                             setShowStartTimeDropdown(!showStartTimeDropdown);
                           }}
                         >
-                          <span className="text-gray-800">
+                          <span className="text-[var(--parkin-primary-blue)] font-medium">
                             {startTimeOptions.find(option => option.value === startTime)?.label}
                           </span>
-                          <ChevronDown size={16} className={`text-gray-500 transition-transform duration-200 ${showStartTimeDropdown ? 'rotate-180' : 'rotate-0'}`} />
+                          <ChevronDown size={16} className={`text-[var(--parkin-secondary-teal)] transition-transform duration-200 ${showStartTimeDropdown ? 'rotate-180' : 'rotate-0'}`} />
                         </button>
 
                         {/* Start Time Dropdown */}
