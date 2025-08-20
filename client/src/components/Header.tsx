@@ -304,7 +304,7 @@ export default function Header() {
                       
                       {/* Right Column - Services */}
                       <div>
-                        <div className="space-y-2">
+                        <div className="space-y-2 mt-11">
                           <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
                             <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
                               <CreditCard className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
