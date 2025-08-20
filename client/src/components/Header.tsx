@@ -93,7 +93,7 @@ export default function Header() {
                         </div>
                         
                         {/* CTA Card - App Focus */}
-                        <div className="p-6 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] rounded-2xl text-white">
+                        <div className="p-6 bg-gradient-to-r from-[var(--parkin-secondary-teal)] to-[var(--parkin-primary-blue)] rounded-2xl text-white">
                           <h4 className="font-semibold mb-2 text-base">Get the App, Park Hassle-Free</h4>
                           <p className="text-sm opacity-90 mb-4">Experience seamless parking</p>
                           <button 
