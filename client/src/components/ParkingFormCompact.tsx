@@ -204,7 +204,6 @@ const ParkingFormCompact: React.FC = () => {
                       // Minimized version
                       <div className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-xl bg-gray-50/50 flex items-center">
                         <span className="text-gray-800">Start Now</span>
-                        <span className="ml-auto text-xs text-gray-500 bg-gray-200 px-2 py-0.5 rounded-full">Default</span>
                       </div>
                     ) : (
                       // Expandable version
