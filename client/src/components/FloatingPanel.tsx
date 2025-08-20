@@ -33,7 +33,7 @@ export default function FloatingPanel() {
         <img
           src="https://happinessportal.dubai.ae/images/SideIcon.png"
           alt="Happiness Meter"
-          className="w-7 h-7"
+          className="w-9 h-9"
         />
       </motion.button>
 
@@ -53,7 +53,7 @@ export default function FloatingPanel() {
         <img
           src={manIcon}
           alt="Accessibility"
-          className="w-10 h-10"
+          className="w-11 h-11"
         />
       </motion.button>
 
@@ -70,7 +70,7 @@ export default function FloatingPanel() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.3, delay: 0.2 }}
       >
-        <MessageCircle className="w-7 h-7" />
+        <MessageCircle className="w-9 h-9" />
       </motion.button>
     </div>
   );
