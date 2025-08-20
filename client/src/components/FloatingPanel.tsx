@@ -69,7 +69,7 @@ export default function FloatingPanel() {
         <img
           src={manIcon}
           alt="Accessibility"
-          className="w-7 h-7"
+          className="w-10 h-10"
         />
       </motion.button>
     </div>
