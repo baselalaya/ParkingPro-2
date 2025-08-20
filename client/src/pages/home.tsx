@@ -26,7 +26,7 @@ import googlePlayIcon from "@assets/google-play.svg";
 import Header from "@/components/Header";
 import FloatingPanel from "@/components/FloatingPanel";
 import ParkingForm from "@/components/parking-form";
-import ParkingFormCollapsed from "@/components/parking-form-collapsed";
+import ParkingFormCompact from "@/components/ParkingFormCompact";
 import { ServiceCard } from "@/components/ServiceCard";
 import { NewsCard } from "@/components/NewsCard";
 import parkingFinesApp from "@assets/en_1753430988008.jpg";
@@ -498,7 +498,7 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="w-full max-w-sm sm:max-w-2xl lg:max-w-3xl mx-auto px-2 sm:px-4"
             >
-              <ParkingFormCollapsed />
+              <ParkingFormCompact />
             </motion.div>
           </div>
         </div>

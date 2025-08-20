@@ -144,6 +144,7 @@ Changelog:
 - August 12, 2025. Created modern 2025 variant of "How to Pay for Parking" section below original section - follows brand colors only (no gradients), uses real imagery instead of icons, maintains exact original text content, features clean white background with subtle hover effects and modern card design
 - August 12, 2025. Removed promotional badges ("Latest Updates" and "Modern Payment Methods") from News Room and payment sections for cleaner, more professional appearance following user preference for streamlined design
 - August 12, 2025. Created comprehensive mobile app landing page (/app) with brand-compliant design - includes hero section with animated phone mockup, feature showcase with app screenshots (placeholder), user testimonials, download CTAs, and complete footer integration following established design system and color palette
+- August 20, 2025. Redesigned parking widget with compact, non-collapsible design using login page pill-style tabs - replaced ParkingFormCollapsed with ParkingFormCompact component, featuring simplified UI with dark blue pill tab navigation matching login page styling, always-expanded form content, and improved mobile responsiveness while maintaining all functional features including zone code input, duration selection, and cost estimation
 ```
 
 ## User Preferences
