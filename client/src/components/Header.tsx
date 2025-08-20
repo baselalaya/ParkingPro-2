@@ -377,7 +377,7 @@ export default function Header() {
                         <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Get in Touch</h3>
                         
                         {/* Contact Card - Optimized */}
-                        <div className="bg-gradient-to-br from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] p-6 rounded-2xl text-white">
+                        <div className="bg-[var(--parkin-primary-blue)] p-6 rounded-2xl text-white">
                           <h4 className="font-semibold text-base mb-2">Need Help?</h4>
                           <p className="text-sm opacity-90 mb-4">Our support team is ready to assist you</p>
                           <div className="space-y-2 text-sm mb-4">
