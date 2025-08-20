@@ -12,8 +12,7 @@ const ParkingFormCompact: React.FC = () => {
   const [activeTab, setActiveTab] = useState('parking');
   const [zoneCode, setZoneCode] = useState('');
   const [duration, setDuration] = useState('');
-  const [customHours, setCustomHours] = useState('');
-  const [isCustomDuration, setIsCustomDuration] = useState(false);
+  const [durationSearch, setDurationSearch] = useState('');
   const [startTime, setStartTime] = useState('now');
   const [showDurationDropdown, setShowDurationDropdown] = useState(false);
   const [showStartTimeDropdown, setShowStartTimeDropdown] = useState(false);
@@ -45,19 +44,27 @@ const ParkingFormCompact: React.FC = () => {
   const schedulingZones = ['A001', 'A002', 'A005', 'B001', 'B003', 'C002'];
   const supportsScheduling = schedulingZones.includes(zoneCode);
 
+  // Parse search input for custom duration
+  const searchAsNumber = parseFloat(durationSearch);
+  const isValidCustomDuration = !isNaN(searchAsNumber) && searchAsNumber > 0 && searchAsNumber <= 24;
+  
+  // Filter preset durations based on search
+  const filteredDurations = durations.filter(d => 
+    d.label.toLowerCase().includes(durationSearch.toLowerCase()) ||
+    d.value.includes(durationSearch)
+  );
+
   // Calculate estimate
   const selectedDuration = durations.find(d => d.value === duration);
-  const customDurationHours = parseFloat(customHours) || 0;
-  const basePrice = isCustomDuration ? Math.round(customDurationHours * 3) : (selectedDuration?.price || 0);
+  const basePrice = selectedDuration?.price || (isValidCustomDuration ? Math.round(searchAsNumber * 3) : 0);
   const serviceFee = Math.round(basePrice * 0.1);
   const totalPrice = basePrice + serviceFee;
 
   // Get display label for duration
   const getDurationLabel = () => {
-    if (isCustomDuration && customHours) {
-      return `${customHours} Hour${parseFloat(customHours) !== 1 ? 's' : ''}`;
-    }
-    return selectedDuration?.label || 'Select duration';
+    if (selectedDuration) return selectedDuration.label;
+    if (isValidCustomDuration) return `${searchAsNumber} Hour${searchAsNumber !== 1 ? 's' : ''}`;
+    return durationSearch || 'Search or select duration';
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
