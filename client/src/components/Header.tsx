@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronDown, Globe, Plus, Car, CreditCard, Building2, TrendingUp, BarChart3, Users, MapPin, BookOpen, Phone, Mail } from "lucide-react";
+import { ChevronDown, Globe, Plus, Car, CreditCard, Building2, TrendingUp, BarChart3, Users, MapPin, BookOpen, Phone, Mail, FileText, Clock } from "lucide-react";
 import { useLocation } from "wouter";
 
 // Import assets
@@ -267,61 +267,44 @@ export default function Header() {
               <div className="fixed top-full left-0 right-0 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50">
                 <div className="bg-white/95 backdrop-blur-md border-b border-gray-200/20">
                   <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
-                    <div className="grid grid-cols-3 gap-8 max-w-5xl mx-auto">
-                      {/* Column 1 - Business Solutions */}
+                    <div className="grid grid-cols-2 gap-8 max-w-4xl mx-auto">
+                      {/* Left Column - Services */}
                       <div>
-                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Business Solutions</h3>
-                        <div className="space-y-2">
-                          <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
-                            <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
-                              <Building2 className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)] text-sm">Corporate Accounts</div>
-                              <div className="text-xs text-gray-500 truncate">Enterprise parking management</div>
-                            </div>
-                          </a>
-                          <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
-                            <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
-                              <Users className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)] text-sm">Fleet Management</div>
-                              <div className="text-xs text-gray-500 truncate">Manage multiple vehicles</div>
-                            </div>
-                          </a>
-                        </div>
-                      </div>
-                      
-                      {/* Column 2 - Services */}
-                      <div>
-                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Enterprise Services</h3>
-                        <div className="space-y-1">
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Bulk Payments</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">API Integration</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Analytics Dashboard</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Custom Reports</a>
-                        </div>
-                      </div>
-                      
-                      {/* Column 3 - Business Card */}
-                      <div>
-                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Business Support</h3>
-                        
-                        <div className="bg-gradient-to-br from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] p-6 rounded-2xl text-white">
-                          <h4 className="font-semibold text-base mb-2">Enterprise Solutions</h4>
-                          <p className="text-sm opacity-90 mb-4">Streamline your business parking needs</p>
-                          <div className="space-y-2 text-sm mb-4">
-                            <div className="flex items-center">
-                              <div className="w-2 h-2 rounded-full bg-white/60 mr-3 flex-shrink-0"></div>
-                              <span className="truncate">Dedicated account manager</span>
-                            </div>
-                            <div className="flex items-center">
-                              <div className="w-2 h-2 rounded-full bg-white/60 mr-3 flex-shrink-0"></div>
-                              <span className="truncate">24/7 business support</span>
-                            </div>
+                        <div className="space-y-4">
+                          {/* Pay for parking */}
+                          <div>
+                            <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-2 underline decoration-[var(--parkin-secondary-teal)] decoration-2 underline-offset-4">Pay for parking</h3>
+                            <p className="text-sm text-gray-600 leading-relaxed">Pay for parking only when your business needs it with this fast, easy, and commitment-free option.</p>
                           </div>
-                          <button className="px-4 py-2 bg-white/20 rounded-lg text-sm font-medium hover:bg-white/30 transition-colors duration-150">Contact Sales</button>
+                          
+                          {/* Reserve */}
+                          <div>
+                            <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-2 underline decoration-[var(--parkin-secondary-teal)] decoration-2 underline-offset-4">Reserve</h3>
+                            <p className="text-sm text-gray-600 leading-relaxed">Enjoy exclusive reserved parking and a seamless experience for your team, customers, and guests, with added savings on longer plans.</p>
+                          </div>
+                          
+                          {/* Get a permit */}
+                          <div>
+                            <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-2 underline decoration-[var(--parkin-secondary-teal)] decoration-2 underline-offset-4">Get a permit</h3>
+                            <p className="text-sm text-gray-600 leading-relaxed">Claim your FREE parking permit, exclusively for residents in high-density areas and priority groups.</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Right Column - Services */}
+                      <div>
+                        <div className="space-y-4">
+                          {/* Subscribe */}
+                          <div>
+                            <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-2 underline decoration-[var(--parkin-secondary-teal)] decoration-2 underline-offset-4">Subscribe</h3>
+                            <p className="text-sm text-gray-600 leading-relaxed">Simplify parking with a subscription that saves costs and ensures a smooth experience for your team, customers, and guests.</p>
+                          </div>
+                          
+                          {/* Pay fines */}
+                          <div>
+                            <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-2 underline decoration-[var(--parkin-secondary-teal)] decoration-2 underline-offset-4">Pay fines</h3>
+                            <p className="text-sm text-gray-600 leading-relaxed">Resolve your corporate parking fines swiftly with our simple, convenient payment process.</p>
+                          </div>
                         </div>
                       </div>
                     </div>
