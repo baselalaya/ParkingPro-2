@@ -390,7 +390,7 @@ export default function Header() {
                               <span className="truncate">Email: support@parkin.ae</span>
                             </div>
                           </div>
-                          <button className="px-4 py-2 bg-white/20 rounded-lg text-sm font-medium hover:bg-white/30 transition-colors duration-150">Contact Support</button>
+                          <button className="px-8 py-3 bg-white/90 text-[var(--parkin-primary-blue)] rounded-xl font-bold text-sm hover:bg-white hover:scale-105 transition-all duration-300 shadow-sm">Contact Support</button>
                         </div>
                       </div>
                     </div>
