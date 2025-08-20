@@ -12,6 +12,8 @@ const ParkingFormCompact: React.FC = () => {
   const [activeTab, setActiveTab] = useState('parking');
   const [zoneCode, setZoneCode] = useState('');
   const [duration, setDuration] = useState('');
+  const [customHours, setCustomHours] = useState('');
+  const [isCustomDuration, setIsCustomDuration] = useState(false);
   const [startTime, setStartTime] = useState('now');
   const [showDurationDropdown, setShowDurationDropdown] = useState(false);
   const [showStartTimeDropdown, setShowStartTimeDropdown] = useState(false);
@@ -45,13 +47,22 @@ const ParkingFormCompact: React.FC = () => {
 
   // Calculate estimate
   const selectedDuration = durations.find(d => d.value === duration);
-  const basePrice = selectedDuration?.price || 0;
+  const customDurationHours = parseFloat(customHours) || 0;
+  const basePrice = isCustomDuration ? Math.round(customDurationHours * 3) : (selectedDuration?.price || 0);
   const serviceFee = Math.round(basePrice * 0.1);
   const totalPrice = basePrice + serviceFee;
 
+  // Get display label for duration
+  const getDurationLabel = () => {
+    if (isCustomDuration && customHours) {
+      return `${customHours} Hour${parseFloat(customHours) !== 1 ? 's' : ''}`;
+    }
+    return selectedDuration?.label || 'Select duration';
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!zoneCode || !duration) return;
+    if (!zoneCode || (!duration && !isCustomDuration)) return;
 
     setIsSubmitting(true);
     // Simulate API call
@@ -61,6 +72,8 @@ const ParkingFormCompact: React.FC = () => {
     // Reset form
     setZoneCode('');
     setDuration('');
+    setCustomHours('');
+    setIsCustomDuration(false);
     setStartTime('now');
   };
 
@@ -156,8 +169,8 @@ const ParkingFormCompact: React.FC = () => {
                       }}
                     >
                       <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={14} />
-                      <span className={duration ? 'text-gray-800' : 'text-gray-500'}>
-                        {duration ? durations.find(d => d.value === duration)?.label : 'Select duration'}
+                      <span className={(duration || isCustomDuration) ? 'text-gray-800' : 'text-gray-500'}>
+                        {getDurationLabel()}
                       </span>
                       <ChevronDown size={16} className={`text-gray-500 transition-transform duration-200 ${showDurationDropdown ? 'rotate-180' : 'rotate-0'}`} />
                     </button>
@@ -170,25 +183,65 @@ const ParkingFormCompact: React.FC = () => {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -10 }}
                           transition={{ duration: 0.2 }}
-                          className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-48 overflow-y-auto"
+                          className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-64 overflow-y-auto"
                         >
-                          {durations.map((option) => (
-                            <button
-                              key={option.value}
-                              type="button"
-                              className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 flex items-center justify-between border-b border-gray-100 last:border-b-0"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setDuration(option.value);
-                                setShowDurationDropdown(false);
-                              }}
-                            >
-                              <span className="text-sm text-gray-800">{option.label}</span>
-                              <span className="text-xs font-bold text-[var(--parkin-primary-blue)]">
-                                AED {option.price}
-                              </span>
-                            </button>
-                          ))}
+                          {/* Custom Hours Input */}
+                          <div className="p-3 border-b border-gray-200">
+                            <label className="block text-xs font-bold text-[var(--parkin-dark-gray)] mb-2">
+                              Custom Duration
+                            </label>
+                            <div className="flex items-center gap-2">
+                              <input
+                                type="number"
+                                min="0.5"
+                                max="24"
+                                step="0.5"
+                                value={customHours}
+                                onChange={(e) => {
+                                  setCustomHours(e.target.value);
+                                  if (e.target.value) {
+                                    setIsCustomDuration(true);
+                                    setDuration('');
+                                  }
+                                }}
+                                placeholder="0.5"
+                                className="flex-1 px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-[var(--parkin-primary-blue)]/20 focus:border-[var(--parkin-primary-blue)] transition-all duration-300"
+                                onClick={(e) => e.stopPropagation()}
+                              />
+                              <span className="text-sm text-gray-600 whitespace-nowrap">hours</span>
+                              {customHours && (
+                                <span className="text-xs font-bold text-[var(--parkin-primary-blue)] whitespace-nowrap">
+                                  AED {Math.round(parseFloat(customHours) * 3)}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Preset Options */}
+                          <div className="py-1">
+                            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">
+                              Preset Options
+                            </div>
+                            {durations.map((option) => (
+                              <button
+                                key={option.value}
+                                type="button"
+                                className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors duration-200 flex items-center justify-between border-b border-gray-100 last:border-b-0"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setDuration(option.value);
+                                  setIsCustomDuration(false);
+                                  setCustomHours('');
+                                  setShowDurationDropdown(false);
+                                }}
+                              >
+                                <span className="text-sm text-gray-800">{option.label}</span>
+                                <span className="text-xs font-bold text-[var(--parkin-primary-blue)]">
+                                  AED {option.price}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -255,7 +308,7 @@ const ParkingFormCompact: React.FC = () => {
                 </div>
 
                 {/* Cost Summary */}
-                {zoneCode && duration && (
+                {zoneCode && (duration || isCustomDuration) && (
                   <motion.div 
                     className="bg-gray-50/80 rounded-xl p-3 border border-gray-200"
                     initial={{ opacity: 0, y: 10 }}
@@ -271,7 +324,7 @@ const ParkingFormCompact: React.FC = () => {
                     
                     <div className="space-y-1">
                       <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Parking ({selectedDuration?.label})</span>
+                        <span className="text-gray-600">Parking ({getDurationLabel()})</span>
                         <span className="text-gray-800">AED {basePrice}</span>
                       </div>
                       <div className="flex justify-between text-sm">
@@ -291,14 +344,14 @@ const ParkingFormCompact: React.FC = () => {
                 {/* Submit Button */}
                 <motion.button
                   type="submit"
-                  disabled={!zoneCode || !duration || isSubmitting}
+                  disabled={!zoneCode || (!duration && !isCustomDuration) || isSubmitting}
                   className={`w-full px-5 py-3 rounded-xl font-bold text-sm transition-all duration-300 flex items-center justify-center gap-2 ${
-                    zoneCode && duration && !isSubmitting
+                    zoneCode && (duration || isCustomDuration) && !isSubmitting
                       ? 'bg-[var(--parkin-primary-blue)] text-white hover:bg-[var(--parkin-primary-blue)]/90 cursor-pointer'
                       : 'bg-gray-300 text-gray-500 cursor-not-allowed'
                   }`}
-                  whileHover={zoneCode && duration && !isSubmitting ? { scale: 1.02 } : {}}
-                  whileTap={zoneCode && duration && !isSubmitting ? { scale: 0.98 } : {}}
+                  whileHover={zoneCode && (duration || isCustomDuration) && !isSubmitting ? { scale: 1.02 } : {}}
+                  whileTap={zoneCode && (duration || isCustomDuration) && !isSubmitting ? { scale: 0.98 } : {}}
                 >
                   {isSubmitting ? (
                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
