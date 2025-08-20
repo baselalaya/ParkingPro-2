@@ -47,62 +47,45 @@ export default function Header() {
               <div className="fixed top-full left-0 right-0 mt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50">
                 <div className="bg-white/95 backdrop-blur-md border-b border-gray-200/20">
                   <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
-                    <div className="grid grid-cols-2 gap-8 max-w-4xl mx-auto">
-                      {/* Left Column - Services */}
+                    <div className="grid grid-cols-3 gap-8 max-w-5xl mx-auto">
+                      {/* Left Column - Pay For Parking */}
                       <div>
-                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Services</h3>
-                        <div className="space-y-2">
-                          <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
-                            <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
-                              <Plus className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)] text-sm">Subscribe</div>
-                              <div className="text-xs text-gray-500 truncate">Monthly parking plans</div>
-                            </div>
-                          </a>
-                          <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
-                            <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
-                              <Car className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)] text-sm">Pay For Parking</div>
-                              <div className="text-xs text-gray-500 truncate">Quick parking payments</div>
-                            </div>
-                          </a>
-                          <a href="#" className="flex items-center p-3 rounded-xl hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group/item">
-                            <div className="w-10 h-10 bg-[var(--parkin-bg-green)] rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
-                              <CreditCard className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover/item:text-[var(--parkin-primary-blue)] text-sm">Pay Fines</div>
-                              <div className="text-xs text-gray-500 truncate">Settle parking violations</div>
-                            </div>
-                          </a>
+                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-3 underline decoration-[var(--parkin-secondary-teal)] decoration-2 underline-offset-4">Pay For Parking</h3>
+                        <p className="text-sm text-gray-600 leading-relaxed">Seamlessly arrange and pay for roadside, plots, and multistorey parking using diverse payment methods designed for your convenience and comfort.</p>
+                      </div>
+                      
+                      {/* Middle Column - Subscribe */}
+                      <div>
+                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-3 underline decoration-[var(--parkin-secondary-teal)] decoration-2 underline-offset-4">Subscribe</h3>
+                        <p className="text-sm text-gray-600 leading-relaxed">Subscribe and save big with flexible packages and enjoy a worry-free parking experience.</p>
+                      </div>
+                      
+                      {/* Right Column - App Section */}
+                      <div className="row-span-2">
+                        <div className="bg-gray-100 rounded-2xl p-6 h-full flex flex-col">
+                          <div className="flex-1 mb-6">
+                            <img 
+                              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23f3f4f6'/%3E%3Cg transform='translate(150,100)'%3E%3Ccircle r='40' fill='%23005060'/%3E%3Cpath d='M-15,-15 L15,-15 L15,15 L-15,15 Z' fill='white'/%3E%3C/g%3E%3Ctext x='150' y='170' text-anchor='middle' fill='%23005060' font-family='Arial' font-size='12'%3EParkin App%3C/text%3E%3C/svg%3E"
+                              alt="Parkin App Screenshot" 
+                              className="w-full h-32 object-cover rounded-xl"
+                            />
+                          </div>
+                          <div>
+                            <h4 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-2">Get the App, Park Hassle-Free</h4>
+                            <button 
+                              onClick={() => setLocation('/app')}
+                              className="px-4 py-2 bg-[var(--parkin-primary-blue)] text-white rounded-lg text-sm font-medium hover:bg-[var(--parkin-primary-blue)]/90 transition-colors duration-150"
+                            >
+                              Learn More
+                            </button>
+                          </div>
                         </div>
                       </div>
                       
-                      {/* Right Column - Quick Actions */}
-                      <div>
-                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-4">Quick Actions</h3>
-                        <div className="space-y-1 mb-4">
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Find Parking Zones</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Check Parking Rates</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">View Payment History</a>
-                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Download Receipts</a>
-                        </div>
-                        
-                        {/* CTA Card - Optimized */}
-                        <div className="p-6 bg-gradient-to-r from-[var(--parkin-primary-blue)] to-[var(--parkin-accent-blue)] rounded-2xl text-white">
-                          <h4 className="font-semibold mb-2 text-base">Get the App</h4>
-                          <p className="text-sm opacity-90 mb-4">Experience seamless parking</p>
-                          <button 
-                            onClick={() => setLocation('/app')}
-                            className="px-4 py-2 bg-white/20 rounded-lg text-sm font-medium hover:bg-white/30 transition-colors duration-150"
-                          >
-                            Download
-                          </button>
-                        </div>
+                      {/* Bottom Left - Pay Fines */}
+                      <div className="col-span-2">
+                        <h3 className="text-base font-bold text-[var(--parkin-dark-gray)] mb-3 underline decoration-[var(--parkin-secondary-teal)] decoration-2 underline-offset-4">Pay Fines</h3>
+                        <p className="text-sm text-gray-600 leading-relaxed">Resolve parking fines quickly and conveniently with Parkin easy payment platform.</p>
                       </div>
                     </div>
                   </div>
