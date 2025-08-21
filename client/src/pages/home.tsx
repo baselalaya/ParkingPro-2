@@ -41,7 +41,7 @@ import heroPayFines from "@assets/en_1753435150996.jpg";
 import heroSmartParking from "@assets/Pay for Parking-min_0_1753435150996.png";
 import heroSubscription from "@assets/Subscribe to a Parking_0_1753435150996.png";
 import parkingZoneGuide from "@assets/aa.jpg";
-import newFeatureBg from "@assets/newfeature_1755762945812.jpg";
+import newFeatureBg from "@assets/new-feature.jpg";
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -393,7 +393,6 @@ export default function Home() {
     <div className="min-h-screen bg-white font-['PT_Sans',sans-serif]">
       {/* Header Component */}
       <Header />
-
       {/* Hero Slider Section */}
       <section className="relative h-[80vh]">
         <div
@@ -609,8 +608,6 @@ export default function Home() {
 
 
       </section>
-
-
       {/* Modern 2025 Variant: How to Pay for Parking Section */}
       <section className="pt-40 pb-24 bg-white relative" style={{ paddingTop: 'calc(10rem + var(--widget-extra-height, 0px))' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -809,8 +806,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-
       {/* New Features Section */}
       <section className="py-20 relative overflow-hidden min-h-[600px]">
         {/* Background Image */}
@@ -837,9 +832,7 @@ export default function Home() {
                 New Feature!
               </div>
 
-              <h3 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] leading-tight">
-                Subscription Management Dashboard
-              </h3>
+              <h3 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] leading-tight">Subscription Management</h3>
 
               <p className="text-[var(--text-light)] text-xl leading-relaxed max-w-3xl">
                 Take control and manage your subscription with ease from your Parkin dashboard. Renew your card, update your vehicle details, or modify your subscription terms with just a few clicks.
@@ -1016,7 +1009,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* News Room Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -1102,7 +1094,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Personalized Features Section */}
       <section className="py-20 bg-gray-50 hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -1195,7 +1186,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Discover the Key to Stress-Free Parking Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -1271,7 +1261,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Need Help Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -1312,7 +1301,6 @@ export default function Home() {
       </section>
       {/* Footer */}
       <Footer />
-
       {/* Floating Help Panel */}
       <FloatingPanel />
     </div>
