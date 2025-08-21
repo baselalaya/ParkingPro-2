@@ -136,7 +136,8 @@ export default function AppLanding() {
 
 
           <div className="space-y-24">
-            {appFeatures.map((feature, index) => (
+            {/* First 3 features */}
+            {appFeatures.slice(0, 3).map((feature, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 40 }}
@@ -185,26 +186,77 @@ export default function AppLanding() {
                 </div>
               </motion.div>
             ))}
+
+            {/* Full Width Image Section - After 3rd feature */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="w-full -mx-6 lg:-mx-8"
+            >
+              <img
+                src={fullWidthImage}
+                alt="Parkin Mobile App Features - Parking Fines Management"
+                className="w-full h-auto object-cover"
+              />
+            </motion.div>
+
+            {/* Remaining 3 features */}
+            {appFeatures.slice(3).map((feature, index) => (
+              <motion.div
+                key={index + 3}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                viewport={{ once: true }}
+                className={`flex ${(index + 3) % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} flex-col gap-16 items-center`}
+              >
+                {/* Feature Screenshot */}
+                <div className="flex-1">
+                  <motion.img
+                    src={feature.image}
+                    alt={`${feature.title} - Parkin App Screenshot`}
+                    className="w-full h-auto object-contain"
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.3 }}
+                  />
+                </div>
+
+                {/* Feature Content */}
+                <div className="flex-1 space-y-8">
+                  <div className="space-y-6">
+                    <div className="w-16 h-16 bg-[var(--parkin-bg-green)] rounded-3xl flex items-center justify-center">
+                      <feature.icon className="w-8 h-8 text-[var(--parkin-primary-blue)]" />
+                    </div>
+
+                    <h3 className="text-3xl md:text-4xl font-bold text-[var(--parkin-dark-gray)]">
+                      {feature.title}
+                    </h3>
+
+                    <p className="text-xl text-[var(--text-light)] leading-relaxed">
+                      {feature.description}
+                    </p>
+                  </div>
+
+                  <motion.button
+                    className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm transition-all duration-300"
+                    whileHover={{
+                      scale: 1.02,
+                      boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
+                    }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Learn More
+                  </motion.button>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Full Width Image Section */}
-      <section className="py-0">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="w-full"
-        >
-          <img
-            src={fullWidthImage}
-            alt="Parkin Mobile App Features - Parking Fines Management"
-            className="w-full h-auto object-cover"
-          />
-        </motion.div>
-      </section>
+
 
       {/* Download CTA Section */}
       <section className="py-24 text-white bg-[#1ccda9]">
