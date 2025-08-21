@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Car, Clock, ChevronDown, ArrowRight, MapPin, CreditCard, Search } from 'lucide-react';
 
@@ -17,6 +17,12 @@ const ParkingFormCompact: React.FC = () => {
   const [showDurationDropdown, setShowDurationDropdown] = useState(false);
   const [showStartTimeDropdown, setShowStartTimeDropdown] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  // Pay Later form states
+  const [plateCode, setPlateCode] = useState('');
+  const [plateCodeSearch, setPlateCodeSearch] = useState('');
+  const [showPlateCodeDropdown, setShowPlateCodeDropdown] = useState(false);
+  const plateCodeRef = useRef<HTMLDivElement>(null);
 
   const tabs: Tab[] = [
     { id: 'parking', label: 'Pay for Parking', icon: <Car size={16} /> },
@@ -50,9 +56,31 @@ const ParkingFormCompact: React.FC = () => {
     { value: '2h', label: 'In 2 hours' }
   ];
 
+  const plateCodeOptions = [
+    'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+    'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'
+  ];
+
   // Check if zone supports scheduling
   const schedulingZones = ['A001', 'A002', 'A005', 'B001', 'B003', 'C002'];
   const supportsScheduling = schedulingZones.includes(zoneCode);
+
+  // Filter plate codes based on search
+  const filteredPlateCodes = plateCodeOptions.filter(code =>
+    code.toLowerCase().includes(plateCodeSearch.toLowerCase())
+  );
+
+  // Handle click outside to close dropdowns
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (plateCodeRef.current && !plateCodeRef.current.contains(event.target as Node)) {
+        setShowPlateCodeDropdown(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   // Calculate estimate
   const selectedDuration = durations.find(d => d.value === duration);
@@ -410,37 +438,67 @@ const ParkingFormCompact: React.FC = () => {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Plate Code
                     </label>
-                    <div className="relative">
-                      <select className="w-full px-4 py-3 border border-gray-300 rounded-xl bg-white text-gray-900 focus:ring-2 focus:ring-[var(--parkin-primary-blue)] focus:border-transparent appearance-none cursor-pointer">
-                        <option value="">Select</option>
-                        <option value="A">A</option>
-                        <option value="B">B</option>
-                        <option value="C">C</option>
-                        <option value="D">D</option>
-                        <option value="E">E</option>
-                        <option value="F">F</option>
-                        <option value="G">G</option>
-                        <option value="H">H</option>
-                        <option value="I">I</option>
-                        <option value="J">J</option>
-                        <option value="K">K</option>
-                        <option value="L">L</option>
-                        <option value="M">M</option>
-                        <option value="N">N</option>
-                        <option value="O">O</option>
-                        <option value="P">P</option>
-                        <option value="Q">Q</option>
-                        <option value="R">R</option>
-                        <option value="S">S</option>
-                        <option value="T">T</option>
-                        <option value="U">U</option>
-                        <option value="V">V</option>
-                        <option value="W">W</option>
-                        <option value="X">X</option>
-                        <option value="Y">Y</option>
-                        <option value="Z">Z</option>
-                      </select>
-                      <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+                    <div ref={plateCodeRef} className="relative">
+                      <div
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl bg-white text-gray-900 focus-within:ring-2 focus-within:ring-[var(--parkin-primary-blue)] focus-within:border-transparent cursor-pointer flex items-center justify-between"
+                        onClick={() => setShowPlateCodeDropdown(!showPlateCodeDropdown)}
+                      >
+                        <span className={plateCode ? 'text-gray-900' : 'text-gray-500'}>
+                          {plateCode || 'Select'}
+                        </span>
+                        <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${showPlateCodeDropdown ? 'rotate-180' : ''}`} />
+                      </div>
+
+                      <AnimatePresence>
+                        {showPlateCodeDropdown && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            transition={{ duration: 0.2 }}
+                            className="absolute z-50 w-full mt-1 bg-white border border-gray-300 rounded-xl shadow-lg max-h-60 overflow-hidden"
+                          >
+                            {/* Search Input */}
+                            <div className="p-3 border-b border-gray-200">
+                              <div className="relative">
+                                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                <input
+                                  type="text"
+                                  placeholder="Search plate code..."
+                                  value={plateCodeSearch}
+                                  onChange={(e) => setPlateCodeSearch(e.target.value)}
+                                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[var(--parkin-primary-blue)] focus:border-transparent"
+                                  onClick={(e) => e.stopPropagation()}
+                                />
+                              </div>
+                            </div>
+
+                            {/* Options List */}
+                            <div className="max-h-40 overflow-y-auto">
+                              {filteredPlateCodes.length > 0 ? (
+                                filteredPlateCodes.map((code) => (
+                                  <motion.div
+                                    key={code}
+                                    className="px-4 py-3 hover:bg-[var(--parkin-bg-green)] cursor-pointer transition-colors duration-150 flex items-center justify-between"
+                                    onClick={() => {
+                                      setPlateCode(code);
+                                      setPlateCodeSearch('');
+                                      setShowPlateCodeDropdown(false);
+                                    }}
+                                    whileHover={{ backgroundColor: '#F0FAED' }}
+                                  >
+                                    <span className="text-gray-900 font-medium">{code}</span>
+                                  </motion.div>
+                                ))
+                              ) : (
+                                <div className="px-4 py-3 text-gray-500 text-sm text-center">
+                                  No plate codes found
+                                </div>
+                              )}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
                   </div>
                   
@@ -463,7 +521,7 @@ const ParkingFormCompact: React.FC = () => {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  Schedule Payment
+                  Search
                 </motion.button>
               </motion.div>
             )}
