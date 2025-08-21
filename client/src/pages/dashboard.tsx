@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import rtaLogoSvg from '@assets/rta-logo.svg';
 
 export default function Dashboard() {
   const [profileImage, setProfileImage] = useState(null);
@@ -260,7 +261,7 @@ export default function Dashboard() {
                     <div className="flex items-center space-x-3">
                       {item.isHighlight ? (
                         <div className="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
-                          <img src="/attached_assets/rta-logo.svg" alt="RTA" className="w-5 h-5" />
+                          <img src={rtaLogoSvg} alt="RTA" className="w-5 h-5" />
                         </div>
                       ) : (
                         <IconComponent className={`w-5 h-5 ${item.active ? 'text-white' : 'text-[var(--parkin-primary-blue)]'}`} />
