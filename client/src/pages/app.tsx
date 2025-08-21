@@ -193,12 +193,12 @@ export default function AppLanding() {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="w-full max-w-5xl mx-auto"
+              className="w-full max-w-6xl mx-auto px-4"
             >
               <img
                 src={fullWidthImage}
                 alt="Parkin Mobile App Features - Parking Fines Management"
-                className="w-full h-auto object-cover rounded-2xl"
+                className="w-full h-auto object-cover rounded-2xl shadow-lg"
               />
             </motion.div>
 
