@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { ChevronDown, Globe, Plus, Car, CreditCard, Building2, TrendingUp, BarChart3, Users, MapPin, BookOpen, Phone, Mail, FileText, Clock, Calendar, Shield } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown, Globe, Plus, Car, CreditCard, Building2, TrendingUp, BarChart3, Users, MapPin, BookOpen, Phone, Mail, FileText, Clock, Calendar, Shield, Menu, X } from "lucide-react";
 import { useLocation } from "wouter";
 
 // Import assets
@@ -9,13 +9,15 @@ import parkinLogo from "@assets/parkin-logo.svg";
 export default function Header() {
   const [language, setLanguage] = useState("EN");
   const [, setLocation] = useLocation();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeMobileSubmenu, setActiveMobileSubmenu] = useState<string | null>(null);
 
   return (
     <motion.header 
       className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/20"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16 sm:h-20">
           {/* Logo */}
           <motion.div 
             className="flex items-center cursor-pointer"
@@ -26,7 +28,7 @@ export default function Header() {
             <img 
               src={parkinLogo} 
               alt="Parkin Logo" 
-              className="h-10 w-auto"
+              className="h-8 sm:h-10 w-auto"
             />
           </motion.div>
 
@@ -399,9 +401,37 @@ export default function Header() {
               </div>
             </div>
           </nav>
+
+          {/* Mobile Menu Button */}
+          <div className="lg:hidden flex items-center gap-3">
+            {/* Language Switcher - Mobile */}
+            <motion.button 
+              className="flex items-center space-x-1 text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-sm transition-colors duration-200"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Globe className="w-4 h-4" />
+              <span>{language}</span>
+              <ChevronDown className="w-3 h-3" />
+            </motion.button>
+
+            {/* Hamburger Menu Button */}
+            <motion.button
+              className="w-10 h-10 flex items-center justify-center text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] rounded-lg hover:bg-gray-100 transition-all duration-200"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
+            </motion.button>
+          </div>
               
-          {/* CTA Buttons and Language Switcher Section */}
-          <div className="flex items-center space-x-4">
+          {/* CTA Buttons and Language Switcher Section - Desktop */}
+          <div className="hidden lg:flex items-center space-x-4">
             {/* Download App Button */}
             <motion.button
               onClick={() => setLocation('/app')}
@@ -449,6 +479,161 @@ export default function Header() {
           </div>
         </div>
       </div>
+
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden fixed top-16 sm:top-20 left-0 right-0 bg-white/95 backdrop-blur-md border-b border-gray-200/20 z-40 max-h-[calc(100vh-4rem)] overflow-y-auto"
+          >
+            <div className="px-4 sm:px-6 py-6">
+              {/* Mobile Navigation Links */}
+              <div className="space-y-4">
+                {/* Individuals Section */}
+                <div>
+                  <motion.button
+                    className="flex items-center justify-between w-full p-3 text-left text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-colors duration-200 rounded-lg hover:bg-gray-50"
+                    onClick={() => setActiveMobileSubmenu(activeMobileSubmenu === 'individuals' ? null : 'individuals')}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <span>Individuals</span>
+                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeMobileSubmenu === 'individuals' ? 'rotate-180' : ''}`} />
+                  </motion.button>
+                  
+                  <AnimatePresence>
+                    {activeMobileSubmenu === 'individuals' && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pl-4 pt-2 space-y-2">
+                          <a href="#" className="flex items-center p-3 rounded-lg hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group">
+                            <Car className="w-5 h-5 text-[var(--parkin-primary-blue)] mr-3" />
+                            <div>
+                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover:text-[var(--parkin-primary-blue)] text-sm">Pay For Parking</div>
+                              <div className="text-xs text-gray-500">Roadside, plots, and multistorey parking</div>
+                            </div>
+                          </a>
+                          <a href="#" className="flex items-center p-3 rounded-lg hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group">
+                            <Plus className="w-5 h-5 text-[var(--parkin-primary-blue)] mr-3" />
+                            <div>
+                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover:text-[var(--parkin-primary-blue)] text-sm">Subscribe</div>
+                              <div className="text-xs text-gray-500">Flexible packages, worry-free experience</div>
+                            </div>
+                          </a>
+                          <a href="#" className="flex items-center p-3 rounded-lg hover:bg-[var(--parkin-bg-green)] transition-colors duration-150 group">
+                            <CreditCard className="w-5 h-5 text-[var(--parkin-primary-blue)] mr-3" />
+                            <div>
+                              <div className="font-medium text-[var(--parkin-dark-gray)] group-hover:text-[var(--parkin-primary-blue)] text-sm">Pay Fines</div>
+                              <div className="text-xs text-gray-500">Quick and convenient payment</div>
+                            </div>
+                          </a>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* Investors Section */}
+                <div>
+                  <motion.button
+                    className="flex items-center justify-between w-full p-3 text-left text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-colors duration-200 rounded-lg hover:bg-gray-50"
+                    onClick={() => setActiveMobileSubmenu(activeMobileSubmenu === 'investors' ? null : 'investors')}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <span>Investors</span>
+                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeMobileSubmenu === 'investors' ? 'rotate-180' : ''}`} />
+                  </motion.button>
+                  
+                  <AnimatePresence>
+                    {activeMobileSubmenu === 'investors' && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pl-4 pt-2 space-y-1">
+                          <a href="/investors" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Company Overview</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Share Price Information</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Financial Reports</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Investor Relations</a>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* More Section */}
+                <div>
+                  <motion.button
+                    className="flex items-center justify-between w-full p-3 text-left text-[var(--parkin-dark-gray)] hover:text-[var(--parkin-primary-blue)] font-medium text-base transition-colors duration-200 rounded-lg hover:bg-gray-50"
+                    onClick={() => setActiveMobileSubmenu(activeMobileSubmenu === 'more' ? null : 'more')}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <span>More</span>
+                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeMobileSubmenu === 'more' ? 'rotate-180' : ''}`} />
+                  </motion.button>
+                  
+                  <AnimatePresence>
+                    {activeMobileSubmenu === 'more' && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pl-4 pt-2 space-y-1">
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">About Parkin</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Careers</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Contact Us</a>
+                          <a href="#" className="block p-2 rounded-lg text-sm text-[var(--parkin-dark-gray)] hover:bg-[var(--parkin-bg-green)] hover:text-[var(--parkin-primary-blue)] transition-colors duration-150">Support</a>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* Mobile CTA Buttons */}
+                <div className="pt-4 space-y-3 border-t border-gray-200">
+                  <motion.button
+                    onClick={() => {
+                      setLocation('/app');
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="w-full px-6 py-3 bg-[var(--parkin-bg-green)] text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm hover:bg-[var(--parkin-primary-green)] hover:text-white transition-all duration-300"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Download App
+                  </motion.button>
+
+                  <motion.button
+                    onClick={() => {
+                      setLocation('/login');
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="w-full px-6 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm transition-all duration-300"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    Login
+                  </motion.button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }
