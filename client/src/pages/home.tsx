@@ -393,14 +393,14 @@ export default function Home() {
       <Header />
 
       {/* Hero Slider Section */}
-      <section className="relative min-h-screen">
+      <section className="relative h-[80vh]">
         <div
-          className="embla-hero overflow-hidden min-h-screen"
+          className="embla-hero overflow-hidden h-[80vh]"
           ref={emblaHeroRef}
         >
-          <div className="embla__container-hero flex min-h-screen">
+          <div className="embla__container-hero flex h-[80vh]">
             {/* Slide 1 - Smart Parking */}
-            <div className="embla__slide-hero flex-[0_0_100%] relative min-h-screen">
+            <div className="embla__slide-hero flex-[0_0_100%] relative h-[80vh]">
               {/* Background Image */}
               <div
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -413,7 +413,7 @@ export default function Home() {
               </div>
 
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center pt-20 pb-32">
+              <div className="relative z-10 h-[80vh] flex items-center justify-center pt-20 pb-32">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
@@ -462,7 +462,7 @@ export default function Home() {
             </div>
 
             {/* Slide 2 - Pay Fines */}
-            <div className="embla__slide-hero flex-[0_0_100%] relative min-h-screen">
+            <div className="embla__slide-hero flex-[0_0_100%] relative h-[80vh]">
               {/* Background Image */}
               <div
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -475,7 +475,7 @@ export default function Home() {
               </div>
 
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center pt-20 pb-32">
+              <div className="relative z-10 h-[80vh] flex items-center justify-center pt-20 pb-32">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
@@ -524,7 +524,7 @@ export default function Home() {
             </div>
 
             {/* Slide 3 - Subscription */}
-            <div className="embla__slide-hero flex-[0_0_100%] relative min-h-screen">
+            <div className="embla__slide-hero flex-[0_0_100%] relative h-[80vh]">
               {/* Background Image */}
               <div
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -537,7 +537,7 @@ export default function Home() {
               </div>
 
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center pt-20 pb-32">
+              <div className="relative z-10 h-[80vh] flex items-center justify-center pt-20 pb-32">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
