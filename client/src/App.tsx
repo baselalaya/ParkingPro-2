@@ -15,6 +15,7 @@ import ParkingServices from "@/pages/parking-services";
 import VariableParkingTariff from "@/pages/variable-parking-tariff";
 import NewsRoom from "@/pages/news-room";
 import Blog from "@/pages/blog";
+import Article from "@/pages/article";
 import Dashboard from "@/pages/dashboard";
 import NotFound from "@/pages/not-found";
 import { LoadingProvider } from "@/contexts/LoadingContext";
@@ -35,6 +36,7 @@ function Router() {
       <Route path="/variable-parking-tariff" component={VariableParkingTariff} />
       <Route path="/news-room" component={NewsRoom} />
       <Route path="/blog" component={Blog} />
+      <Route path="/article" component={Article} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/:rest*" component={NotFound} />
     </Switch>

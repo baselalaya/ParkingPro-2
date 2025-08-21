@@ -1,10 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowRight, Mail } from 'lucide-react';
+import { useLocation } from 'wouter';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 export default function Blog() {
+  const [location, setLocation] = useLocation();
   const fadeInUp = {
     initial: { opacity: 0, y: 50 },
     whileInView: { opacity: 1, y: 0 },
@@ -22,14 +24,15 @@ export default function Blog() {
   const blogPosts = [
     {
       id: 1,
-      title: "Inside the technology that powers Parkin smart parking system",
-      excerpt: "Explore the smart tech behind Parkin, from real-time data and space tracking to ANPR cameras and app integration, for a better parking experience.",
+      title: "The Future of Smart Parking: AI-Powered Solutions Transforming Urban Mobility",
+      excerpt: "Discover how artificial intelligence and IoT technologies are revolutionizing parking systems, reducing traffic congestion, and creating more sustainable urban environments in Dubai and beyond.",
       category: "Technology",
-      date: "28 July, 2025",
-      readTime: "6 min read",
-      author: "Parkin Team",
-      image: "https://cms.parkin.ae/sites/default/files/2025-07/Smart%20Parking%20System%5B4%5D.jpg",
-      featured: true
+      date: "August 20, 2025",
+      readTime: "8 min read",
+      author: "Sarah Al-Mansoori",
+      image: "/attached_assets/newfeature_1755762945812.jpg",
+      featured: true,
+      link: "/article"
     },
     {
       id: 2,
@@ -250,6 +253,7 @@ export default function Blog() {
                   <motion.button
                     className="inline-flex items-center text-[var(--parkin-primary-blue)] font-medium hover:text-[var(--parkin-dark-gray)] transition-colors"
                     whileHover={{ x: 5 }}
+                    onClick={() => post.link ? setLocation(post.link) : null}
                   >
                     Read More
                     <ArrowRight className="w-4 h-4 ml-2" />
