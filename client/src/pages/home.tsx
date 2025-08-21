@@ -55,7 +55,7 @@ export default function Home() {
       "(min-width: 768px)": { slidesToScroll: 2 },
     },
   });
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false); // Disable autoplay by default
 
 
 
@@ -67,7 +67,7 @@ export default function Home() {
       "(min-width: 768px)": { slidesToScroll: 2 },
     },
   });
-  const [isNewsPlaying, setIsNewsPlaying] = useState(true);
+  const [isNewsPlaying, setIsNewsPlaying] = useState(false); // Disable autoplay by default
 
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
@@ -708,6 +708,7 @@ export default function Home() {
                   <img
                     src={parkingZoneGuide}
                     alt="Parking Zone Guide"
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/5 transition-colors duration-500"></div>

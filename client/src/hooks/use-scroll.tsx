@@ -6,17 +6,24 @@ export function useScroll() {
 
   useEffect(() => {
     let lastScrollTop = 0;
+    let ticking = false;
 
     const handleScroll = () => {
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      setScrollY(scrollTop);
-      
-      if (scrollTop > lastScrollTop) {
-        setScrollDirection('down');
-      } else {
-        setScrollDirection('up');
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+          setScrollY(scrollTop);
+          
+          if (scrollTop > lastScrollTop) {
+            setScrollDirection('down');
+          } else {
+            setScrollDirection('up');
+          }
+          lastScrollTop = scrollTop;
+          ticking = false;
+        });
+        ticking = true;
       }
-      lastScrollTop = scrollTop;
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
