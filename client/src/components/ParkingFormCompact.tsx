@@ -26,6 +26,9 @@ const ParkingFormCompact: React.FC = () => {
   
   // Pay Fines states
   const [finesActiveTab, setFinesActiveTab] = useState('plate-details');
+  
+  // Widget height tracking
+  const widgetRef = useRef<HTMLDivElement>(null);
 
   const tabs: Tab[] = [
     { id: 'parking', label: 'Pay for Parking', icon: <Car size={16} /> },
@@ -136,8 +139,30 @@ const ParkingFormCompact: React.FC = () => {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
+  // Update CSS variable for widget height
+  useEffect(() => {
+    if (widgetRef.current) {
+      const updateHeight = () => {
+        const height = widgetRef.current?.offsetHeight || 0;
+        document.documentElement.style.setProperty('--widget-height', `${height / 2}px`);
+      };
+
+      // Update height initially and on resize
+      updateHeight();
+      
+      // Use ResizeObserver to track height changes
+      const resizeObserver = new ResizeObserver(updateHeight);
+      resizeObserver.observe(widgetRef.current);
+
+      return () => {
+        resizeObserver.disconnect();
+      };
+    }
+  }, [activeTab, showDurationDropdown, showStartTimeDropdown, showPlateCodeDropdown, zoneCode, duration]);
+
   return (
     <motion.div
+      ref={widgetRef}
       className="w-full max-w-sm sm:max-w-2xl lg:max-w-3xl mx-auto px-2 sm:px-4"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
