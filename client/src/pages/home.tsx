@@ -393,7 +393,7 @@ export default function Home() {
       <Header />
 
       {/* Hero Slider Section */}
-      <section className="relative min-h-screen overflow-hidden">
+      <section className="relative min-h-screen">
         <div
           className="embla-hero overflow-hidden min-h-screen"
           ref={emblaHeroRef}
@@ -588,7 +588,7 @@ export default function Home() {
         </div>
 
         {/* Floating Parking Widget - Between hero and next section */}
-        <div className="absolute -bottom-32 left-0 right-0 z-30">
+        <div className="absolute -bottom-24 left-0 right-0 z-30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -620,7 +620,7 @@ export default function Home() {
 
 
       {/* Modern 2025 Variant: How to Pay for Parking Section */}
-      <section className="pt-40 pb-24 bg-white relative overflow-hidden">
+      <section className="pt-40 pb-24 bg-white relative">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
           {/* Modern Header */}
           <motion.div
