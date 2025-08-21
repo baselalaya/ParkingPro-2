@@ -419,7 +419,7 @@ export default function Home() {
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
-                    className="mb-8 lg:mb-12"
+                    className="mb-4 lg:mb-6"
                   >
                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-">
                       Smart Parking
@@ -428,13 +428,13 @@ export default function Home() {
                         Made Simple
                       </span>
                     </h1>
-                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop- px-4 sm:px-0">
+                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-6 md:mb-8 max-w-3xl mx-auto drop- px-4 sm:px-0">
                       Find, reserve, and pay for parking instantly across Dubai
                       with our intelligent parking management system.
                     </p>
 
                     {/* CTA Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0 mb-8">
+                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0 mb-6">
                       <motion.button
                         className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm "
                         whileHover={{
@@ -481,7 +481,7 @@ export default function Home() {
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
-                    className="mb-8 lg:mb-12"
+                    className="mb-4 lg:mb-6"
                   >
                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-">
                       Pay Your Fines
@@ -490,7 +490,7 @@ export default function Home() {
                         Instantly
                       </span>
                     </h1>
-                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop- px-4 sm:px-0">
+                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-6 md:mb-8 max-w-3xl mx-auto drop- px-4 sm:px-0">
                       Quick and secure fine payments with multiple search
                       options. Resolve your parking violations with ease.
                     </p>
@@ -543,7 +543,7 @@ export default function Home() {
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
-                    className="mb-8 lg:mb-12"
+                    className="mb-4 lg:mb-6"
                   >
                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-">
                       Subscribe &
@@ -552,7 +552,7 @@ export default function Home() {
                         Save More
                       </span>
                     </h1>
-                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 md:mb-12 max-w-3xl mx-auto drop- px-4 sm:px-0">
+                    <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-6 md:mb-8 max-w-3xl mx-auto drop- px-4 sm:px-0">
                       Get unlimited parking access with flexible subscription
                       plans. Perfect for daily commuters and frequent visitors.
                     </p>
