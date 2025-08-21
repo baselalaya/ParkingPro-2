@@ -12,6 +12,7 @@ import MicroAnimations from "@/pages/micro-animations";
 import Demo from "@/pages/demo";
 import DemoLight from "@/pages/demo-light";
 import ParkingServices from "@/pages/parking-services";
+import VariableParkingTariff from "@/pages/variable-parking-tariff";
 import NotFound from "@/pages/not-found";
 import { LoadingProvider } from "@/contexts/LoadingContext";
 
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/demo" component={Demo} />
       <Route path="/demo-light" component={DemoLight} />
       <Route path="/parking-services" component={ParkingServices} />
+      <Route path="/variable-parking-tariff" component={VariableParkingTariff} />
       <Route path="/:rest*" component={NotFound} />
     </Switch>
   );

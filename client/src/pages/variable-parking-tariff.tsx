@@ -42,7 +42,7 @@ export default function VariableParkingTariff() {
 
   return (
     <div className="min-h-screen bg-white font-['PT_Sans',sans-serif]">
-      <Header showLoginButton={true} />
+      <Header />
       
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 bg-gradient-to-br from-[var(--parkin-primary-blue)] to-[var(--parkin-primary-blue)]/90">
