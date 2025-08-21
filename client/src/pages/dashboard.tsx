@@ -260,9 +260,7 @@ export default function Dashboard() {
                   >
                     <div className="flex items-center space-x-3">
                       {item.isHighlight ? (
-                        <div className="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
-                          <img src={rtaLogoSvg} alt="RTA" className="w-5 h-5" />
-                        </div>
+                        <img src={rtaLogoSvg} alt="RTA" className="w-8 h-8" />
                       ) : (
                         <IconComponent className={`w-5 h-5 ${item.active ? 'text-white' : 'text-[var(--parkin-primary-blue)]'}`} />
                       )}
