@@ -820,7 +820,7 @@ export default function Home() {
             alt="New Feature Background"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/60 to-transparent"></div>
+
         </div>
 
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
