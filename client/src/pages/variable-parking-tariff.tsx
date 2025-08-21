@@ -45,8 +45,7 @@ export default function VariableParkingTariff() {
       <Header />
       
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-br from-[var(--parkin-primary-blue)] to-[var(--parkin-primary-blue)]/90">
-        <div className="absolute inset-0 bg-black/20"></div>
+      <section className="relative pt-32 pb-20 bg-[var(--parkin-primary-blue)]">
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
