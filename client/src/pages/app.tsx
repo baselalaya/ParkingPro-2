@@ -18,7 +18,7 @@ import {
 import parkinLogo from '@assets/parkin-logo.svg';
 import appStoreIcon from '@assets/appstore.svg';
 import googlePlayIcon from '@assets/google-play.svg';
-import phoneImage from '@assets/1.png';
+import phoneImage from '@assets/2.png';
 
 export default function AppLanding() {
   const appFeatures = [
