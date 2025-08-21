@@ -23,6 +23,9 @@ const ParkingFormCompact: React.FC = () => {
   const [plateCodeSearch, setPlateCodeSearch] = useState('');
   const [showPlateCodeDropdown, setShowPlateCodeDropdown] = useState(false);
   const plateCodeRef = useRef<HTMLDivElement>(null);
+  
+  // Pay Fines states
+  const [finesActiveTab, setFinesActiveTab] = useState('plate-details');
 
   const tabs: Tab[] = [
     { id: 'parking', label: 'Pay for Parking', icon: <Car size={16} /> },
@@ -59,6 +62,13 @@ const ParkingFormCompact: React.FC = () => {
   const plateCodeOptions = [
     'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
     'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'
+  ];
+
+  const finesTabs = [
+    { id: 'plate-details', label: 'Plate Details' },
+    { id: 'license-number', label: 'License number' },
+    { id: 'traffic-file-number', label: 'Traffic File Number' },
+    { id: 'fine-number', label: 'Fine Number' }
   ];
 
   // Check if zone supports scheduling
@@ -532,13 +542,137 @@ const ParkingFormCompact: React.FC = () => {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3 }}
-                className="space-y-4 py-8"
+                className="space-y-4"
               >
-                <div className="text-center">
-                  <CreditCard className="mx-auto mb-3 text-gray-400" size={32} />
-                  <p className="text-sm text-gray-500 font-medium">Pay Fines functionality</p>
-                  <p className="text-xs text-gray-400 mt-1">Settle parking violations quickly...</p>
+                {/* Fines Sub-tabs */}
+                <div className="border-b border-gray-200">
+                  <nav className="flex space-x-8">
+                    {finesTabs.map((tab) => (
+                      <button
+                        key={tab.id}
+                        onClick={() => setFinesActiveTab(tab.id)}
+                        className={`pb-3 px-1 border-b-2 font-medium text-sm transition-colors duration-200 ${
+                          finesActiveTab === tab.id
+                            ? 'border-[var(--parkin-primary-green)] text-[var(--parkin-primary-blue)]'
+                            : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </nav>
                 </div>
+
+                {/* Plate Details Tab Content */}
+                {finesActiveTab === 'plate-details' && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="space-y-4"
+                  >
+                    {/* Country/Emirate and Plate Category Row */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Country/Emirate
+                        </label>
+                        <div className="relative">
+                          <select className="w-full px-4 py-3 border border-gray-300 rounded-xl bg-white text-gray-900 focus:ring-2 focus:ring-[var(--parkin-primary-blue)] focus:border-transparent appearance-none cursor-pointer">
+                            <option value="dubai">Dubai</option>
+                            <option value="abu-dhabi">Abu Dhabi</option>
+                            <option value="sharjah">Sharjah</option>
+                            <option value="ajman">Ajman</option>
+                            <option value="fujairah">Fujairah</option>
+                            <option value="ras-al-khaimah">Ras Al Khaimah</option>
+                            <option value="umm-al-quwain">Umm Al Quwain</option>
+                          </select>
+                          <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Plate Category
+                        </label>
+                        <div className="relative">
+                          <select className="w-full px-4 py-3 border border-gray-300 rounded-xl bg-white text-gray-900 focus:ring-2 focus:ring-[var(--parkin-primary-blue)] focus:border-transparent appearance-none cursor-pointer">
+                            <option value="private">Private</option>
+                            <option value="commercial">Commercial</option>
+                            <option value="government">Government</option>
+                            <option value="diplomatic">Diplomatic</option>
+                          </select>
+                          <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Plate Code and Plate Number Row */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Plate Code
+                        </label>
+                        <div className="relative">
+                          <select className="w-full px-4 py-3 border border-gray-300 rounded-xl bg-white text-gray-900 focus:ring-2 focus:ring-[var(--parkin-primary-blue)] focus:border-transparent appearance-none cursor-pointer">
+                            <option value="">Select</option>
+                            {plateCodeOptions.map((code) => (
+                              <option key={code} value={code}>{code}</option>
+                            ))}
+                          </select>
+                          <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Plate Number
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="Enter plate number"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-xl bg-white text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-[var(--parkin-primary-blue)] focus:border-transparent"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Submit Button */}
+                    <motion.button
+                      type="submit"
+                      className="w-full mt-6 px-6 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-xl font-bold text-sm hover:bg-[var(--parkin-primary-blue)]/90 transition-all duration-300"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      Search Fines
+                    </motion.button>
+                  </motion.div>
+                )}
+
+                {/* Other tabs content (simplified for now) */}
+                {(finesActiveTab === 'license-number' || finesActiveTab === 'traffic-file-number' || finesActiveTab === 'fine-number') && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="space-y-4 py-8"
+                  >
+                    <div className="text-center">
+                      <input
+                        type="text"
+                        placeholder={`Enter ${finesActiveTab.replace('-', ' ')}`}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl bg-white text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-[var(--parkin-primary-blue)] focus:border-transparent mb-4"
+                      />
+                      <motion.button
+                        type="submit"
+                        className="w-full px-6 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-xl font-bold text-sm hover:bg-[var(--parkin-primary-blue)]/90 transition-all duration-300"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        Search Fines
+                      </motion.button>
+                    </div>
+                  </motion.div>
+                )}
               </motion.div>
             )}
           </form>
