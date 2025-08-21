@@ -875,8 +875,15 @@ export default function Home() {
           </motion.div>
 
           {/* Embla Carousel */}
-          <div className="embla overflow-hidden mb-8 py-4" ref={emblaRef}>
-            <div className="embla__container flex min-h-[480px] items-stretch">
+          <div className="relative mb-8 py-4">
+            {/* Left gradient overlay */}
+            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-gray-50 to-transparent z-10 pointer-events-none"></div>
+            
+            {/* Right gradient overlay */}
+            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-gray-50 to-transparent z-10 pointer-events-none"></div>
+            
+            <div className="embla overflow-hidden" ref={emblaRef}>
+              <div className="embla__container flex min-h-[480px] items-stretch">
               {/* Service Card 1 */}
               <div className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4">
                 <ServiceCard
@@ -961,6 +968,7 @@ export default function Home() {
                 />
               </div>
             </div>
+            </div>
           </div>
 
           {/* Carousel Navigation */}
@@ -1029,8 +1037,15 @@ export default function Home() {
           </motion.div>
 
           {/* Embla Carousel for News */}
-          <div className="embla overflow-hidden mb-8 py-4" ref={emblaNewsRef}>
-            <div className="embla__container flex min-h-[580px] items-stretch">
+          <div className="relative mb-8 py-4">
+            {/* Left gradient overlay */}
+            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+            
+            {/* Right gradient overlay */}
+            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+            
+            <div className="embla overflow-hidden" ref={emblaNewsRef}>
+              <div className="embla__container flex min-h-[580px] items-stretch">
               {newsArticles.map((article, index) => (
                 <div key={article.id} className="embla__slide flex-[0_0_100%] md:flex-[0_0_40%] pl-4 h-full">
                   <NewsCard
@@ -1045,6 +1060,7 @@ export default function Home() {
                   />
                 </div>
               ))}
+              </div>
             </div>
           </div>
 
