@@ -26,9 +26,9 @@ export default function AppLanding() {
   const appFeatures = [
     {
       icon: MapPin,
-      title: 'Complete Parking Services',
-      description: 'Access all Parkin services in one comprehensive platform. From finding spaces to managing payments, everything you need for seamless parking.',
-      image: servicesImage
+      title: 'Smart Parking Finder',
+      description: 'Locate available parking spaces in real-time with GPS-powered search and live availability updates.',
+      image: phoneImage1
     },
     {
       icon: CreditCard,
@@ -38,9 +38,9 @@ export default function AppLanding() {
     },
     {
       icon: Bell,
-      title: 'Smart Notifications',
-      description: 'Personalized alerts for parking expiry, payment confirmations, and special offers.',
-      image: phoneImage1
+      title: 'Complete Parking Services',
+      description: 'Access all Parkin services in one comprehensive platform. From finding spaces to managing payments, everything you need for seamless parking.',
+      image: servicesImage
     },
     {
       icon: Clock,
