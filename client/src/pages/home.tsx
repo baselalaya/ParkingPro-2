@@ -445,16 +445,6 @@ export default function Home() {
                       >
                         Get Started Now
                       </motion.button>
-                      <motion.button
-                        className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-transparent text-white rounded-full font-bold text-sm border-2 border-white  backdrop-blur-sm"
-                        whileHover={{
-                          scale: 1.02,
-                          boxShadow: "0 12px 30px rgba(255, 255, 255, 0.2)",
-                        }}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        Watch Demo
-                      </motion.button>
                     </div>
                   </motion.div>
                 </div>
