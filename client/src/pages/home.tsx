@@ -40,6 +40,7 @@ import appSubscription from "@assets/Subscribe to a Parking_0_1753430988009.png"
 import heroPayFines from "@assets/en_1753435150996.jpg";
 import heroSmartParking from "@assets/Pay for Parking-min_0_1753435150996.png";
 import heroSubscription from "@assets/Subscribe to a Parking_0_1753435150996.png";
+import parkingZoneGuide from "@assets/aa.jpg";
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -705,7 +706,7 @@ export default function Home() {
                 {/* Modern Image with Overlay */}
                 <div className="relative h-48 sm:h-64 md:h-72 lg:h-80 bg-gray-50 overflow-hidden">
                   <img
-                    src="https://cms.parkin.ae/sites/default/files/2024-12/parking%20fees-min.png"
+                    src={parkingZoneGuide}
                     alt="Parking Zone Guide"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
