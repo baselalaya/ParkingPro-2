@@ -259,43 +259,7 @@ export default function Blog() {
             ))}
           </motion.div>
 
-          {/* Newsletter Subscription */}
-          <motion.div
-            {...fadeInUp}
-            className="bg-[var(--parkin-bg-green)] rounded-2xl p-8 lg:p-12 text-center mb-12"
-          >
-            <h2 className="text-3xl font-bold text-[var(--parkin-dark-gray)] mb-4">
-              Subscribe to Our Newsletter
-            </h2>
-            <p className="text-[var(--text-light)] mb-8 max-w-2xl mx-auto">
-              Stay up to date with the latest news, announcements, and articles. 
-              Get expert insights delivered directly to your inbox.
-            </p>
-            <div className="max-w-md mx-auto">
-              <div className="flex gap-4">
-                <div className="flex-1">
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-                    <input
-                      type="email"
-                      placeholder="Enter your email"
-                      className="w-full pl-11 pr-4 py-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--parkin-primary-blue)] focus:border-transparent"
-                    />
-                  </div>
-                </div>
-                <motion.button
-                  className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm whitespace-nowrap"
-                  whileHover={{
-                    scale: 1.02,
-                    boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
-                  }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  Subscribe
-                </motion.button>
-              </div>
-            </div>
-          </motion.div>
+          
 
           {/* Load More Button */}
           <motion.div
