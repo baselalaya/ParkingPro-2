@@ -818,7 +818,7 @@ export default function Home() {
           <img
             src={newFeatureBg}
             alt="New Feature Background"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain object-right"
           />
 
         </div>
