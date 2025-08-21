@@ -611,20 +611,20 @@ export default function Home() {
 
       {/* Modern 2025 Variant: How to Pay for Parking Section */}
       <section className="pt-40 pb-24 bg-white relative" style={{ paddingTop: 'calc(10rem + var(--widget-extra-height, 0px))' }}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           {/* Modern Header */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
             viewport={{ once: true }}
-            className="text-center mb-20"
+            className="text-center mb-12 md:mb-16 lg:mb-20"
           >
             
-            <h2 className="text-4xl md:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-6 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--parkin-dark-gray)] mb-4 md:mb-6 tracking-tight">
               How to Pay for Parking
             </h2>
-            <p className="text-xl text-[var(--text-light)] max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl text-[var(--text-light)] max-w-3xl mx-auto leading-relaxed px-4 sm:px-0">
               Explore simple and convenient ways to handle your parking
               payments, designed to fit your needs and ensure a seamless
               experience.
@@ -632,7 +632,7 @@ export default function Home() {
           </motion.div>
 
           {/* Enhanced Modern Cards Grid */}
-          <div className="grid lg:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12">
             {/* Card 1: Variable parking tariff */}
             <motion.div
               initial={{ opacity: 0, y: 40 }}
@@ -644,9 +644,9 @@ export default function Home() {
               {/* Card Shadow */}
               <div className="absolute inset-0 bg-[var(--parkin-primary-blue)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
 
-              <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-primary-blue)]/30 group-hover:shadow-md">
+              <div className="relative bg-white border border-gray-200 rounded-2xl md:rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-primary-blue)]/30 group-hover:shadow-md">
                 {/* Modern Image with Overlay */}
-                <div className="relative h-80 bg-gray-50 overflow-hidden">
+                <div className="relative h-48 sm:h-64 md:h-72 lg:h-80 bg-gray-50 overflow-hidden">
                   <img
                     src="https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_3.png"
                     alt="Variable parking tariff"
@@ -661,12 +661,12 @@ export default function Home() {
                 </div>
 
                 {/* Enhanced Content */}
-                <div className="p-8 space-y-6">
+                <div className="p-4 sm:p-6 md:p-8 space-y-4 md:space-y-6">
                   <div>
-                    <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[var(--parkin-dark-gray)] mb-2 md:mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
                       Variable parking tariff
                     </h3>
-                    <p className="text-[var(--text-light)] leading-relaxed text-lg">
+                    <p className="text-[var(--text-light)] leading-relaxed text-sm sm:text-base md:text-lg">
                       Check parking rates based on zone codes and peak hours to
                       take advantage of variable tariffs so you can plan smarter
                       and save more.
@@ -674,7 +674,7 @@ export default function Home() {
                   </div>
 
                   <motion.button
-                    className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
+                    className="w-full px-6 sm:px-8 py-2.5 sm:py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-xs sm:text-sm transition-all duration-300"
                     whileHover={{
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
@@ -701,9 +701,9 @@ export default function Home() {
               {/* Card Shadow */}
               <div className="absolute inset-0 bg-[var(--parkin-primary-green)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
 
-              <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-primary-green)]/30 group-hover:shadow-md">
+              <div className="relative bg-white border border-gray-200 rounded-2xl md:rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-primary-green)]/30 group-hover:shadow-md">
                 {/* Modern Image with Overlay */}
-                <div className="relative h-80 bg-gray-50 overflow-hidden">
+                <div className="relative h-48 sm:h-64 md:h-72 lg:h-80 bg-gray-50 overflow-hidden">
                   <img
                     src="https://cms.parkin.ae/sites/default/files/2024-12/parking%20fees-min.png"
                     alt="Parking Zone Guide"
@@ -718,12 +718,12 @@ export default function Home() {
                 </div>
 
                 {/* Enhanced Content */}
-                <div className="p-8 space-y-6">
+                <div className="p-4 sm:p-6 md:p-8 space-y-4 md:space-y-6">
                   <div>
-                    <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[var(--parkin-dark-gray)] mb-2 md:mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
                       Parking Zone Guide
                     </h3>
-                    <p className="text-[var(--text-light)] leading-relaxed text-lg">
+                    <p className="text-[var(--text-light)] leading-relaxed text-sm sm:text-base md:text-lg">
                       Discover zone-specific parking details, including fees and
                       operational hours. Optimise your parking choices and stay
                       informed to avoid fines.
@@ -731,7 +731,7 @@ export default function Home() {
                   </div>
 
                   <motion.button
-                    className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
+                    className="w-full px-6 sm:px-8 py-2.5 sm:py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-xs sm:text-sm transition-all duration-300"
                     whileHover={{
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
@@ -758,9 +758,9 @@ export default function Home() {
               {/* Card Shadow */}
               <div className="absolute inset-0 bg-[var(--parkin-dark-gray)]/5 rounded-3xl blur-md transform group-hover:scale-105 transition-transform duration-700"></div>
 
-              <div className="relative bg-white border border-gray-200 rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-dark-gray)]/20 group-hover:shadow-md">
+              <div className="relative bg-white border border-gray-200 rounded-2xl md:rounded-3xl overflow-hidden h-full transition-all duration-700 group-hover:-translate-y-4 group-hover:border-[var(--parkin-dark-gray)]/20 group-hover:shadow-md">
                 {/* Modern Image with Overlay */}
-                <div className="relative h-80 bg-gray-50 overflow-hidden">
+                <div className="relative h-48 sm:h-64 md:h-72 lg:h-80 bg-gray-50 overflow-hidden">
                   <img
                     src="https://cms.parkin.ae/sites/default/files/2024-12/Offline%20Parkin%20Machine_0.png"
                     alt="Parkin Machines"
@@ -775,12 +775,12 @@ export default function Home() {
                 </div>
 
                 {/* Enhanced Content */}
-                <div className="p-8 space-y-6">
+                <div className="p-4 sm:p-6 md:p-8 space-y-4 md:space-y-6">
                   <div>
-                    <h3 className="text-2xl font-bold text-[var(--parkin-dark-gray)] mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[var(--parkin-dark-gray)] mb-2 md:mb-3 group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-300">
                       Parkin Machines
                     </h3>
-                    <p className="text-[var(--text-light)] leading-relaxed text-lg">
+                    <p className="text-[var(--text-light)] leading-relaxed text-sm sm:text-base md:text-lg">
                       Explore available options and familiarise yourself with
                       how to operate offline parking machines, including the
                       payment processes.
@@ -788,7 +788,7 @@ export default function Home() {
                   </div>
 
                   <motion.button
-                    className="w-full px-8 py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-sm transition-all duration-300"
+                    className="w-full px-6 sm:px-8 py-2.5 sm:py-3 bg-transparent text-[var(--parkin-primary-blue)] border-2 border-[var(--parkin-primary-blue)] rounded-full font-bold text-xs sm:text-sm transition-all duration-300"
                     whileHover={{
                       scale: 1.02,
                       boxShadow: "0 8px 25px rgba(0, 80, 96, 0.25)",
