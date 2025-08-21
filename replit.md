@@ -150,6 +150,7 @@ Changelog:
 - August 21, 2025. Added dashboard navigation link in header for easy access to member dashboard page during development and testing
 - August 21, 2025. Enhanced dashboard with professional sidebar layout and modern UI/UX design - added fixed sidebar navigation with 9 sections, quick action cards, enhanced overview cards, recent transactions, mobile responsive design, and dynamic content switching
 - August 21, 2025. Updated dashboard design to strictly follow brand colors - removed all gradient backgrounds and colored icons, using only Parkin brand colors (primary blue, secondary green, dark gray) with white backgrounds for professional consistency
+- August 21, 2025. Enhanced header authentication state - login button now hides when user is on dashboard page, replaced with logout button that redirects to home page, implemented for both desktop and mobile views
 ```
 
 ## User Preferences

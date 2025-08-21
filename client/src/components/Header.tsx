@@ -8,9 +8,12 @@ import parkinLogo from "@assets/parkin-logo.svg";
 
 export default function Header() {
   const [language, setLanguage] = useState("EN");
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeMobileSubmenu, setActiveMobileSubmenu] = useState<string | null>(null);
+  
+  // Check if user is on a logged-in page
+  const isLoggedIn = location === '/dashboard';
 
   return (
     <motion.header 
@@ -462,21 +465,38 @@ export default function Header() {
               Dashboard
             </motion.button>
 
-            {/* Login Button with Enhanced Design */}
-            <motion.button
-              onClick={() => setLocation('/login')}
-              className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm hover: transition-all duration-300"
-              whileHover={{ 
-                scale: 1.05,
-                boxShadow: "0 12px 30px rgba(0, 80, 96, 0.3)"
-              }}
-              whileTap={{ 
-                scale: 0.95,
-                boxShadow: "0 6px 20px rgba(0, 80, 96, 0.2)"
-              }}
-            >
-              Login
-            </motion.button>
+            {/* Login/Logout Button */}
+            {!isLoggedIn ? (
+              <motion.button
+                onClick={() => setLocation('/login')}
+                className="px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm hover: transition-all duration-300"
+                whileHover={{ 
+                  scale: 1.05,
+                  boxShadow: "0 12px 30px rgba(0, 80, 96, 0.3)"
+                }}
+                whileTap={{ 
+                  scale: 0.95,
+                  boxShadow: "0 6px 20px rgba(0, 80, 96, 0.2)"
+                }}
+              >
+                Login
+              </motion.button>
+            ) : (
+              <motion.button
+                onClick={() => setLocation('/')}
+                className="px-8 py-3 bg-red-600 text-white rounded-full font-bold text-sm hover:bg-red-700 transition-all duration-300"
+                whileHover={{ 
+                  scale: 1.05,
+                  boxShadow: "0 12px 30px rgba(220, 38, 38, 0.3)"
+                }}
+                whileTap={{ 
+                  scale: 0.95,
+                  boxShadow: "0 6px 20px rgba(220, 38, 38, 0.2)"
+                }}
+              >
+                Logout
+              </motion.button>
+            )}
 
             {/* Language Switcher with Modern Design */}
             <div className="flex items-center space-x-2 bg-gray-50 rounded-full px-3 py-2">
@@ -631,17 +651,31 @@ export default function Header() {
                     Download App
                   </motion.button>
 
-                  <motion.button
-                    onClick={() => {
-                      setLocation('/login');
-                      setIsMobileMenuOpen(false);
-                    }}
-                    className="w-full px-6 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm transition-all duration-300"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    Login
-                  </motion.button>
+                  {!isLoggedIn ? (
+                    <motion.button
+                      onClick={() => {
+                        setLocation('/login');
+                        setIsMobileMenuOpen(false);
+                      }}
+                      className="w-full px-6 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-bold text-sm transition-all duration-300"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      Login
+                    </motion.button>
+                  ) : (
+                    <motion.button
+                      onClick={() => {
+                        setLocation('/');
+                        setIsMobileMenuOpen(false);
+                      }}
+                      className="w-full px-6 py-3 bg-red-600 text-white rounded-full font-bold text-sm hover:bg-red-700 transition-all duration-300"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      Logout
+                    </motion.button>
+                  )}
                 </div>
               </div>
             </div>
