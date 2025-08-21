@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Eye, EyeOff, ChevronDown, Plus, Car, CreditCard, Phone, Mail, MapPin, Globe } from "lucide-react";
+import { Eye, EyeOff, ChevronDown, Plus, Car, CreditCard, Phone, Mail, MapPin, Globe, User, Building2, Landmark } from "lucide-react";
 import { useLocation } from "wouter";
 import Header from "@/components/Header";
 import FloatingPanel from "@/components/FloatingPanel";
@@ -68,19 +68,19 @@ export default function Login() {
     {
       id: 'individual',
       title: 'Individual',
-      icon: '👤',
+      icon: <User className="w-6 h-6" />,
       description: 'Personal parking account'
     },
     {
       id: 'business',
       title: 'Business',
-      icon: '👔',
+      icon: <Building2 className="w-6 h-6" />,
       description: 'Business parking solutions'
     },
     {
       id: 'government',
       title: 'Governmental Entity',
-      icon: '🏛️',
+      icon: <Landmark className="w-6 h-6" />,
       description: 'Government organization account'
     }
   ];
@@ -316,11 +316,7 @@ export default function Login() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <div className="text-center mb-8">
-                      <h2 className="text-3xl font-bold text-[var(--parkin-dark-gray)] mb-2">
-                        Sign up as
-                      </h2>
-                    </div>
+                    
 
                     <div className="space-y-4">
                       {accountTypes.map((type) => (
