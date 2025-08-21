@@ -50,7 +50,7 @@ export default function Dashboard() {
     transition: { duration: 0.3 },
   };
 
-  // Sidebar navigation items
+  // Sidebar navigation items - matching reference design
   const sidebarItems = [
     { 
       id: 'overview', 
@@ -59,55 +59,47 @@ export default function Dashboard() {
       active: activeSection === 'overview' 
     },
     { 
-      id: 'wallet', 
-      title: 'Wallet & Payments', 
-      icon: Wallet, 
-      active: activeSection === 'wallet',
-      badge: 'AED 73'
-    },
-    { 
-      id: 'transactions', 
-      title: 'Transaction History', 
-      icon: BarChart3, 
-      active: activeSection === 'transactions',
-      badge: '5'
-    },
-    { 
-      id: 'notifications', 
-      title: 'Notifications', 
-      icon: Bell, 
-      active: activeSection === 'notifications',
-      badge: '2'
-    },
-    { 
-      id: 'vehicles', 
-      title: 'My Vehicles', 
-      icon: Car, 
-      active: activeSection === 'vehicles' 
-    },
-    { 
-      id: 'subscriptions', 
-      title: 'Subscriptions', 
-      icon: Calendar, 
-      active: activeSection === 'subscriptions' 
-    },
-    { 
-      id: 'fines', 
-      title: 'Fines & Violations', 
-      icon: AlertTriangle, 
-      active: activeSection === 'fines' 
+      id: 'rta-link', 
+      title: 'Link RTA account', 
+      icon: MapPin, 
+      active: activeSection === 'rta-link',
+      isHighlight: true
     },
     { 
       id: 'profile', 
-      title: 'Profile Settings', 
+      title: 'Profile', 
       icon: User, 
       active: activeSection === 'profile' 
     },
     { 
-      id: 'help', 
-      title: 'Help & Support', 
-      icon: HelpCircle, 
-      active: activeSection === 'help' 
+      id: 'change-password', 
+      title: 'Change Password', 
+      icon: Lock, 
+      active: activeSection === 'change-password' 
+    },
+    { 
+      id: 'vehicles', 
+      title: 'Vehicles', 
+      icon: Car, 
+      active: activeSection === 'vehicles' 
+    },
+    { 
+      id: 'favourite-locations', 
+      title: 'Favourite locations', 
+      icon: MapPin, 
+      active: activeSection === 'favourite-locations' 
+    },
+    { 
+      id: 'parking-flow', 
+      title: 'Parking flow', 
+      icon: Settings, 
+      active: activeSection === 'parking-flow' 
+    },
+    { 
+      id: 'payment', 
+      title: 'Payment', 
+      icon: CreditCard, 
+      active: activeSection === 'payment' 
     }
   ];
 
@@ -258,24 +250,24 @@ export default function Dashboard() {
                     className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all duration-200 ${
                       item.active 
                         ? 'bg-[var(--parkin-primary-blue)] text-white shadow-lg'
+                        : item.isHighlight
+                        ? 'text-[var(--parkin-dark-gray)] hover:bg-red-50 border-l-4 border-l-red-500 bg-red-50/30'
                         : 'text-[var(--parkin-dark-gray)] hover:bg-gray-100'
                     }`}
                     whileHover={{ scale: item.active ? 1 : 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
                     <div className="flex items-center space-x-3">
-                      <IconComponent className={`w-5 h-5 ${item.active ? 'text-white' : 'text-[var(--parkin-primary-blue)]'}`} />
+                      {item.isHighlight ? (
+                        <div className="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
+                          <span className="text-red-600 font-bold text-xs">RTA</span>
+                        </div>
+                      ) : (
+                        <IconComponent className={`w-5 h-5 ${item.active ? 'text-white' : 'text-[var(--parkin-primary-blue)]'}`} />
+                      )}
                       <span className="font-medium">{item.title}</span>
                     </div>
-                    {item.badge && (
-                      <span className={`px-2 py-1 rounded-full text-xs font-bold ${
-                        item.active 
-                          ? 'bg-white/20 text-white'
-                          : 'bg-[var(--parkin-bg-green)] text-[var(--parkin-primary-blue)]'
-                      }`}>
-                        {item.badge}
-                      </span>
-                    )}
+                    <ChevronRight className={`w-4 h-4 ${item.active ? 'text-white' : 'text-gray-400'}`} />
                   </motion.button>
                 );
               })}
@@ -284,12 +276,16 @@ export default function Dashboard() {
             {/* Logout Button */}
             <div className="mt-8 pt-4 border-t border-gray-200">
               <motion.button
-                className="w-full flex items-center space-x-3 p-3 rounded-xl text-red-600 hover:bg-red-50 transition-all duration-200"
+                onClick={() => setActiveSection('logout')}
+                className="w-full flex items-center justify-between p-3 rounded-xl text-[var(--parkin-dark-gray)] hover:bg-gray-100 transition-all duration-200"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <LogOut className="w-5 h-5" />
-                <span className="font-medium">Logout</span>
+                <div className="flex items-center space-x-3">
+                  <LogOut className="w-5 h-5 text-[var(--parkin-primary-blue)]" />
+                  <span className="font-medium">Logout</span>
+                </div>
+                <ChevronRight className="w-4 h-4 text-gray-400" />
               </motion.button>
             </div>
           </div>
