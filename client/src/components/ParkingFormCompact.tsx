@@ -366,13 +366,105 @@ const ParkingFormCompact: React.FC = () => {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3 }}
-                className="space-y-4 py-8"
+                className="space-y-4"
               >
-                <div className="text-center">
-                  <Clock className="mx-auto mb-3 text-gray-400" size={32} />
-                  <p className="text-sm text-gray-500 font-medium">Pay Later functionality</p>
-                  <p className="text-xs text-gray-400 mt-1">Schedule payments for future parking...</p>
+                {/* Country/Emirate and Plate Category Row */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Country/Emirate
+                    </label>
+                    <div className="relative">
+                      <select className="w-full px-4 py-3 border border-gray-300 rounded-xl bg-white text-gray-900 focus:ring-2 focus:ring-[var(--parkin-primary-blue)] focus:border-transparent appearance-none cursor-pointer">
+                        <option value="dubai">Dubai</option>
+                        <option value="abu-dhabi">Abu Dhabi</option>
+                        <option value="sharjah">Sharjah</option>
+                        <option value="ajman">Ajman</option>
+                        <option value="fujairah">Fujairah</option>
+                        <option value="ras-al-khaimah">Ras Al Khaimah</option>
+                        <option value="umm-al-quwain">Umm Al Quwain</option>
+                      </select>
+                      <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Plate Category
+                    </label>
+                    <div className="relative">
+                      <select className="w-full px-4 py-3 border border-gray-300 rounded-xl bg-white text-gray-900 focus:ring-2 focus:ring-[var(--parkin-primary-blue)] focus:border-transparent appearance-none cursor-pointer">
+                        <option value="private">Private</option>
+                        <option value="commercial">Commercial</option>
+                        <option value="government">Government</option>
+                        <option value="diplomatic">Diplomatic</option>
+                      </select>
+                      <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+                    </div>
+                  </div>
                 </div>
+
+                {/* Plate Code and Plate Number Row */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Plate Code
+                    </label>
+                    <div className="relative">
+                      <select className="w-full px-4 py-3 border border-gray-300 rounded-xl bg-white text-gray-900 focus:ring-2 focus:ring-[var(--parkin-primary-blue)] focus:border-transparent appearance-none cursor-pointer">
+                        <option value="">Select</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                        <option value="F">F</option>
+                        <option value="G">G</option>
+                        <option value="H">H</option>
+                        <option value="I">I</option>
+                        <option value="J">J</option>
+                        <option value="K">K</option>
+                        <option value="L">L</option>
+                        <option value="M">M</option>
+                        <option value="N">N</option>
+                        <option value="O">O</option>
+                        <option value="P">P</option>
+                        <option value="Q">Q</option>
+                        <option value="R">R</option>
+                        <option value="S">S</option>
+                        <option value="T">T</option>
+                        <option value="U">U</option>
+                        <option value="V">V</option>
+                        <option value="W">W</option>
+                        <option value="X">X</option>
+                        <option value="Y">Y</option>
+                        <option value="Z">Z</option>
+                      </select>
+                      <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Plate Number
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Enter plate number"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl bg-white text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-[var(--parkin-primary-blue)] focus:border-transparent"
+                    />
+                  </div>
+                </div>
+
+                {/* Submit Button */}
+                <motion.button
+                  type="submit"
+                  className="w-full mt-6 px-6 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-xl font-bold text-sm hover:bg-[var(--parkin-primary-blue)]/90 transition-all duration-300"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  Schedule Payment
+                </motion.button>
               </motion.div>
             )}
 
