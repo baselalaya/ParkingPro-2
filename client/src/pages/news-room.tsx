@@ -18,71 +18,111 @@ export default function NewsRoom() {
     viewport: { once: true },
   };
 
-  // News articles data
+  // News articles data from official Parkin website
   const newsArticles = [
     {
       id: 1,
-      title: "Variable Parking Tariff Policy Now Live Across Dubai",
-      excerpt: "Dubai's new variable parking tariff system is officially implemented, introducing peak and off-peak pricing to optimize parking availability and traffic flow.",
-      category: "Policy Updates",
-      date: "April 4, 2025",
+      title: "Parkin Wins \"Best IPO in MENA\" at Annual Euromoney Awards",
+      excerpt: "Parkin Company PJSC has been awarded Best IPO in the Middle East and North Africa by Euromoney as part of its 2024 Capital Markets Awards. The accolade recognises Parkin's landmark listing on the Dubai Financial Market (DFM), which stands out as one of the region's most successful IPOs in recent years.",
+      category: "Awards",
+      date: "19 August, 2025",
       readTime: "5 min read",
-      image: "https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_2.png",
+      image: "https://cms.parkin.ae/sites/default/files/2025-08/Parkin%20IPO%20Award-05886%20%283%29%201%20%281%29.jpg",
       featured: true
     },
     {
       id: 2,
-      title: "Parkin Launches Smart Parking Analytics Dashboard",
-      excerpt: "New data-driven insights help drivers find parking faster while providing city planners with valuable traffic pattern analytics.",
-      category: "Technology",
-      date: "March 28, 2025",
+      title: "Parkin Goes Global at UITP Summit in Hamburg, Showcasing Smart Parking Technology",
+      excerpt: "Parkin successfully concluded its participation in the 2025 UITP Summit, held in Hamburg, Germany. Marking a strategic milestone for Parkin, the world's largest public transport event represents the Company's first foray onto the international conference stage, reinforcing its position as a global leader in parking and urban mobility transformation.",
+      category: "International",
+      date: "19 August, 2025",
       readTime: "4 min read",
-      image: "https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_2.png",
+      image: "https://cms.parkin.ae/sites/default/files/2025-08/parkin-goes-global.jpg",
       featured: false
     },
     {
       id: 3,
-      title: "Partnership with Dubai Municipality Expands Parking Network",
-      excerpt: "Strategic collaboration adds 5,000 new smart parking spaces across key commercial and residential areas in Dubai.",
-      category: "Business",
-      date: "March 22, 2025",
+      title: "Dubai Municipality and Parkin sign agreement to enhance efficiency of public parking infrastructure",
+      excerpt: "Dubai Municipality and Parkin have signed a comprehensive agreement to enhance the efficiency of public parking infrastructure across the emirate, marking a significant step forward in Dubai's smart city initiatives.",
+      category: "Partnerships",
+      date: "19 August, 2025",
       readTime: "3 min read",
-      image: "https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_2.png",
+      image: "https://cms.parkin.ae/sites/default/files/2025-08/PHOTO-2025-06-18-17-11-35.jpg",
       featured: false
     },
     {
       id: 4,
-      title: "Sustainable Parking Solutions: Going Green",
-      excerpt: "Parkin introduces eco-friendly initiatives including EV charging stations and carbon-neutral parking options across Dubai.",
-      category: "Sustainability",
-      date: "March 15, 2025",
+      title: "Parkin And ENOC Group Partner to Revolutionise Delivery of Essential Automotive Services",
+      excerpt: "Parkin and ENOC Group have formed a strategic partnership to revolutionise the delivery of essential automotive services across Dubai, combining parking solutions with fuel and automotive services.",
+      category: "Partnerships",
+      date: "19 August, 2025",
       readTime: "6 min read",
-      image: "https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_2.png",
+      image: "https://cms.parkin.ae/sites/default/files/2025-08/283A7660-1%5B88%5D.jpg",
       featured: false
     },
     {
       id: 5,
-      title: "Q1 2025 Financial Results: Record Breaking Performance",
-      excerpt: "Parkin reports exceptional first quarter results with 206.4k transactions and AED 925.2M in revenue, exceeding market expectations.",
-      category: "Financial",
-      date: "March 8, 2025",
-      readTime: "7 min read",
-      image: "https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_2.png",
+      title: "IACAD and Parkin Sign Partnership to Organise Smart Parking Around Mosques",
+      excerpt: "IACAD and Parkin have signed a first-of-its-kind partnership to organise smart parking around mosques and enhance worshippers' experience, demonstrating Parkin's commitment to serving all communities in Dubai.",
+      category: "Community",
+      date: "19 August, 2025",
+      readTime: "4 min read",
+      image: "https://cms.parkin.ae/sites/default/files/2025-08/Parkin%20MoU%20-%20Islamic%20affairs-.jpg",
       featured: false
     },
     {
       id: 6,
-      title: "Mobile App Update: Enhanced User Experience",
-      excerpt: "Latest app version features improved navigation, faster payment processing, and new accessibility options for all users.",
-      category: "Product Updates",
-      date: "February 28, 2025",
+      title: "Variable Parking Tariff Policy to Take Effect on 4 April 2025",
+      excerpt: "Parkin announces the implementation of the Variable Parking Tariff Policy, introducing flexible pricing structure to optimise parking availability and traffic flow across Dubai's busiest areas.",
+      category: "Policy Updates",
+      date: "19 August, 2025",
+      readTime: "5 min read",
+      image: "https://cms.parkin.ae/sites/default/files/2025-08/Parkin%20Dubai.jpg",
+      featured: false
+    },
+    {
+      id: 7,
+      title: "Parkin Introduces Public Parking Zones in Mirdif Effective 26 May 2025",
+      excerpt: "Parkin expands its parking network by introducing new public parking zones in Mirdif, providing residents and visitors with convenient and organised parking solutions.",
+      category: "Expansion",
+      date: "19 August, 2025",
+      readTime: "3 min read",
+      image: "https://cms.parkin.ae/sites/default/files/2025-08/news_0.webp",
+      featured: false
+    },
+    {
+      id: 8,
+      title: "Parkin and AWQAF Dubai to Develop New Multi-Storey Parking Facility",
+      excerpt: "Parkin and AWQAF Dubai announce collaboration to develop a new multi-storey parking facility in Dubai's Al Sabkha District, enhancing parking capacity in the historic area.",
+      category: "Development",
+      date: "19 August, 2025",
       readTime: "4 min read",
-      image: "https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_2.png",
+      image: "https://cms.parkin.ae/sites/default/files/2025-08/_DSC7320-1.jpg",
+      featured: false
+    },
+    {
+      id: 9,
+      title: "Parkin Partners with Majid Al Futtaim to Introduce Barrierless Parking",
+      excerpt: "Parkin partners with Majid Al Futtaim to introduce innovative barrierless parking technology at top UAE malls, streamlining the parking experience for shoppers.",
+      category: "Technology",
+      date: "4 December, 2024",
+      readTime: "4 min read",
+      image: "https://cms.parkin.ae/sites/default/files/2024-12/_DSC2191%20copy%203.jpg",
+      featured: false
+    },
+    {
+      id: 10,
+      title: "Parkin and DEWA sign MoU to increase EV Green Charger stations in Dubai",
+      excerpt: "Parkin and Dubai Electricity and Water Authority (DEWA) sign a memorandum of understanding to significantly increase the number of EV Green Charger stations across Dubai, supporting the emirate's sustainability goals.",
+      category: "Sustainability",
+      date: "20 August, 2024",
+      readTime: "5 min read",
+      image: "https://cms.parkin.ae/sites/default/files/2024-12/parkin%20dewa.png",
       featured: false
     }
   ];
 
-  const categories = ["All", "Policy Updates", "Technology", "Business", "Sustainability", "Financial", "Product Updates"];
+  const categories = ["All", "Awards", "International", "Partnerships", "Community", "Policy Updates", "Expansion", "Development", "Technology", "Sustainability"];
 
   return (
     <div className="min-h-screen bg-white font-['PT_Sans',sans-serif]">
