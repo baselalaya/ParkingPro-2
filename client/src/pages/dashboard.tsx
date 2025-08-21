@@ -119,7 +119,6 @@ export default function Dashboard() {
       change: "+12.5%",
       changeType: "positive",
       icon: Wallet,
-      color: "bg-gradient-to-br from-[var(--parkin-primary-blue)] to-blue-600",
       description: "Available wallet balance"
     },
     {
@@ -128,7 +127,6 @@ export default function Dashboard() {
       change: "+2 from last month",
       changeType: "positive",
       icon: CreditCard,
-      color: "bg-gradient-to-br from-green-500 to-green-600",
       description: "Parking payments made"
     },
     {
@@ -137,7 +135,6 @@ export default function Dashboard() {
       change: "1 new today",
       changeType: "neutral",
       icon: Bell,
-      color: "bg-gradient-to-br from-orange-500 to-orange-600",
       description: "Unread notifications"
     },
     {
@@ -146,7 +143,6 @@ export default function Dashboard() {
       change: "Available plans",
       changeType: "neutral",
       icon: Calendar,
-      color: "bg-gradient-to-br from-purple-500 to-purple-600",
       description: "Monthly parking plans"
     },
     {
@@ -155,7 +151,6 @@ export default function Dashboard() {
       change: "All clear",
       changeType: "positive",
       icon: AlertTriangle,
-      color: "bg-gradient-to-br from-teal-500 to-teal-600",
       description: "Traffic violations"
     },
     {
@@ -164,7 +159,6 @@ export default function Dashboard() {
       change: "Last processed: None",
       changeType: "neutral",
       icon: RefreshCw,
-      color: "bg-gradient-to-br from-indigo-500 to-indigo-600",
       description: "Payment refunds"
     }
   ];
@@ -202,26 +196,22 @@ export default function Dashboard() {
     {
       title: "Pay for Parking",
       description: "Start a new parking session",
-      icon: Car,
-      color: "bg-[var(--parkin-primary-blue)]"
+      icon: Car
     },
     {
       title: "Add Vehicle",
       description: "Register a new vehicle",
-      icon: Plus,
-      color: "bg-green-600"
+      icon: Plus
     },
     {
       title: "Top Up Wallet",
       description: "Add funds to your wallet",
-      icon: Wallet,
-      color: "bg-orange-600"
+      icon: Wallet
     },
     {
       title: "Download Receipt",
       description: "Get payment receipts",
-      icon: Download,
-      color: "bg-purple-600"
+      icon: Download
     }
   ];
 
@@ -367,13 +357,15 @@ export default function Dashboard() {
                         key={action.title}
                         {...stagger}
                         transition={{ delay: index * 0.1 }}
-                        className={`${action.color} rounded-2xl p-6 text-white cursor-pointer hover:shadow-lg transition-all duration-300`}
+                        className="bg-white rounded-2xl p-6 border border-gray-200 cursor-pointer hover:shadow-lg transition-all duration-300"
                         whileHover={{ scale: 1.02, y: -2 }}
                         whileTap={{ scale: 0.98 }}
                       >
-                        <IconComponent className="w-8 h-8 mb-4" />
-                        <h3 className="font-bold text-lg mb-2">{action.title}</h3>
-                        <p className="text-sm opacity-90">{action.description}</p>
+                        <div className="w-12 h-12 bg-[var(--parkin-bg-green)] rounded-2xl flex items-center justify-center mb-4">
+                          <IconComponent className="w-6 h-6 text-[var(--parkin-primary-blue)]" />
+                        </div>
+                        <h3 className="font-bold text-lg mb-2 text-[var(--parkin-dark-gray)]">{action.title}</h3>
+                        <p className="text-sm text-gray-500">{action.description}</p>
                       </motion.div>
                     );
                   })}
@@ -391,11 +383,11 @@ export default function Dashboard() {
                         className="bg-white rounded-2xl p-6 border border-gray-200 hover:shadow-lg transition-all duration-300"
                       >
                         <div className="flex items-center justify-between mb-4">
-                          <div className={`w-12 h-12 ${card.color} rounded-2xl flex items-center justify-center text-white`}>
-                            <IconComponent className="w-6 h-6" />
+                          <div className="w-12 h-12 bg-[var(--parkin-bg-green)] rounded-2xl flex items-center justify-center">
+                            <IconComponent className="w-6 h-6 text-[var(--parkin-primary-blue)]" />
                           </div>
                           <span className={`text-sm font-medium ${
-                            card.changeType === 'positive' ? 'text-green-600' : 
+                            card.changeType === 'positive' ? 'text-[var(--parkin-primary-blue)]' : 
                             card.changeType === 'negative' ? 'text-red-600' : 'text-gray-500'
                           }`}>
                             {card.change}
