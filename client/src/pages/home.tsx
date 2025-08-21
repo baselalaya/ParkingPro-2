@@ -56,6 +56,14 @@ export default function Home() {
   });
   const [isPlaying, setIsPlaying] = useState(true);
 
+  // Embla carousel setup for new features
+  const [emblaFeatureRef, emblaFeatureApi] = useEmblaCarousel({
+    loop: true,
+    slidesToScroll: 1,
+    duration: 25,
+  });
+  const [isFeaturePlaying, setIsFeaturePlaying] = useState(true);
+
   // Embla carousel setup for news
   const [emblaNewsRef, emblaNewsApi] = useEmblaCarousel({
     loop: true,
@@ -91,6 +99,19 @@ export default function Home() {
     setIsNewsPlaying((prev) => !prev);
   }, []);
 
+  // Feature carousel controls
+  const scrollFeaturePrev = useCallback(() => {
+    if (emblaFeatureApi) emblaFeatureApi.scrollPrev();
+  }, [emblaFeatureApi]);
+
+  const scrollFeatureNext = useCallback(() => {
+    if (emblaFeatureApi) emblaFeatureApi.scrollNext();
+  }, [emblaFeatureApi]);
+
+  const toggleFeatureAutoplay = useCallback(() => {
+    setIsFeaturePlaying((prev) => !prev);
+  }, []);
+
   // Autoplay functionality for services
   useEffect(() => {
     if (!emblaApi || !isPlaying) return;
@@ -112,6 +133,17 @@ export default function Home() {
 
     return () => clearInterval(newsAutoplay);
   }, [emblaNewsApi, isNewsPlaying]);
+
+  // Autoplay functionality for features
+  useEffect(() => {
+    if (!emblaFeatureApi || !isFeaturePlaying) return;
+
+    const featureAutoplay = setInterval(() => {
+      emblaFeatureApi.scrollNext();
+    }, 6000); // Auto-advance every 6 seconds
+
+    return () => clearInterval(featureAutoplay);
+  }, [emblaFeatureApi, isFeaturePlaying]);
 
   // Hero slider setup
   const [emblaHeroRef, emblaHeroApi] = useEmblaCarousel({
@@ -156,6 +188,130 @@ export default function Home() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // New feature carousel data
+  const newFeatures = [
+    {
+      id: 1,
+      title: "Subscription Management Dashboard",
+      description: "Take control and manage your subscription with ease from your Parkin dashboard. Renew your card, update your vehicle details, or modify your subscription terms with just a few clicks.",
+      buttonText: "Check it Out",
+      mockupType: "dashboard"
+    },
+    {
+      id: 2,
+      title: "AI-Powered Smart Parking",
+      description: "Experience the future of parking with our AI-powered recommendations. Get real-time suggestions for the best parking spots based on your preferences, destination, and historical data.",
+      buttonText: "Try Smart Parking",
+      mockupType: "ai"
+    },
+    {
+      id: 3,
+      title: "Contactless Payment Experience",
+      description: "Seamlessly pay for parking without touching a single device. Our contactless payment system uses advanced NFC technology and digital wallets for the safest transaction experience.",
+      buttonText: "Go Contactless",
+      mockupType: "payment"
+    },
+    {
+      id: 4,
+      title: "Real-Time Space Tracking",
+      description: "Never circle around looking for parking again. Our IoT sensors provide real-time availability updates, guiding you directly to open spots and saving you time and fuel.",
+      buttonText: "Find Spaces",
+      mockupType: "tracking"
+    }
+  ];
+
+  // Function to render different mockup types
+  const renderMockup = (type: string) => {
+    switch (type) {
+      case "dashboard":
+        return (
+          <div className="relative">
+            <div className="w-64 h-96 bg-gray-100 rounded-3xl border-8 border-gray-300 relative overflow-hidden">
+              <div className="absolute inset-2 bg-white rounded-2xl overflow-hidden">
+                <div className="h-6 bg-gray-50 flex items-center justify-between px-4">
+                  <div className="flex gap-1">
+                    <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+                    <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+                    <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+                  </div>
+                  <div className="w-4 h-2 bg-gray-400 rounded-sm"></div>
+                </div>
+                <div className="p-4 border-b border-gray-100">
+                  <div className="w-20 h-4 bg-[var(--parkin-primary-blue)] rounded-sm mb-2"></div>
+                  <div className="w-32 h-3 bg-gray-200 rounded-sm"></div>
+                </div>
+                <div className="p-4 space-y-3">
+                  <div className="bg-[var(--parkin-bg-green)] rounded-xl p-3 border border-[var(--parkin-primary-green)]/20">
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
+                      <div className="w-20 h-2 bg-[var(--parkin-primary-green)] rounded-sm"></div>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="w-full h-2 bg-[var(--parkin-primary-green)]/30 rounded-sm"></div>
+                      <div className="w-3/4 h-2 bg-[var(--parkin-primary-green)]/30 rounded-sm"></div>
+                    </div>
+                  </div>
+                  <div className="bg-gray-50 rounded-xl p-3 border border-gray-200">
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-3 h-3 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
+                      <div className="w-16 h-2 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 h-12 bg-gray-50 border-t border-gray-200 flex items-center justify-around">
+                  <div className="w-4 h-4 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
+                  <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
+                  <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
+                  <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
+                </div>
+              </div>
+              <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gray-400 rounded-full"></div>
+            </div>
+          </div>
+        );
+      default:
+        return (
+          <div className="relative">
+            <div className="w-64 h-96 bg-gray-100 rounded-3xl border-8 border-gray-300 relative overflow-hidden">
+              <div className="absolute inset-2 bg-white rounded-2xl overflow-hidden">
+                <div className="h-6 bg-gray-50 flex items-center justify-between px-4">
+                  <div className="flex gap-1">
+                    <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+                    <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+                    <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+                  </div>
+                  <div className="w-4 h-2 bg-gray-400 rounded-sm"></div>
+                </div>
+                <div className="p-4 border-b border-gray-100">
+                  <div className="w-20 h-4 bg-[var(--parkin-primary-blue)] rounded-sm mb-2"></div>
+                  <div className="w-32 h-3 bg-gray-200 rounded-sm"></div>
+                </div>
+                <div className="p-4 space-y-3">
+                  <div className="bg-[var(--parkin-bg-green)] rounded-xl p-3 border border-[var(--parkin-primary-green)]/20">
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
+                      <div className="w-20 h-2 bg-[var(--parkin-primary-green)] rounded-sm"></div>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="w-full h-2 bg-[var(--parkin-primary-green)]/30 rounded-sm"></div>
+                      <div className="w-3/4 h-2 bg-[var(--parkin-primary-green)]/30 rounded-sm"></div>
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 h-12 bg-gray-50 border-t border-gray-200 flex items-center justify-around">
+                  <div className="w-4 h-4 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
+                  <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
+                  <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
+                  <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
+                </div>
+              </div>
+              <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gray-400 rounded-full"></div>
+            </div>
+          </div>
+        );
+    }
+  };
 
   const features = [
     {
@@ -747,126 +903,120 @@ export default function Home() {
       </section>
 
 
-      {/* New Feature Section */}
-      <section className="py-20 bg-gray-600 relative overflow-hidden text-[#005060]">
+      {/* New Features Carousel Section */}
+      <section className="py-20 bg-gray-600 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="space-y-8"
-            >
-              <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
-                New Feature!
-              </h2>
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              New Features!
+            </h2>
+            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+              Discover our latest innovations designed to enhance your parking experience
+            </p>
+          </motion.div>
 
-              <p className="text-white/90 text-lg leading-relaxed">
-                Take control and manage your subscription with ease from your
-                Parkin dashboard. Renew your card, Update your vehicle details,
-                or modify your subscription terms with just a few clicks.
-              </p>
+          {/* Embla Carousel for Features */}
+          <div className="embla overflow-hidden mb-8" ref={emblaFeatureRef}>
+            <div className="embla__container flex min-h-[600px] items-stretch">
+              {newFeatures.map((feature, index) => (
+                <div key={feature.id} className="embla__slide flex-[0_0_100%] pl-4">
+                  <div className="grid lg:grid-cols-2 gap-16 items-center h-full">
+                    {/* Left Content */}
+                    <motion.div
+                      initial={{ opacity: 0, x: -50 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.8, delay: index * 0.1 }}
+                      viewport={{ once: true }}
+                      className="space-y-8"
+                    >
+                      <h3 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+                        {feature.title}
+                      </h3>
 
-              <motion.button
-                className="px-8 py-3 bg-transparent text-white border-2 border-white rounded-full font-bold text-sm  transition-all duration-300"
-                whileHover={{
-                  scale: 1.02,
-                  boxShadow: "0 8px 25px rgba(255, 255, 255, 0.25)",
-                }}
-                whileTap={{
-                  scale: 0.98,
-                  boxShadow: "0 4px 15px rgba(255, 255, 255, 0.15)",
-                }}
-              >
-                Check it Out
-              </motion.button>
-            </motion.div>
+                      <p className="text-white/90 text-lg leading-relaxed">
+                        {feature.description}
+                      </p>
 
-            {/* Right Content - Mobile Wireframe */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="relative flex items-center justify-center"
-            >
-              {/* Mobile Phone Wireframe */}
-              <div className="relative">
-                {/* Phone Frame */}
-                <div className="w-64 h-96 bg-gray-100 rounded-3xl border-8 border-gray-300  relative overflow-hidden">
-                  {/* Screen Content */}
-                  <div className="absolute inset-2 bg-white rounded-2xl overflow-hidden">
-                    {/* Status Bar */}
-                    <div className="h-6 bg-gray-50 flex items-center justify-between px-4">
-                      <div className="flex gap-1">
-                        <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
-                        <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
-                        <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
-                      </div>
-                      <div className="w-4 h-2 bg-gray-400 rounded-sm"></div>
-                    </div>
+                      <motion.button
+                        className="px-8 py-3 bg-transparent text-white border-2 border-white rounded-full font-bold text-sm transition-all duration-300"
+                        whileHover={{
+                          scale: 1.02,
+                          boxShadow: "0 8px 25px rgba(255, 255, 255, 0.25)",
+                        }}
+                        whileTap={{
+                          scale: 0.98,
+                          boxShadow: "0 4px 15px rgba(255, 255, 255, 0.15)",
+                        }}
+                      >
+                        {feature.buttonText}
+                      </motion.button>
+                    </motion.div>
 
-                    {/* Header */}
-                    <div className="p-4 border-b border-gray-100">
-                      <div className="w-20 h-4 bg-[var(--parkin-primary-blue)] rounded-sm mb-2"></div>
-                      <div className="w-32 h-3 bg-gray-200 rounded-sm"></div>
-                    </div>
-
-                    {/* Dashboard Cards */}
-                    <div className="p-4 space-y-3">
-                      {/* Subscription Card */}
-                      <div className="bg-[var(--parkin-bg-green)] rounded-xl p-3 border border-[var(--parkin-primary-green)]/20">
-                        <div className="flex items-center gap-2 mb-2">
-                          <div className="w-3 h-3 bg-[var(--parkin-primary-green)] rounded-full"></div>
-                          <div className="w-20 h-2 bg-[var(--parkin-primary-green)] rounded-sm"></div>
-                        </div>
-                        <div className="space-y-1">
-                          <div className="w-full h-2 bg-[var(--parkin-primary-green)]/30 rounded-sm"></div>
-                          <div className="w-3/4 h-2 bg-[var(--parkin-primary-green)]/30 rounded-sm"></div>
-                        </div>
-                      </div>
-
-                      {/* Vehicle Details Card */}
-                      <div className="bg-gray-50 rounded-xl p-3 border border-gray-200">
-                        <div className="flex items-center gap-2 mb-2">
-                          <div className="w-3 h-3 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
-                          <div className="w-16 h-2 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
-                        </div>
-                        <div className="space-y-1">
-                          <div className="w-5/6 h-2 bg-gray-300 rounded-sm"></div>
-                          <div className="w-2/3 h-2 bg-gray-300 rounded-sm"></div>
-                        </div>
-                      </div>
-
-                      {/* Payment Card */}
-                      <div className="bg-gray-50 rounded-xl p-3 border border-gray-200">
-                        <div className="flex items-center gap-2 mb-2">
-                          <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
-                          <div className="w-14 h-2 bg-gray-400 rounded-sm"></div>
-                        </div>
-                        <div className="space-y-1">
-                          <div className="w-4/5 h-2 bg-gray-300 rounded-sm"></div>
-                          <div className="w-1/2 h-2 bg-gray-300 rounded-sm"></div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Bottom Navigation */}
-                    <div className="absolute bottom-0 left-0 right-0 h-12 bg-gray-50 border-t border-gray-200 flex items-center justify-around">
-                      <div className="w-4 h-4 bg-[var(--parkin-primary-blue)] rounded-sm"></div>
-                      <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
-                      <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
-                      <div className="w-4 h-4 bg-gray-300 rounded-sm"></div>
-                    </div>
+                    {/* Right Content - Mobile Mockup */}
+                    <motion.div
+                      initial={{ opacity: 0, x: 50 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.8, delay: index * 0.1 }}
+                      viewport={{ once: true }}
+                      className="relative flex items-center justify-center"
+                    >
+                      {renderMockup(feature.mockupType)}
+                    </motion.div>
                   </div>
-
-                  {/* Home Indicator */}
-                  <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gray-400 rounded-full"></div>
                 </div>
-              </div>
-            </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Feature Carousel Navigation */}
+          <div className="flex justify-center items-center gap-4 mt-8">
+            <motion.button
+              onClick={scrollFeaturePrev}
+              className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </motion.button>
+
+            {/* Play/Pause Button for Features */}
+            <motion.button
+              onClick={toggleFeatureAutoplay}
+              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
+                isFeaturePlaying
+                  ? "bg-white text-[var(--parkin-primary-blue)] hover:bg-white/80"
+                  : "bg-white/20 text-white hover:bg-white/30"
+              }`}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {isFeaturePlaying ? (
+                <Pause className="w-5 h-5" />
+              ) : (
+                <Play className="w-5 h-5" />
+              )}
+            </motion.button>
+
+            <div className="text-sm text-white/80 font-medium">
+              {isFeaturePlaying
+                ? "Auto-playing features"
+                : "Swipe or use arrows to explore features"}
+            </div>
+
+            <motion.button
+              onClick={scrollFeatureNext}
+              className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <ChevronRight className="w-6 h-6" />
+            </motion.button>
           </div>
         </div>
       </section>
