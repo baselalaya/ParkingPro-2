@@ -413,13 +413,13 @@ export default function Home() {
               </div>
 
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center pb-32 sm:pb-40">
+              <div className="relative z-10 min-h-screen flex items-center justify-center pt-20 pb-72 sm:pb-80 lg:pb-96">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
-                    className="mb-12"
+                    className="mb-8 lg:mb-12"
                   >
                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-">
                       Smart Parking
@@ -475,13 +475,13 @@ export default function Home() {
               </div>
 
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center pb-32 sm:pb-40">
+              <div className="relative z-10 min-h-screen flex items-center justify-center pt-20 pb-72 sm:pb-80 lg:pb-96">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
-                    className="mb-12"
+                    className="mb-8 lg:mb-12"
                   >
                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-">
                       Pay Your Fines
@@ -537,13 +537,13 @@ export default function Home() {
               </div>
 
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center pb-32 sm:pb-40">
+              <div className="relative z-10 min-h-screen flex items-center justify-center pt-20 pb-72 sm:pb-80 lg:pb-96">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
-                    className="mb-12"
+                    className="mb-8 lg:mb-12"
                   >
                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-">
                       Subscribe &
@@ -588,7 +588,7 @@ export default function Home() {
         </div>
 
         {/* Fixed Parking Widget - Stays visible across all slides */}
-        <div className="absolute bottom-52 sm:bottom-32 lg:bottom-40 xl:bottom-44 left-0 right-0 z-30">
+        <div className="absolute bottom-32 sm:bottom-24 lg:bottom-32 xl:bottom-36 left-0 right-0 z-30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -617,7 +617,7 @@ export default function Home() {
 
         {/* Scroll Down Indicator */}
         <motion.div
-          className="absolute bottom-2 sm:bottom-6 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer"
+          className="absolute bottom-4 sm:bottom-6 lg:bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1 }}
