@@ -21,6 +21,7 @@ import googlePlayIcon from '@assets/google-play.svg';
 import phoneImage1 from '@assets/1.png';
 import phoneImage2 from '@assets/2.png';
 import servicesImage from '@assets/services.png';
+import fullWidthImage from '@assets/tar_1755759834927.jpg';
 
 export default function AppLanding() {
   const appFeatures = [
@@ -187,6 +188,24 @@ export default function AppLanding() {
           </div>
         </div>
       </section>
+
+      {/* Full Width Image Section */}
+      <section className="py-0">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="w-full"
+        >
+          <img
+            src={fullWidthImage}
+            alt="Parkin Mobile App Features - Parking Fines Management"
+            className="w-full h-auto object-cover"
+          />
+        </motion.div>
+      </section>
+
       {/* Download CTA Section */}
       <section className="py-24 text-white bg-[#1ccda9]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
