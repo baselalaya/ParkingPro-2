@@ -18,7 +18,8 @@ import {
 import parkinLogo from '@assets/parkin-logo.svg';
 import appStoreIcon from '@assets/appstore.svg';
 import googlePlayIcon from '@assets/google-play.svg';
-import phoneImage from '@assets/2.png';
+import phoneImage1 from '@assets/1.png';
+import phoneImage2 from '@assets/2.png';
 
 export default function AppLanding() {
   const appFeatures = [
@@ -26,37 +27,37 @@ export default function AppLanding() {
       icon: MapPin,
       title: 'Smart Parking Finder',
       description: 'Locate available parking spaces in real-time with GPS-powered search and live availability updates.',
-      screenshot: '/api/placeholder/300/600'
+      image: phoneImage1
     },
     {
       icon: CreditCard,
       title: 'Seamless Payments',
       description: 'Quick and secure payment processing with multiple payment methods and instant digital receipts.',
-      screenshot: '/api/placeholder/300/600'
+      image: phoneImage2
     },
     {
       icon: Bell,
       title: 'Smart Notifications',
       description: 'Personalized alerts for parking expiry, payment confirmations, and special offers.',
-      screenshot: '/api/placeholder/300/600'
+      image: phoneImage1
     },
     {
       icon: Clock,
       title: 'Session Management',
       description: 'Track active parking sessions, extend time remotely, and view comprehensive parking history.',
-      screenshot: '/api/placeholder/300/600'
+      image: phoneImage2
     },
     {
       icon: Shield,
       title: 'Secure & Reliable',
       description: 'Bank-level security with encrypted transactions and reliable service uptime.',
-      screenshot: '/api/placeholder/300/600'
+      image: phoneImage1
     },
     {
       icon: Zap,
       title: 'Instant Booking',
       description: 'Reserve parking spots in advance with one-tap booking and guaranteed space availability.',
-      screenshot: '/api/placeholder/300/600'
+      image: phoneImage2
     }
   ];
 
@@ -158,7 +159,7 @@ export default function AppLanding() {
                 {/* Feature Screenshot */}
                 <div className="flex-1">
                   <motion.img
-                    src={phoneImage}
+                    src={feature.image}
                     alt={`${feature.title} - Parkin App Screenshot`}
                     className="w-full h-auto object-contain"
                     whileHover={{ scale: 1.02 }}
