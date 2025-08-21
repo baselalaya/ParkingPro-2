@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { Building, TrendingUp, Users, DollarSign, Target, BarChart3, PieChart, Calculator, Banknote, FileText, Award, Plus, Minus } from "lucide-react";
 import investorBackground from "@assets/Subscribe to a Parking_0_1753435150996.png";
 import { useState } from "react";
@@ -48,7 +49,7 @@ export default function Investors() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <Header showLoginButton={true} />
+      <Header />
 
       {/* Hero Section - Following home page design system */}
       <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
@@ -259,60 +260,8 @@ export default function Investors() {
         </div>
       </section>
 
-      {/* Footer - Following home page design system */}
-      <footer className="bg-[var(--parkin-primary-blue)] text-white py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-12">
-            <div>
-              <div className="flex items-center gap-2 mb-6">
-                <div className="w-8 h-8 bg-[var(--parkin-secondary-teal)] rounded-lg flex items-center justify-center">
-                  <span className="text-[var(--parkin-primary-blue)] font-bold text-sm">P</span>
-                </div>
-                <span className="text-xl font-bold">parkin</span>
-              </div>
-              <p className="text-white/80 mb-6">
-                Smart Parking Solutions Dubai
-              </p>
-              <div className="flex gap-4">
-                <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer">
-                  <FileText className="w-5 h-5" />
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="font-semibold mb-6">Individuals</h4>
-              <ul className="space-y-3 text-white/80">
-                <li><a href="#" className="hover:text-white transition-colors">Subscribe</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Pay for Parking</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Pay Fines</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-semibold mb-6">Investors</h4>
-              <ul className="space-y-3 text-white/80">
-                <li><a href="#" className="hover:text-white transition-colors">Company Overview</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Financial Reports</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Investor Relations</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-semibold mb-6">More</h4>
-              <ul className="space-y-3 text-white/80">
-                <li><a href="#" className="hover:text-white transition-colors">About Parkin</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Careers</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">News & Events</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-white/20 mt-12 pt-8 text-center text-white/60">
-            <p>&copy; 2025 Parkin. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }
