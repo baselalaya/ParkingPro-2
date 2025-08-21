@@ -28,7 +28,7 @@ function Router() {
       <Route path="/demo" component={Demo} />
       <Route path="/demo-light" component={DemoLight} />
       <Route path="/parking-services" component={ParkingServices} />
-      <Route component={NotFound} />
+      <Route path="/:rest*" component={NotFound} />
     </Switch>
   );
 }

@@ -6,6 +6,22 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+// Add URL decoding middleware to handle %22 and other encoding issues
+app.use((req, res, next) => {
+  try {
+    // Only decode if URL contains encoded characters
+    if (req.url.includes('%')) {
+      req.url = decodeURIComponent(req.url);
+    }
+    if (req.originalUrl.includes('%')) {
+      req.originalUrl = decodeURIComponent(req.originalUrl);
+    }
+  } catch (e) {
+    // If decoding fails, keep original URLs
+  }
+  next();
+});
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
