@@ -59,13 +59,6 @@ export default function Dashboard() {
       active: activeSection === 'overview' 
     },
     { 
-      id: 'rta-link', 
-      title: 'Link RTA account', 
-      icon: MapPin, 
-      active: activeSection === 'rta-link',
-      isHighlight: true
-    },
-    { 
       id: 'profile', 
       title: 'Profile', 
       icon: User, 
@@ -100,6 +93,13 @@ export default function Dashboard() {
       title: 'Payment', 
       icon: CreditCard, 
       active: activeSection === 'payment' 
+    },
+    { 
+      id: 'rta-link', 
+      title: 'Link RTA account', 
+      icon: MapPin, 
+      active: activeSection === 'rta-link',
+      isHighlight: true
     }
   ];
 
