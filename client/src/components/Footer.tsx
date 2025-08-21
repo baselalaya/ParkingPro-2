@@ -159,7 +159,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-gray-200 transition-colors">
+                <a href="/news-room" className="hover:text-gray-200 transition-colors">
                   News Room
                 </a>
               </li>
