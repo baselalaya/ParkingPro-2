@@ -4,6 +4,7 @@ import { Calendar, Clock, ArrowRight, Mail } from 'lucide-react';
 import { useLocation } from 'wouter';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import newFeatureImage from '@assets/newfeature_1755762945812.jpg';
 
 export default function Blog() {
   const [location, setLocation] = useLocation();
@@ -30,7 +31,7 @@ export default function Blog() {
       date: "August 20, 2025",
       readTime: "8 min read",
       author: "Sarah Al-Mansoori",
-      image: "/attached_assets/newfeature_1755762945812.jpg",
+      image: newFeatureImage,
       featured: true,
       link: "/article"
     },
