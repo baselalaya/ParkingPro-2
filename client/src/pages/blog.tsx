@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Clock, ArrowRight, User, Mail } from 'lucide-react';
+import { Calendar, Clock, ArrowRight, Mail } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -186,13 +186,9 @@ export default function Blog() {
                     <h2 className="text-3xl font-bold text-[var(--parkin-dark-gray)] mb-4">
                       {post.title}
                     </h2>
-                    <p className="text-[var(--text-light)] mb-4 leading-relaxed">
+                    <p className="text-[var(--text-light)] mb-6 leading-relaxed">
                       {post.excerpt}
                     </p>
-                    <div className="flex items-center text-gray-500 text-sm mb-6">
-                      <User className="w-4 h-4 mr-1" />
-                      By {post.author}
-                    </div>
                     <motion.button
                       className="inline-flex items-center px-6 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-full font-medium hover:shadow-lg transition-all duration-300"
                       whileHover={{
@@ -251,10 +247,6 @@ export default function Blog() {
                   <p className="text-[var(--text-light)] mb-4 line-clamp-3">
                     {post.excerpt}
                   </p>
-                  <div className="flex items-center text-gray-500 text-sm mb-4">
-                    <User className="w-4 h-4 mr-1" />
-                    By {post.author}
-                  </div>
                   <motion.button
                     className="inline-flex items-center text-[var(--parkin-primary-blue)] font-medium hover:text-[var(--parkin-dark-gray)] transition-colors"
                     whileHover={{ x: 5 }}
