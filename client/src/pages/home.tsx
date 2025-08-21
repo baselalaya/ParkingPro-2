@@ -95,7 +95,9 @@ export default function Home() {
     setIsNewsPlaying((prev) => !prev);
   }, []);
 
-
+  const toggleHeroAutoplay = useCallback(() => {
+    setIsHeroPlaying((prev) => !prev);
+  }, []);
 
   // Autoplay functionality for services
   useEffect(() => {
@@ -119,14 +121,13 @@ export default function Home() {
     return () => clearInterval(newsAutoplay);
   }, [emblaNewsApi, isNewsPlaying]);
 
-
-
   // Hero slider setup
   const [emblaHeroRef, emblaHeroApi] = useEmblaCarousel({
     loop: true,
     slidesToScroll: 1,
   });
   const [selectedHeroIndex, setSelectedHeroIndex] = useState(0);
+  const [isHeroPlaying, setIsHeroPlaying] = useState(true);
 
   const scrollPrevHero = useCallback(() => {
     if (emblaHeroApi) emblaHeroApi.scrollPrev();
@@ -153,6 +154,17 @@ export default function Home() {
     onSelectHero();
     emblaHeroApi.on("select", onSelectHero);
   }, [emblaHeroApi, onSelectHero]);
+
+  // Autoplay functionality for hero
+  useEffect(() => {
+    if (!emblaHeroApi || !isHeroPlaying) return;
+
+    const heroAutoplay = setInterval(() => {
+      emblaHeroApi.scrollNext();
+    }, 6000); // 6 seconds for hero
+
+    return () => clearInterval(heroAutoplay);
+  }, [emblaHeroApi, isHeroPlaying]);
 
   const headerOpacity = useTransform(scrollY, [0, 100], [0.95, 1]);
   const headerShadow = useTransform(scrollY, [0, 100], [0, 1]);
@@ -604,6 +616,18 @@ export default function Home() {
           className="absolute right-4 sm:right-6 top-1/2 transform -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300"
         >
           <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+        </button>
+
+        {/* Play/Pause Button */}
+        <button
+          onClick={toggleHeroAutoplay}
+          className="absolute bottom-4 sm:bottom-6 right-4 sm:right-6 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300"
+        >
+          {isHeroPlaying ? (
+            <Pause className="w-5 h-5 sm:w-6 sm:h-6" />
+          ) : (
+            <Play className="w-5 h-5 sm:w-6 sm:h-6" />
+          )}
         </button>
 
 
