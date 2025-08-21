@@ -469,19 +469,21 @@ export default function Header() {
               Download App
             </motion.button>
 
-            {/* Dashboard Link (for testing) */}
-            <motion.button
-              onClick={() => setLocation('/dashboard')}
-              className="px-6 py-3 bg-gray-100 text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm hover:bg-gray-200 transition-all duration-300"
-              whileHover={{ 
-                scale: 1.05,
-              }}
-              whileTap={{ 
-                scale: 0.95,
-              }}
-            >
-              Dashboard
-            </motion.button>
+            {/* Dashboard Link - Only show when logged in */}
+            {isLoggedIn && (
+              <motion.button
+                onClick={() => setLocation('/dashboard')}
+                className="px-6 py-3 bg-gray-100 text-[var(--parkin-primary-blue)] rounded-full font-bold text-sm hover:bg-gray-200 transition-all duration-300"
+                whileHover={{ 
+                  scale: 1.05,
+                }}
+                whileTap={{ 
+                  scale: 0.95,
+                }}
+              >
+                Dashboard
+              </motion.button>
+            )}
 
             {/* Login/Logout Button */}
             {!isLoggedIn ? (
