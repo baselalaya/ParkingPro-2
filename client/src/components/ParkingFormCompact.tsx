@@ -142,9 +142,12 @@ const ParkingFormCompact: React.FC = () => {
   // Update CSS variable for widget height
   useEffect(() => {
     if (widgetRef.current) {
+      const baseHeight = 200; // Approximate base height of the widget
+      
       const updateHeight = () => {
-        const height = widgetRef.current?.offsetHeight || 0;
-        document.documentElement.style.setProperty('--widget-height', `${height / 2}px`);
+        const currentHeight = widgetRef.current?.offsetHeight || 0;
+        const extraHeight = Math.max(0, (currentHeight - baseHeight) / 2);
+        document.documentElement.style.setProperty('--widget-extra-height', `${extraHeight}px`);
       };
 
       // Update height initially and on resize

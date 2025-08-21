@@ -620,7 +620,7 @@ export default function Home() {
 
 
       {/* Modern 2025 Variant: How to Pay for Parking Section */}
-      <section className="pt-48 pb-24 bg-white relative" style={{ paddingTop: 'calc(12rem + var(--widget-height, 0px))' }}>
+      <section className="pt-40 pb-24 bg-white relative" style={{ paddingTop: 'calc(10rem + var(--widget-extra-height, 0px))' }}>
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
           {/* Modern Header */}
           <motion.div
