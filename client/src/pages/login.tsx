@@ -54,14 +54,20 @@ export default function Login() {
 
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Demo login - redirect to home
-    setLocation("/");
+    // Check if any data is entered for demo purposes
+    if (loginData.username.trim() || loginData.password.trim()) {
+      // Demo login - redirect to dashboard
+      setLocation("/dashboard");
+    }
   };
 
   const handleSignupSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Demo signup - redirect to home
-    setLocation("/");
+    // Check if basic info is entered for demo purposes
+    if (signupData.email.trim() || signupData.firstName.trim()) {
+      // Demo signup - redirect to dashboard
+      setLocation("/dashboard");
+    }
   };
 
   const accountTypes = [
