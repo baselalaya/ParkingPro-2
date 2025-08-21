@@ -15,6 +15,8 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [language, setLanguage] = useState("EN");
   const [activeTab, setActiveTab] = useState<'login' | 'signup'>('login');
+  const [signupStep, setSignupStep] = useState('selection'); // 'selection' or 'form'
+  const [signupType, setSignupType] = useState('');
   const [loginData, setLoginData] = useState({
     username: "",
     password: "",
@@ -60,6 +62,37 @@ export default function Login() {
     e.preventDefault();
     // Demo signup - redirect to home
     setLocation("/");
+  };
+
+  const accountTypes = [
+    {
+      id: 'individual',
+      title: 'Individual',
+      icon: '👤',
+      description: 'Personal parking account'
+    },
+    {
+      id: 'business',
+      title: 'Business',
+      icon: '👔',
+      description: 'Business parking solutions'
+    },
+    {
+      id: 'government',
+      title: 'Governmental Entity',
+      icon: '🏛️',
+      description: 'Government organization account'
+    }
+  ];
+
+  const handleAccountTypeSelect = (type: string) => {
+    setSignupType(type);
+    setSignupStep('form');
+  };
+
+  const handleBackToSelection = () => {
+    setSignupStep('selection');
+    setSignupType('');
   };
 
   return (
@@ -109,7 +142,11 @@ export default function Login() {
                   Login
                 </motion.button>
                 <motion.button
-                  onClick={() => setActiveTab('signup')}
+                  onClick={() => {
+                    setActiveTab('signup');
+                    setSignupStep('selection');
+                    setSignupType('');
+                  }}
                   className={`flex-1 py-3 px-4 text-sm font-bold rounded-full transition-all duration-300 text-center ${
                     activeTab === 'signup'
                       ? 'bg-white text-[#005060]'
@@ -268,16 +305,92 @@ export default function Login() {
               </motion.form>
             )}
 
-            {/* Signup Form */}
+            {/* Signup Content */}
             {activeTab === 'signup' && (
-              <motion.form 
-                onSubmit={handleSignupSubmit} 
-                className="space-y-4"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                {/* First Name and Last Name Row */}
+              <>
+                {/* Step 1: Account Type Selection */}
+                {signupStep === 'selection' && (
+                  <motion.div
+                    className="space-y-6"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="text-center mb-8">
+                      <h2 className="text-3xl font-bold text-[var(--parkin-dark-gray)] mb-2">
+                        Sign up as
+                      </h2>
+                    </div>
+
+                    <div className="space-y-4">
+                      {accountTypes.map((type) => (
+                        <motion.button
+                          key={type.id}
+                          onClick={() => handleAccountTypeSelect(type.id)}
+                          className="w-full p-6 bg-white border border-gray-200 rounded-xl hover:border-[var(--parkin-primary-blue)] hover:bg-[var(--parkin-bg-green)] transition-all duration-200 flex items-center justify-between group"
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                        >
+                          <div className="flex items-center space-x-4">
+                            <div className="w-16 h-16 bg-gray-100 rounded-xl flex items-center justify-center text-2xl group-hover:bg-[var(--parkin-primary-blue)] group-hover:text-white transition-colors duration-200">
+                              {type.icon}
+                            </div>
+                            <div className="text-left">
+                              <h3 className="text-lg font-bold text-[var(--parkin-dark-gray)] group-hover:text-[var(--parkin-primary-blue)] transition-colors duration-200">
+                                {type.title}
+                              </h3>
+                              <p className="text-sm text-gray-500 mt-1">
+                                {type.description}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="text-[var(--parkin-primary-blue)] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                            </svg>
+                          </div>
+                        </motion.button>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* Step 2: Registration Form */}
+                {signupStep === 'form' && (
+                  <motion.div
+                    className="space-y-4"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    {/* Back Button */}
+                    <motion.button
+                      onClick={handleBackToSelection}
+                      className="flex items-center text-[var(--parkin-primary-blue)] hover:text-[var(--parkin-primary-blue)]/80 text-sm font-medium mb-4"
+                      whileHover={{ x: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                      </svg>
+                      Back to account selection
+                    </motion.button>
+
+                    {/* Account Type Header */}
+                    <div className="mb-6">
+                      <h3 className="text-xl font-bold text-[var(--parkin-dark-gray)] mb-2">
+                        {accountTypes.find(type => type.id === signupType)?.title} Account
+                      </h3>
+                      <p className="text-sm text-gray-500">
+                        {accountTypes.find(type => type.id === signupType)?.description}
+                      </p>
+                    </div>
+
+                    <motion.form 
+                      onSubmit={handleSignupSubmit} 
+                      className="space-y-4"
+                    >
+                      {/* First Name and Last Name Row */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-[var(--parkin-dark-gray)] mb-2">
@@ -465,22 +578,25 @@ export default function Login() {
                   </label>
                 </div>
 
-                {/* Submit Button */}
-                <motion.button
-                  type="submit"
-                  className="w-full px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-xl font-bold text-sm transition-all duration-300"
-                  whileHover={{ 
-                    scale: 1.02,
-                    boxShadow: "0 10px 25px rgba(0, 80, 96, 0.25)"
-                  }}
-                  whileTap={{ 
-                    scale: 0.98,
-                    boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
-                  }}
-                >
-                  Create Account
-                </motion.button>
-              </motion.form>
+                      {/* Submit Button */}
+                      <motion.button
+                        type="submit"
+                        className="w-full px-8 py-3 bg-[var(--parkin-primary-blue)] text-white rounded-xl font-bold text-sm transition-all duration-300"
+                        whileHover={{ 
+                          scale: 1.02,
+                          boxShadow: "0 10px 25px rgba(0, 80, 96, 0.25)"
+                        }}
+                        whileTap={{ 
+                          scale: 0.98,
+                          boxShadow: "0 4px 15px rgba(0, 80, 96, 0.15)"
+                        }}
+                      >
+                        Create Account
+                      </motion.button>
+                    </motion.form>
+                  </motion.div>
+                )}
+              </>
             )}
           </motion.div>
         </div>
