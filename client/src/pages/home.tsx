@@ -413,7 +413,7 @@ export default function Home() {
               </div>
 
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center pt-20 pb-72 sm:pb-80 lg:pb-96">
+              <div className="relative z-10 min-h-screen flex items-center justify-center pt-20 pb-32">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
@@ -475,7 +475,7 @@ export default function Home() {
               </div>
 
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center pt-20 pb-72 sm:pb-80 lg:pb-96">
+              <div className="relative z-10 min-h-screen flex items-center justify-center pt-20 pb-32">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
@@ -537,7 +537,7 @@ export default function Home() {
               </div>
 
               {/* Content */}
-              <div className="relative z-10 min-h-screen flex items-center justify-center pt-20 pb-72 sm:pb-80 lg:pb-96">
+              <div className="relative z-10 min-h-screen flex items-center justify-center pt-20 pb-32">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                   <motion.div
                     initial={{ opacity: 0, y: 50 }}
@@ -587,8 +587,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Fixed Parking Widget - Stays visible across all slides */}
-        <div className="absolute bottom-32 sm:bottom-24 lg:bottom-32 xl:bottom-36 left-0 right-0 z-30">
+        {/* Floating Parking Widget - Between hero and next section */}
+        <div className="absolute -bottom-32 left-0 right-0 z-30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -615,41 +615,12 @@ export default function Home() {
           <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
 
-        {/* Scroll Down Indicator */}
-        <motion.div
-          className="absolute bottom-4 sm:bottom-6 lg:bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center cursor-pointer"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          onClick={() => {
-            const nextSection = document.querySelector(".py-20");
-            nextSection?.scrollIntoView({ behavior: "smooth" });
-          }}
-        >
-          <span className="text-white text-xs sm:text-sm mb-1 sm:mb-2 font-medium">
-            Scroll Down
-          </span>
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            className="w-5 h-8 sm:w-6 sm:h-10 border-2 border-white/60 rounded-full flex justify-center relative"
-          >
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="w-0.5 h-2 sm:w-1 sm:h-3 bg-white/80 rounded-full mt-1.5 sm:mt-2"
-            />
-          </motion.div>
-        </motion.div>
+
       </section>
 
 
       {/* Modern 2025 Variant: How to Pay for Parking Section */}
-      <section className="py-24 bg-white relative overflow-hidden">
+      <section className="pt-40 pb-24 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
           {/* Modern Header */}
           <motion.div
