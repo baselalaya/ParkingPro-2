@@ -56,13 +56,7 @@ export default function Home() {
   });
   const [isPlaying, setIsPlaying] = useState(true);
 
-  // Embla carousel setup for new features
-  const [emblaFeatureRef, emblaFeatureApi] = useEmblaCarousel({
-    loop: true,
-    slidesToScroll: 1,
-    duration: 25,
-  });
-  const [isFeaturePlaying, setIsFeaturePlaying] = useState(true);
+
 
   // Embla carousel setup for news
   const [emblaNewsRef, emblaNewsApi] = useEmblaCarousel({
@@ -99,18 +93,7 @@ export default function Home() {
     setIsNewsPlaying((prev) => !prev);
   }, []);
 
-  // Feature carousel controls
-  const scrollFeaturePrev = useCallback(() => {
-    if (emblaFeatureApi) emblaFeatureApi.scrollPrev();
-  }, [emblaFeatureApi]);
 
-  const scrollFeatureNext = useCallback(() => {
-    if (emblaFeatureApi) emblaFeatureApi.scrollNext();
-  }, [emblaFeatureApi]);
-
-  const toggleFeatureAutoplay = useCallback(() => {
-    setIsFeaturePlaying((prev) => !prev);
-  }, []);
 
   // Autoplay functionality for services
   useEffect(() => {
@@ -134,16 +117,7 @@ export default function Home() {
     return () => clearInterval(newsAutoplay);
   }, [emblaNewsApi, isNewsPlaying]);
 
-  // Autoplay functionality for features
-  useEffect(() => {
-    if (!emblaFeatureApi || !isFeaturePlaying) return;
 
-    const featureAutoplay = setInterval(() => {
-      emblaFeatureApi.scrollNext();
-    }, 6000); // Auto-advance every 6 seconds
-
-    return () => clearInterval(featureAutoplay);
-  }, [emblaFeatureApi, isFeaturePlaying]);
 
   // Hero slider setup
   const [emblaHeroRef, emblaHeroApi] = useEmblaCarousel({
@@ -189,37 +163,7 @@ export default function Home() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // New feature carousel data
-  const newFeatures = [
-    {
-      id: 1,
-      title: "Subscription Management Dashboard",
-      description: "Take control and manage your subscription with ease from your Parkin dashboard. Renew your card, update your vehicle details, or modify your subscription terms with just a few clicks.",
-      buttonText: "Check it Out",
-      mockupType: "dashboard"
-    },
-    {
-      id: 2,
-      title: "AI-Powered Smart Parking",
-      description: "Experience the future of parking with our AI-powered recommendations. Get real-time suggestions for the best parking spots based on your preferences, destination, and historical data.",
-      buttonText: "Try Smart Parking",
-      mockupType: "ai"
-    },
-    {
-      id: 3,
-      title: "Contactless Payment Experience",
-      description: "Seamlessly pay for parking without touching a single device. Our contactless payment system uses advanced NFC technology and digital wallets for the safest transaction experience.",
-      buttonText: "Go Contactless",
-      mockupType: "payment"
-    },
-    {
-      id: 4,
-      title: "Real-Time Space Tracking",
-      description: "Never circle around looking for parking again. Our IoT sensors provide real-time availability updates, guiding you directly to open spots and saving you time and fuel.",
-      buttonText: "Find Spaces",
-      mockupType: "tracking"
-    }
-  ];
+
 
   // Function to render different mockup types
   const renderMockup = (type: string) => {
@@ -903,7 +847,7 @@ export default function Home() {
       </section>
 
 
-      {/* New Features Carousel Section */}
+      {/* New Features Section */}
       <section className="py-20 bg-gray-600 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div
@@ -914,109 +858,55 @@ export default function Home() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              New Features!
+              New Feature!
             </h2>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Discover our latest innovations designed to enhance your parking experience
             </p>
           </motion.div>
 
-          {/* Embla Carousel for Features */}
-          <div className="embla overflow-hidden mb-8" ref={emblaFeatureRef}>
-            <div className="embla__container flex min-h-[600px] items-stretch">
-              {newFeatures.map((feature, index) => (
-                <div key={feature.id} className="embla__slide flex-[0_0_100%] pl-4">
-                  <div className="grid lg:grid-cols-2 gap-16 items-center h-full">
-                    {/* Left Content */}
-                    <motion.div
-                      initial={{ opacity: 0, x: -50 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.8, delay: index * 0.1 }}
-                      viewport={{ once: true }}
-                      className="space-y-8"
-                    >
-                      <h3 className="text-3xl md:text-4xl font-bold text-white leading-tight">
-                        {feature.title}
-                      </h3>
-
-                      <p className="text-white/90 text-lg leading-relaxed">
-                        {feature.description}
-                      </p>
-
-                      <motion.button
-                        className="px-8 py-3 bg-transparent text-white border-2 border-white rounded-full font-bold text-sm transition-all duration-300"
-                        whileHover={{
-                          scale: 1.02,
-                          boxShadow: "0 8px 25px rgba(255, 255, 255, 0.25)",
-                        }}
-                        whileTap={{
-                          scale: 0.98,
-                          boxShadow: "0 4px 15px rgba(255, 255, 255, 0.15)",
-                        }}
-                      >
-                        {feature.buttonText}
-                      </motion.button>
-                    </motion.div>
-
-                    {/* Right Content - Mobile Mockup */}
-                    <motion.div
-                      initial={{ opacity: 0, x: 50 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.8, delay: index * 0.1 }}
-                      viewport={{ once: true }}
-                      className="relative flex items-center justify-center"
-                    >
-                      {renderMockup(feature.mockupType)}
-                    </motion.div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Feature Carousel Navigation */}
-          <div className="flex justify-center items-center gap-4 mt-8">
-            <motion.button
-              onClick={scrollFeaturePrev}
-              className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left Content */}
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="space-y-8"
             >
-              <ChevronLeft className="w-6 h-6" />
-            </motion.button>
+              <h3 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+                Subscription Management Dashboard
+              </h3>
 
-            {/* Play/Pause Button for Features */}
-            <motion.button
-              onClick={toggleFeatureAutoplay}
-              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
-                isFeaturePlaying
-                  ? "bg-white text-[var(--parkin-primary-blue)] hover:bg-white/80"
-                  : "bg-white/20 text-white hover:bg-white/30"
-              }`}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
+              <p className="text-white/90 text-lg leading-relaxed">
+                Take control and manage your subscription with ease from your Parkin dashboard. Renew your card, update your vehicle details, or modify your subscription terms with just a few clicks.
+              </p>
+
+              <motion.button
+                className="px-8 py-3 bg-transparent text-white border-2 border-white rounded-full font-bold text-sm transition-all duration-300"
+                whileHover={{
+                  scale: 1.02,
+                  boxShadow: "0 8px 25px rgba(255, 255, 255, 0.25)",
+                }}
+                whileTap={{
+                  scale: 0.98,
+                  boxShadow: "0 4px 15px rgba(255, 255, 255, 0.15)",
+                }}
+              >
+                Check it Out
+              </motion.button>
+            </motion.div>
+
+            {/* Right Content - Mobile Mockup */}
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="relative flex items-center justify-center"
             >
-              {isFeaturePlaying ? (
-                <Pause className="w-5 h-5" />
-              ) : (
-                <Play className="w-5 h-5" />
-              )}
-            </motion.button>
-
-            <div className="text-sm text-white/80 font-medium">
-              {isFeaturePlaying
-                ? "Auto-playing features"
-                : "Swipe or use arrows to explore features"}
-            </div>
-
-            <motion.button
-              onClick={scrollFeatureNext}
-              className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all duration-300"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <ChevronRight className="w-6 h-6" />
-            </motion.button>
+              {renderMockup("dashboard")}
+            </motion.div>
           </div>
         </div>
       </section>
