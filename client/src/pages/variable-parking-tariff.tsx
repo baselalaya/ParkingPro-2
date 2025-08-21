@@ -85,12 +85,26 @@ export default function VariableParkingTariff() {
           {/* Introduction */}
           <motion.div
             {...fadeInUp}
-            className="text-center mb-16"
+            className="mb-16"
           >
-            <p className="text-xl text-[var(--text-light)] max-w-4xl mx-auto leading-relaxed">
-              Dubai parking rates will be adjusted to a new variable tariff system based on <strong>peak</strong> and <strong>off-peak</strong> hours. 
-              The goal is to improve availability, ease congestion, and ensure fairer and more accessible parking, especially in busy, high-demand areas.
-            </p>
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              {/* Text Content */}
+              <div>
+                <p className="text-xl text-[var(--text-light)] leading-relaxed">
+                  Dubai parking rates will be adjusted to a new variable tariff system based on <strong>peak</strong> and <strong>off-peak</strong> hours. 
+                  The goal is to improve availability, ease congestion, and ensure fairer and more accessible parking, especially in busy, high-demand areas.
+                </p>
+              </div>
+              
+              {/* Image */}
+              <div className="flex justify-center">
+                <img
+                  src="https://cms.parkin.ae/sites/default/files/2025-04/Variable-Parking-Tariff2_2.png"
+                  alt="Variable Parking Tariff Information"
+                  className="w-full max-w-md rounded-2xl shadow-lg"
+                />
+              </div>
+            </div>
           </motion.div>
 
           {/* Implementation Timeline */}
