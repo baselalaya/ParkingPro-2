@@ -20,14 +20,15 @@ import appStoreIcon from '@assets/appstore.svg';
 import googlePlayIcon from '@assets/google-play.svg';
 import phoneImage1 from '@assets/1.png';
 import phoneImage2 from '@assets/2.png';
+import servicesImage from '@assets/services.png';
 
 export default function AppLanding() {
   const appFeatures = [
     {
       icon: MapPin,
-      title: 'Smart Parking Finder',
-      description: 'Locate available parking spaces in real-time with GPS-powered search and live availability updates.',
-      image: phoneImage1
+      title: 'Complete Parking Services',
+      description: 'Access all Parkin services in one comprehensive platform. From finding spaces to managing payments, everything you need for seamless parking.',
+      image: servicesImage
     },
     {
       icon: CreditCard,
