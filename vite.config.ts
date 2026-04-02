@@ -27,6 +27,32 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    sourcemap: false,
+    minify: "terser",
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true,
+        pure_funcs: ["console.log", "console.info"],
+        passes: 2,
+      },
+      mangle: {
+        properties: {
+          regex: /^_/,
+        },
+        toplevel: true,
+      },
+      output: {
+        comments: false,
+        beautify: false,
+        preamble: `/*! ParkingPro | © ${new Date().getFullYear()} Parkin.ae | Proprietary & Confidential - Unauthorized reproduction is prohibited */`,
+      },
+    },
+    rollupOptions: {
+      output: {
+        banner: `/*! ParkingPro | © ${new Date().getFullYear()} Parkin.ae | Proprietary & Confidential */`,
+      },
+    },
   },
   server: {
     fs: {

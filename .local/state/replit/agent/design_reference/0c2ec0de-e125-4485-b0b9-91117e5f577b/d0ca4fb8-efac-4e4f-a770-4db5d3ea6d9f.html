@@ -1,0 +1,895 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkin.ae - Smart Parking Solutions in Dubai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'teal-primary': '#00ADB5',
+                        'teal-light': '#1DD1DB',
+                        'teal-dark': '#008B92'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'bounce-gentle': 'bounce 2s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'slide-in-left': 'slideInLeft 0.6s ease-out forwards',
+                        'scale-in': 'scaleIn 0.5s ease-out forwards'
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-30px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' }
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.9)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-inter bg-gray-50 overflow-x-hidden">
+    
+    <!-- @COMPONENT: StickyHeader -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2 cursor-pointer group">
+                <div class="w-8 h-8 bg-teal-primary rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                    <span class="text-white font-bold text-lg">P</span>
+                </div>
+                <span class="text-xl font-bold text-gray-800 group-hover:text-teal-primary transition-colors duration-300">parkin</span>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#" class="text-gray-700 hover:text-teal-primary transition-colors duration-300 font-medium">Home</a>
+                <a href="#" class="text-gray-700 hover:text-teal-primary transition-colors duration-300 font-medium">Individuals</a>
+                <a href="#" class="text-gray-700 hover:text-teal-primary transition-colors duration-300 font-medium">Business</a>
+                <a href="#" class="text-gray-700 hover:text-teal-primary transition-colors duration-300 font-medium">About</a>
+            </div>
+
+            <!-- User Actions -->
+            <div class="hidden md:flex items-center space-x-4">
+                <div class="flex items-center space-x-2 text-gray-600">
+                    <i class="fas fa-globe text-sm"></i>
+                    <span class="text-sm">English</span>
+                </div>
+                <button class="bg-teal-primary text-white px-6 py-2 rounded-full hover:bg-teal-dark transform hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-user mr-2"></i>Login
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden w-8 h-8 flex flex-col justify-center items-center space-y-1 group">
+                <span class="w-6 h-0.5 bg-gray-800 transition-all duration-300 group-hover:bg-teal-primary"></span>
+                <span class="w-6 h-0.5 bg-gray-800 transition-all duration-300 group-hover:bg-teal-primary"></span>
+                <span class="w-6 h-0.5 bg-gray-800 transition-all duration-300 group-hover:bg-teal-primary"></span>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-lg shadow-lg transform -translate-y-full transition-transform duration-300">
+            <div class="container mx-auto px-4 py-6 space-y-4">
+                <a href="#" class="block text-gray-700 hover:text-teal-primary transition-colors duration-300 font-medium py-2">Home</a>
+                <a href="#" class="block text-gray-700 hover:text-teal-primary transition-colors duration-300 font-medium py-2">Individuals</a>
+                <a href="#" class="block text-gray-700 hover:text-teal-primary transition-colors duration-300 font-medium py-2">Business</a>
+                <a href="#" class="block text-gray-700 hover:text-teal-primary transition-colors duration-300 font-medium py-2">About</a>
+                <div class="border-t pt-4 mt-4">
+                    <button class="w-full bg-teal-primary text-white px-6 py-3 rounded-full hover:bg-teal-dark transition-colors duration-300">
+                        <i class="fas fa-user mr-2"></i>Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: StickyHeader -->
+
+    <!-- @COMPONENT: HeroSection -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Parallax Background -->
+        <!-- Modern Dubai parking facility with smart technology integration -->
+        <div id="hero-bg" class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105" 
+             style="background-image: linear-gradient(rgba(0, 173, 181, 0.1), rgba(0, 173, 181, 0.2)), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080');">
+        </div>
+
+        <!-- Animated Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <!-- Floating particles -->
+            <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-teal-light rounded-full animate-pulse-slow opacity-60"></div>
+            <div class="absolute top-1/3 right-1/3 w-3 h-3 bg-teal-primary rounded-full animate-bounce-gentle opacity-40"></div>
+            <div class="absolute bottom-1/3 left-1/3 w-1 h-1 bg-white rounded-full animate-pulse opacity-80"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 container mx-auto px-4 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="text-center lg:text-left space-y-8">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 leading-tight animate-fade-in-up">
+                        Your Gateway to
+                        <span class="bg-gradient-to-r from-teal-primary to-teal-light bg-clip-text text-transparent">
+                            Easy Parking Solutions!
+                        </span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 leading-relaxed animate-fade-in-up" style="animation-delay: 0.2s;">
+                        Smart parking solutions at your fingertips. Pay seamlessly, find spaces instantly, and park with confidence across Dubai.
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fade-in-up" style="animation-delay: 0.4s;">
+                        <button class="bg-teal-primary text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-teal-dark transform hover:scale-105 hover:shadow-lg transition-all duration-300 group">
+                            <i class="fas fa-mobile-alt mr-2 group-hover:animate-bounce"></i>
+                            Download App
+                        </button>
+                        <button class="border-2 border-teal-primary text-teal-primary px-8 py-4 rounded-full text-lg font-semibold hover:bg-teal-primary hover:text-white transform hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-play mr-2"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Content - Parking Form -->
+                <div class="animate-scale-in" style="animation-delay: 0.6s;">
+                    <div class="bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-gray-100">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Find Your Parking Spot</h3>
+                        
+                        <form class="space-y-6">
+                            <!-- Location Input -->
+                            <div class="relative">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                                <div class="relative">
+                                    <input type="text" placeholder="Enter destination or area"
+                                           class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-primary focus:border-transparent transition-all duration-300">
+                                    <i class="fas fa-map-marker-alt absolute left-4 top-1/2 transform -translate-y-1/2 text-teal-primary"></i>
+                                </div>
+                            </div>
+
+                            <!-- Date/Time Inputs -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                    <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-primary focus:border-transparent transition-all duration-300">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Time</label>
+                                    <input type="time" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-primary focus:border-transparent transition-all duration-300">
+                                </div>
+                            </div>
+
+                            <!-- Duration -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Parking Duration</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-primary focus:border-transparent transition-all duration-300">
+                                    <option>1 Hour</option>
+                                    <option>2 Hours</option>
+                                    <option>4 Hours</option>
+                                    <option>All Day</option>
+                                </select>
+                            </div>
+
+                            <!-- Live Calculator -->
+                            <div class="bg-teal-50 rounded-lg p-4 border border-teal-100">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-700 font-medium">Estimated Cost:</span>
+                                    <span id="parking-cost" class="text-2xl font-bold text-teal-primary">AED 12.00</span>
+                                </div>
+                            </div>
+
+                            <!-- Search Button -->
+                            <button type="submit" class="w-full bg-gradient-to-r from-teal-primary to-teal-light text-white py-4 rounded-lg text-lg font-semibold hover:shadow-lg transform hover:scale-[1.02] transition-all duration-300 group">
+                                <i class="fas fa-search mr-2 group-hover:animate-pulse"></i>
+                                Find Parking Spots
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-gentle">
+            <div class="w-6 h-10 border-2 border-gray-400 rounded-full flex justify-center">
+                <div class="w-1 h-3 bg-gray-400 rounded-full mt-2 animate-pulse"></div>
+            </div>
+            <p class="text-sm text-gray-500 mt-2">Scroll down</p>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- @COMPONENT: HowToPaySection -->
+    <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 scroll-reveal">How to Pay for Parking</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto scroll-reveal">Choose from multiple convenient payment methods designed for modern urban living</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Card 1: Mobile Parking Staff -->
+                <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 scroll-reveal">
+                    <!-- Mobile parking payment interface showing staff assistance -->
+                    <div class="h-48 bg-gradient-to-br from-blue-100 to-blue-200 rounded-t-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Mobile parking staff assistance" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4 group-hover:animate-pulse">
+                            <i class="fas fa-user-tie text-blue-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Mobile Parking Staff</h3>
+                        <p class="text-gray-600 mb-6">Get personalized assistance from our mobile parking attendants across Dubai's key locations.</p>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800 transition-colors duration-300 group-hover:translate-x-2 transform">
+                            Learn More <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Parking Zone Codes -->
+                <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 scroll-reveal" style="animation-delay: 0.2s;">
+                    <!-- Digital parking zone code display on mobile device -->
+                    <div class="h-48 bg-gradient-to-br from-teal-100 to-teal-200 rounded-t-2xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Parking zone codes on mobile" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-teal-600/20 to-transparent"></div>
+                    </div>
+                    <div class="p-8">
+                        <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center mb-4 group-hover:animate-pulse">
+                            <i class="fas fa-qrcode text-teal-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Parking Zone Codes</h3>
+                        <p class="text-gray-600 mb-6">Simply enter your parking zone code and pay instantly through our secure mobile platform.</p>
+                        <button class="text-teal-600 font-semibold hover:text-teal-800 transition-colors duration-300 group-hover:translate-x-2 transform">
+                            Learn More <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Parking Machines -->
+                <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 scroll-reveal" style="animation-delay: 0.4s;">
+                    <!-- Modern smart parking meter machine -->
+                    <div class="h-48 bg-gradient-to-br from-green-100 to-green-200 rounded-t-2xl overflow-hidden">
+                        <img src="https://pixabay.com/get/g51e1c65806cbc6cf9b22e86bf784f6c3b649d863a45407003e0dba1d902ab079dc69a46f4a2f8fb4a76862e26df385646f41c4b26fed661f06405c62fc12e197_1280.jpg" 
+                             alt="Smart parking meter machines" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4 group-hover:animate-pulse">
+                            <i class="fas fa-credit-card text-green-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Parking Machines</h3>
+                        <p class="text-gray-600 mb-6">Use our modern parking meters with contactless payment options throughout the city.</p>
+                        <button class="text-green-600 font-semibold hover:text-green-800 transition-colors duration-300 group-hover:translate-x-2 transform">
+                            Learn More <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HowToPaySection -->
+
+    <!-- @COMPONENT: BenefitsSection -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 scroll-reveal">Discover the Key to Stress-Free Parking!</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto scroll-reveal">Experience the future of urban mobility with our comprehensive parking solutions</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12 max-w-6xl mx-auto">
+                <!-- Benefit 1: Seamless Experience -->
+                <div class="text-center group scroll-reveal">
+                    <div class="w-20 h-20 bg-gradient-to-r from-teal-primary to-teal-light rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-bolt text-white text-2xl animate-pulse"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Seamless Experience</h3>
+                    <p class="text-gray-600 leading-relaxed">Effortless parking solutions that integrate seamlessly with your daily routine, powered by cutting-edge technology.</p>
+                </div>
+
+                <!-- Benefit 2: Effortless Transactions -->
+                <div class="text-center group scroll-reveal" style="animation-delay: 0.2s;">
+                    <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-hand-holding-usd text-white text-2xl animate-bounce-gentle"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Effortless Transactions</h3>
+                    <p class="text-gray-600 leading-relaxed">Multiple secure payment options including mobile payments, cards, and digital wallets for your convenience.</p>
+                </div>
+
+                <!-- Benefit 3: 24/7 Customer Support -->
+                <div class="text-center group scroll-reveal" style="animation-delay: 0.4s;">
+                    <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-headset text-white text-2xl animate-pulse-slow"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">24/7 Customer Support</h3>
+                    <p class="text-gray-600 leading-relaxed">Round-the-clock assistance from our dedicated support team to ensure your parking experience is always smooth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: BenefitsSection -->
+
+    <!-- @COMPONENT: NewFeatureHighlight -->
+    <section class="py-20 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 relative overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0">
+            <div class="absolute top-10 left-10 w-32 h-32 bg-teal-primary/10 rounded-full animate-pulse-slow"></div>
+            <div class="absolute bottom-10 right-10 w-24 h-24 bg-teal-light/10 rounded-full animate-bounce-gentle"></div>
+            <div class="absolute top-1/2 left-1/3 w-16 h-16 bg-white/5 rounded-full animate-pulse"></div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Left Content -->
+                <div class="lg:w-1/2 text-white">
+                    <div class="inline-block bg-teal-primary/20 text-teal-light px-4 py-2 rounded-full text-sm font-semibold mb-6 animate-pulse">
+                        NEW FEATURE
+                    </div>
+                    <h2 class="text-4xl lg:text-5xl font-bold mb-6 leading-tight">
+                        Introducing Smart
+                        <span class="bg-gradient-to-r from-teal-light to-white bg-clip-text text-transparent">
+                            Parking Reservations
+                        </span>
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                        Reserve your parking spot in advance and never worry about finding a space again. Our AI-powered system ensures optimal availability and pricing.
+                    </p>
+                    <button class="bg-gradient-to-r from-teal-primary to-teal-light text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 group">
+                        <i class="fas fa-rocket mr-2 group-hover:animate-bounce"></i>
+                        Try It Now
+                        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transform transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <!-- Right Content - 3D Symbol -->
+                <div class="lg:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 bg-gradient-to-br from-teal-primary to-teal-light rounded-3xl flex items-center justify-center transform rotate-12 hover:rotate-0 transition-transform duration-700 shadow-2xl group">
+                            <span class="text-white text-8xl font-bold group-hover:scale-110 transition-transform duration-300">P</span>
+                            <!-- Floating glow effect -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-teal-light to-teal-primary rounded-3xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"></div>
+                        </div>
+                        <!-- Orbiting elements -->
+                        <div class="absolute -top-4 -right-4 w-8 h-8 bg-white rounded-full animate-bounce-gentle opacity-80"></div>
+                        <div class="absolute -bottom-4 -left-4 w-6 h-6 bg-teal-light rounded-full animate-pulse-slow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: NewFeatureHighlight -->
+
+    <!-- @COMPONENT: PopularServicesSection -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 scroll-reveal">Explore Our Most Popular Services</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto scroll-reveal">Comprehensive parking solutions tailored to meet every need in Dubai's dynamic urban landscape</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1: Pay Parking Fees -->
+                <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 scroll-reveal">
+                    <!-- Dubai street parking payment scene -->
+                    <div class="h-48 bg-gradient-to-br from-blue-100 to-blue-200 rounded-t-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Pay parking fees in Dubai" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-3">Pay Parking Fees</h3>
+                        <p class="text-gray-600 text-sm mb-4">Quick and secure payment for all Dubai parking zones with instant confirmation.</p>
+                        <button class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 rounded-lg font-semibold hover:shadow-lg transform hover:scale-[1.02] transition-all duration-300 group">
+                            <span class="group-hover:animate-pulse">Pay Now</span>
+                            <div class="absolute inset-0 bg-white/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 2: App for Parking -->
+                <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 scroll-reveal" style="animation-delay: 0.1s;">
+                    <!-- Mobile app interface for parking -->
+                    <div class="h-48 bg-gradient-to-br from-teal-100 to-teal-200 rounded-t-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Parking mobile app interface" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-3">App for Parking</h3>
+                        <p class="text-gray-600 text-sm mb-4">Download our award-winning app for seamless parking management.</p>
+                        <button class="w-full bg-gradient-to-r from-teal-primary to-teal-light text-white py-3 rounded-lg font-semibold hover:shadow-lg transform hover:scale-[1.02] transition-all duration-300 group">
+                            <span class="group-hover:animate-pulse">Download</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 3: Business Parking -->
+                <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 scroll-reveal" style="animation-delay: 0.2s;">
+                    <!-- Corporate office building with parking facilities -->
+                    <div class="h-48 bg-gradient-to-br from-purple-100 to-purple-200 rounded-t-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Business parking solutions" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-3">Business Parking</h3>
+                        <p class="text-gray-600 text-sm mb-4">Enterprise solutions for corporate parking management and employee benefits.</p>
+                        <button class="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white py-3 rounded-lg font-semibold hover:shadow-lg transform hover:scale-[1.02] transition-all duration-300 group">
+                            <span class="group-hover:animate-pulse">Learn More</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 4: Valet Services -->
+                <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 scroll-reveal" style="animation-delay: 0.3s;">
+                    <!-- Professional valet service at luxury location -->
+                    <div class="h-48 bg-gradient-to-br from-gold-100 to-yellow-200 rounded-t-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Premium valet parking services" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-3">Valet Services</h3>
+                        <p class="text-gray-600 text-sm mb-4">Premium valet parking for special events and luxury destinations.</p>
+                        <button class="w-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white py-3 rounded-lg font-semibold hover:shadow-lg transform hover:scale-[1.02] transition-all duration-300 group">
+                            <span class="group-hover:animate-pulse">Book Valet</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: PopularServicesSection -->
+
+    <!-- @COMPONENT: PersonalizedFeaturesSection -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 scroll-reveal">Personalised Features for the Ultimate Parking Convenience</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto scroll-reveal">Experience tailored parking solutions that adapt to your lifestyle and preferences</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Feature 1: Personalized Notifications -->
+                <div class="group bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 scroll-reveal">
+                    <!-- Smartphone showing personalized parking notifications -->
+                    <div class="h-64 bg-gradient-to-br from-blue-100 to-blue-200 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" 
+                             alt="Personalized parking notifications on mobile" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-blue-900/40 to-transparent"></div>
+                        <!-- Floating notification mockup -->
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-lg p-3 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-teal-primary rounded-full flex items-center justify-center">
+                                    <i class="fas fa-bell text-white text-xs"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-gray-800">Parking Expires in 15 min</p>
+                                    <p class="text-xs text-gray-600">Extend or find new spot?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Personalised Notifications</h3>
+                        <p class="text-gray-600">Smart alerts and reminders tailored to your parking patterns and preferences, ensuring you never miss important updates.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Multi-Vehicle Management -->
+                <div class="group bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 scroll-reveal" style="animation-delay: 0.2s;">
+                    <!-- Dashboard showing multiple vehicles management -->
+                    <div class="h-64 bg-gradient-to-br from-teal-100 to-teal-200 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" 
+                             alt="Multi-vehicle parking management dashboard" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-teal-900/40 to-transparent"></div>
+                        <!-- Vehicle cards mockup -->
+                        <div class="absolute bottom-4 left-4 right-4 space-y-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <div class="bg-white/95 backdrop-blur-sm rounded-lg p-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-car text-teal-primary text-sm"></i>
+                                        <span class="text-sm font-semibold text-gray-800">BMW X5</span>
+                                    </div>
+                                    <span class="text-xs text-green-600 font-medium">Active</span>
+                                </div>
+                            </div>
+                            <div class="bg-white/95 backdrop-blur-sm rounded-lg p-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-car text-gray-400 text-sm"></i>
+                                        <span class="text-sm font-semibold text-gray-800">Audi A4</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500 font-medium">Parked</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Multi-Vehicle Management</h3>
+                        <p class="text-gray-600">Seamlessly manage parking for multiple vehicles with dedicated profiles, payment methods, and tracking for each car.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Contactless Payments -->
+                <div class="group bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 scroll-reveal" style="animation-delay: 0.4s;">
+                    <!-- Contactless payment being made for parking -->
+                    <div class="h-64 bg-gradient-to-br from-purple-100 to-purple-200 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" 
+                             alt="Contactless parking payments" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-purple-900/40 to-transparent"></div>
+                        <!-- Payment success animation -->
+                        <div class="absolute inset-0 flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-500">
+                            <div class="bg-white/95 backdrop-blur-sm rounded-full w-16 h-16 flex items-center justify-center">
+                                <i class="fas fa-check text-green-500 text-2xl animate-pulse"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Contactless Payments</h3>
+                        <p class="text-gray-600">Secure, fast, and hygienic payment options including NFC, digital wallets, and biometric authentication for ultimate convenience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: PersonalizedFeaturesSection -->
+
+    <!-- @COMPONENT: HelpSection -->
+    <section class="py-20 bg-gradient-to-br from-teal-50 to-blue-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <!-- Help Header -->
+                <div class="text-center mb-12 scroll-reveal">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Need Help?</h2>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">Our dedicated support team is here to assist you 24/7 with any questions or concerns about your parking experience.</p>
+                </div>
+
+                <!-- Contact Options -->
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <!-- Phone Support -->
+                    <div class="group text-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 scroll-reveal">
+                        <div class="w-16 h-16 bg-gradient-to-r from-teal-primary to-teal-light rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-phone text-white text-xl group-hover:animate-pulse"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">Phone Support</h3>
+                        <p class="text-gray-600 mb-4">Speak directly with our support team</p>
+                        <a href="tel:+97142588888" class="text-teal-primary font-semibold hover:text-teal-dark transition-colors duration-300">
+                            +971 4 258 8888
+                        </a>
+                    </div>
+
+                    <!-- Live Chat -->
+                    <div class="group text-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 scroll-reveal" style="animation-delay: 0.1s;">
+                        <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-comments text-white text-xl group-hover:animate-bounce"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">Live Chat</h3>
+                        <p class="text-gray-600 mb-4">Get instant help through our chat</p>
+                        <button class="text-blue-600 font-semibold hover:text-blue-800 transition-colors duration-300">
+                            Start Chat
+                        </button>
+                    </div>
+
+                    <!-- Email Support -->
+                    <div class="group text-center p-6 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 scroll-reveal" style="animation-delay: 0.2s;">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-envelope text-white text-xl group-hover:animate-pulse"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">Email Support</h3>
+                        <p class="text-gray-600 mb-4">Send us your detailed inquiry</p>
+                        <a href="mailto:support@parkin.ae" class="text-purple-600 font-semibold hover:text-purple-800 transition-colors duration-300">
+                            support@parkin.ae
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Help CTA -->
+                <div class="text-center scroll-reveal">
+                    <button class="bg-gradient-to-r from-teal-primary to-teal-light text-white px-12 py-4 rounded-full text-lg font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 group">
+                        <i class="fas fa-question-circle mr-2 group-hover:animate-spin"></i>
+                        Get Instant Help
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HelpSection -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-4">
+            <!-- Main Footer Content -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Company Info -->
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-teal-primary rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">P</span>
+                        </div>
+                        <span class="text-2xl font-bold">parkin</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Smart parking solutions for modern Dubai. Making urban mobility effortless, one parking space at a time.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-primary transition-colors duration-300 group">
+                            <i class="fab fa-facebook-f text-gray-400 group-hover:text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-primary transition-colors duration-300 group">
+                            <i class="fab fa-twitter text-gray-400 group-hover:text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-primary transition-colors duration-300 group">
+                            <i class="fab fa-instagram text-gray-400 group-hover:text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-primary transition-colors duration-300 group">
+                            <i class="fab fa-linkedin-in text-gray-400 group-hover:text-white"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Pay Parking Fees</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Mobile App</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Business Solutions</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Valet Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Parking Zones</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Support</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Live Chat</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Report Issue</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Service Status</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Legal</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Cookie Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Refund Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-teal-primary transition-colors duration-300">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <p class="text-gray-400 mb-4 md:mb-0">
+                        © 2024 Parkin.ae. All rights reserved. | Made with ❤️ in Dubai
+                    </p>
+                    <div class="flex items-center space-x-6">
+                        <div class="flex items-center space-x-2 text-gray-400">
+                            <i class="fas fa-shield-alt text-teal-primary"></i>
+                            <span class="text-sm">Secure Payments</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-gray-400">
+                            <i class="fas fa-mobile-alt text-teal-primary"></i>
+                            <span class="text-sm">Mobile Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, or state management
+        (function() {
+            // Header scroll effect
+            let lastScrollTop = 0;
+            const header = document.getElementById('header');
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > 50) {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.backdropFilter = 'blur(10px)';
+                    header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.background = 'transparent';
+                    header.style.backdropFilter = 'none';
+                    header.style.boxShadow = 'none';
+                }
+                
+                lastScrollTop = scrollTop;
+            });
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            let menuOpen = false;
+
+            mobileMenuBtn.addEventListener('click', function() {
+                menuOpen = !menuOpen;
+                
+                if (menuOpen) {
+                    mobileMenu.style.transform = 'translateY(0)';
+                    // Animate hamburger to X
+                    const spans = mobileMenuBtn.querySelectorAll('span');
+                    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                    spans[1].style.opacity = '0';
+                    spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+                } else {
+                    mobileMenu.style.transform = 'translateY(-100%)';
+                    // Animate X back to hamburger
+                    const spans = mobileMenuBtn.querySelectorAll('span');
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                }
+            });
+
+            // Parallax effect for hero background
+            const heroBg = document.getElementById('hero-bg');
+            
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                if (heroBg) {
+                    heroBg.style.transform = `translateY(${scrolled * 0.5}px) scale(1.05)`;
+                }
+            });
+
+            // Parking cost calculator simulation
+            const durationSelect = document.querySelector('select');
+            const costElement = document.getElementById('parking-cost');
+            
+            if (durationSelect && costElement) {
+                durationSelect.addEventListener('change', function() {
+                    const rates = {
+                        '1 Hour': 'AED 5.00',
+                        '2 Hours': 'AED 10.00', 
+                        '4 Hours': 'AED 18.00',
+                        'All Day': 'AED 35.00'
+                    };
+                    
+                    costElement.textContent = rates[this.value] || 'AED 5.00';
+                    costElement.style.animation = 'none';
+                    setTimeout(() => {
+                        costElement.style.animation = 'pulse 1s ease-in-out';
+                    }, 10);
+                });
+            }
+
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        entry.target.classList.add('animate-fade-in-up');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all scroll-reveal elements
+            document.querySelectorAll('.scroll-reveal').forEach(function(el) {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.8s ease-out';
+                observer.observe(el);
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add ripple effect to buttons
+            document.querySelectorAll('button').forEach(function(button) {
+                button.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.classList.add('ripple');
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        })();
+    </script>
+
+    <style>
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00ADB5;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #008B92;
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</body>
+</html>
